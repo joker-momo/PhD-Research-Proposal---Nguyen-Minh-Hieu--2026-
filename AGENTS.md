@@ -49,6 +49,19 @@ CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
 
 Advance an HK261 phase only after its acceptance gate and B4 approval pass.
 
+## English and Vietnamese manuscript deliverables
+
+For every academic paper drafted or revised in this repository, deliver two
+separate, complete versions, one in English and one in Vietnamese. Keep the
+English entry point as `main.tex` and `main.pdf`, and use `main_vi.tex` and
+`main_vi.pdf` for the Vietnamese version. Build and check both PDFs for each
+revision.
+
+Keep the two versions aligned on methods, claims, numerical results, citations,
+and disclosures. Translate reader-facing text, including headings, figure and
+table captions, and labels where applicable. Preserve bibliographic metadata
+and any locked evidence or counts across both versions.
+
 ## Code-first and durable evidence
 
 Search before coding:
