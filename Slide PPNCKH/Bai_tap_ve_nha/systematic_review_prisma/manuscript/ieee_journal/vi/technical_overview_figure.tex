@@ -1,0 +1,54 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\rmfamily\footnotesize, x=1cm, y=1cm]
+\definecolor{panelblue}{HTML}{236183}
+\definecolor{panelteal}{HTML}{27786D}
+\newcommand{\overviewbar}[5]{%
+  \node[anchor=east,inner sep=1pt] at (#1,#2) {#3};
+  \fill[#5] (#1+.07,#2-.12) rectangle (#1+.07+#4*.115,#2+.12);
+  \node[anchor=west,inner sep=1pt] at (#1+.14+#4*.115,#2) {#4};
+}
+\node[anchor=west,font=\rmfamily\bfseries] at (0,4.15) {(a) Năm và nơi công bố};
+\node[anchor=west,font=\rmfamily\bfseries] at (6.9,4.15) {(b) Họ mô hình được đánh giá};
+\node[anchor=west,font=\rmfamily\bfseries] at (0,-.42) {(c) Cách tối ưu};
+\node[anchor=west,font=\rmfamily\bfseries] at (6.9,-.42) {(d) Hình thức đánh giá};
+\foreach \level in {0,5,10,15,20}{
+  \pgfmathsetmacro{\tickheight}{.7+.16*\level}
+  \draw[black!16] (.60,\tickheight)--(6.39,\tickheight);
+  \node[anchor=east,inner sep=2pt] at (.57,\tickheight) {\level};
+}
+\foreach \yr [count=\xx] in {2021,...,2026}{
+  \edef\jcount{\csname yearJournal\yr\endcsname}
+  \edef\ccount{\csname yearConference\yr\endcsname}
+  \pgfmathsetmacro{\conferenceheight}{.16*\ccount}
+  \pgfmathsetmacro{\allheight}{.16*(\jcount+\ccount)}
+  \fill[panelteal!55] (\xx-.26,.7) rectangle (\xx+.26,.7+\conferenceheight);
+  \fill[panelblue] (\xx-.26,.7+\conferenceheight) rectangle (\xx+.26,.7+\allheight);
+  \pgfmathtruncatemacro{\total}{\jcount+\ccount}
+  \node[anchor=south,inner sep=2pt,fill=white] at (\xx,.7+\allheight) {\total};
+  \node[anchor=north] at (\xx,.69) {\yr\ifnum\yr=2026\relax*\fi};
+}
+\draw[gray] (.60,.7)--(6.39,.7);
+\fill[panelblue] (.60,-.005) rectangle (.89,.20);
+\node[anchor=west] at (.91,.10) {Tạp chí};
+\fill[panelteal!55] (2.12,-.005) rectangle (2.41,.20);
+\node[anchor=west] at (2.43,.10) {Hội nghị};
+\node[anchor=east,inner sep=0pt,font=\rmfamily\scriptsize] at (6.39,.10) {* Mốc cắt: 26/11/2026};
+\draw[black!40] (10.37,.65)--(10.37,3.79)
+  (3.45,-3.39)--(3.45,-.79) (10.37,-3.39)--(10.37,-.79);
+\overviewbar{10.3}{3.57}{Phân loại CNN}{\groupn{family}{cnn}}{panelblue}
+\overviewbar{10.3}{3.03}{Phát hiện}{\groupn{family}{detector}}{panelblue}
+\overviewbar{10.3}{2.49}{Mô hình ngôn ngữ}{\groupn{family}{language}}{panelblue}
+\overviewbar{10.3}{1.95}{Nhiều họ mô hình}{\groupn{family}{mixed}}{panelblue}
+\overviewbar{10.3}{1.41}{Mô hình xác định khác}{\groupn{family}{other}}{panelblue}
+\overviewbar{10.3}{.87}{Chung / tham chiếu}{\groupn{family}{generic}}{panelblue}
+\overviewbar{3.38}{-1.01}{Toán học}{\groupn{optimizer}{math}}{panelteal}
+\overviewbar{3.38}{-1.55}{Heuristic / đấu giá}{\groupn{optimizer}{heuristic}}{panelteal}
+\overviewbar{3.38}{-2.09}{Dựa vào học}{\groupn{optimizer}{rl}}{panelteal}
+\overviewbar{3.38}{-2.63}{Lai}{\groupn{optimizer}{hybrid}}{panelteal}
+\overviewbar{3.38}{-3.17}{Quy tắc / mô tả}{\groupn{optimizer}{rule}}{panelteal}
+\overviewbar{10.30}{-1.01}{Giải tích}{\groupn{evaluation}{analytical}}{panelteal}
+\overviewbar{10.30}{-1.55}{Mô phỏng / phần mềm}{\groupn{evaluation}{sim}}{panelteal}
+\overviewbar{10.30}{-2.09}{Mô phỏng theo vết đo}{\groupn{evaluation}{trace}}{panelteal}
+\overviewbar{10.30}{-2.63}{Bệ thử / giả lập / HIL}{\groupn{evaluation}{bench}}{panelteal}
+\overviewbar{10.30}{-3.17}{Nhiều UAV ngoài trời}{\groupn{evaluation}{flight}}{panelteal}
+\end{tikzpicture}}

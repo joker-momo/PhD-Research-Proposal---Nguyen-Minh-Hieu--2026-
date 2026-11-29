@@ -1,0 +1,69 @@
+\begin{table*}[!tp]
+\caption{Hình thức đánh giá, mạng và di chuyển, khả năng duy trì và báo cáo mã/dữ liệu của cả 46 nghiên cứu. Cột cuối ghi kết quả đánh giá D09. NR là chưa báo cáo trong bằng chứng đã chấp nhận.}\label{tab:evaluation}
+\centering
+\fontsize{8}{9}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}Y{0.0705\linewidth}Y{0.1090\linewidth}Y{0.1598\linewidth}Y{0.1532\linewidth}Y{0.1466\linewidth}Y{0.1438\linewidth}Y{0.0724\linewidth}@{}}
+\toprule
+Nguồn & Hình thức & Phần cứng / mô phỏng & Mạng / di chuyển & Gián đoạn / lỗi & Cách duy trì & Mã / dữ liệu \\
+\midrule
+\cite{R0003}\newline\mbox{(2023)} & Mô phỏng theo vết đo & Mô phỏng dùng Mid-Air & Tốc độ thay đổi theo vết đo & NR & NR & NR \\
+\cite{R0015}\newline\mbox{(2023)} & Mô phỏng & Thiết bị nhúng mô phỏng & Tốc độ cố định theo yêu cầu, liên lạc toàn phần & NR & NR & NR \\
+\cite{R0082}\newline\mbox{(2023)} & Mô phỏng & Mô phỏng với tài nguyên cỡ Raspberry Pi & Lưới cùng cao độ, tốc độ phụ thuộc khoảng cách & Chưa báo cáo thử gián đoạn tách biệt & Có mô tả chuyển việc theo năng lực & NR \\
+\cite{R0010}\newline\mbox{(2024)} & Mô phỏng theo vết đo & Mô phỏng dùng Mid-Air & Tốc độ giữa UAV lấy từ vết đo & NR & NR & NR \\
+\cite{R0062}\newline\mbox{(2024)} & Bệ thử hoặc giả lập & Bốn thiết bị Jetson khác cấu hình & Mô-đun trên không, chưa xác lập thử lỗi khi bay & Tắt phần mềm vô tuyến trên một UAV & Gán lại các giai đoạn chưa xong & NR \\
+\cite{R0073}\newline\mbox{(2024)} & Mô phỏng & Mô phỏng số & Trạng thái hoạt động, bố trí theo ô & Mô hình tối đa hai UAV không hoạt động & Gán lại lớp & NR \\
+\cite{R0006}\newline\mbox{(2025)} & Mô phỏng & Đặc trưng lớp tổng hợp, mô phỏng số & Bay treo trên mặt phẳng, tốc độ theo khoảng cách & NR & NR & NR \\
+\cite{R0059}\newline\mbox{(2025)} & Mô phỏng theo vết đo & Vết Mid-Air và thông số thiết bị nhúng & Quỹ đạo đàn định trước & NR & NR & NR \\
+\cite{R0068}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng Python và TensorFlow & Thay đổi thành viên và quay về khi cạn pin & Cạn năng lượng và tham gia/rời nhóm & Chuyển việc cho UAV khác & NR \\
+\cite{R0292}\newline\mbox{(2025)} & Bệ thử hoặc giả lập & Video trên biển ghi sẵn và phần cứng trong vòng lặp & Truyền Wi-Fi, video ghi sẵn & Bàn giao vận hành theo kế hoạch & Chuyển trạng thái theo dõi & NR \\
+\cite{R0074}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng LLM Python có hồ sơ đặc trưng & Mô hình dao động băng thông và năng lực tính toán & Nhiễu tốc độ và năng lực tính toán & Phân tích độ nhạy, chưa thử khôi phục lỗi & Một phần \\
+\cite{R0077}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng đồ thị phân lớp & Đường bay tròn và nút lân cận LoS mô hình hóa & Lỗi nút vật lý NR & NR & NR \\
+\cite{R0092}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Mô phỏng Gymnasium dựa trên hồ sơ đo & Mô hình Wi-Fi và liên kết thay đổi & Nút ngang hàng rời tầm liên lạc & Gán lại hoặc tính lại cục bộ & Có \\
+\cite{R0121}\newline\mbox{(2026)} & Giải tích & Chỉ tính toán giải tích & Mô hình 802.11 và mất khung & Kết quả giải tích, chưa có mô phỏng hoặc kiểm chứng thực nghiệm & Chưa xác định nguồn đầu vào xác suất & NR \\
+\cite{R0029}\newline\mbox{(2022)} & Mô phỏng theo vết đo & Mô phỏng số với hồ sơ các lớp & Lỗi nút/liên kết thoáng qua theo Poisson & Lỗi thoáng qua với xác suất mô hình hóa & Dùng bản sao đang hoạt động & NR \\
+\cite{R0019}\newline\mbox{(2023)} & Mô phỏng & Mô phỏng lưới và yêu cầu đến & Di chuyển trên lưới, chưa đánh giá Doppler & Thay đổi số UAV hoạt động mô phỏng (3 sang 4 rồi 2) & Phần thưởng hội tụ lại, chưa báo cáo bàn giao và đầu ra sau phục hồi & NR \\
+\cite{R0043}\newline\mbox{(2023)} & Mô phỏng & Mô phỏng SeaShip & Băng thông hệ thống cố định & NR & NR & NR \\
+\cite{R0014}\newline\mbox{(2024)} & Bay ngoài trời & Thử thiết bị nhúng trong nhà và bay ngoài trời với năm UAV & Wi-Fi trong nhà, vô tuyến ad hoc ngoài trời & Chủ động ngắt UAV đầu đàn, chưa rõ thử ngoài trời & Lập lịch lại cho các thiết bị còn hoạt động & Một phần \\
+\cite{R0022}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng đàn không máy chủ & Suy hao theo khoảng cách và hệ số chuẩn phức & NR & NR & NR \\
+\cite{R0083}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng mạng và năng lượng bằng Python & Mô hình suy hao 802.11s, di chuyển theo nhóm & Pin khác nhau & Khôi phục lỗi NR & NR \\
+\cite{R0106}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng Python/PyTorch & Mạng mô hình hóa, mức tham gia thay đổi & Mô phỏng mất các nút tham gia & Tiếp tục trên nút còn khả dụng & NR \\
+\cite{R0223}\newline\mbox{(2025)} & Mô phỏng & Phần mềm AirSim và MATLAB & Chướng ngại và điều phối mô phỏng & Gián đoạn trên không NR & NR & NR \\
+\cite{R0002}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng PC với thông số thiết bị nhúng & Di chuyển giữa đàn, quay về vì pin & Nút mất khả dụng ngẫu nhiên trong mô phỏng & Di trú dự báo và di trú để khôi phục & NR \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!tp]
+\centering\footnotesize \MakeUppercase{\tablename}\ \ref{tab:evaluation} (tiếp theo)\par\smallskip
+\centering
+\fontsize{8}{9}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}Y{0.0705\linewidth}Y{0.1090\linewidth}Y{0.1598\linewidth}Y{0.1532\linewidth}Y{0.1466\linewidth}Y{0.1438\linewidth}Y{0.0724\linewidth}@{}}
+\toprule
+Nguồn & Hình thức & Phần cứng / mô phỏng & Mạng / di chuyển & Gián đoạn / lỗi & Cách duy trì & Mã / dữ liệu \\
+\midrule
+\cite{R0048}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Mô phỏng máy chủ với hồ sơ đo trên thiết bị nhúng & Bay treo cố định, suy hao LoS & NR & NR & NR \\
+\cite{R0075}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Hồ sơ Jetson TX2, liên kết mô hình hóa & Thay đổi tốc độ và thời gian chờ & NR & NR & NR \\
+\cite{R0095}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng trên máy trạm RTX 4060 & Di chuyển phẳng với khoảng cách tối thiểu & Có đề xuất dự phòng, phép thử NR & Có mô tả bộ điều khiển dự phòng & NR \\
+\cite{R0110}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng sự kiện rời rạc & Kênh dựa trên 3GPP, kiểm tra sức chịu khi di chuyển & Mô hình gián đoạn nút xử lý và nút dẫn đầu & Kích hoạt bản sao và khôi phục nút dẫn đầu & NR \\
+\cite{R0118}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng đàn bằng phần mềm & Mô hình di chuyển và thử suy giảm kết nối & Độ nhạy khi kết nối suy giảm & Đổi định tuyến chuyên gia, các pha khôi phục NR & Có \\
+\cite{R0125}\newline\mbox{(2026)} & Bệ thử hoặc giả lập & Máy trạm AMD với nút xử lý giả lập & HTTP/JPEG, chưa đo kênh trên không & Thay đổi số luồng, thử lỗi liên kết NR & Có mô tả thay thế phi trạng thái & NR \\
+\cite{R0089}\newline\mbox{(2023)} & Mô phỏng & PyTorch và mô phỏng phần mềm & Mạng mô hình hóa, di chuyển NR & NR & NR & Không \\
+\cite{R0044}\newline\mbox{(2024)} & Mô phỏng & Mô phỏng số MEC & Liên kết không ổn định, UAV bay vòng & Mô hình lỗi trả dữ liệu & Xử lý lại toàn bộ tác vụ tại trạm gốc & NR \\
+\cite{R0038}\newline\mbox{(2025)} & Bệ thử hoặc giả lập & Hai máy tính và hai Raspberry Pi 5 & Mạng bệ thử, UAV đứng yên & Chủ động ngắt thiết bị & Triển khai lại và tiếp tục từ Redis & NR \\
+\cite{R0064}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng số không--đất & Quỹ đạo 3D, bỏ qua mất gói do tắc nghẽn & NR & NR & NR \\
+\cite{R0071}\newline\mbox{(2025)} & Mô phỏng & Mô phỏng riêng & Di chuyển tạo sinh và thu năng lượng & Mô hình có cạn năng lượng & Khôi phục NR & NR \\
+\cite{R0080}\newline\mbox{(2025)} & Mô phỏng & Chia tập dữ liệu tổng hợp, mô hình đường lên & Hiệu suất phổ, quỹ đạo NR & NR & NR & NR \\
+\cite{R0090}\newline\mbox{(2025)} & Bệ thử hoặc giả lập & Ngăn xếp phần mềm và nguyên mẫu phần cứng do tác giả báo cáo & Mô hình suy hao, cảm biến mặt đất LoRaWAN & Có báo cáo nút rời, chưa rõ hình thức thử từng kết quả & Có mô tả gán lại dự phòng & NR \\
+\cite{R0145}\newline\mbox{(2025)} & Mô phỏng & Máy chủ phòng lab và kịch bản tạo sinh & Mô hình di chuyển và liên lạc & Lỗi suy luận, gián đoạn NR & Chạy lại để sửa quyết định trước & NR \\
+\cite{R0001}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Dữ liệu giao hàng và trạm gốc, mô phỏng & Liên kết không--đất theo khoảng cách & NR & NR & NR \\
+\cite{R0009}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Mô phỏng dựa trên hồ sơ đo & MEC trên không di động, suy hao LoS & NR & NR & NR \\
+\cite{R0036}\newline\mbox{(2026)} & Mô phỏng theo vết đo & Video ETH nhìn từ mặt đất, mô phỏng & Băng thông chung, vị trí giám sát tổng hợp & NR & NR & NR \\
+\cite{R0045}\newline\mbox{(2026)} & Mô phỏng & Python, PyTorch và CVX & Chuyển động 3D, mô hình liên kết và tính toán & Ngưỡng năng lượng hoặc tải & Di trú dịch vụ suy luận & NR \\
+\cite{R0054}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng ISCC nhiều UAV & Mô hình STAR-RIS phụ thuộc hướng di chuyển & NR & NR & NR \\
+\cite{R0058}\newline\mbox{(2026)} & Mô phỏng & Mô phỏng biên động & Tốc độ làm đổi thời gian tiếp xúc & Tiếp xúc ngắn, có mô tả dự phòng & Thử lại, đệm hoặc suy luận cục bộ đơn giản hóa & NR \\
+\cite{R0063}\newline\mbox{(2026)} & Bệ thử hoặc giả lập & Đo thành phần và đánh giá phần mềm & Mô hình liên kết gián đoạn và độ trễ & Mô phỏng kết nối suy giảm & Có mô tả chuyển sang tầng dự phòng & Một phần \\
+\cite{R0107}\newline\mbox{(2026)} & Mô phỏng & Máy trạm RTX, nút biên mô hình hóa & Kênh thay đổi, tuyến NR & NR & NR & NR \\
+\cite{R0137}\newline\mbox{(2026)} & Bệ thử hoặc giả lập & Đo và triển khai thực, liên kết mô hình hóa & Mô hình xác suất suy hao đường truyền và nhiễu động & Mô hình tính toán/liên kết thiếu tin cậy & Cấu hình theo độ tin cậy & NR \\
+\bottomrule
+\end{tabular}
+\end{table*}

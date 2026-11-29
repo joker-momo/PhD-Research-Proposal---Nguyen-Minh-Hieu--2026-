@@ -1,0 +1,26 @@
+\resizebox{.80\linewidth}{!}{%
+\begin{tikzpicture}[
+  main/.style={draw, rounded corners=2pt, text width=69mm, inner sep=5pt, align=left, font=\small},
+  detail/.style={main,text width=53mm},
+  stage/.style={main,draw=none,fill=blue!7!black!13,text width=69mm},
+  fork/.style={-{Stealth[length=2mm]},line width=.6pt},
+  node distance=5mm and 8mm,
+]
+\node[stage] (header) {\textbf{Sơ đồ luồng PRISMA 2020}};
+\node[main,below=3mm of header] (raw) {\textbf{Bản ghi xác định từ bốn nguồn ($n=693$)}\\
+IEEE Xplore: 63, Scopus: 110\\ ACM Digital Library: 404, OpenAlex: 116};
+\node[detail,right=of raw] (dup) {Loại bản ghi trùng trước sàng lọc \mbox{($n=228$)}};
+\node[main,below=of raw] (screen) {Bản ghi được sàng lọc tiêu đề và tóm tắt ($n=465$)};
+\node[detail,right=of screen] (screenex) {Bản ghi bị loại ($n=328$)};
+\node[main,below=of screen] (sought) {Báo cáo tìm toàn văn ($n=137$)};
+\node[detail,right=of sought] (missing) {Báo cáo không lấy được ($n=1$)};
+\node[main,below=14mm of sought] (assessed) {Báo cáo được đánh giá đủ điều kiện ($n=136$)};
+\node[detail,right=of assessed] (fulltextex) {\textbf{Báo cáo bị loại ($n=90$)}\\
+Tài liệu thứ cấp hoặc không phải nghiên cứu gốc: 12\\ Chưa đánh giá hệ thống nhiều UAV: 29\\ Không có suy luận cộng tác: 41\\ Thiếu bằng chứng đánh giá: 1\\ Ngôn ngữ không đạt tiêu chí: 1\\ Báo cáo thiếu hoặc sai loại: 6};
+\node[main,fill=blue!7!black!8,below=13mm of assessed] (included) {\textbf{Đưa vào tổng quan}\\
+Báo cáo được đưa vào ($n=46$)\\ Nghiên cứu ($n=46$)};
+\node[detail,right=of included] (pending) {Báo cáo đang chờ phân loại ($n=0$)};
+\foreach \from/\to in {raw/screen,screen/sought,sought/assessed,assessed/included,raw/dup,screen/screenex,sought/missing,assessed/fulltextex}
+  \draw[fork] (\from) -- (\to);
+\draw[fork] ([yshift=-2.5mm]assessed.east) -- ++(2mm,0) |- (pending.west);
+\end{tikzpicture}}
