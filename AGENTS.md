@@ -49,6 +49,23 @@ CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
 
 Advance an HK261 phase only after its acceptance gate and B4 approval pass.
 
+### Task closeout reminders
+
+When a task's changes are committed and verified, end the handoff by asking the
+user to approve the exact commit for closeout. Include the branch and the
+verification results. While a completed task still awaits a decision, repeat
+the reminder at the next check-in and before starting an unrelated repository
+task. List any other completed tasks still awaiting a decision by commit.
+Pause new changes until the user explicitly approves, requests revision,
+declines or defers those tasks. An explicit deferral preserves the pending
+branch and worktree.
+
+After approval, follow B6 through verification and cleanup in the same task.
+Remove the task worktree and delete its branch only after their approved commits
+are reachable from main and the worktree is clean. Report the integrated commit,
+the cleanup result, and the final Git status. Preserve unmerged work unless
+the user explicitly authorizes its disposal.
+
 ## English and Vietnamese manuscript deliverables
 
 For every academic paper drafted or revised in this repository, deliver two
