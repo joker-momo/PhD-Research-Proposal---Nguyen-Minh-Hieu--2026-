@@ -35,7 +35,12 @@ CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
 1. **B1 — Check Git before starting.** Record the branch and HEAD. Check
    `git status --short`, the unstaged diff, and the staged diff. Start only
    with zero staged, unstaged, or untracked changes. If any exist, warn the
-   user and pause. Preserve existing work.
+   user and pause. Before opening another task, inventory local branches and
+   worktrees with `git for-each-ref refs/heads` and `git worktree list --porcelain`.
+   Finish any outstanding authorized cleanup. Identify any remaining branch or
+   worktree by task, commit, and reason it is still needed. Resolve unidentified
+   leftovers and pending decisions under the closeout rules below before
+   creating another task branch.
 2. **B2 — Isolate the task.** Create a new, descriptively named branch and a
    separate worktree from the current committed main branch.
 3. **B3 — Make and commit the change.** Edit only the agreed scope, stage
@@ -57,7 +62,12 @@ CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
    resolve integration safely on the task branch. Verify the integrated
    result and confirm the approved commits are reachable from main before
    removing the clean task worktree and deleting the merged branch without
-   force. Confirm main is clean and report the integrated commit ID.
+   force. Also remove clean temporary worktrees and branches created for that
+   task after verifying they contain no work to preserve. Check that the
+   primary checkout is on `main`, its porcelain status is empty, and the
+   branch/worktree inventory contains only `main` and explicitly retained work.
+   Report the integrated commit, remaining branch/worktree counts, and the
+   reason for each retained item before marking the task closed.
 
 Advance an HK261 phase only after its acceptance gate and B4 approval pass.
 
@@ -69,14 +79,17 @@ verification results. While a completed task still awaits a decision, repeat
 the reminder at the next check-in and before starting an unrelated repository
 task. List any other completed tasks still awaiting a decision by commit.
 Pause new changes until the user explicitly approves, requests revision,
-declines or defers those tasks. An explicit deferral preserves the pending
-branch and worktree.
+declines or defers those tasks.
 
-After approval, follow B6 through verification and cleanup in the same task.
-Remove the task worktree and delete its branch only after their approved commits
-are reachable from main and the worktree is clean. Report the integrated commit,
-the cleanup result, and the final Git status. Preserve unmerged work unless
-the user explicitly authorizes its disposal.
+- **Approved:** Follow B6 through verification and cleanup in the same task.
+- **Deferred:** Record the branch, exact commit, and decision needed in the
+  handoff. Keep the branch. Remove its worktree only after checking that it is
+  clean and contains no required local-only files, including ignored files.
+  Retain the worktree if the user asks to keep it or local work requires it,
+  and report the reason. Recreate it from the recorded commit when resumed.
+- **Declined:** Preserve unmerged work until the user explicitly authorizes
+  disposal. Check the exact branch tip and worktree contents before removing
+  either. Include the outcome in the final branch/worktree inventory.
 
 ## English and Vietnamese manuscript deliverables
 

@@ -4,7 +4,8 @@
 
 1. Complete the manifest core and the smallest matching task route.
 2. Read only the task-relevant canonical files from `06_FILE_MAP.md`.
-3. Inspect Git status/branches and record pre-existing changes.
+3. Apply B1 in the repository-root `AGENTS.md`. Inspect the Git status, local
+   branches, and registered worktrees before opening another task.
 4. State one concrete task and measurable completion criteria.
 5. Identify whether the task is writing/editing (Codex) or research/synthesis
    (eligible for routed delegation).
@@ -73,7 +74,10 @@ For every material change:
 5. Commit each checkpoint atomically with an intent-revealing message. Validate
    canonical state and the automation registry when their records change.
 6. At phase completion, show the user the committed revision and verification
-   results. Follow B4–B6 in root `AGENTS.md` for approval, integration and cleanup.
+   results. Apply B4–B6 and the task closeout rules in root `AGENTS.md`. After
+   approval, verify the integrated commit and the final branch/worktree
+   inventory before closing the task. Record the commit and reason for any
+   deferred work retained in the inventory.
    If Gemini.app can only see an input from the canonical checkout, keep the
    checkpoint isolated until the user approves integration.
 
