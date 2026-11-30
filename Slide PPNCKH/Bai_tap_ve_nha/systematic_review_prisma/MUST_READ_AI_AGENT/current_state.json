@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T23:43:28+07:00",
+  "updated_at": "2026-12-01T00:24:01+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "Completed the evidence-backed IEEE peer-review revisions and verified the English and Vietnamese PDF builds. S2 and PRISMA 46/90/0 are preserved. Full human source-verification coverage and submission declarations remain pending."
+    "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows and reviewer checks for all 460 appraisal judgments. Both IEEE editions and Supplements S1–S4 were verified. Item-level appraisal verifier metadata and submission declarations remain pending."
   },
   "task": {
     "task_id": "hk261-ieee-r1-r2-clarity",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T23:33:14+07:00",
-    "updated_at": "2026-11-30T23:43:28+07:00",
-    "completed_at": "2026-11-30T23:43:28+07:00",
-    "decision_id": "hk261-ieee-r1-r2-clarity-v4",
-    "checkpoint_path": "manuscript/ieee_journal/prisma_2020_checklist.md"
+    "started_at": "2026-12-01T00:21:52+07:00",
+    "updated_at": "2026-12-01T00:24:01+07:00",
+    "completed_at": "2026-12-01T00:24:01+07:00",
+    "decision_id": "hk261-ieee-r1-r2-clarity-v5",
+    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-identity",
@@ -1670,6 +1670,45 @@
           "sha256": "a902a158be25bd5beda71f61099edd7a21c9f513915a9110c6737b8d2004d630"
         }
       }
+    },
+    "ieee_human_source_verification_attestation": {
+      "base_commit": "eb86a27",
+      "attestation_date": "2026-12-01",
+      "attested_by": "R1",
+      "record": "manuscript/ieee_journal/supplement_s4.md",
+      "workbook_review_date": "2026-11-30",
+      "r1_direct_workbook_checks": {
+        "rq5_outcomes": 97,
+        "table_vi_contrasts": 9,
+        "table_iii_study_rows": 46,
+        "table_iv_coding_items": 92,
+        "total_rows": 244
+      },
+      "reviewer_direct_appraisal_checks_attested": 460,
+      "per_judgment_reviewer_and_date_available_for_full_set": false,
+      "prisma_items_updated": [
+        9,
+        18
+      ],
+      "protected_prisma": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "cd903794cce8d2701634d1fd110ed8304efd8a21c03b69d8d7677fa1d8efd530"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "dfb00eac305642f10b546587799d124cbadb353ff92e4cad16f147b41f81c46c"
+        }
+      },
+      "archive_payload_hashes_verified": 102,
+      "rendered_pdf_pages_verified": 35
     }
   },
   "blockers": [],

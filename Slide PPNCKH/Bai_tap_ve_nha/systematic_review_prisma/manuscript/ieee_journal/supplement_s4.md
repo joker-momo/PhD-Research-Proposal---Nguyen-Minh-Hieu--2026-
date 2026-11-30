@@ -40,7 +40,7 @@ The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) use the same
 
 ### R1-approved corrections to Tables III–IV
 
-R1 submitted a source-check workbook dated 30 November 2026 with 9 Table VI contrasts, 97 RQ5 results, 46 Table III study rows and 92 Table IV coding rows completed. In the subsequent HK261 chat, R1 approved the 16 corrections below. The row numbers are worksheet rows in the archived workbook under `restart_2026_11_26/synthesis/final_46/human_source_audit/submitted/`. This correction record supplements the baseline extraction. The table lists physical PDF pages and does not certify direct reading of all workbook rows or all appraisal judgments.
+R1 submitted a source-check workbook dated 30 November 2026 with 9 Table VI contrasts, 97 RQ5 results, 46 Table III study rows and 92 Table IV coding rows completed. In the subsequent HK261 chat, R1 approved the 16 corrections below. The row numbers are worksheet rows in the archived workbook under `restart_2026_11_26/synthesis/final_46/human_source_audit/submitted/`. This correction record supplements the baseline extraction. The table lists physical PDF pages. The 1 December attestation below documents the scope of direct review separately.
 
 | Workbook row | Report | Approved change and source locator |
 | --- | --- | --- |
@@ -181,7 +181,15 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 ## Human verification coverage
 
-The [12 priority decisions in S3](../sn_computer_science/supplement_s3.md#twelve-priority-decisions) and the 16 R1-approved rows above document specific author checks or approvals. To identify gaps at row level, use the following indexes in the full repository under `restart_2026_11_26/synthesis/final_46/`.
+On 1 December 2026 (Asia/Ho_Chi_Minh), in the HK261 chat, R1 answered “1. đúng” and “2. đúng” to the two questions on direct PDF verification. R1 confirmed personally opening the original PDFs and checking all 244 rows in the four source-check workbook tabs. R1 also confirmed that the human reviewers directly checked all 460 engineering appraisal judgments against the original PDFs. The confirmation date is distinct from the workbook's review date and from individual appraisal-check dates.
+
+| Evidence group | Documented direct-check coverage |
+| --- | --- |
+| RQ5 and Table VI | The archived R1 workbook records 97 RQ5 results and 9 contrasts, with an R1 verdict, date (30 November 2026), PDF locator, and evidence per row. |
+| Tables III–IV | The same workbook records 46 Table III study rows and 92 Table IV coding items with the same provenance fields. See the approved corrections and source locators above. |
+| Engineering appraisal | The [rationale ledger](../../restart_2026_11_26/synthesis/final_46/appraisal_rationale.csv) records judgments and locators for 460 study-domain pairs. The [12 priority decisions in S3](../sn_computer_science/supplement_s3.md#twelve-priority-decisions) include three appraisal items. R1's 1 December confirmation attests coverage of all 460. Individual verifier assignments and dates are undocumented for the full set. |
+
+The archived source-check workbook is at `restart_2026_11_26/synthesis/final_46/human_source_audit/submitted/HK261_Phieu_doi_chieu_ket_qua(R1).xlsx`. It is retained in the project. The attestation confirms that checks took place. Interpretive limits recorded in the ledgers and the requirement for an item-level release record still apply.
 
 | Evidence group | Current index for follow-up |
 | --- | --- |
