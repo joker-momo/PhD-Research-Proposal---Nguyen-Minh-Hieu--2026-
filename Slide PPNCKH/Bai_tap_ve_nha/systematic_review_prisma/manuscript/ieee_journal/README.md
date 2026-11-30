@@ -18,4 +18,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main_vi.tex
 
 Hai bảng đặc tính của 46 nghiên cứu dùng hai trang mỗi bảng, với số bảng và tiêu đề cột lặp trên trang tiếp theo. Danh mục giữ 55 mục và các liên kết DOI. [Checklist PRISMA 2020](prisma_2020_checklist.md) trỏ đến các mục và trang của bản tiếng Anh. Bộ hồ sơ IEEE gồm [S1 — Chiến lược tìm kiếm](../sn_computer_science/supplement_search_strategies.md), [S2 — Quyết định đủ điều kiện](../sn_computer_science/supplement_s2_adjudication.md), [S3 — Trích xuất và thẩm định](../sn_computer_science/supplement_s3.md) và [S4 — Chỉ mục minh chứng IEEE](supplement_s4.md). S4 đối chiếu số trang vật lý của PDF với mã LaTeX, dữ liệu và vị trí nguồn. Khi giải nén bộ phụ lục, mở README ở thư mục gốc để tra tệp và xác minh SHA-256.
 
+Gói phụ lục kèm nguồn để biên dịch hai bản IEEE và các bảng dữ liệu để lần theo minh chứng. Hai chương trình `build_technical_survey.py` và `build_editorial_evidence.py` cần repo đầy đủ vì dùng các đích và đầu vào lịch sử của bản Springer. Chạy chúng trong repo nếu cần tái tạo các tệp phân tích thượng nguồn.
+
 Thông tin tác giả và các tuyên bố đang chờ xác nhận như trong bản nguồn.

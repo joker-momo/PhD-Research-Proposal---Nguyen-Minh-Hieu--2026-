@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T23:15:55+07:00",
+  "updated_at": "2026-11-30T23:43:28+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "Rewrote the bilingual IEEE manuscript. The abstract and methods report the author-attested independent full-text decisions by R1 and R2 and final adjudication by R1. The checklist and Supplements S1–S4 are synchronized. Both PDF rebuilds passed. S2 and PRISMA remain 46 included, 90 excluded and zero awaiting classification."
+    "summary": "Completed the evidence-backed IEEE peer-review revisions and verified the English and Vietnamese PDF builds. S2 and PRISMA 46/90/0 are preserved. Full human source-verification coverage and submission declarations remain pending."
   },
   "task": {
     "task_id": "hk261-ieee-r1-r2-clarity",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T23:09:22+07:00",
-    "updated_at": "2026-11-30T23:15:55+07:00",
-    "completed_at": "2026-11-30T23:15:55+07:00",
-    "decision_id": "hk261-ieee-r1-r2-clarity-v3",
+    "started_at": "2026-11-30T23:33:14+07:00",
+    "updated_at": "2026-11-30T23:43:28+07:00",
+    "completed_at": "2026-11-30T23:43:28+07:00",
+    "decision_id": "hk261-ieee-r1-r2-clarity-v4",
     "checkpoint_path": "manuscript/ieee_journal/prisma_2020_checklist.md"
   },
   "next_task": {
@@ -1630,6 +1630,46 @@
       },
       "prisma_items_affected": [],
       "rendered_pdf_pages_verified": 34
+    },
+    "ieee_9d0e6a4_peer_review_revision": {
+      "base_commit": "9d0e6a4",
+      "checklist": "manuscript/ieee_journal/prisma_2020_checklist.md",
+      "prisma_items_updated": [
+        2,
+        4,
+        8,
+        9,
+        13,
+        16,
+        17,
+        19,
+        23,
+        27
+      ],
+      "title_abstract_direct_screening_attested_by": "R1",
+      "independent_fulltext_workflow_attested_by": "R1",
+      "independent_agreement_reported": false,
+      "full_human_source_verification_documented": false,
+      "working_counts": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "archive_payload_hashes_verified": 102,
+      "rendered_pdf_pages_verified": 35,
+      "contrast_keys_verified": 9,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "43a7493e2c78a9eb9bfbdc62c9c8530eecb3a4893280904be864f658f13ad6e4"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "a902a158be25bd5beda71f61099edd7a21c9f513915a9110c6737b8d2004d630"
+        }
+      }
     }
   },
   "blockers": [],
