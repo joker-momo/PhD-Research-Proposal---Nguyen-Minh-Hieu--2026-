@@ -7,7 +7,7 @@ Ngày 30/11/2026 · Mốc dữ liệu `7798cef`
 - Nguồn đối chiếu gồm [phiếu R2 chuẩn sau đối chiếu](../R2/submitted/HK261_R2_sau_doi_chieu_2026-11-30.xlsx), [S2](../../../../../manuscript/sn_computer_science/supplement_s2_eligibility.csv) và [bảng khóa HKF–R](../coordinator/key.csv). Ghép đủ 136 mã HKF duy nhất. Phát hiện 6 hồ sơ khác quyết định (mỗi chiều 3) và 9 hồ sơ cùng loại nhưng khác mã chính.
 - 15/15 PDF khớp SHA-256 với khóa và S2. Trang dưới đây là **trang vật lý PDF, đếm từ 1**. Trích xuất từng trang bằng pypdf 6.21.4; kiểm tra ảnh trang gốc các đoạn có vấn đề bố cục hoặc bản chữ trích xuất (R0007 tr. 1–2, R0036 tr. 4, R0063 tr. 15, R0113 tr. 8, R0157 tr. 6, R0223 tr. 7, R0373 tr. 12).
 - Áp dụng [giao thức HK261 P03 và P06](../../../../protocol_restart.md). E2 kiểm tra hệ đa UAV trong thiết lập đánh giá. E3 áp dụng cả cho phân công hoặc điều phối rõ ràng các yêu cầu/tài nguyên suy luận. E4 kiểm tra kết quả đánh giá của phương pháp. E7 xét đúng loại và phiên bản báo cáo. Khi có nhiều tiêu chí thực sự không đạt, ghi một mã chính theo E5 → E6 → E1 → E7 → E2 → E3 → E4. Mã E trong cột quyết định nghĩa là loại.
-- Đây là đối chiếu hỗ trợ tác giả phân xử theo PRISMA 2020 mục 5, 8 và 16b. Hai cột S2/R2 ghi giá trị gốc khi đối chiếu tệp; khuyến nghị đang chờ tác giả. S2, R2, bản thảo và PRISMA vẫn giữ 46 đưa vào, 90 loại, 0 chờ.
+- Đây là đối chiếu hỗ trợ tác giả phân xử theo PRISMA 2020 mục 5, 8 và 16b. Hai cột S2/R2 ghi giá trị gốc khi đối chiếu tệp; tác giả đã chốt 2 hồ sơ, 13 hồ sơ còn chờ. S2, R2, bản thảo và PRISMA vẫn giữ 46 đưa vào, 90 loại, 0 chờ.
 
 ## Khác quyết định (6)
 
@@ -25,7 +25,7 @@ E2AR: An Energy-Efficient Augmented Reality Framework for Collaborative Multi-Dr
 
 - S2 **E3** · R2 **INCLUDE** (dòng Excel 27). Vị trí ghi trong R2: 1,4–6 Trang ACM; §3.2, Fig. 4; §4.1–4.2, Figs. 6–8.
 - [PDF đã đối chiếu](../../../../fulltext_retrieval/pdf/R0157.pdf) · trang 4–6.
-- **Đề xuất đưa vào nếu chấp nhận phân công suy luận theo vai trò cố định.** §§3.2, 4.1–4.2, Hình 4 và 7–8 cho thấy kịch bản hai UAV, một luồng phát hiện tại máy chủ, luồng kia xử lý/phát hiện tại UAV, kết quả đi vào cùng ứng dụng AR. Chốt liệu cách phân công này đủ E3. Hội tụ tại giao diện AR tự nó chưa xác lập việc hợp nhất kết quả suy luận hoặc cùng xử lý một yêu cầu.
+- **Tác giả chốt loại E3 theo R1.** Tác giả xác nhận trong chat ngày 30/11/2026 (“chốt theo ý tôi”) sau khi xem ý kiến hai bên. R1 ghi ở dòng 98 rằng đường dữ liệu dùng cho hiển thị AR chưa xác lập việc chia sẻ tác vụ suy luận hoặc đặc trưng trung gian. R2 đọc trang 4–6 theo hướng phân vai suy luận. Quyết định giữ E3 áp dụng cho hồ sơ này. [Phiếu R1, dòng 98](../R1/submitted/HK261_phieu_sang_loc_doc_lap_R1_136_filled.xlsx).
 
 ### R0063 · HKF-130
 
@@ -49,7 +49,7 @@ A Neuromorphic Spiking Neural Network-Based Continual Learning Framework for Ene
 
 - S2 **E3** · R2 **INCLUDE** (dòng Excel 89). Vị trí ghi trong R2: 1,6–10 Methodology, công thức quyết định và sơ đồ; Implementation and Results; Table 1.
 - [PDF đã đối chiếu](../../../../fulltext_retrieval/pdf/R0113.pdf) · trang 7–9, 12–13.
-- **Tạm đề xuất giữ loại E3, cần tác giả chốt.** Công thức và lưu đồ ở trang 7–8 cho thấy trao đổi và hợp nhất embedding. Phần triển khai/trang 9 và Hình 3, Bảng 4 trang 12–13 có mô phỏng đa UAV và ablation cấp hệ thống. Chốt liệu mô tả đã đủ xác lập E3. Nếu có thể chỉ rõ cấu hình đã thực thi gắn đường truyền embedding với phép đánh giá, cần xét lại mã; việc đánh giá phương pháp theo E4 phải được xét riêng.
+- **Tác giả chốt loại E3 theo R1.** Tác giả xác nhận trong cùng lượt chat ngày 30/11/2026. R1 ghi ở dòng 112 rằng bài mô tả trao đổi embedding, nhưng phần triển khai hoặc ablation chưa xác định thao tác suy luận ở phía nhận thực sự dùng embedding truyền sang. [Phiếu R1, dòng 112](../R1/submitted/HK261_phieu_sang_loc_doc_lap_R1_136_filled.xlsx).
 
 ### R0223 · HKF-029
 
@@ -135,6 +135,7 @@ Auto-UIT: Automating UAV Inspection Trajectory by Recognizing Pylon Structure fr
 
 ## Các quyết định cần ưu tiên
 
-1. **R0157 và R0113.** Chốt ngưỡng E3 bằng chứng về việc thực hiện suy luận phối hợp. R0157 có hai đường thực thi theo vai trò trong một kịch bản AR. R0113 mô tả chia sẻ embedding và có đánh giá cấp hệ thống, nhưng còn phải xác lập mối liên hệ giữa cơ chế đó và cấu hình suy luận được đánh giá. Chốt từng hồ sơ theo cùng cách diễn giải P03.
-2. **R0384, R0170 và R0308.** Chốt phiên bản báo cáo trước mã E7/E2/E3. Nếu chuyển sang bản công bố, lưu liên kết giữa các phiên bản và tọa độ PDF đúng bản trong lượt phân xử.
-3. **R0271, R0007 và R0373.** Chốt mã chính cho các ca còn lại: đối tượng quan sát (E2), loại ấn phẩm (E7) và đơn vị phân tích ở triển khai cấp đội UAV (E3/E2). Nếu tác giả xác nhận thay đổi thành viên tập chọn ở lượt sau, đối chiếu lại PRISMA mục 16a–b và các phụ lục bị ảnh hưởng trước khi cập nhật.
+Tác giả đã chốt R0157 và R0113. Còn 4 hồ sơ khác quyết định và 9 hồ sơ khác mã lý do chính cần chốt.
+
+1. **R0384, R0170 và R0308.** Chốt phiên bản báo cáo trước mã E7/E2/E3. Nếu chuyển sang bản công bố, lưu liên kết giữa các phiên bản và tọa độ PDF đúng bản trong lượt phân xử.
+2. **R0271, R0007 và R0373.** Chốt mã chính cho các ca còn lại: đối tượng quan sát (E2), loại ấn phẩm (E7) và đơn vị phân tích ở triển khai cấp đội UAV (E3/E2). Nếu tác giả xác nhận thay đổi thành viên tập chọn ở lượt sau, đối chiếu lại PRISMA mục 16a–b và các phụ lục bị ảnh hưởng trước khi cập nhật.
