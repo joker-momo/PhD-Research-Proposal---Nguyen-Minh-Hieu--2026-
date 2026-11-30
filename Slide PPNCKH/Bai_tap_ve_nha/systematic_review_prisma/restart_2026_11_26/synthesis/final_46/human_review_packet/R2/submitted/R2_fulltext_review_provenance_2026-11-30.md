@@ -9,8 +9,8 @@ R2 sau. Nguồn của xác nhận này là lời tác giả trong chat HK261.
 
 ## Phiếu đã nhận và ghi chú về phiên bản
 
-- [Phiếu R2 sau đối chiếu ngày 30/11/2026](HK261_R2_sau_doi_chieu_2026-11-30.xlsx), lưu nguyên tệp do tác giả
-  gửi. SHA-256 `a8733da1d8295956d5bdff1e74df0341a3943a7f3c48c2f647c17cb18317ec96`.
+- [Phiếu R2 sau đối chiếu ngày 30/11/2026](HK261_R2_sau_doi_chieu_2026-11-30.xlsx), lưu nguyên tệp tác giả xác nhận là bản chuẩn. SHA-256
+  `3290d271ce42957f82d4a95d7bf957eff90c375dd9cb7c5de4cf60882bf5e712`.
 - [Phiếu R2 gốc](HK261_phieu_sang_loc_doc_lap_R2_136_filled.xlsx), bản nhận ngày
   28/11/2026, lưu riêng cùng [bảng đối chiếu hai phiếu gốc](../../submitted_pair_comparison/README.md).
 
@@ -20,13 +20,16 @@ S2 và chín mã cùng ghi loại nhưng khác mã lý do chính. Đây là kế
 chiếu nội dung các tệp. Hồ sơ PRISMA và quyết định chính thức trong S2 vẫn
 giữ 46 đưa vào, 90 loại, 0 chờ.
 
-Tiêu đề phụ của phiếu ghi “Sau đối chiếu S2”. Các dòng 17 (HKF-016), 59
-(HKF-081) và 102 (HKF-005) ghi quyết định của người dùng có dẫn chiếu S2.
-Cần xác nhận ai đã bổ sung ba dòng này, thời điểm bổ sung so với lúc khóa
-quyết định của đồng nghiệp, và có bản lưu quyết định của từng người trước
-đối chiếu hay không. Trước khi báo cáo đồng thuận độc lập, xác minh thêm
-việc hai người có thấy quyết định của nhau hoặc gợi ý AI trước lúc khóa
-phiếu không.
+Tác giả xác nhận tệp gửi lại là bản chuẩn. So với tệp cùng tên tại
+`5f6197c`, bản chuẩn thay năm ô `A2`, `G17`, `F59`, `G59` và `G102`.
+Các chỗ nhắc S2 trong phiếu cũ nằm tại năm ô này. Bản chuẩn giữ nguyên
+136 nhãn và mã lý do chính, kể cả quyết định Loại E3 tại HKF-016,
+HKF-081 và HKF-005.
+
+Tiêu đề phụ của bản chuẩn ghi “Sau đối chiếu”. Nếu báo cáo đồng thuận
+độc lập, cần xác định hai bộ quyết định được khóa trước đối chiếu và
+xác minh hai người có thấy quyết định của nhau hoặc gợi ý AI trước lúc
+khóa phiếu hay không.
 
 Phiếu dùng liên kết tương đối `PDFs/HKF-xxx.pdf`. Xem hướng dẫn ở
 [README của gói](../../README.md) để tạo thư mục PDF cùng cấp khi cần mở
