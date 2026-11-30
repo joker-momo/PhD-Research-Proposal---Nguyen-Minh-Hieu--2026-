@@ -18,3 +18,5 @@ report SHA, and verify clean owned scopes first. Commit brief preparation before
 dispatch.
 This survives compaction/restart/model changes; re-read root AGENTS.md and
 03_WORKFLOW_AND_GATES.md. Hook configuration is not proof of runtime enforcement.
+
+The [HK261 PRISMA 2020 rule](MUST_READ_AI_AGENT/PRISMA_2020_RULE.md) is required reading for every HK261 task.

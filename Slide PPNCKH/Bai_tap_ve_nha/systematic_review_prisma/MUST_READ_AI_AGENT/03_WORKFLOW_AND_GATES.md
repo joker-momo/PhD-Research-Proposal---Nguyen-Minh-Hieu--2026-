@@ -15,6 +15,9 @@
 7. Search `automation/artifact_catalog.json` through
    `.codex/hooks/automation_registry.py search` before implementing code.
 8. Report current evidence boundary and any missing user decision.
+9. Apply the [project PRISMA rule](PRISMA_2020_RULE.md)
+   before judging or implementing changes. Include any affected items in the
+   task acceptance criteria.
 
 ## Project workflow
 
@@ -32,6 +35,7 @@
 | Synthesis | Every RQ claim maps to accepted included-study evidence; heterogeneous outcomes are not pooled without compatibility/variance |
 | Manuscript | Methods-Results-Discussion-Introduction agree; Title/Abstract/Keywords updated after substantive changes |
 | Integrity/build | Zero placeholders/unverified citations/fabricated values; LaTeX builds; PDF pages inspected |
+| PRISMA 2020 release | Checklist, abstract and flow diagram verified against the exact final PDFs and supplements under the [release gate](PRISMA_2020_RULE.md#prisma-2020-release-gate) |
 | Author approval | Authors, order, affiliations, email, contributions, declarations, and final text approved |
 | Submission | Live route verified; submitted files/metadata match; manuscript ID and receipt archived |
 | Course evidence | Correct recipient, subject, name, student ID, manuscript ID, and receipt forwarded |
