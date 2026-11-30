@@ -930,6 +930,33 @@
         "screening",
         "PRISMA"
       ]
+    },
+    {
+      "artifact_id": "hk261-quantitative-outline-workbook",
+      "name": "HK261 quantitative outline Excel export",
+      "path": "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/automation/build_quantitative_outline_workbook.mjs",
+      "purpose": "Convert the archived Markdown outline into filterable Excel tables without losing source cells or evidence links.",
+      "entrypoint": "HK261_NODE_MODULES=\"$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules\" \"$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node\" 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/automation/build_quantitative_outline_workbook.mjs' 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.md' 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.xlsx'",
+      "inputs": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.md",
+        "Git-tracked evidence links and full-text report PDFs"
+      ],
+      "outputs": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.xlsx"
+      ],
+      "tests": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/automation/test_quantitative_outline_workbook.py"
+      ],
+      "test_command": "\"$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3\" 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/automation/test_quantitative_outline_workbook.py' 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.md' 'Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.xlsx'",
+      "status": "active",
+      "tags": [
+        "HK261",
+        "Excel",
+        "xlsx",
+        "outline",
+        "evidence",
+        "quantitative data"
+      ]
     }
   ]
 }

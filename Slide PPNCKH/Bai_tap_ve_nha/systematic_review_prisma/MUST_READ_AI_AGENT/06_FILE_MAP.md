@@ -29,6 +29,7 @@ All paths are relative to `systematic_review_prisma/` unless absolute.
 ## HK261 evidence intake
 
 - [HK261 IEEE quantitative outline and source locators](../restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.md)
+- [HK261 quantitative outline in Excel](../restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.xlsx)
 - [Report evidence catalog by ID](../prisma_evidence/evidence_by_id.csv)
 - [How to add and verify new evidence](../prisma_evidence/MAINTENANCE.md)
 - [Evidence index by project step](../prisma_evidence/README.md)
