@@ -115,8 +115,8 @@ Năm 2026 tính tới 26/11. Năm thư mục có thể khác mốc xuất bản 
 
 | Nhóm | Mã phân loại | Số / 46 | Tỷ lệ | Mã báo cáo |
 | --- | --- | --- | --- | --- |
-| Ngang hàng trong đàn | peer | 14 | 30,4% | R0003 R0006 R0010 R0015 R0059 R0062 R0068 R0073 R0074 R0077 R0082 R0092 R0121 R0292 |
-| Cụm/đầu đàn–nút xử lý | cluster | 15 | 32,6% | R0002 R0014 R0019 R0022 R0029 R0043 R0048 R0075 R0083 R0095 R0106 R0110 R0118 R0125 R0223 |
+| Ngang hàng trong đàn | peer | 15 | 32,6% | R0003 R0006 R0010 R0015 R0019 R0059 R0062 R0068 R0073 R0074 R0077 R0082 R0092 R0121 R0292 |
+| Cụm/đầu đàn–nút xử lý | cluster | 14 | 30,4% | R0002 R0014 R0022 R0029 R0043 R0048 R0075 R0083 R0095 R0106 R0110 R0118 R0125 R0223 |
 | Không–biên hoặc không–biên–đám mây | tier | 17 | 37,0% | R0001 R0009 R0036 R0038 R0044 R0045 R0054 R0058 R0063 R0064 R0071 R0080 R0089 R0090 R0107 R0137 R0145 |
 
 ### Họ mô hình
@@ -175,12 +175,12 @@ Năm 2026 tính tới 26/11. Năm thư mục có thể khác mốc xuất bản 
 
 | Đơn vị chia/điều phối | Ngang hàng trong đàn | Cụm/đầu đàn–nút xử lý | Không–biên hoặc không–biên–đám mây | Tổng |
 | --- | --- | --- | --- | --- |
-| Lớp/giai đoạn tuần tự | 7 | 5 | 5 | 17 |
+| Lớp/giai đoạn tuần tự | 8 | 4 | 5 | 17 |
 | Ô, mảnh hoặc truyền tensor | 3 | 4 | 1 | 8 |
 | Đồ thị/thoát sớm | 1 | 4 | 1 | 6 |
 | Thích ứng mô hình/biểu diễn | 2 | 0 | 4 | 6 |
 | Chuyên gia/yêu cầu/trạng thái | 1 | 2 | 6 | 9 |
-| Tổng | 14 | 15 | 17 | 46 |
+| Tổng | 15 | 14 | 17 | 46 |
 
 | Đơn vị chia/điều phối | Giải tích | Mô phỏng phần mềm | Mô phỏng theo vết/hồ sơ đo | Bệ thử/giả lập/HIL | Nhiều UAV ngoài trời | Tổng |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -489,7 +489,7 @@ Các nhóm dưới đây không cộng chồng. Dữ liệu được chép theo 
 | R0110-Q01 | R0110 | energy | energy per token among successful missions | ≈30 | J/token | RDI-LLM | AoI-GWO-TP ≈330; Orion-DP ≈68 J/token | same default point, conditional on completion | simulation | 13 | V.C, Table IV |
 | R0110-Q02 | R0110 | latency | latency per token among successful missions | ≈0.8 | s/token | RDI-LLM | AoI-GWO-TP ≈2.6; Orion-DP ≈0.3 s/token | Llama-2-70B, N=16, −90 dBm, 40 MHz, 30 seeds; conditioning differs with each method's completion | simulation | 13 | V.C, Table IV |
 | R0118-Q01 | R0118 | accuracy | per-task top-1 accuracy | 94.21 | % | NetMoE | layer-wise 90.46%; iso-difficulty monolith 96.61% separately identified | CIFAR-100 in four domains; specialist active path and monolith have differing cost and difficulty | simulation | 11 | VI, Table IV |
-| R0118-Q05 | R0118 | scalability | planner and hop-matrix wall-clock time | 0.57 / 12.17 | ms per control step | NetMoE | N=6 / N=50; within-method scale endpoints | fixed workload; 500 ms control step; single-threaded measurements separate from target latency | simulation | 16 | VI.G, Table XII |
+| R0118-Q05 | R0118 | scalability | planner and hop-matrix wall-clock time | 0.57 / 12.17 | ms per control step | NetMoE | N=6 / N=50; within-method scale endpoints | fixed workload; 500 ms control step; single-threaded measurements separate from target latency | simulation | 16 | VI.H, Table XIV |
 | R0125-Q02 | R0125 | scalability | throughput across worker counts | 12.8 / 18.1 / 22.4 | FPS | 2 / 3 / 4 worker processes | single four-thread worker baseline; same host | four threads per worker and fixed input; results combine number of workers and total thread budget | host_emulation | 3 | IV.B, Fig. 1 |
 | R0125-Q04 | R0125 | communication | network transfer component per frame | 4.1 | ms | four workers | no same metric comparator; 9.3% reported share of frame processing | workstation emulation, four-worker processing-time breakdown | host_emulation | 5 | IV.G, Table IV |
 | R0137-Q01 | R0137 | accuracy | reported original accuracy across resolution settings | 0.4256 / 0.4098 / 0.3911 / 0.3845 / 0.3508 | fraction | Faster R-CNN MobileNet 320 | 1080p / 720p / 480p / 360p / 240p within same model | component profile used by system; not completion-adjusted accuracy of offloading | component_profile | 10 | VI.A, Table II |

@@ -1,0 +1,1136 @@
+{
+  "classification_passage_statuses": {
+    "PAGE_LOCATOR_ONLY": 141,
+    "STORED_EXCERPT_FOUND": 135
+  },
+  "coverage_statuses": {
+    "PLOT_ONLY": 11,
+    "VERIFIED_EXACT": 35
+  },
+  "included_studies": 46,
+  "matched_outcome_studies": 23,
+  "outcome_statuses": {
+    "cross_reference": 3,
+    "descriptive": 46,
+    "held": 3,
+    "matched": 51,
+    "reference": 2
+  },
+  "prisma": {
+    "included_reports": 46,
+    "reports_assessed": 136,
+    "reports_awaiting_classification": 0,
+    "reports_excluded": 90
+  },
+  "pymupdf": "1.26.7",
+  "reporting_checks": [
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "0",
+          "11",
+          "4",
+          "2",
+          "0",
+          "17"
+        ],
+        [
+          "1",
+          "5",
+          "0",
+          "1",
+          "1",
+          "8"
+        ],
+        [
+          "0",
+          "3",
+          "3",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "3",
+          "2",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "5",
+          "1",
+          "3",
+          "0",
+          "9"
+        ],
+        [
+          "1",
+          "27",
+          "10",
+          "7",
+          "1",
+          "46"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/editorial_mechanism_setting.tex",
+      "matches": true,
+      "observed": [
+        [
+          "0",
+          "11",
+          "4",
+          "2",
+          "0",
+          "17"
+        ],
+        [
+          "1",
+          "5",
+          "0",
+          "1",
+          "1",
+          "8"
+        ],
+        [
+          "0",
+          "3",
+          "3",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "3",
+          "2",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "5",
+          "1",
+          "3",
+          "0",
+          "9"
+        ],
+        [
+          "1",
+          "27",
+          "10",
+          "7",
+          "1",
+          "46"
+        ]
+      ],
+      "rows": 6
+    },
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "0",
+          "11",
+          "4",
+          "2",
+          "0",
+          "17"
+        ],
+        [
+          "1",
+          "5",
+          "0",
+          "1",
+          "1",
+          "8"
+        ],
+        [
+          "0",
+          "3",
+          "3",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "3",
+          "2",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "5",
+          "1",
+          "3",
+          "0",
+          "9"
+        ],
+        [
+          "1",
+          "27",
+          "10",
+          "7",
+          "1",
+          "46"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/vi/editorial_mechanism_setting.tex",
+      "matches": true,
+      "observed": [
+        [
+          "0",
+          "11",
+          "4",
+          "2",
+          "0",
+          "17"
+        ],
+        [
+          "1",
+          "5",
+          "0",
+          "1",
+          "1",
+          "8"
+        ],
+        [
+          "0",
+          "3",
+          "3",
+          "0",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "3",
+          "2",
+          "1",
+          "0",
+          "6"
+        ],
+        [
+          "0",
+          "5",
+          "1",
+          "3",
+          "0",
+          "9"
+        ],
+        [
+          "1",
+          "27",
+          "10",
+          "7",
+          "1",
+          "46"
+        ]
+      ],
+      "rows": 6
+    },
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "17",
+          "11",
+          "6",
+          "0",
+          "31"
+        ],
+        [
+          "8",
+          "6",
+          "2",
+          "0",
+          "18"
+        ],
+        [
+          "6",
+          "4",
+          "2",
+          "0",
+          "13"
+        ],
+        [
+          "6",
+          "6",
+          "0",
+          "0",
+          "13"
+        ],
+        [
+          "9",
+          "8",
+          "1",
+          "0",
+          "22"
+        ],
+        [
+          "46",
+          "35",
+          "11",
+          "0",
+          "97"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/editorial_outcome_coverage.tex",
+      "matches": true,
+      "observed": [
+        [
+          "17",
+          "11",
+          "6",
+          "0",
+          "31"
+        ],
+        [
+          "8",
+          "6",
+          "2",
+          "0",
+          "18"
+        ],
+        [
+          "6",
+          "4",
+          "2",
+          "0",
+          "13"
+        ],
+        [
+          "6",
+          "6",
+          "0",
+          "0",
+          "13"
+        ],
+        [
+          "9",
+          "8",
+          "1",
+          "0",
+          "22"
+        ],
+        [
+          "46",
+          "35",
+          "11",
+          "0",
+          "97"
+        ]
+      ],
+      "rows": 6
+    },
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "17",
+          "11",
+          "6",
+          "0",
+          "31"
+        ],
+        [
+          "8",
+          "6",
+          "2",
+          "0",
+          "18"
+        ],
+        [
+          "6",
+          "4",
+          "2",
+          "0",
+          "13"
+        ],
+        [
+          "6",
+          "6",
+          "0",
+          "0",
+          "13"
+        ],
+        [
+          "9",
+          "8",
+          "1",
+          "0",
+          "22"
+        ],
+        [
+          "46",
+          "35",
+          "11",
+          "0",
+          "97"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/vi/editorial_outcome_coverage.tex",
+      "matches": true,
+      "observed": [
+        [
+          "17",
+          "11",
+          "6",
+          "0",
+          "31"
+        ],
+        [
+          "8",
+          "6",
+          "2",
+          "0",
+          "18"
+        ],
+        [
+          "6",
+          "4",
+          "2",
+          "0",
+          "13"
+        ],
+        [
+          "6",
+          "6",
+          "0",
+          "0",
+          "13"
+        ],
+        [
+          "9",
+          "8",
+          "1",
+          "0",
+          "22"
+        ],
+        [
+          "46",
+          "35",
+          "11",
+          "0",
+          "97"
+        ]
+      ],
+      "rows": 6
+    },
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "45",
+          "1",
+          "0",
+          "0",
+          "97.8"
+        ],
+        [
+          "38",
+          "8",
+          "0",
+          "0",
+          "82.6"
+        ],
+        [
+          "4",
+          "42",
+          "0",
+          "0",
+          "8.7"
+        ],
+        [
+          "6",
+          "40",
+          "0",
+          "0",
+          "13.0"
+        ],
+        [
+          "26",
+          "20",
+          "0",
+          "0",
+          "56.5"
+        ],
+        [
+          "5",
+          "41",
+          "0",
+          "0",
+          "10.9"
+        ],
+        [
+          "3",
+          "43",
+          "0",
+          "0",
+          "6.5"
+        ],
+        [
+          "20",
+          "25",
+          "0",
+          "1",
+          "43.5"
+        ],
+        [
+          "2",
+          "3",
+          "40",
+          "1",
+          "4.3"
+        ],
+        [
+          "5",
+          "38",
+          "3",
+          "0",
+          "10.9"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/technical_appraisal.tex",
+      "matches": true,
+      "observed": [
+        [
+          "45",
+          "1",
+          "0",
+          "0",
+          "97.8"
+        ],
+        [
+          "38",
+          "8",
+          "0",
+          "0",
+          "82.6"
+        ],
+        [
+          "4",
+          "42",
+          "0",
+          "0",
+          "8.7"
+        ],
+        [
+          "6",
+          "40",
+          "0",
+          "0",
+          "13.0"
+        ],
+        [
+          "26",
+          "20",
+          "0",
+          "0",
+          "56.5"
+        ],
+        [
+          "5",
+          "41",
+          "0",
+          "0",
+          "10.9"
+        ],
+        [
+          "3",
+          "43",
+          "0",
+          "0",
+          "6.5"
+        ],
+        [
+          "20",
+          "25",
+          "0",
+          "1",
+          "43.5"
+        ],
+        [
+          "2",
+          "3",
+          "40",
+          "1",
+          "4.3"
+        ],
+        [
+          "5",
+          "38",
+          "3",
+          "0",
+          "10.9"
+        ]
+      ],
+      "rows": 10
+    },
+    {
+      "check": "numeric cells and totals",
+      "expected": [
+        [
+          "45",
+          "1",
+          "0",
+          "0",
+          "97.8"
+        ],
+        [
+          "38",
+          "8",
+          "0",
+          "0",
+          "82.6"
+        ],
+        [
+          "4",
+          "42",
+          "0",
+          "0",
+          "8.7"
+        ],
+        [
+          "6",
+          "40",
+          "0",
+          "0",
+          "13.0"
+        ],
+        [
+          "26",
+          "20",
+          "0",
+          "0",
+          "56.5"
+        ],
+        [
+          "5",
+          "41",
+          "0",
+          "0",
+          "10.9"
+        ],
+        [
+          "3",
+          "43",
+          "0",
+          "0",
+          "6.5"
+        ],
+        [
+          "20",
+          "25",
+          "0",
+          "1",
+          "43.5"
+        ],
+        [
+          "2",
+          "3",
+          "40",
+          "1",
+          "4.3"
+        ],
+        [
+          "5",
+          "38",
+          "3",
+          "0",
+          "10.9"
+        ]
+      ],
+      "file": "manuscript/ieee_journal/vi/technical_appraisal.tex",
+      "matches": true,
+      "observed": [
+        [
+          "45",
+          "1",
+          "0",
+          "0",
+          "97.8"
+        ],
+        [
+          "38",
+          "8",
+          "0",
+          "0",
+          "82.6"
+        ],
+        [
+          "4",
+          "42",
+          "0",
+          "0",
+          "8.7"
+        ],
+        [
+          "6",
+          "40",
+          "0",
+          "0",
+          "13.0"
+        ],
+        [
+          "26",
+          "20",
+          "0",
+          "0",
+          "56.5"
+        ],
+        [
+          "5",
+          "41",
+          "0",
+          "0",
+          "10.9"
+        ],
+        [
+          "3",
+          "43",
+          "0",
+          "0",
+          "6.5"
+        ],
+        [
+          "20",
+          "25",
+          "0",
+          "1",
+          "43.5"
+        ],
+        [
+          "2",
+          "3",
+          "40",
+          "1",
+          "4.3"
+        ],
+        [
+          "5",
+          "38",
+          "3",
+          "0",
+          "10.9"
+        ]
+      ],
+      "rows": 10
+    },
+    {
+      "check": "one row per included study",
+      "file": "manuscript/ieee_journal/technical_architecture.tex",
+      "matches": true,
+      "rows": 46
+    },
+    {
+      "check": "one row per included study",
+      "file": "manuscript/ieee_journal/vi/technical_architecture.tex",
+      "matches": true,
+      "rows": 46
+    },
+    {
+      "check": "one row per included study",
+      "file": "manuscript/ieee_journal/technical_evaluation.tex",
+      "matches": true,
+      "rows": 46
+    },
+    {
+      "check": "one row per included study",
+      "file": "manuscript/ieee_journal/vi/technical_evaluation.tex",
+      "matches": true,
+      "rows": 46
+    },
+    {
+      "check": "topology",
+      "expected": {
+        "cluster": 14,
+        "peer": 15,
+        "tier": 17
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "cluster": 14,
+        "peer": 15,
+        "tier": 17
+      }
+    },
+    {
+      "check": "unit",
+      "expected": {
+        "adaptive": 6,
+        "branch": 6,
+        "layer": 17,
+        "request": 9,
+        "spatial": 8
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "adaptive": 6,
+        "branch": 6,
+        "layer": 17,
+        "request": 9,
+        "spatial": 8
+      }
+    },
+    {
+      "check": "family",
+      "expected": {
+        "cnn": 24,
+        "detector": 5,
+        "generic": 7,
+        "language": 5,
+        "mixed": 4,
+        "other": 1
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "cnn": 24,
+        "detector": 5,
+        "generic": 7,
+        "language": 5,
+        "mixed": 4,
+        "other": 1
+      }
+    },
+    {
+      "check": "optimizer",
+      "expected": {
+        "heuristic": 11,
+        "hybrid": 10,
+        "math": 5,
+        "rl": 15,
+        "rule": 5
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "heuristic": 11,
+        "hybrid": 10,
+        "math": 5,
+        "rl": 15,
+        "rule": 5
+      }
+    },
+    {
+      "check": "evaluation",
+      "expected": {
+        "analytical": 1,
+        "bench": 7,
+        "flight": 1,
+        "sim": 27,
+        "trace": 10
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "analytical": 1,
+        "bench": 7,
+        "flight": 1,
+        "sim": 27,
+        "trace": 10
+      }
+    },
+    {
+      "check": "resilience",
+      "expected": {
+        "analytic": 5,
+        "bench": 3,
+        "link": 5,
+        "node": 5,
+        "none": 25,
+        "proactive": 3
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true,
+      "observed": {
+        "analytic": 5,
+        "bench": 3,
+        "link": 5,
+        "node": 5,
+        "none": 25,
+        "proactive": 3
+      }
+    },
+    {
+      "check": "year and venue",
+      "expected": {
+        "2021 Conference": 0,
+        "2021 Journal": 0,
+        "2022 Conference": 1,
+        "2022 Journal": 0,
+        "2023 Conference": 4,
+        "2023 Journal": 2,
+        "2024 Conference": 2,
+        "2024 Journal": 3,
+        "2025 Conference": 8,
+        "2025 Journal": 6,
+        "2026 Conference": 3,
+        "2026 Journal": 17
+      },
+      "file": "manuscript/ieee_journal/technical_macros.tex",
+      "matches": true
+    },
+    {
+      "check": "topology by unit",
+      "expected": [
+        [
+          8,
+          4,
+          5,
+          17
+        ],
+        [
+          3,
+          4,
+          1,
+          8
+        ],
+        [
+          1,
+          4,
+          1,
+          6
+        ],
+        [
+          2,
+          0,
+          4,
+          6
+        ],
+        [
+          1,
+          2,
+          6,
+          9
+        ],
+        [
+          15,
+          14,
+          17,
+          46
+        ]
+      ],
+      "file": "manuscript/ieee_journal/supplement_s4.md",
+      "matches": true,
+      "observed": [
+        [
+          8,
+          4,
+          5,
+          17
+        ],
+        [
+          3,
+          4,
+          1,
+          8
+        ],
+        [
+          1,
+          4,
+          1,
+          6
+        ],
+        [
+          2,
+          0,
+          4,
+          6
+        ],
+        [
+          1,
+          2,
+          6,
+          9
+        ],
+        [
+          15,
+          14,
+          17,
+          46
+        ]
+      ]
+    },
+    {
+      "check": "search yield",
+      "expected": {
+        "ACM Digital Library": [
+          404,
+          327,
+          3,
+          3
+        ],
+        "IEEE Xplore": [
+          63,
+          56,
+          18,
+          1
+        ],
+        "OpenAlex": [
+          116,
+          106,
+          37,
+          5
+        ],
+        "Scopus": [
+          110,
+          98,
+          37,
+          4
+        ],
+        "Union": [
+          693,
+          465,
+          46,
+          13
+        ]
+      },
+      "file": "manuscript/ieee_journal/supplement_s4.md",
+      "matches": true,
+      "observed": {
+        "ACM Digital Library": [
+          404,
+          327,
+          3,
+          3
+        ],
+        "IEEE Xplore": [
+          63,
+          56,
+          18,
+          1
+        ],
+        "OpenAlex": [
+          116,
+          106,
+          37,
+          5
+        ],
+        "Scopus": [
+          110,
+          98,
+          37,
+          4
+        ],
+        "Union": [
+          693,
+          465,
+          46,
+          13
+        ]
+      }
+    },
+    {
+      "check": "scope sensitivity",
+      "expected": [
+        [
+          46,
+          9,
+          35,
+          97,
+          51
+        ],
+        [
+          45,
+          8,
+          35,
+          97,
+          51
+        ],
+        [
+          45,
+          8,
+          34,
+          95,
+          51
+        ],
+        [
+          44,
+          7,
+          34,
+          95,
+          51
+        ]
+      ],
+      "file": "manuscript/sn_computer_science/supplement_s3.md",
+      "matches": true,
+      "observed": [
+        [
+          46,
+          9,
+          35,
+          97,
+          51
+        ],
+        [
+          45,
+          8,
+          35,
+          97,
+          51
+        ],
+        [
+          45,
+          8,
+          34,
+          95,
+          51
+        ],
+        [
+          44,
+          7,
+          34,
+          95,
+          51
+        ]
+      ]
+    }
+  ],
+  "retained_outcome_domains": {
+    "accuracy": 13,
+    "communication": 8,
+    "composite": 1,
+    "energy": 8,
+    "latency": 36,
+    "reliability": 20,
+    "scalability": 11
+  },
+  "retained_outcomes": 97,
+  "rq5_selectable_text_statuses": {
+    "RENDER_OR_RECHECK": 8,
+    "REPORTED_DIGITS_FOUND": 1,
+    "STORED_EXCERPT_FOUND": 88
+  },
+  "source_readings": {
+    "ieee_pdf_page_counts": {
+      "main.pdf": 17,
+      "main_vi.pdf": 18
+    },
+    "table_vi_illustrations": 9,
+    "table_vi_source_reports": 7,
+    "targeted_source_readings_other": 2,
+    "targeted_source_readings_retained": 10
+  },
+  "studies_with_retained_outcomes": 35,
+  "supplement_archive": {
+    "internal_sha256_entries": 101,
+    "repo_mapped_different": [
+      "manuscript/sn_computer_science/supplement_s3.md",
+      "restart_2026_11_26/prisma/reconcile.py",
+      "restart_2026_11_26/synthesis/final_46/human_review_packet/README.md"
+    ],
+    "repo_mapped_identical": 96
+  },
+  "unique_source_pdfs_opened": 46
+}

@@ -15,6 +15,7 @@ Ref. & Topology & DNN / task & Partition / dispatch & Decisions & Objective & So
 \endlastfoot
 \cite{R0003}\newline\mbox{(2023)} & Intra-swarm peers & VGG-16, AlexNet, SqueezeNet & Model choice with layer placement & Model and layer assignment & Accuracy-latency utility & Genetic search \\
 \cite{R0015}\newline\mbox{(2023)} & Intra-swarm peers & AlexNet, VGG-16, ResNet-152 & Intra-layer subtasks & UAV assignments per layer & Capture-to-result latency & EECIA heuristic \\
+\cite{R0019}\newline\mbox{(2023)} & Intra-swarm peers & LeNet, AlexNet, VGG-16 & CNN layers & Grid position and layer allocation & Image decision delay & PPO \\
 \cite{R0082}\newline\mbox{(2023)} & Intra-swarm peers & LeNet and AlexNet classification & One UAV per CNN layer; intermediate transfer & Transmit power, UAV positions, layer assignment & Latency and transmit power; rate constraint & Three mathematical subproblems; solver setup NR \\
 \cite{R0010}\newline\mbox{(2024)} & Intra-swarm peers & AlexNet, GoogLeNet, VGG-16 & Per-request pipeline cuts & Layer counts on successive stages & Inference latency & Hierarchical DQN \\
 \cite{R0062}\newline\mbox{(2024)} & Intra-swarm peers & Faster R-CNN video detection & Pipelined submodels & Partition and remaining-node assignment & Inference rate and continuity & Adaptive OODA scheduler \\
@@ -28,7 +29,6 @@ Ref. & Topology & DNN / task & Partition / dispatch & Decisions & Objective & So
 \cite{R0092}\newline\mbox{(2026)} & Intra-swarm peers & VGG and other vision models & Two-UAV mini-batch pipeline & Peer and cut selection & Deadline and energy trade-offs & Pareto shortlist and DQN \\
 \cite{R0121}\newline\mbox{(2026)} & Intra-swarm peers & Reference detector-like activation tensor & Activation transport and fragmentation & Encoding and protocol representation & Analytical latency and traffic & Link-layer analytical model \\
 \cite{R0029}\newline\mbox{(2022)} & Cluster or head--worker & AlexNet, VGG-19, GoogLeNet, ResNet-101 & DAG layer replicas & Layer-to-UAV replica mapping & Energy at deadline and reliability limits & DQN with penalties \\
-\cite{R0019}\newline\mbox{(2023)} & Cluster or head--worker & LeNet, AlexNet, VGG-16 & CNN layers & Grid position and layer allocation & Image decision delay & PPO \\
 \cite{R0043}\newline\mbox{(2023)} & Cluster or head--worker & NiN, VGG-16, AlexNet, ResNet-18 & Overlapping spatial sub-blocks & Fusion depth and UAV coalition & Total inference time & Fine partition plus genetic matching \\
 \cite{R0014}\newline\mbox{(2024)} & Cluster or head--worker & Six CNNs; video & Spatial shards within layer pipelines & Cluster and worker assignment & Latency and load balance & ASAP scheduling and profiling \\
 \cite{R0022}\newline\mbox{(2025)} & Cluster or head--worker & Branchy AlexNet recognition & Early exit plus layer cuts & Exit choice and model allocation & Accuracy, delay and energy utility & Option-Critic hierarchical RL \\

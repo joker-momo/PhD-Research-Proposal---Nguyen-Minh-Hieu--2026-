@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:16:19+07:00",
+  "updated_at": "2026-11-30T18:11:42+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-archive-quantitative-outline",
+    "task_id": "hk261-apply-two-r1-source-corrections",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T14:16:19+07:00",
-    "updated_at": "2026-11-30T14:16:19+07:00",
-    "completed_at": "2026-11-30T14:16:19+07:00",
-    "decision_id": "hk261-archive-quantitative-outline-v1",
-    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/HK261_Dan_y_so_lieu_8c0d001.md"
+    "started_at": "2026-11-30T18:09:05+07:00",
+    "updated_at": "2026-11-30T18:11:42+07:00",
+    "completed_at": "2026-11-30T18:11:42+07:00",
+    "decision_id": "hk261-apply-two-r1-source-corrections-v1",
+    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_source_audit/r1_confirmed_corrections.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-screening-provenance",
@@ -1448,6 +1448,39 @@
         "exclude": 90,
         "awaiting": 0
       }
+    },
+    "local_pdf_source_crosscheck": {
+      "reviewed_commit": "48414c2",
+      "report": "restart_2026_11_26/synthesis/final_46/human_source_audit/README.md",
+      "source_pdfs": 46,
+      "retained_outcomes_linked": 97,
+      "coding_field_groups": 276,
+      "coding_page_only_groups": 141,
+      "illustrated_contrasts_traced": 9,
+      "aggregate_matches": 20,
+      "author_source_attestations_added": 0,
+      "protected_counts": {
+        "include": 46,
+        "exclude": 90,
+        "uncertain": 0
+      }
+    },
+    "r1_confirmed_source_corrections": {
+      "record": "restart_2026_11_26/synthesis/final_46/human_source_audit/r1_confirmed_corrections.md",
+      "submitted_workbook": "restart_2026_11_26/synthesis/final_46/human_source_audit/submitted/HK261_Phieu_doi_chieu_ket_qua(R1).xlsx",
+      "sha256": "200876470c74b05db7f6ba828c7009cc859ab5c50d8e3143bda76ebfb7b758f6",
+      "confirmed": [
+        "R0019:topology",
+        "R0118-Q05:locator"
+      ],
+      "other_corrections_pending": 19,
+      "topology_counts": {
+        "peer": 15,
+        "cluster": 14,
+        "tier": 17
+      },
+      "outcomes_retained": 97,
+      "merge_approval": "pending"
     }
   },
   "blockers": [],

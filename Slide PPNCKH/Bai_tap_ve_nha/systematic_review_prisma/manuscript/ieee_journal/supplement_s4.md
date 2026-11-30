@@ -73,14 +73,16 @@ Cross-tabulate the existing topology and unit fields in the [primary coding ledg
 
 | Primary partition or dispatch unit | Peer | Head–worker / cluster | Tiered | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Sequential layers or stages | 7 | 5 | 5 | 17 |
+| Sequential layers or stages | 8 | 4 | 5 | 17 |
 | Spatial blocks, shards or transport | 3 | 4 | 1 | 8 |
 | Graph, branch or early exit | 1 | 4 | 1 | 6 |
 | Adaptive model or representation | 2 | 0 | 4 | 6 |
 | Expert, request or state dispatch | 1 | 2 | 6 | 9 |
-| Total | 14 | 15 | 17 | 46 |
+| Total | 15 | 14 | 17 | 46 |
 
 The sequential category includes selectable cuts, multiple cuts, layer-to-host assignments and migration of predefined modules. Table III and the partition column of the coding ledger retain those distinctions.
+
+R0019 uses intra-swarm peer execution. The system model (physical p. 4, §III.A and Fig. 1) passes intermediate layer outputs among UAVs in the swarm. R0118-Q05 is a descriptive within-method result for planner and hop-matrix overhead. Physical p. 16, Table XIV in §VI.H, reports 0.57 and 12.17 ms per control step at 6 and 50 UAVs, respectively.
 
 ## Related-survey matrix source locators
 
@@ -175,7 +177,7 @@ The diagonal totals 45/136 matching dispositions (33.1%). The remaining 91 diffe
 | Full text, initial batches | Gemini proposed dispositions for the initial 44 reports. Codex checked report evidence, eligibility criteria, and dispositions before batch acceptance. | [44-report ledger](../../restart_2026_11_26/fulltext_screening/fulltext_screening.csv). Project log `restart_2026_11_26/fulltext_screening/step09_screening_summary.md`. |
 | Full text, supplemental batches | The supplemental ledger contains 91 batch dispositions and one previously verified exclusion (R0070). Gemini proposed batch dispositions and Codex checked source locators and criterion application. | [92-report ledger](../../restart_2026_11_26/supplemental_screening/screening_decisions.csv). Project log `restart_2026_11_26/supplemental_screening/screening_closeout.md`. |
 
-The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. Ten decisions are documented individually, and approval of the full set covers the other 126. The [S2 author statement](../sn_computer_science/supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) gives the documented human roles. Item-level human assignments and independence could not be reconstructed.
+The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. The register gives a reason and source locator for each report. Ten decisions have separate author entries, four of which changed the initial classification. The other 126 appear in the approved register and have no separate author sign-off. The [S2 author statement](../sn_computer_science/supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) gives the documented human roles. Item-level human assignments and independence could not be reconstructed.
 
 ## S2 audit derivations
 
@@ -184,7 +186,7 @@ The ledgers above record intermediate screening. The [S2 final register](../sn_c
 | 136 assessed reports | Count unique `report_id` values in the S2 CSV and match the PRISMA retrieved ID set. |
 | Author endorsed 46 included and 90 excluded | [S2 endorsement](../sn_computer_science/supplement_s2_adjudication.md#final-decisions-and-author-endorsement) and [final eligibility register](../sn_computer_science/supplement_s2_eligibility.csv). |
 | Ten separate final decisions, zero deferrals | S2 rows have seven inclusions (R0001, R0082, R0121, R0125, R0145, R0223, R0292) and three exclusions (R0081, R0113, R0132). Case details are in [S2](../sn_computer_science/supplement_s2_adjudication.md). |
-| 126 without a separate final author entry | 136 assessed − 10 separately documented final decisions = 126. Approval of the full set covers these 126 reports. |
+| 126 without a separate final author entry | 136 assessed − 10 separately documented final decisions = 126. The approved S2 register supplies a decision, reason and source locator for each of these 126 reports. |
 | 4/10 processed and 4/10 final changed | R0081 and R0132 awaiting→exclude, R0113 include→exclude, R0082 awaiting→include. Four changed statuses divided by ten separately documented reports, all of which have a final decision. |
 | 0 / 0 reviewer decisions and 0 verified independent pairs in the original audit | Both reviewer-decision columns in the frozen S2 adjudication log are empty. The later forms are outside the original audit and remain descriptive. |
 | 46 included, 90 excluded, 0 awaiting | Read the verified PRISMA counts and pending map from the ledger. 46 + 90 + 0 = 136. |

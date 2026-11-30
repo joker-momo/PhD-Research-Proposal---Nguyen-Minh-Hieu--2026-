@@ -930,6 +930,38 @@
         "screening",
         "PRISMA"
       ]
+    },
+    {
+      "artifact_id": "hk261-local-pdf-source-crosscheck",
+      "name": "HK261 local PDF source and aggregate cross-check",
+      "path": "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/human_source_audit/audit_sources.py",
+      "purpose": "Reproduce local locator checks for 97 retained RQ5 outcomes and 276 coding fields, and compare output aggregates with the two IEEE editions and supplements.",
+      "entrypoint": "uv run --offline --no-project --with pymupdf==1.26.7 python -B \"Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/human_source_audit/audit_sources.py\" \"Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma\"",
+      "inputs": [
+        "Local original PDFs and digests",
+        "Frozen PRISMA IDs",
+        "Outcome and study coding ledgers",
+        "Bilingual IEEE release and S3/S4",
+        "Targeted source reading reports"
+      ],
+      "outputs": [
+        "rq5_97_source_checks.csv",
+        "classification_46_source_checks.csv",
+        "recomputed_aggregates.json"
+      ],
+      "test_command": "uv run --offline --no-project --with pymupdf==1.26.7 python -B \"Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/human_source_audit/audit_sources.py\" \"Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma\" --check",
+      "tests": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/synthesis/final_46/human_source_audit/audit_sources.py"
+      ],
+      "status": "active",
+      "tags": [
+        "HK261",
+        "systematic-review",
+        "rq5",
+        "pdf",
+        "coverage",
+        "classification"
+      ]
     }
   ]
 }
