@@ -14,6 +14,11 @@ quantitative data and core classifications against the original PDFs. Limit AI
 in this process to initial extraction and cross-checking. Claim full human
 verification only after the evidence record confirms complete coverage.
 
+Apply this rule to all content and wording used to draft, revise, translate, or
+finalize HK261 in either language. Every substantive statement must reflect its
+supporting evidence and the verification actually performed, including in
+abstracts, titles, headings, tables, figures, captions and supplements.
+
 Before each new task, publish exactly:
 
 ```text

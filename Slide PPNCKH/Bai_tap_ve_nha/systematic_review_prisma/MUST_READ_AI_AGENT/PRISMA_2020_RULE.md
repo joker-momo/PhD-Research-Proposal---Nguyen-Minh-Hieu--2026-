@@ -27,10 +27,30 @@ its timing and impact. Apply the
 [PRISMA 2020 release gate](#prisma-2020-release-gate)
 to the exact manuscript package being finalized.
 
+## Wording and evidence in all manuscript content
+
+Apply this rule from drafting through final review to all content and wording
+in either language, including text carried forward from existing drafts or
+working notes. Check titles, abstracts, headings, body text, tables, figures,
+captions, notes, disclosures and supplements. Use language that preserves the
+scope, uncertainty, limitations and actual degree of human verification.
+
+Trace every substantive claim to the relevant evidence. Use the human-verified
+PDF evidence for quantitative data and core classifications in the final
+paper. Trace descriptions of the review process, reviewer roles, and AI use
+to the relevant project records. Trace derived findings to their inputs and
+calculation. Label interpretations and proposals as such. For wording such as
+“verified,” “independent,” “all,” or “100%,” check that the evidence supports
+the exact implication and denominator. Qualify or remove unsupported claims
+before finalizing. Preserve the same meaning and level of certainty in the
+English and Vietnamese versions.
+
 ## PRISMA 2020 release gate
 
 Run this check before designating either manuscript edition as final or ready
 to submit. Save the audit with the versioned release evidence in the repository.
+Include the [wording and evidence check](#wording-and-evidence-in-all-manuscript-content)
+in the audit of both editions and their supplements.
 
 **Required human source verification.** A human reviewer must directly check
 all quantitative data and core classifications against the original PDFs.
