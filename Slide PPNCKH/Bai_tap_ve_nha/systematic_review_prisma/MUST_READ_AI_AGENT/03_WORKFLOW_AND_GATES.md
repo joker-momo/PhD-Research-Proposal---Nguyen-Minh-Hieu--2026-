@@ -15,7 +15,7 @@
 7. Search `automation/artifact_catalog.json` through
    `.codex/hooks/automation_registry.py search` before implementing code.
 8. Report current evidence boundary and any missing user decision.
-9. Apply the [project PRISMA rule](../AGENTS.md#prisma-2020-is-the-primary-standard)
+9. Apply the [project PRISMA rule](PRISMA_2020_RULE.md)
    before judging or implementing changes. Include any affected items in the
    task acceptance criteria.
 
@@ -35,37 +35,10 @@
 | Synthesis | Every RQ claim maps to accepted included-study evidence; heterogeneous outcomes are not pooled without compatibility/variance |
 | Manuscript | Methods-Results-Discussion-Introduction agree; Title/Abstract/Keywords updated after substantive changes |
 | Integrity/build | Zero placeholders/unverified citations/fabricated values; LaTeX builds; PDF pages inspected |
-| PRISMA 2020 release | Checklist, abstract and flow diagram verified against the exact final PDFs and supplements as described below |
+| PRISMA 2020 release | Checklist, abstract and flow diagram verified against the exact final PDFs and supplements under the [release gate](PRISMA_2020_RULE.md#prisma-2020-release-gate) |
 | Author approval | Authors, order, affiliations, email, contributions, declarations, and final text approved |
 | Submission | Live route verified; submitted files/metadata match; manuscript ID and receipt archived |
 | Course evidence | Correct recipient, subject, name, student ID, manuscript ID, and receipt forwarded |
-
-## PRISMA 2020 release gate
-
-Run this check before designating either manuscript edition as final or ready
-to submit. Save the audit with the versioned release evidence in the repository.
-
-1. Check all 27 main items and their subitems against the
-   [official expanded checklist](https://www.prisma-statement.org/prisma-2020-checklist).
-   Verify each applicable statement against the compiled PDFs or the supplements
-   supplied with them. Record the item, status, and page, section or supplement
-   locator. Give a reason and locator for each limitation, unperformed method or
-   inapplicable item. Keep unresolved evidence distinct from inapplicability.
-2. Check the abstract in each language against the
-   [PRISMA 2020 abstract checklist](https://www.prisma-statement.org/abstracts).
-   Verify that the abstracts, main text and supplements agree on scope, methods,
-   counts, outcomes and limitations.
-3. Verify the [PRISMA flow diagram](https://www.prisma-statement.org/prisma-2020-flow-diagram)
-   against the reconciled ledger and exclusion reasons. Check records, reports
-   and studies separately, and reconcile counts across the diagram, both
-   manuscripts and the released supplements. Verify that the exact executed
-   searches, their dates and filters, screening and extraction roles, and
-   declared data or code access are traceable from the package.
-4. Record PASS or FAIL for each check. Fix applicable reporting omissions,
-   contradictions, broken evidence locators and pending required declarations
-   before marking the release as final. Where a method was not performed,
-   report that fact and its implications, and determine from the protocol and
-   evidence whether additional work is necessary before release.
 
 ## Manuscript drafting order
 

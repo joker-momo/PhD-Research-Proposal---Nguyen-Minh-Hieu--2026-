@@ -19,27 +19,4 @@ dispatch.
 This survives compaction/restart/model changes; re-read root AGENTS.md and
 03_WORKFLOW_AND_GATES.md. Hook configuration is not proof of runtime enforcement.
 
-## PRISMA 2020 is the primary standard
-
-The final HK261 manuscript must report a systematic review in accordance with
-[PRISMA 2020](https://www.prisma-statement.org/prisma-2020). This is the project's
-highest scientific reporting criterion. Apply it across journal templates and in
-both language editions. Fit formatting and editorial preferences around the
-required disclosures, using the supplement where appropriate.
-
-Before proposing, accepting, changing, deferring, or rejecting any substantive
-change or review comment, identify the affected PRISMA item or subitem and the
-impact on reporting and traceability. This covers the protocol, searches,
-eligibility and exclusions, screening and extraction, appraisal, synthesis,
-claims, and supplements. Record the item, evidence location, decision and reason
-in the existing review or task record. For purely presentational work, record
-that no item is affected after checking that content and locators still work.
-
-Use PRISMA 2020 as a reporting guideline. Use the protocol and primary evidence
-to determine what was done, how strong the evidence is, and what can be
-concluded. Disclose deviations, missing evidence and procedures that were not
-performed. Keep accepted eligibility decisions and counts frozen pending
-authorized, evidence-based reconciliation. Document any protocol amendment and
-its timing and impact. Apply the
-[PRISMA 2020 release gate](MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md#prisma-2020-release-gate)
-to the exact manuscript package being finalized.
+The [HK261 PRISMA 2020 rule](MUST_READ_AI_AGENT/PRISMA_2020_RULE.md) is required reading for every HK261 task.
