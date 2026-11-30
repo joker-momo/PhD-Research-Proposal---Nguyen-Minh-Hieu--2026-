@@ -7,6 +7,8 @@ Khi lập gói này, hồ sơ ghi nhận 10/136 quyết định toàn văn đư�
 - [Bản R2 sau đối chiếu](R2/submitted/HK261_R2_sau_doi_chieu_2026-11-30.xlsx) lưu nguyên bản Excel tác giả xác nhận là bản chuẩn, gồm 136 quyết định và vị trí PDF đã điền.
 - [Xác nhận và nguồn gốc phiếu](R2/submitted/R2_fulltext_review_provenance_2026-11-30.md) ghi lời tác giả về lượt đọc PDF của cả hai người, liên kết đến bản R2 gốc và ghi khác biệt với tệp cùng tên đã nhận trước đó.
 
+- [Đối chiếu R2 chuẩn–S2 theo 15 PDF gốc](submitted_pair_comparison/R2_vs_S2_pdf_audit_2026-11-30.md) ghi 6 khác biệt về quyết định, 9 khác biệt về mã lý do chính và đề xuất đang chờ tác giả chốt.
+
 ## Xác nhận hai phiếu đối chiếu nguồn
 
 Ngày ghi nhận **2026-11-27**. Tác giả xác nhận trong chat HK261: “Điền R1 theo nhận định của tôi đồng ý với Codex và R2 theo ý kiến đồng nghiệp đồng ý với Gemini do tôi xác nhận lại. Giữ nguyên S2, PRISMA và bản thảo.”
