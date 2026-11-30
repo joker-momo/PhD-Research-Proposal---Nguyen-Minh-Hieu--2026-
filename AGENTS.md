@@ -79,12 +79,26 @@ and disclosures. Translate reader-facing text, including headings, figure and
 table captions, and labels where applicable. Preserve bibliographic metadata
 and any locked evidence or counts across both versions.
 
-## Code-first and durable evidence
+## Data file presentation and storage
 
-Keep project data, quantitative summaries, and supporting evidence in the
-corresponding project directory in this repository. Use repository-relative
-links for tracked inputs so records remain usable across checkouts and worktree
-cleanup.
+Apply these rules to every data file created or revised in this repository.
+
+- Make human-facing data easy to scan. Use descriptive titles and column
+  headers, show units where applicable, and use consistent number and date
+  formats. For spreadsheets, check column widths, freeze headers, and add
+  filters where they help readers navigate.
+- Preserve raw inputs and machine-readable schemas. When raw data needs
+  explanation, document its fields or provide a readable view alongside it.
+- Store data, quantitative summaries, and supporting evidence in the
+  corresponding project directory. Follow its existing layout for raw inputs,
+  processed data, and deliverable exports. Use descriptive, consistent file
+  names and include a date or version when it distinguishes retained releases.
+- List each dataset in the nearest project README or existing catalog with its
+  purpose, source, repository-relative path, and current version when applicable.
+  Update the entry when a file moves and verify that the link resolves before
+  handoff.
+
+## Code-first and durable evidence
 
 Search before coding:
 `python3 .codex/hooks/automation_registry.py search "<task keywords>"`.
