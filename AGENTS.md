@@ -7,6 +7,8 @@ Read
 then the manifest core and matching route. Keep HK261 separate from the
 dissertation roadmap.
 
+For HK261, apply [the PRISMA 2020 project rule](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/AGENTS.md#prisma-2020-is-the-primary-standard) before evaluating any change, improvement, or rejection. Use the project's PRISMA release gate before calling a manuscript final or ready to submit.
+
 Before each new task, publish exactly:
 
 ```text
