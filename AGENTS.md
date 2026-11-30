@@ -81,6 +81,11 @@ and any locked evidence or counts across both versions.
 
 ## Code-first and durable evidence
 
+Keep project data, quantitative summaries, and supporting evidence in the
+corresponding project directory in this repository. Use repository-relative
+links for tracked inputs so records remain usable across checkouts and worktree
+cleanup.
+
 Search before coding:
 `python3 .codex/hooks/automation_registry.py search "<task keywords>"`.
 Prefer a verified existing tool, then a small deterministic tested script, then
