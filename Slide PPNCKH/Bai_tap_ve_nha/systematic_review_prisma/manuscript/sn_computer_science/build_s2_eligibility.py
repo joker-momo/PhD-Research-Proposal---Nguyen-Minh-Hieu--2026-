@@ -17,6 +17,7 @@ STUDIES = "restart_2026_11_26/synthesis/final_46/study_characteristics.csv"
 RECHECK = "restart_2026_11_26/supplemental_screening/prior_awaiting_recheck.json"
 LOG = "manuscript/sn_computer_science/human_adjudication_log.csv"
 EXCLUSIONS = "manuscript/sn_computer_science/supplement_fulltext_exclusions.csv"
+REASON_UPDATES = "manuscript/sn_computer_science/s2_author_reason_updates.csv"
 OUT = HERE / "supplement_s2_eligibility.csv"
 
 
@@ -39,6 +40,7 @@ def build():
     screening = read_csv(SCREEN, "screening_id")
     supplemental = read_csv(SUPPLEMENTAL, "id")
     exclusions = read_csv(EXCLUSIONS, "screening_id")
+    reason_updates = read_csv(REASON_UPDATES, "report_id")
     rechecks = {row["id"]: row for row in json.loads((PROJECT / RECHECK).read_text())["records"]}
     codes = {rid: code for code, records in counts["fulltext_exclusions_by_primary_reason"].items()
              for rid in records}
@@ -57,7 +59,15 @@ def build():
     for rid, row in sorted(log.items()):
         disposition = "INCLUDE" if rid in included else "EXCLUDE"
         code = codes.get(rid, "")
-        if row["Final_Human_Decision"]:
+        author_date = row["Adjudicated_Date"]
+        if rid in reason_updates:
+            update = reason_updates[rid]
+            if disposition != "EXCLUDE" or update["primary_reason"] != code:
+                raise ValueError(f"{rid}: author reason update differs from the reconciled exclusion")
+            reason, locator = update["decision_basis"], update["source_locators"]
+            source = f'{REASON_UPDATES} / report_id={rid}; archived R1 screening workbook, row {update["r1_row"]}'
+            author_date = update["author_date"]
+        elif row["Final_Human_Decision"]:
             if (row["Final_Human_Decision"], row["Primary_Reason_Code"]) != (disposition, code):
                 raise ValueError(f"{rid}: author entry differs from the reconciled decision")
             reason, locator = row["Adjudication_Notes"], row["PDF_Page_Evidence"]
@@ -90,7 +100,7 @@ def build():
                     (PROJECT / row["Source_PDF"]).is_file())):
             raise ValueError(f"{rid}: missing decision rationale or evidence")
         writer.writerow((rid, titles[rid]["title"], disposition, code, reason, locator, source,
-                         row["Source_PDF"], row["PDF_SHA256"], row["Adjudicated_Date"]))
+                         row["Source_PDF"], row["PDF_SHA256"], author_date))
 
     if Counter(row["Final_Human_Decision"] for row in log.values()) != {
         "INCLUDE": 7, "EXCLUDE": 3, "": 126

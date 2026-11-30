@@ -380,6 +380,16 @@ def audit_supplemental(project, baseline):
         partition[key].update(status="EXCLUDE", reason=reason, pending="")
     for key in author_inclusions:
         partition[key].update(status="INCLUDE", reason="", pending="")
+    reason_updates = read_csv(project / "manuscript/sn_computer_science/s2_author_reason_updates.csv", "report_id")
+    for key, update in reason_updates.items():
+        require(key in partition and partition[key]["status"] == "EXCLUDE",
+                f"{key}: author reason update requires an existing exclusion")
+        eq(partition[key]["reason"], update["previous_reason"], f"{key}: previous exclusion reason")
+        require(update["primary_reason"] in {f"E{i}" for i in range(1, 8)}
+                and update["primary_reason"] != update["previous_reason"]
+                and all(update[field] for field in ("source_locators", "decision_basis", "r1_row", "author_date")),
+                f"{key}: invalid or undocumented author reason update")
+        partition[key]["reason"] = update["primary_reason"]
     groups = split(partition, "status", {"INCLUDE", "EXCLUDE", "AWAITING_CLASSIFICATION"})
     reasons = split({key: partition[key] for key in groups["EXCLUDE"]}, "reason", {f"E{i}" for i in range(1, 8)})
     pending = {key: partition[key]["pending"] for key in groups.setdefault("AWAITING_CLASSIFICATION", [])}

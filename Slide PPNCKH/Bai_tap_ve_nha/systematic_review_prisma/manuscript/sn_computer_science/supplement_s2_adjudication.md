@@ -14,9 +14,17 @@ E3 (41), E4 (1), E6 (1) and E7 (6).
 On 28 November 2026, the author confirmed the full set of 46 inclusions and
 90 exclusions as the author's final eligibility judgment, based on the
 documented screening evidence. This endorsement applies to the set as a
-whole. The register's last column gives the dates of the ten previously
-documented report-specific author decisions. The two independent screening
-forms contain zero paired eligibility decisions.
+whole. The register's last column dates the ten earlier report-specific
+author decisions and the three later primary-reason updates. No independent
+paired eligibility decisions have been verified.
+
+On 30 November 2026, the author approved [three primary-reason updates](s2_author_reason_updates.csv)
+from the archived R1 screening form: R0384 E2 to E7, R0308 E7 to E3, and
+R0373 E3 to E2. The assessed PDF versions, all report dispositions and the
+number assigned to each reason code stayed the same. The separate
+[baseline exclusions ledger](supplement_fulltext_exclusions.csv) preserves the
+earlier codes for audit. The R0308 entry retains its arXiv report-type caveat
+alongside the author-selected technical reason.
 
 Run `python3 -B build_s2_eligibility.py --check` from this directory to
 verify the register against the accepted inputs.
@@ -52,9 +60,9 @@ confirmed three additional exclusions, R0081 (E7), R0113 (E3) and R0132 (E3), on
 [active PRISMA ledger](../../restart_2026_11_26/prisma/prisma_counts.json)
 combines the screening and author decisions. The current eligibility set
 contains 46 included, 90 excluded and none awaiting classification.
-S2 records ten report-specific author decisions (seven inclusions and three
-exclusions) and zero open author-confirmed deferrals. The item-level audit
-counts these ten documented decisions.
+The earlier disposition audit records ten report-specific author decisions
+(seven inclusions and three exclusions) and zero open author-confirmed deferrals. The
+item-level audit counts these ten documented decisions.
 The two confirmations for R0121 and R0125 retain their existing inclusions.
 The current selection includes R0082 in place of R0113 relative to the prior
 46-study comparison PDF. [S3](supplement_s3.md) records the reconciled

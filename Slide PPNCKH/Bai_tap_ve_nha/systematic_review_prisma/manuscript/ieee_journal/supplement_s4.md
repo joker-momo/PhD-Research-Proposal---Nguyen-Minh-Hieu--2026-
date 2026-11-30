@@ -200,3 +200,12 @@ The ledgers above record intermediate screening. The [S2 final register](../sn_c
 | 4/10 processed and 4/10 final changed | R0081 and R0132 awaiting→exclude, R0113 include→exclude, R0082 awaiting→include. Four changed statuses divided by ten separately documented reports, all of which have a final decision. |
 | 0 / 0 reviewer decisions and 0 verified independent pairs in the original audit | Both reviewer-decision columns in the frozen S2 adjudication log are empty. The later forms are outside the original audit and remain descriptive. |
 | 46 included, 90 excluded, 0 awaiting | Read the verified PRISMA counts and pending map from the ledger. 46 + 90 + 0 = 136. |
+
+### Author-approved updates to full-text exclusion reasons
+
+The [active S2 register](../sn_computer_science/supplement_s2_eligibility.csv)
+records the author's 30 November 2026 decision to use the R1 primary reason
+for R0384 (E7), R0308 (E3), and R0373 (E2). The
+[reason-update register](../sn_computer_science/s2_author_reason_updates.csv)
+retains the previous codes and PDF locators. All dispositions and category
+totals are unchanged. Earlier audit figures describe their original review stage.

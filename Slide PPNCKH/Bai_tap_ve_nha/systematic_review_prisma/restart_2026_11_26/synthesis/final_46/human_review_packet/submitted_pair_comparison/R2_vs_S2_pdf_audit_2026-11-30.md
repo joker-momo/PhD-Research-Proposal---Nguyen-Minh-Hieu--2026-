@@ -159,3 +159,7 @@ Trong 13 quyết định mới, có 3 đưa vào và 10 loại. Cả 13 trạng 
 | R0373 · HKF-107 | E2 | E3 |
 
 Ba khác biệt này liên quan đến khả năng truy vết lý do loại theo PRISMA 2020 mục 16b. Chúng được lưu trong báo cáo đối chiếu. Việc cập nhật lý do loại trong S2 hoặc bản thảo cần tác giả cho phép riêng. R2, S2 và luồng PRISMA 46 đưa vào, 90 loại, 0 chờ giữ nguyên.
+
+## Cập nhật S2 sau xác nhận của tác giả
+
+Ngày 30/11/2026, tác giả xác nhận áp dụng ba mã lý do trong cột R1 ở trên. S2 hiện ghi R0384 là E7, R0308 là E3 và R0373 là E2. [Nhật ký cập nhật lý do](../../../../../manuscript/sn_computer_science/s2_author_reason_updates.csv) ghi mã trước và sau, dòng phiếu R1 và vị trí nguồn. Với R0308, E3 là lý do chính tác giả chốt theo phạm vi kỹ thuật của bản PDF arXiv đã đọc. Hồ sơ ACM 2026 được ghi riêng và chưa dùng để thay bản PDF đó. Trạng thái của cả 136 toàn văn và luồng PRISMA 46 đưa vào, 90 loại, 0 chờ giữ nguyên.

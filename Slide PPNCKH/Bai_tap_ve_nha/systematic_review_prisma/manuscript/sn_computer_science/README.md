@@ -50,7 +50,7 @@ report. The [PRISMA 2020 checklist](../../restart_2026_11_26/prisma/active_prism
 tracks reporting and its limits.
 
 - S1. [Search strategies](supplement_search_strategies.md)
-- S2. [Eligibility evidence and author review](supplement_s2_adjudication.md), [136-report adjudication log](human_adjudication_log.csv)
+- S2. [Eligibility evidence and author review](supplement_s2_adjudication.md), [136-report adjudication log](human_adjudication_log.csv), [30 November R1 reason updates](s2_author_reason_updates.csv)
 - S3. [Characteristics, appraisal, numerical inventory, and S2 audit](supplement_s3.md)
 - S4. [Claim sources and reproduction](supplement_evidence_index.md)
 

@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T21:28:48+07:00",
+  "updated_at": "2026-11-30T22:03:07+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-r2-s2-source-audit",
+    "task_id": "hk261-s2-r1-reasons",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T21:01:10+07:00",
-    "updated_at": "2026-11-30T21:28:48+07:00",
-    "completed_at": "2026-11-30T21:28:48+07:00",
-    "decision_id": "hk261-r2-s2-source-audit-v3",
-    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/R2_vs_S2_pdf_audit_2026-11-30.md"
+    "started_at": "2026-11-30T21:55:38+07:00",
+    "updated_at": "2026-11-30T22:03:07+07:00",
+    "completed_at": "2026-11-30T22:03:07+07:00",
+    "decision_id": "hk261-s2-r1-reasons-v1",
+    "checkpoint_path": "manuscript/sn_computer_science/s2_author_reason_updates.csv"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-precomparison-version",
@@ -1064,7 +1064,17 @@
         "awaiting": 0
       },
       "documented_item_level_author_decisions": 10,
-      "independent_human_screening_pairs": 0
+      "independent_human_screening_pairs": 0,
+      "author_primary_reason_updates": {
+        "path": "manuscript/sn_computer_science/s2_author_reason_updates.csv",
+        "date": "2026-11-30",
+        "report_count": 3,
+        "primary_reasons": {
+          "R0384": "E7",
+          "R0308": "E3",
+          "R0373": "E2"
+        }
+      }
     },
     "manuscript_author_eligibility_endorsement": {
       "pdf": "manuscript/sn_computer_science/main.pdf",
