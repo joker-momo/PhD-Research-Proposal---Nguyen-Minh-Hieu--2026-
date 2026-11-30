@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T22:43:30+07:00",
+  "updated_at": "2026-11-30T23:06:01+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "The bilingual IEEE revision clarifies the full-text screening roles and the unverified independence of pre-comparison decisions in the abstracts and methods. Both PDFs and Supplements S1–S4 were verified before requesting merge approval. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
+    "summary": "The bilingual IEEE revision reports R1 title-and-abstract screening and the author-attested independent full-text decisions by R1 and R2. Sixteen R1-approved source corrections are recorded in S4 and the two editions. Both PDFs and Supplements S1–S4 were verified before requesting merge approval. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
     "task_id": "hk261-ieee-r1-r2-clarity",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T22:40:09+07:00",
-    "updated_at": "2026-11-30T22:43:30+07:00",
-    "completed_at": "2026-11-30T22:43:30+07:00",
-    "decision_id": "hk261-ieee-r1-r2-clarity-v1",
+    "started_at": "2026-11-30T22:59:38+07:00",
+    "updated_at": "2026-11-30T23:06:01+07:00",
+    "completed_at": "2026-11-30T23:06:01+07:00",
+    "decision_id": "hk261-ieee-r1-r2-clarity-v2",
     "checkpoint_path": "manuscript/ieee_journal/prisma_2020_checklist.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-precomparison-version",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await the R2 name and email. For any independent-agreement claim, identify two separately locked pre-comparison decision sets and document exposure to the other reviewer’s decisions or AI suggestions.",
+    "action": "Await the R2 name and email. R1 has attested independent full-text decisions before comparison. To estimate agreement, recover complete pre-comparison decision sets and document any exposure to AI suggestions.",
     "acceptance": "Reviewer identity and the pre-comparison decisions and workflow are documented before computing independent agreement. Preserve S2, the manuscript and PRISMA 46/90/0 until reconciliation is authorized."
   },
   "project": {
@@ -1562,6 +1562,40 @@
           "sha256": "56311fd085f4e1d45fed87e1029bae8b3e04b6ddb2c3b664aea4b310620b3915"
         }
       }
+    },
+    "ieee_r1_r2_approved_source_revision": {
+      "base_commit": "7c9ceb2",
+      "checklist": "manuscript/ieee_journal/prisma_2020_checklist.md",
+      "prisma_items_updated": [
+        2,
+        8,
+        9
+      ],
+      "title_abstract_direct_screening_attested_by": "R1",
+      "independent_fulltext_workflow_attested_by": "R1",
+      "independent_agreement_reported": false,
+      "approved_table_source_rows": 16,
+      "working_counts": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "archive_payload_hashes_verified": 102,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "89e2a3847eeee0a088a64fb9d3f99f0b9e5e151ec27e3598f8bd3c35aa2fcee9"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "e4a77d7c64953bd90e83f6440dd11e4ef696bd08229b6bb4e9735c5fa7f158f4"
+        }
+      },
+      "prisma_items_affected": [
+        17
+      ]
     }
   },
   "blockers": [],

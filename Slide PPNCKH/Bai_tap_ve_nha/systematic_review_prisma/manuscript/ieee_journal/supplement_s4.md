@@ -36,6 +36,29 @@ Publisher PDFs are identified by report ID and physical locator. Access to the o
 
 The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) use the same citation numbering, study IDs, quantitative cells, and figure, table, and equation numbering as the English PDF. Figure captions, plot labels, and table text are translated. The PRISMA counts and exclusion categories are shared with the reconciled flow. The [Vietnamese figure source](vi/prisma_flow.tex) reproduces the flow in translation. The five figures occur on physical pages 5, 6, 6, 7, and 15. Tables I–VIII occur on pages 1, 5, 8–9, 11–12, 14, 14, 15, and 15, respectively. Equations 1–3 occur on pages 5, 7, and 13. The Vietnamese AI-use statement is on page 16. The PRISMA checklist links to the English edition.
 
+### R1-approved corrections to Tables III–IV
+
+R1 submitted a source-check workbook dated 30 November 2026 with 9 Table VI contrasts, 97 RQ5 results, 46 Table III study rows and 92 Table IV coding rows completed. In the subsequent HK261 chat, R1 approved the 16 corrections below. The row numbers are worksheet rows in the archived workbook under `restart_2026_11_26/synthesis/final_46/human_source_audit/submitted/`. This correction record supplements the baseline extraction. The table lists physical PDF pages and does not certify direct reading of all workbook rows or all appraisal judgments.
+
+| Workbook row | Report | Approved change and source locator |
+| --- | --- | --- |
+| III–8 | R0073 | ILP optimizes layer allocation and UAV cell placement. PPO allocates layers given UAV operability. Pp. 5–6, §3, Eqs. 11–14 and pp. 7–9, §4 and Algorithm 1. |
+| III–15 | R0092 | Retain coding. Topology pp. 3–4, §III.A and Fig. 1. Workload p. 5, §III.E and p. 8, Table III. |
+| III–16 | R0121 | Retain coding. Optimization pp. 5–6, §5, Eqs. 1–7. Workload p. 7, Table 3. |
+| III–26 | R0048 | Include inference latency and mean UAV energy, position/offloading/bandwidth/DAG decisions and distinguish JDTSO from MAPDP. Pp. 6–8, §§V–VI, Eqs. 16, 23 and 26. |
+| III–29 | R0110 | Retain coding. Add p. 5, §III.E and Eq. 16 for the latency–energy objective. |
+| III–32 | R0089 | Maximize system inference accuracy subject to per-task latency constraints. Pp. 5–6, §3.4, Eqs. 3–20 and p. 8, §4.2, Eq. 21. |
+| III–36 | R0071 | Retain the tiered execution code. Both request and service UAVs are airborne. Pp. 2–3, §II and Fig. 1, and pp. 3–4, §§II.C–E and III, Algorithm 1. |
+| III–37 | R0080 | Add ResNet-34 at the edge and ResNet-152 in the cloud to the workload. Pp. 5–6, Table I and §IV.A–B. |
+| III–39 | R0145 | Retain coding. Locate system model, partition and compute/radio inputs on pp. 6–9, §3, with selection and replay described in §§4–5. |
+| III–40 | R0001 | Weighted latency and energy are the objective. Compute and bandwidth are constraints. Pp. 2–3, §§II.D–F and Eq. 6. |
+| III–43 | R0045 | Minimize total weighted energy subject to the delay constraint. Include task migration among the decisions. Pp. 5–6, §§II.E–F and Eq. 23. |
+| IV–20 | R0019 | Retain coding. Channel model p. 5, §III.A, Eqs. 4–5. Collision constraint p. 6, §III.B, Eq. 8f. Recovery evidence p. 15, Fig. 19. |
+| IV–70 | R0090 | Retain coding and the per-outcome modality caveat. Add p. 5, §V.F and p. 6, §V.K, Fig. 8 alongside pp. 3–4. |
+| IV–80 | R0110 | Retain coding. Add p. 11, Fig. 6 and pp. 13–14, §V.F, Fig. 11 and Table V to pp. 9–10. |
+| IV–82 | R0118 | Describe expert rerouting, connectivity tether and onboard link-loss fallback. Recovery phases and durations remain unreported. Pp. 7–8, §V.C–D and Algorithm 2, and pp. 13–15, Tables VIII and XI. |
+| IV–90 | R0145 | Retain coding. Use pp. 6–9, §§3.2–3.5 for models and pp. 12–19, §§5–6 for replay and evaluation. |
+
 ### Finding an individual cell in the architecture and evaluation tables
 
 In the included input index, take the row's report ID to the matching
@@ -168,13 +191,13 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 ## Post-reconciliation screening-form comparison
 
-The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. R1 confirmed that R2 did not consult S2 during screening. R1 finalized eligibility. Both abstracts disclose that independent recording of paired decisions before comparison could not be verified. Section II-C also reports that the confirmed R2 workbook is post-comparison and that a lock before comparison could not be verified. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
+The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. R1 confirmed that R2 did not consult S2 during screening. R1 finalized eligibility. R1 subsequently confirmed in the HK261 chat that the two reviewers read and decided independently, without viewing each other’s decisions or discussing reports before their individual judgments. The abstracts and Section II-C report that workflow. The confirmed R2 workbook remains post-comparison. Complete paired decision sets from before comparison could not be verified for estimating independent agreement. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
 
 | Record | Version and role |
 | --- | --- |
 | R1 full-text screening form | Form personally completed by the lead reviewer, who confirmed reviewing it on 26 November 2026. The author used the R1 judgments to adjudicate the later comparison. |
 | Initial R2 full-text screening form | Form received on 28 November 2026 and preserved as originally submitted. The [historical 136-row comparison CSV](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/r1_r2_comparison.csv) uses this version. |
-| Author-confirmed R2 full-text screening form | Workbook dated 30 November 2026 and labeled post-comparison. It records 136 unique report IDs, 46 inclusions, 90 exclusions and zero deferrals, with reasons and PDF locators for all rows. Reviewer contact and locked paired pre-comparison decisions remain undocumented. Exposure to prior judgments or AI suggestions before comparison could not be reconstructed. |
+| Author-confirmed R2 full-text screening form | Workbook dated 30 November 2026 and labeled post-comparison. It records 136 unique report IDs, 46 inclusions, 90 exclusions and zero deferrals, with reasons and PDF locators for all rows. Reviewer contact and locked paired pre-comparison decisions remain undocumented. R1 confirmed that neither reviewer saw the other reviewer’s decisions before deciding. Exposure to AI suggestions before comparison could not be reconstructed. |
 
 The later audit of the confirmed R2 workbook against the earlier S2 register identified six disposition differences and nine primary-exclusion-code differences. The lead reviewer resolved all 15 using R1. The final S2 dispositions stayed the same. Three primary exclusion reasons changed, with sources in the [reason-update register](../sn_computer_science/s2_author_reason_updates.csv). PRISMA remains 46 included, 90 excluded and zero awaiting classification.
 
@@ -188,7 +211,7 @@ The original forms and attestations are retained in the project under `restart_2
 | Full text, initial batches | Gemini proposed dispositions for the initial 44 reports. Codex checked report evidence, eligibility criteria, and dispositions before batch acceptance. | [44-report ledger](../../restart_2026_11_26/fulltext_screening/fulltext_screening.csv). Project log `restart_2026_11_26/fulltext_screening/step09_screening_summary.md`. |
 | Full text, supplemental batches | The supplemental ledger contains 91 batch dispositions and one previously verified exclusion (R0070). Gemini proposed batch dispositions and Codex checked source locators and criterion application. | [92-report ledger](../../restart_2026_11_26/supplemental_screening/screening_decisions.csv). Project log `restart_2026_11_26/supplemental_screening/screening_closeout.md`. |
 
-The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. The register gives a reason and source locator for each report. In the original disposition audit, ten decisions had separate author entries and four changed the initial classification. The other 126 reports had no separate entry in that audit. The later adjudication and three reason-code updates are documented above. The original logs do not establish the number of people who reviewed each title and abstract.
+The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. The register gives a reason and source locator for each report. In the original disposition audit, ten decisions had separate author entries and four changed the initial classification. The other 126 reports had no separate entry in that audit. The later adjudication and three reason-code updates are documented above. R1 subsequently confirmed directly screening the titles and abstracts of the 465 records. The preliminary Gemini and Codex logs document the AI-assisted work.
 
 ## S2 audit derivations
 
