@@ -9,6 +9,11 @@ dissertation roadmap.
 
 For HK261, apply [the PRISMA 2020 project rule](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/PRISMA_2020_RULE.md) before evaluating any change, improvement, or rejection. Use the project's PRISMA release gate before calling a manuscript final or ready to submit.
 
+Before finalizing HK261, require documented human verification of all
+quantitative data and core classifications against the original PDFs. Limit AI
+in this process to initial extraction and cross-checking. Claim full human
+verification only after the evidence record confirms complete coverage.
+
 Before each new task, publish exactly:
 
 ```text

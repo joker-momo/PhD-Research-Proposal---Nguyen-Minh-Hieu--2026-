@@ -32,6 +32,16 @@ to the exact manuscript package being finalized.
 Run this check before designating either manuscript edition as final or ready
 to submit. Save the audit with the versioned release evidence in the repository.
 
+**Required human source verification.** A human reviewer must directly check
+all quantitative data and core classifications against the original PDFs.
+Verify derived counts and calculations against the source-checked inputs.
+Limit AI in this process to initial extraction and cross-checking. Record
+the reviewer, date, physical page or other precise locator, and verdict for
+each item. For quantitative data, also record the units and applicable
+denominators or measurement conditions. Resolve discrepancies and account
+for all items before passing the gate. Report the actual verified coverage
+until the records support a claim of complete human verification.
+
 1. Check all 27 main items and their subitems against the
    [official expanded checklist](https://www.prisma-statement.org/prisma-2020-checklist).
    Verify each applicable statement against the compiled PDFs or the supplements
