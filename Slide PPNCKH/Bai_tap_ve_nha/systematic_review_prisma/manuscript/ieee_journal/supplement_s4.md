@@ -168,7 +168,7 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 ## Post-reconciliation screening-form comparison
 
-The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. According to the lead reviewer, R2 did not consult S2 during review. The lead reviewer approved the final eligibility set. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
+The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. R1 confirmed that R2 did not consult S2 during screening. R1 finalized eligibility. Both abstracts disclose that independent recording of paired decisions before comparison could not be verified. Section II-C also reports that the confirmed R2 workbook is post-comparison and that a lock before comparison could not be verified. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
 
 | Record | Version and role |
 | --- | --- |

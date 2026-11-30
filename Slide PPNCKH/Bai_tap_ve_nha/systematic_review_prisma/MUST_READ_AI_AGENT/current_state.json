@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T22:21:24+07:00",
+  "updated_at": "2026-11-30T22:43:30+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
+    "summary": "The bilingual IEEE revision clarifies the full-text screening roles and the unverified independence of pre-comparison decisions in the abstracts and methods. Both PDFs and Supplements S1–S4 were verified before requesting merge approval. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-ieee-r1-r2-reporting",
+    "task_id": "hk261-ieee-r1-r2-clarity",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T22:16:18+07:00",
-    "updated_at": "2026-11-30T22:21:24+07:00",
-    "completed_at": "2026-11-30T22:21:24+07:00",
-    "decision_id": "hk261-ieee-r1-r2-reporting-v1",
+    "started_at": "2026-11-30T22:40:09+07:00",
+    "updated_at": "2026-11-30T22:43:30+07:00",
+    "completed_at": "2026-11-30T22:43:30+07:00",
+    "decision_id": "hk261-ieee-r1-r2-clarity-v1",
     "checkpoint_path": "manuscript/ieee_journal/prisma_2020_checklist.md"
   },
   "next_task": {
@@ -1532,6 +1532,34 @@
           "path": "manuscript/ieee_journal/main_vi.pdf",
           "pages": 18,
           "sha256": "8eb13caf1273f68a18a49f958363a2c2b0fe75e5a86ab30fd47808dfb7468923"
+        }
+      }
+    },
+    "ieee_r1_r2_clarity_revision": {
+      "base_commit": "a5b35bc",
+      "checklist": "manuscript/ieee_journal/prisma_2020_checklist.md",
+      "prisma_items_updated": [
+        2,
+        8
+      ],
+      "r2_version": "author-confirmed post-comparison workbook dated 2026-11-30",
+      "independent_agreement_reported": false,
+      "working_counts": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "archive_payload_hashes_verified": 102,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "69f6640a4df45d31992a581caaab0a53ad648b1e51b5380ee11f390a7c3c1226"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "56311fd085f4e1d45fed87e1029bae8b3e04b6ddb2c3b664aea4b310620b3915"
         }
       }
     }
