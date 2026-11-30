@@ -53,6 +53,16 @@ schemas are resolved in the S4 row map above.
 | evaluation table modality and platform | `evaluation_platform_simulator_hardware_and_traces` and `evaluation` in primary coding. |
 | evaluation table channel, mobility, disruption, action and evidence class | `mobility_channel_intermittency_failure_and_recovery`, supplemented by `compute_and_radio` and `evaluation_platform_simulator_hardware_and_traces`. `resilience` in primary coding supplies the analyst's evidence class. |
 
+### Primary optimization codes
+
+Figures 2(c) and 4 and the optimization subsection use the same 46-study ledger. The counts are mathematical 4, heuristic or auction 11, learning-led 16, hybrid 10, and system rules or descriptive models 5. Table III describes the solver components for each study.
+
+| Report | Primary code | Basis and original PDF locator |
+| --- | --- | --- |
+| R0068 | `rl` | Multi-agent meta-RL uses A3C with offline training and online execution. LDTP is evaluated separately as a benchmark. Physical PDF pp. 7–10, §V and Algorithm 1. |
+| R0044 | `hybrid` | The joint method uses Bat search for partitioning and offloading and subgradient/KKT steps for radio resource allocation. Physical PDF pp. 4–6, §III.B–C and Algorithm 1. |
+| R0118 | `rl` | The primary code follows PPO expert routing. The system also uses a heuristic trajectory planner. Physical PDF pp. 7–8, §V.C–D and Algorithms 1–2. |
+
 ## Search yield by source
 
 Join [normalized records](../../restart_2026_11_26/records_normalized.csv) to the [deduplication map](../../restart_2026_11_26/dedup_map.csv) on `record_id`. For each source count raw rows, distinct screening IDs, and their overlap with the 46 included report IDs in [S2](../sn_computer_science/supplement_s2_eligibility.csv). A report is unique to a source if all its linked raw records came from that source.

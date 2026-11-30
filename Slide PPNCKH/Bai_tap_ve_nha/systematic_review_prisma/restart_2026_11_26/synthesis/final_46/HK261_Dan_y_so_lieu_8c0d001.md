@@ -144,10 +144,10 @@ Năm 2026 tính tới 26/11. Năm thư mục có thể khác mốc xuất bản 
 
 | Nhóm | Mã phân loại | Số / 46 | Tỷ lệ | Mã báo cáo |
 | --- | --- | --- | --- | --- |
-| Toán học | math | 5 | 10,9% | R0044 R0074 R0080 R0082 R0083 |
+| Toán học | math | 4 | 8,7% | R0074 R0080 R0082 R0083 |
 | Heuristic/đấu giá | heuristic | 11 | 23,9% | R0002 R0003 R0014 R0015 R0036 R0043 R0058 R0062 R0077 R0089 R0125 |
-| Dựa vào học | rl | 15 | 32,6% | R0010 R0019 R0022 R0029 R0063 R0064 R0071 R0073 R0075 R0092 R0106 R0107 R0118 R0137 R0223 |
-| Lai | hybrid | 10 | 21,7% | R0001 R0006 R0009 R0045 R0048 R0054 R0059 R0068 R0095 R0110 |
+| Dựa vào học | rl | 16 | 34,8% | R0010 R0019 R0022 R0029 R0063 R0064 R0068 R0071 R0073 R0075 R0092 R0106 R0107 R0118 R0137 R0223 |
+| Lai | hybrid | 10 | 21,7% | R0001 R0006 R0009 R0044 R0045 R0048 R0054 R0059 R0095 R0110 |
 | Quy tắc/mô tả | rule | 5 | 10,9% | R0038 R0090 R0121 R0145 R0292 |
 
 ### Môi trường đánh giá chính
@@ -305,7 +305,7 @@ Mã nhóm dùng đúng như mục 3. Cột DOI và tên bài để tìm nhanh. X
 | R0036 | S027 | 2026 | Wider Eyes in the Sky: Scene-Adaptive Video Analytics in Low-Altitude Surveillance Networks | 10.1109/TCCN.2025.3641511 | tier | detector | request | heuristic | trace | none | 1 | VERIFIED_EXACT |
 | R0038 | S028 | 2025 | On Convolutional Neural Networks for Mini UAV Swarms | 10.1109/WINCOM65874.2025.11313424 | tier | cnn | layer | rule | bench | bench | 3 | VERIFIED_EXACT |
 | R0043 | S029 | 2023 | Multi-UAV Maritime Search and Rescue with DNN Inference Acceleration | 10.1109/Ucom59132.2023.10257649 | cluster | cnn | spatial | heuristic | sim | none | 0 | PLOT_ONLY |
-| R0044 | S011 | 2024 | DNN-Based Task Partitioning and Offloading with Reliability Guarantees in Multi-UAV-Assisted MEC System | 10.1109/ISPCE-ASIA64773.2024.10756252 | tier | mixed | spatial | math | sim | link | 0 | PLOT_ONLY |
+| R0044 | S011 | 2024 | DNN-Based Task Partitioning and Offloading with Reliability Guarantees in Multi-UAV-Assisted MEC System | 10.1109/ISPCE-ASIA64773.2024.10756252 | tier | mixed | spatial | hybrid | sim | link | 0 | PLOT_ONLY |
 | R0045 | S012 | 2026 | DNN Task Partitioning and Migration Strategies in Multi-UAV-Assisted Mobile Edge Computing | 10.1109/JIOT.2026.3685675 | tier | cnn | layer | hybrid | sim | proactive | 0 | PLOT_ONLY |
 | R0048 | S013 | 2026 | Toward Inference Latency Optimization for Scalable Collaborative Multi-UAV Analytics | 10.1109/TGCN.2025.3625726 | cluster | detector | branch | hybrid | trace | none | 3 | VERIFIED_EXACT |
 | R0054 | S014 | 2026 | Heading-Coupled STAR-RIS Assisted Multi-UAV Networks for Semantic ISCC | 10.1109/LWC.2026.3743641 | tier | generic | adaptive | hybrid | sim | none | 4 | VERIFIED_EXACT |
@@ -314,7 +314,7 @@ Mã nhóm dùng đúng như mục 3. Cột DOI và tên bài để tìm nhanh. X
 | R0062 | S016 | 2024 | Elastic Collaborative Edge Intelligence for UAV Swarm: Architecture, Challenges, and Opportunities | 10.1109/MCOM.002.2300129 | peer | detector | layer | heuristic | bench | bench | 1 | VERIFIED_EXACT |
 | R0063 | S017 | 2026 | A cognitive synergetic hierarchical framework for UAV swarm combat via speculative inference and role-decoupled reinforcement learning | 10.3389/fnbot.2026.1799054 | tier | language | adaptive | rl | bench | link | 2 | VERIFIED_EXACT |
 | R0064 | S031 | 2025 | Joint optimization of data sensing and computing in the air–ground collaborative inference framework: A multi-agent hybrid-action DRL approach | 10.1016/j.comnet.2025.111540 | tier | generic | request | rl | sim | none | 1 | VERIFIED_EXACT |
-| R0068 | S018 | 2025 | Multi-Agent Meta Reinforcement Learning for Reliable and Low-Latency Distributed Inference in Resource-Constrained UAV Swarms | 10.1109/ACCESS.2025.3572036 | peer | cnn | layer | hybrid | sim | proactive | 0 | PLOT_ONLY |
+| R0068 | S018 | 2025 | Multi-Agent Meta Reinforcement Learning for Reliable and Low-Latency Distributed Inference in Resource-Constrained UAV Swarms | 10.1109/ACCESS.2025.3572036 | peer | cnn | layer | rl | sim | proactive | 0 | PLOT_ONLY |
 | R0071 | S019 | 2025 | LE-MHAPPO-Enhanced DNN Task Partitioning in Energy-Harvesting Heterogeneous UAV Swarms | 10.1109/ICC52391.2025.11162059 | tier | cnn | layer | rl | sim | none | 1 | VERIFIED_EXACT |
 | R0073 | S020 | 2024 | End-to-End Latency Optimization for Resilient Distributed Convolutional Neural Network Inference in Resource-Constrained Unmanned Aerial Vehicle Swarms | 10.3390/app142310832 | peer | mixed | layer | rl | sim | node | 0 | PLOT_ONLY |
 | R0074 | S021 | 2026 | Orion: A Collaborative Edge Inference Framework for Large Language Models Processing Multi-Sensor Data in UAV Swarms | 10.3390/drones10060410 | peer | language | spatial | math | sim | analytic | 3 | VERIFIED_EXACT |

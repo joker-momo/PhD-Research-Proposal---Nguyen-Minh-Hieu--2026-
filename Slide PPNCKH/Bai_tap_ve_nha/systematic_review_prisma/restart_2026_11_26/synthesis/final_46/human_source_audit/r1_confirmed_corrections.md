@@ -10,3 +10,13 @@ Tác giả xác nhận hai mục trong cuộc trao đổi ngày 30/11/2026. Hồ
 | RQ5, dòng 82, R0118-Q05 | Sửa vị trí từ §VI.G/Bảng XII sang §VI.H/Bảng XIV. Giữ 0,57 và 12,17 ms mỗi bước điều khiển lần lượt ở 6 và 50 UAV. | [R0118](../../../fulltext_retrieval/pdf/R0118.pdf), §VI.H bắt đầu ở trang vật lý 15, Bảng XIV ở trang vật lý 16. Đọc cột Total của planner và hop matrix. |
 
 19 mục `CORRECTION` còn lại trong phiếu chưa được chốt ở lượt này. Phiếu ghi `R1` cho việc đối chiếu số liệu và phân loại. Hồ sơ này thuộc giai đoạn tổng hợp, tách với các phiếu sàng lọc toàn văn R1/R2. S2 và PRISMA giữ 46 đưa vào, 90 loại, 0 chờ.
+
+## Nhãn tối ưu được tác giả chốt tiếp ngày 30/11/2026
+
+| Mục trong phiếu | Nhãn được chốt | Bằng chứng PDF gốc |
+| --- | --- | --- |
+| Bảng III, dòng 11, R0068/S018 | `hybrid` → `rl`. Phương pháp chính trực tuyến là meta-RL đa tác tử dùng A3C. LDTP được đối sánh riêng. | [R0068](../../../fulltext_retrieval/pdf/R0068.pdf), trang vật lý 7–10, §V và Thuật toán 1. |
+| Bảng III, dòng 33, R0044/S011 | `math` → `hybrid`. Phương pháp phối hợp tìm kiếm Bat và phân bổ tài nguyên vô tuyến bằng subgradient/KKT. | [R0044](../../../fulltext_retrieval/pdf/R0044.pdf), trang vật lý 4–6, §III.B–C và Thuật toán 1. |
+| Bảng III, dòng 30, R0118/S041 | Giữ `rl` theo bộ định tuyến chuyên gia dùng PPO. Bộ lập quỹ đạo dùng heuristic. | [R0118](../../../fulltext_retrieval/pdf/R0118.pdf), trang vật lý 7–8, §V.C–D và Thuật toán 1–2. |
+
+Phân bố nhãn tối ưu trên 46 nghiên cứu là `math` 4, `heuristic` 11, `rl` 16, `hybrid` 10 và `rule` 5. Lượt này áp dụng ba quyết định về nhãn và cập nhật mô tả bộ giải tương ứng. Các đề nghị khác trong phiếu được theo dõi riêng.

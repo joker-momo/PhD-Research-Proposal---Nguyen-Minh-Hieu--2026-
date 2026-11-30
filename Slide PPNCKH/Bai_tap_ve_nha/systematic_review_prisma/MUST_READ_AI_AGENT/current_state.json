@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T18:11:42+07:00",
+  "updated_at": "2026-11-30T18:47:23+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-apply-two-r1-source-corrections",
+    "task_id": "hk261-apply-author-confirmed-optimizer-codes",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T18:09:05+07:00",
-    "updated_at": "2026-11-30T18:11:42+07:00",
-    "completed_at": "2026-11-30T18:11:42+07:00",
-    "decision_id": "hk261-apply-two-r1-source-corrections-v1",
+    "started_at": "2026-11-30T18:44:24+07:00",
+    "updated_at": "2026-11-30T18:47:23+07:00",
+    "completed_at": "2026-11-30T18:47:23+07:00",
+    "decision_id": "hk261-apply-author-confirmed-optimizer-codes-v1",
     "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_source_audit/r1_confirmed_corrections.md"
   },
   "next_task": {
@@ -1480,6 +1480,22 @@
         "tier": 17
       },
       "outcomes_retained": 97,
+      "merge_approval": "pending"
+    },
+    "r1_confirmed_optimizer_codes": {
+      "record": "restart_2026_11_26/synthesis/final_46/human_source_audit/r1_confirmed_corrections.md",
+      "approved_labels": {
+        "R0068": "rl",
+        "R0044": "hybrid",
+        "R0118": "rl"
+      },
+      "optimizer_counts": {
+        "math": 4,
+        "heuristic": 11,
+        "rl": 16,
+        "hybrid": 10,
+        "rule": 5
+      },
       "merge_approval": "pending"
     }
   },
