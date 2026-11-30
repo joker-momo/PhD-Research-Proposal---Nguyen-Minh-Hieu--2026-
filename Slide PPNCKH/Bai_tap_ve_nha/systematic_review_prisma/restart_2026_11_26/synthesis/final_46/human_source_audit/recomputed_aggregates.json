@@ -751,15 +751,15 @@
     {
       "check": "topology",
       "expected": {
-        "cluster": 15,
-        "peer": 14,
+        "cluster": 14,
+        "peer": 15,
         "tier": 17
       },
       "file": "manuscript/ieee_journal/technical_macros.tex",
       "matches": true,
       "observed": {
-        "cluster": 15,
-        "peer": 14,
+        "cluster": 14,
+        "peer": 15,
         "tier": 17
       }
     },
@@ -885,8 +885,8 @@
       "check": "topology by unit",
       "expected": [
         [
-          7,
-          5,
+          8,
+          4,
           5,
           17
         ],
@@ -915,8 +915,8 @@
           9
         ],
         [
-          14,
           15,
+          14,
           17,
           46
         ]
@@ -925,8 +925,8 @@
       "matches": true,
       "observed": [
         [
-          7,
-          5,
+          8,
+          4,
           5,
           17
         ],
@@ -955,8 +955,8 @@
           9
         ],
         [
-          14,
           15,
+          14,
           17,
           46
         ]

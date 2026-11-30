@@ -32,12 +32,14 @@ Việc tìm thấy trích đoạn hoặc chữ số giúp định vị nguồn. 
 | Số lượng theo nguồn | IEEE Xplore 63, Scopus 110, ACM Digital Library 404, OpenAlex 116 bản ghi thô. Số bản ghi sàng lọc khác nhau theo từng nguồn là 56, 98, 327, 106 và có chồng lặp. |
 | Venue | 28 tạp chí, 18 hội nghị. |
 | Kết quả RQ5 | 97 mục giữ lại ở 35/46 nghiên cứu. 51 mục đối sánh trong 23 nghiên cứu, 46 mục mô tả. 11 nghiên cứu xếp nhóm chỉ có đồ thị theo quy tắc của sổ. Có thêm 3 mục treo, 3 mục dẫn chiếu và 2 mục tham chiếu ngoài 97. |
-| Topology | 14 ngang hàng, 15 đầu đàn–nút thực thi, 17 phân tầng. |
+| Topology | 15 ngang hàng, 14 đầu đàn–nút thực thi, 17 phân tầng. |
 | Đơn vị phân chia/điều phối | 17 tuần tự, 8 không gian/truyền tensor, 6 đồ thị/thoát sớm, 6 thích ứng, 9 điều phối chuyên gia/yêu cầu/trạng thái. |
 | Dạng đánh giá chính | 1 phân tích, 27 mô phỏng, 10 dựa trên vết/hồ sơ đo, 7 thử nghiệm bàn, 1 ngoài trời. |
 | Nhóm bằng chứng duy trì | 5 mô hình hóa, 3 phân công trước, 5 gián đoạn liên kết, 3 ngắt có kiểm soát, 5 nút mất khả dụng, 25 chưa có bằng chứng đủ điều kiện. |
 
 Hai bản IEEE báo cùng mẫu số ở Tóm tắt và §V-C. Bảng III và IV mỗi bản dùng đúng 46 ID, mỗi mã xuất hiện một lần trong mỗi bảng. **20/20 phép so** về bảng II, III, IV, V, VII, số đầu vào Hình 2 và 4, bảng chéo S4, số theo nguồn và phân tích độ nhạy S3 đều khớp với số tự tính. Bảng VII nằm ở trang 14 bản Anh và trang 15 bản Việt. [Kết quả tính lại và từng phép so](recomputed_aggregates.json)
+
+[Hai điều chỉnh được tác giả xác nhận ngày 30/11/2026](r1_confirmed_corrections.md) cập nhật nhãn kiến trúc R0019 và vị trí nguồn R0118-Q05.
 
 ### Cần sửa trước khi nộp
 
@@ -47,7 +49,7 @@ Hai bản IEEE báo cùng mẫu số ở Tóm tắt và §V-C. Bảng III và IV
 
 Kiểm tra S2/PRISMA và kiểm tra bảng tổng hợp đều chạy đạt. Trình kiểm tra bằng chứng Springer cũ báo snapshot SHA-256 lệch tại duy nhất `restart_2026_11_26/prisma/reconcile.py`. Lệch đã tồn tại tại `48414c2`. Kiểm tra PRISMA trực tiếp vẫn đạt.
 
-Hai bản PDF IEEE, gói S1–S4, dữ liệu gốc, R2, S2 và hồ sơ PRISMA 46/90/0 thuộc bản được rà và giữ nguyên trong lượt này. Lượt đối chiếu bổ sung được lưu ở thư mục này.
+Hai bản PDF IEEE và các tệp liên quan trong S1–S4 đã đồng bộ theo hai điều chỉnh được xác nhận. Dữ liệu trích xuất ban đầu, R2, S2 và hồ sơ PRISMA 46/90/0 giữ nguyên.
 
 ## Tái lập
 

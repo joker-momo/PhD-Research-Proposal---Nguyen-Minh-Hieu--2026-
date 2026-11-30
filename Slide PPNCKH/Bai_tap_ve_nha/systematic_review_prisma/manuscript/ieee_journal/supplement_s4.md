@@ -73,14 +73,16 @@ Cross-tabulate the existing topology and unit fields in the [primary coding ledg
 
 | Primary partition or dispatch unit | Peer | Head–worker / cluster | Tiered | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Sequential layers or stages | 7 | 5 | 5 | 17 |
+| Sequential layers or stages | 8 | 4 | 5 | 17 |
 | Spatial blocks, shards or transport | 3 | 4 | 1 | 8 |
 | Graph, branch or early exit | 1 | 4 | 1 | 6 |
 | Adaptive model or representation | 2 | 0 | 4 | 6 |
 | Expert, request or state dispatch | 1 | 2 | 6 | 9 |
-| Total | 14 | 15 | 17 | 46 |
+| Total | 15 | 14 | 17 | 46 |
 
 The sequential category includes selectable cuts, multiple cuts, layer-to-host assignments and migration of predefined modules. Table III and the partition column of the coding ledger retain those distinctions.
+
+R0019 uses intra-swarm peer execution. The system model (physical p. 4, §III.A and Fig. 1) passes intermediate layer outputs among UAVs in the swarm. R0118-Q05 is a descriptive within-method result for planner and hop-matrix overhead. Physical p. 16, Table XIV in §VI.H, reports 0.57 and 12.17 ms per control step at 6 and 50 UAVs, respectively.
 
 ## Related-survey matrix source locators
 

@@ -143,6 +143,11 @@ def render():
     ], coding=coding)
     fields, original_outcomes = rows(RQ5 / "outcomes.csv")
     outcomes = [row for row in original_outcomes if row["report_id"] in eligible]
+    # Author-confirmed locator correction. See human_source_audit/r1_confirmed_corrections.md.
+    planner_outcome = next(row for row in outcomes if row["outcome_id"] == "R0118-Q05")
+    if (planner_outcome["pdf_page"], planner_outcome["locator"]) != ("16", "VI.G, Table XII"):
+        raise ValueError("The original R0118-Q05 locator differs from the reviewed source ledger")
+    planner_outcome["locator"] = "VI.H, Table XIV"
     if delta["coverage"]["exact_outcome_status"] != "PLOT_ONLY":
         raise ValueError("R0082 numerical outcomes require a new verified outcome branch")
     tables = {"study_characteristics.csv": characteristics, "appraisal_table.csv": appraisal,
