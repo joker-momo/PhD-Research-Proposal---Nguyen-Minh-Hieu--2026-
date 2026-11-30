@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T22:03:07+07:00",
+  "updated_at": "2026-11-30T22:21:24+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-s2-r1-reasons",
+    "task_id": "hk261-ieee-r1-r2-reporting",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T21:55:38+07:00",
-    "updated_at": "2026-11-30T22:03:07+07:00",
-    "completed_at": "2026-11-30T22:03:07+07:00",
-    "decision_id": "hk261-s2-r1-reasons-v1",
-    "checkpoint_path": "manuscript/sn_computer_science/s2_author_reason_updates.csv"
+    "started_at": "2026-11-30T22:16:18+07:00",
+    "updated_at": "2026-11-30T22:21:24+07:00",
+    "completed_at": "2026-11-30T22:21:24+07:00",
+    "decision_id": "hk261-ieee-r1-r2-reporting-v1",
+    "checkpoint_path": "manuscript/ieee_journal/prisma_2020_checklist.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-precomparison-version",
@@ -1507,6 +1507,33 @@
         "rule": 5
       },
       "merge_approval": "pending"
+    },
+    "ieee_r1_r2_reporting_revision": {
+      "base_commit": "76a0506",
+      "checklist": "manuscript/ieee_journal/prisma_2020_checklist.md",
+      "prisma_items_updated": [
+        2,
+        8
+      ],
+      "r2_version": "author-confirmed post-comparison workbook dated 2026-11-30",
+      "working_counts": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "archive_payload_hashes_verified": 102,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "4cf7ec35d7db47662421334ec89626aa1a80ae3e175c75f46ba2107d38e55302"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "8eb13caf1273f68a18a49f958363a2c2b0fe75e5a86ab30fd47808dfb7468923"
+        }
+      }
     }
   },
   "blockers": [],

@@ -168,16 +168,17 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 ## Post-reconciliation screening-form comparison
 
-The [136-row comparison CSV](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/r1_r2_comparison.csv) pairs the submitted full-text screening forms by their masked HKF identifiers. These forms are separate from the S2 source-verification forms for included studies. The lead reviewer confirmed personally completing R1 on 26 November 2026. The R2 workbook records reviewer code R2 and 27 November 2026 in each row. The identity of the person who completed R2, their access to the original full texts, and whether they could see R1 remain unverified. The original workbooks are retained in the project archive.
+The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. According to the lead reviewer, R2 did not consult S2 during review. The lead reviewer approved the final eligibility set. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
 
-| R1 disposition | R2 include | R2 exclude | R2 defer | R1 total |
-| --- | ---: | ---: | ---: | ---: |
-| Include | 5 | 2 | 26 | 33 |
-| Exclude | 0 | 29 | 58 | 87 |
-| Defer | 3 | 2 | 11 | 16 |
-| R2 total | 8 | 33 | 95 | 136 |
+| Record | Version and role |
+| --- | --- |
+| R1 full-text screening form | Form personally completed by the lead reviewer, who confirmed reviewing it on 26 November 2026. The author used the R1 judgments to adjudicate the later comparison. |
+| Initial R2 full-text screening form | Form received on 28 November 2026 and preserved as originally submitted. The [historical 136-row comparison CSV](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/r1_r2_comparison.csv) uses this version. |
+| Author-confirmed R2 full-text screening form | Workbook dated 30 November 2026 and labeled post-comparison. It records 136 unique report IDs, 46 inclusions, 90 exclusions and zero deferrals, with reasons and PDF locators for all rows. Reviewer contact and locked paired pre-comparison decisions remain undocumented. Exposure to prior judgments or AI suggestions before comparison could not be reconstructed. |
 
-The diagonal totals 45/136 matching dispositions (33.1%). The remaining 91 differ. Of the 29 reports marked for exclusion on both forms, six have different primary exclusion codes. R2 recorded 95 deferrals. Of these, 90 cite truncation of the extracted text and have neither a physical PDF page nor a section, table, or figure locator. The match rate describes the forms as submitted. An independent reviewer-agreement estimate requires verified independent screening. No dispositions were adjudicated or changed in the final eligibility register. PRISMA remains 46 included, 90 excluded, and zero awaiting classification.
+The later audit of the confirmed R2 workbook against the earlier S2 register identified six disposition differences and nine primary-exclusion-code differences. The lead reviewer resolved all 15 using R1. The final S2 dispositions stayed the same. Three primary exclusion reasons changed, with sources in the [reason-update register](../sn_computer_science/s2_author_reason_updates.csv). PRISMA remains 46 included, 90 excluded and zero awaiting classification.
+
+The original forms and attestations are retained in the project under `restart_2026_11_26/synthesis/final_46/human_review_packet/`. The source notes are `R1/submitted/README.md`, `R2/submitted/R2_fulltext_review_provenance_2026-11-30.md`, and `submitted_pair_comparison/R2_vs_S2_pdf_audit_2026-11-30.md`.
 
 ## Screening workflow provenance
 
@@ -187,7 +188,7 @@ The diagonal totals 45/136 matching dispositions (33.1%). The remaining 91 diffe
 | Full text, initial batches | Gemini proposed dispositions for the initial 44 reports. Codex checked report evidence, eligibility criteria, and dispositions before batch acceptance. | [44-report ledger](../../restart_2026_11_26/fulltext_screening/fulltext_screening.csv). Project log `restart_2026_11_26/fulltext_screening/step09_screening_summary.md`. |
 | Full text, supplemental batches | The supplemental ledger contains 91 batch dispositions and one previously verified exclusion (R0070). Gemini proposed batch dispositions and Codex checked source locators and criterion application. | [92-report ledger](../../restart_2026_11_26/supplemental_screening/screening_decisions.csv). Project log `restart_2026_11_26/supplemental_screening/screening_closeout.md`. |
 
-The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. The register gives a reason and source locator for each report. Ten decisions have separate author entries, four of which changed the initial classification. The other 126 appear in the approved register and have no separate author sign-off. The [S2 author statement](../sn_computer_science/supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) gives the documented human roles. Item-level human assignments and independence could not be reconstructed.
+The ledgers above record intermediate screening. The [S2 final register](../sn_computer_science/supplement_s2_eligibility.csv) records the final eligibility set of 136 full-text reports approved by the lead reviewer. The register gives a reason and source locator for each report. In the original disposition audit, ten decisions had separate author entries and four changed the initial classification. The other 126 reports had no separate entry in that audit. The later adjudication and three reason-code updates are documented above. The original logs do not establish the number of people who reviewed each title and abstract.
 
 ## S2 audit derivations
 
@@ -195,8 +196,8 @@ The ledgers above record intermediate screening. The [S2 final register](../sn_c
 | --- | --- |
 | 136 assessed reports | Count unique `report_id` values in the S2 CSV and match the PRISMA retrieved ID set. |
 | Author endorsed 46 included and 90 excluded | [S2 endorsement](../sn_computer_science/supplement_s2_adjudication.md#final-decisions-and-author-endorsement) and [final eligibility register](../sn_computer_science/supplement_s2_eligibility.csv). |
-| Ten separate final decisions, zero deferrals | S2 rows have seven inclusions (R0001, R0082, R0121, R0125, R0145, R0223, R0292) and three exclusions (R0081, R0113, R0132). Case details are in [S2](../sn_computer_science/supplement_s2_adjudication.md). |
-| 126 without a separate final author entry | 136 assessed − 10 separately documented final decisions = 126. The approved S2 register supplies a decision, reason and source locator for each of these 126 reports. |
+| Ten separate final decisions, zero deferrals | The original S2 disposition audit has seven inclusions (R0001, R0082, R0121, R0125, R0145, R0223, R0292) and three exclusions (R0081, R0113, R0132). Case details are in [S2](../sn_computer_science/supplement_s2_adjudication.md). |
+| 126 without a separate entry in the original audit | 136 assessed − 10 separately documented final decisions = 126. The approved S2 register supplies a decision, reason and source locator for each of these 126 reports. |
 | 4/10 processed and 4/10 final changed | R0081 and R0132 awaiting→exclude, R0113 include→exclude, R0082 awaiting→include. Four changed statuses divided by ten separately documented reports, all of which have a final decision. |
 | 0 / 0 reviewer decisions and 0 verified independent pairs in the original audit | Both reviewer-decision columns in the frozen S2 adjudication log are empty. The later forms are outside the original audit and remain descriptive. |
 | 46 included, 90 excluded, 0 awaiting | Read the verified PRISMA counts and pending map from the ledger. 46 + 90 + 0 = 136. |
