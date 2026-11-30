@@ -32,6 +32,11 @@ CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
 
 ## Git workflow and user approval
 
+**Local commits only for AI agents.** AI agents may create commits locally.
+They must never run `git push` or use an API, a tool, or another agent to push
+changes to any remote. Only the user may push. B4–B6 still govern approval
+and integration into the local `main` branch.
+
 1. **B1 — Check Git before starting.** Record the branch and HEAD. Check
    `git status --short`, the unstaged diff, and the staged diff. Start only
    with zero staged, unstaged, or untracked changes. If any exist, warn the

@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T19:01:31+07:00",
+  "updated_at": "2026-11-30T19:05:42+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "The Springer comparison manuscript remains archived. The IEEE integration revision combines round-two reporting corrections and the submitted R1/R2 comparison in English and Vietnamese editions. Both manuscripts and Supplements S1–S4 were built and verified before requesting approval to merge. S2 and reconciled PRISMA remain 46 included, 90 excluded and zero awaiting classification."
   },
   "task": {
-    "task_id": "hk261-git-closeout-gate",
+    "task_id": "hk261-local-commit-only",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-11-30T19:01:21+07:00",
-    "updated_at": "2026-11-30T19:01:31+07:00",
-    "completed_at": "2026-11-30T19:01:31+07:00",
-    "decision_id": "hk261-git-closeout-gate-v1",
-    "checkpoint_path": "MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md"
+    "started_at": "2026-11-30T19:05:42+07:00",
+    "updated_at": "2026-11-30T19:05:42+07:00",
+    "completed_at": "2026-11-30T19:05:42+07:00",
+    "decision_id": "hk261-local-commit-only-v1",
+    "checkpoint_path": "../../../../AGENTS.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-screening-provenance",
