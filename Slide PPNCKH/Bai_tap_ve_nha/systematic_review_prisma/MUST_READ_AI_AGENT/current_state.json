@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T17:13:23+07:00",
+  "updated_at": "2026-12-01T17:25:26+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_style_pending_local_approval",
-    "summary": "Scoped IEEE English style revision in Abstract, Discussion, and Conclusion. Scientific Writing followed by Humanizer. Scientific content, S2, and PRISMA 48/88/0 are unchanged."
+    "status": "ieee_vi_sync_pending_local_approval",
+    "summary": "Vietnamese reading copy synchronized to the approved IEEE English manuscript at 19c52cb. English source, S2 and PRISMA 48/88/0 are unchanged."
   },
   "task": {
-    "task_id": "hk261-ieee-style",
+    "task_id": "hk261-ieee-vi-sync",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T17:10:59+07:00",
-    "completed_at": "2026-12-01T17:13:23+07:00",
-    "updated_at": "2026-12-01T17:13:23+07:00",
-    "decision_id": "hk261-ieee-style-v1",
-    "checkpoint_path": "manuscript/ieee_journal/main.pdf"
+    "started_at": "2026-12-01T17:17:31+07:00",
+    "completed_at": "2026-12-01T17:25:26+07:00",
+    "updated_at": "2026-12-01T17:25:26+07:00",
+    "decision_id": "hk261-ieee-vi-sync-v1",
+    "checkpoint_path": "manuscript/ieee_journal/main_vi.pdf"
   },
   "next_task": {
-    "task_id": "hk261-ieee-style-closeout",
+    "task_id": "hk261-ieee-vi-sync-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact local style commit based on 3c7bdd2.",
-    "acceptance": "Merge locally; verify the English PDF and S1-S4 package; preserve S2 and PRISMA 48/88/0; remove the merged branch and worktree. No push."
+    "action": "Await author approval of the exact local Vietnamese translation commit based on 19c52cb.",
+    "acceptance": "Merge locally; verify both PDFs and the S1-S4 package; preserve English, S2 and PRISMA 48/88/0; clean merged branch and worktree. No push."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2116,6 +2116,34 @@
         "PASS: numbers, citations, equation, author and AI disclosures, S2, and PRISMA 48/88/0 preserved.",
         "PASS: final PDF and clean archive rebuild match on all 18 pages in text, rendered pixels, and links; 135 archive hashes verified.",
         "PASS: 7 PRISMA tests and 15 scope-reconciliation tests."
+      ],
+      "approved_and_merged_commit": "19c52cb8174cec3445510d3fe7961a8511914ac2"
+    },
+    "ieee_vietnamese_sync": {
+      "baseline_commit": "19c52cb8174cec3445510d3fe7961a8511914ac2",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "S2_unchanged": true,
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "ieee_outputs_sha256": {
+        "main.pdf": "da7fde8286f1865742d531335902f0f7090155ce039ef209e8482c8a1bef42d3",
+        "main_vi.pdf": "21a396e1a41e3b41c9e41e23b2b717b1ede2fbe20e4a4b716a0b0ebf7c857d4f",
+        "HK261_IEEE_S1-S4.zip": "e3689f3047b38e0df66e90fbd3574ccfe437177c128eebeed8d9fdfacc83b458"
+      },
+      "scope_audit": {
+        "reviewer": "ieee_vi_fidelity",
+        "coverage": "PASS",
+        "scope": "PASS",
+        "unauthorized_changes": 0
+      },
+      "checks": [
+        "PASS: independent fidelity and scope review of Vietnamese source and PDF versus approved English 19c52cb.",
+        "PASS: approved English PDF and sources, shared bibliography, S2 and PRISMA 48/88/0 preserved.",
+        "PASS: 18 portable PDF pages match repository rendering, text and links; all 135 ZIP hashes verify.",
+        "PASS: 7 PRISMA and 15 scope-reconciliation tests; 57 bibliography entries with preserved citation ordering."
       ]
     }
   },

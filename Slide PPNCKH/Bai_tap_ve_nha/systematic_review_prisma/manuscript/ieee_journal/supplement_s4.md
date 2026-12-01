@@ -46,7 +46,7 @@ Publisher PDFs are identified by report ID and physical locator. Access to the o
 
 ### Vietnamese edition
 
-The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) are the author’s reading copy from the preceding English revision. They share the citation numbering, study IDs, quantitative cells, and figure, table, and equation numbering. Figure captions, plot labels, and table text are translated. The PRISMA counts and exclusion categories are shared with the reconciled flow. The [Vietnamese figure source](vi/prisma_flow.tex) reproduces the flow in translation. The five figures occur on physical pages 5, 6, 6, 10, and 15. Tables I–VIII occur on pages 1, 5, 8–9, 12–13, 14, 14, 15, and 16, respectively. Equations 1–3 occur on pages 7, 7, and 15. The Vietnamese AI-use statement is on page 16. The PRISMA checklist links to the English edition.
+The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) are the author’s reading copy from the approved English revision at `19c52cb`. They share the citation numbering, study IDs, quantitative cells, and figure, table, and equation numbering. Figure captions, plot labels, and table text are translated. The PRISMA counts and exclusion categories are shared with the reconciled flow. The [Vietnamese figure source](vi/prisma_flow.tex) reproduces the flow in translation. The five figures occur on physical pages 5, 6, 6, 8, and 15. Tables I–VIII occur on pages 1, 5, 9–10, 12–13, 14, 14, 15, and 16, respectively. Equations 1–3 occur on pages 7, 7, and 15. The Vietnamese AI-use statement is on page 17. The PRISMA checklist links to the English edition.
 
 ### R1-approved corrections to Tables III–IV
 

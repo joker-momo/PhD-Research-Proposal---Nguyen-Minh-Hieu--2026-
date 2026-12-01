@@ -27,7 +27,7 @@ trong cả hai bản. S4 liên kết trực tiếp đến các tệp chứa vị
 
 ### Biên dịch
 
-Biên dịch trong thư mục này với latexmk và BibTeX. Bản Anh dùng pdfLaTeX. Bản Việt dùng XeLaTeX với Times New Roman, Arial và Courier New được cài trên máy. Các nhãn và bảng dịch trong thư mục `vi/` dùng lại mã nghiên cứu, số đếm và vị trí đã kiểm tra. Bản Việt dùng để đọc và được cập nhật theo bản Anh đã duyệt khi tác giả yêu cầu.
+Biên dịch trong thư mục này với latexmk và BibTeX. Bản Anh dùng pdfLaTeX. Bản Việt dùng XeLaTeX với Times New Roman, Arial và Courier New được cài trên máy. Các nhãn và bảng dịch trong thư mục `vi/` dùng lại mã nghiên cứu, số đếm và vị trí đã kiểm tra. Bản Việt dùng để đọc và được cập nhật theo bản Anh đã duyệt khi tác giả yêu cầu. Nguồn bản dịch hiện tại là bản Anh đã duyệt tại `19c52cb`.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex

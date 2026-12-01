@@ -765,3 +765,21 @@ LOCKED: any unlisted manuscript content including both language sources outside 
 - **Tái kiểm.** Văn bản PDF chỉ đổi ở tr. 1, 14–16. Đã xem bốn trang render; các mốc checklist và S4 giữ nguyên. Bản dựng từ ZIP khớp cả 18 trang về văn bản, ảnh và liên kết; 135/135 SHA-256 khớp. Kiểm thử PRISMA 7/7 và đối chiếu phạm vi 15/15 đạt. S2, PRISMA 48/88/0, khai báo AI, số liệu, thứ tự trích dẫn và bản Việt giữ nguyên.
 
 SHA-256 ứng viên: PDF `da7fde8286f1865742d531335902f0f7090155ce039ef209e8482c8a1bef42d3`, ZIP `86c111faa96170f08f6007b0dbfe3e6ee8edb46d18adf482ef2b79720ab7ba60`.
+
+
+## Dong bo ban Viet theo IEEE Anh da duyet 19c52cb
+
+```text
+BASELINE: 19c52cb8174cec3445510d3fe7961a8511914ac2, approved English. Compare longitudinal changes from modular bilingual 35a2d33 and check the existing translation against the complete English source.
+ALLOWED_EDITS: Vietnamese prose only in sections/vi/abstract.tex abstract; introduction.tex review comparison and table legend; methodology.tex sections II-A through II-E on protocol, searches, screening, extraction, appraisal and synthesis; study-selection.tex selection and publication distribution; architectures.tex tiered topology and dispatch paragraph; evaluation.tex source-specific outcome discussion; discussion.tex sections VI-A through VI-D where needed for fidelity; conclusion.tex sole paragraph; declarations.tex Data Availability; acknowledgment.tex and supplementary-material.tex only to close any translation discrepancy with the approved text. VI Table III in vi/technical_architecture.tex R0071 and R0157; other VI table rows and figure/caption content only if a demonstrable translation discrepancy is documented before the edit. Preserve translations already faithful. No unrelated visual restyle.
+ALLOWED_SYNC: main_vi.pdf via XeLaTeX, README.md and supplement_s4.md only the Vietnamese-reading-copy notes, current S1-S4 ZIP with identical member names and SHA256SUMS, and this scope history and canonical state/decision/events. Same EN section order, citation keys, labels, figures, tables, scientific content and disclosures. PASS if the full Vietnamese artifact is faithful and no numerical or evidentiary claims drift.
+LOCKED: English IEEE sources, PDF, bibliography, tables/figures, checklist, all research data, S1-S3 including S2, and PRISMA 48/88/0. No push.
+```
+
+
+- **Tích hợp bản nền.** Tác giả duyệt `19c52cb`. Đã fast-forward main local, kiểm PDF Anh và gói S1–S4, rồi dọn nhánh và worktree của lượt chỉnh văn phong.
+- **Thực hiện.** Đối chiếu toàn bộ cấu trúc nguồn của hai bản IEEE. Bản Việt cập nhật vai trò R1/R2, giới hạn của hồ sơ độc lập, κ và số cặp, đối chiếu PDF gốc, phân tích độ nhạy, DNN, hai dòng Bảng III, diễn giải R0113 và dữ liệu bổ trợ theo bản Anh. Giữ nguyên cách diễn đạt đã phù hợp và khai báo AI.
+- **Đối chiếu độc lập.** Sau lượt đầu, chỉnh chín cụm dịch về độ tin cậy dự đoán, điều khiển hướng bay, độ thu hồi tìm kiếm ở hai mục, 887 mục trong mỗi bộ kiểm tra, tập UAV tham gia, mức thẩm định, điều kiện bất lợi mô hình hóa, truyền luồng và trường hợp bất khả thi. Lượt cuối, `ieee_vi_fidelity` xác nhận **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Subagent kiểm 11 mục song song, 19 vị trí trang trong S4, và tính lại κ = 0,6134674246 từ 136 cặp với 110 đồng thuận, 26 bất đồng.
+- **Tái kiểm.** XeLaTeX dựng được 18 trang. Bản dựng từ ZIP khớp văn bản, hình render và liên kết ở 18/18 trang. Kiểm 57 mục tài liệu tham khảo, 56 URL ngoài khớp bản Anh, 135/135 mã băm, 7/7 kiểm thử PRISMA và 15/15 kiểm thử phạm vi. Bản Anh, checklist, S2 và PRISMA 48/88/0 khớp bản nền. XeLaTeX còn các cảnh báo vốn có về phông thay thế và trường tác giả của bản đọc.
+
+SHA-256: PDF Việt `21a396e1a41e3b41c9e41e23b2b717b1ede2fbe20e4a4b716a0b0ebf7c857d4f`, ZIP `e3689f3047b38e0df66e90fbd3574ccfe437177c128eebeed8d9fdfacc83b458`.
