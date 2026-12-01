@@ -1,0 +1,68 @@
+Quyết định biên tập (Editorial Decision):
+
+⚬ Ở góc độ học thuật & cấu trúc khảo sát: Đạt ngưỡng Minor-to-Major Revision tại các tạp chí Q2 uy tín (Journal of Systems Architecture, Future Generation Computer Systems, Computer Networks, Ad Hoc Networks) và đã đủ chất lượng chuyên môn để gửi bình duyệt tại tạp chí Q1 (IEEE IoT-J, ACM CSUR) sau khi hoàn tất khâu thẩm định con người.
+⚬ Ở góc độ điều kiện nộp bài thực tế ngay hôm nay: Vẫn sẽ bị Return to Author trước khi vào vòng bình duyệt Q1/Q2 vì tỷ lệ thẩm định của tác giả con người mới đạt 8/136 bài (5,9%) với 0 cặp người chấm độc lập và chưa xác minh trích xuất thủ công. Riêng đối với mốc bài tập học phần sau đại học, đây là một bản thảo có độ kỷ luật, minh bạch và kiểm toán dữ liệu ở mức xuất sắc.
+
+Phiên bản main_5.pdf (29 trang) là bản tốt nhất trong cả năm phiên bản, hợp nhất thành công chiều sâu kỹ thuật của main_3.pdf với độ chặt chẽ phương pháp luận của main_4.pdf, đồng thời xử lý dứt điểm toàn bộ bài đang treo (Awaiting classification = 0), loại bỏ bài từ tạp chí thiếu uy tín (R0113) và dọn sạch gần như toàn bộ lỗi BibTeX/DOI.
+
+Tiêu chí đánh giá Q1/Q2	main_3 (29p)	main_4 (16p)	main_5 (29p)	Đánh giá chuyển biến ở bản 5
+PRISMA & Độ phủ toàn văn	8.5/10	8.5/10	9.0/10	Đóng sạch 3 bài treo (awaiting = 0), khớp tuyệt đối 693 → 136 → 46/90/0
+Chiều sâu kỹ thuật (CS Survey)	8.5/10	5.0/10	9.0/10	Giữ đủ 5 hình, 3 phương trình, Bảng 1 dạng ma trận 7 chiều, Bảng 3–4 phủ 100% bài
+Độ chặt chẽ trích xuất RQ5	6.0/10	8.5/10	8.5/10	Đọc lại đồng đều 46/46 bài → 98 mục xác thực trên 36 bài, 10 plot-only, 0 unresolved
+Tính thống nhất phân loại	8.0/10	8.0/10	7.0/10	Phát sinh 2 hệ mã hóa song song (Bảng 2/5 vs. Hình 2d/4) do ghép nhánh
+Thẩm định con người & Sạch phạm vi	3.0/10	3.0/10	4.5/10	Loại được R0081, R0113, R0132, nhưng vẫn chỉ xác nhận 8/136 bài và còn 2 bài biên tự gắn cờ
+Chuẩn mực LaTeX, Bảng & BibTeX	6.5/10	6.5/10	8.0/10	Sạch gần hết lỗi DOI/BibTeX và nhãn coursework; còn lỗi trôi Bảng 5 cắt ngang Bảng 4
+
+I. Những bước tiến nổi bật của main_5.pdf (Strengths)
+
+⚬ Hợp nhất trọn vẹn hai thế mạnh và đóng dứt điểm 3 bài treo: Số lượng bài chờ phân loại đã về 0 (46 đưa vào, 90 loại, 0 chờ). Ba quyết định loại được tác giả xác nhận trực tiếp đều rất hợp lý: loại R0081 (ACM demo theo E7), loại R0132 (theo E3), và đặc biệt loại R0113 (bài SNN trên tạp chí thiếu uy tín American Journal of AI Cyber Computing Management ở các bản trước), đồng thời xác nhận tính hợp lệ hội nghị IEEE của LLHR (R0082, [22]).
+⚬ Kiểm toán số liệu khớp 100% trên toàn bộ 29 trang: Mọi phân rã số đếm từ Hình 1 (693 − 228 = 465; 328 + 137 = 465; 136 + 1 = 137; 46 + 90 + 0 = 136; lý do loại 12 + 29 + 41 + 1 + 1 + 6 = 90), Bảng 2 (38 + 4 + 3 + 1 = 46), Bảng 5 (36 + 10 + 0 = 46; 98 mục định lượng), Bảng 7 (10 hàng đều cộng đủ 46), đến toàn bộ 4 khung của Hình 2 và 4 nhánh của Hình 4 đều khớp từng trích dẫn một.
+⚬ Nâng cấp Bảng 1 và giải trình rất khéo các điểm yếu phương pháp: Bảng 1 đã chuyển sang ma trận so sánh 7 chiều (S, U, P, J, L, F, A) với 7 bài survey liên quan (bao gồm cả khảo sát 2026 trên ACM CSUR [17]). Mục 2.3 giải trình thuyết phục lý do giữ độc lập các cặp cùng nhóm tác giả ([19] vs [20], [2] vs [21], và LLHR [22] vs [23]). Mục 3.2 chủ động kiểm tra ngược năm 2021 và ghi nhận bài nền tảng DistInference ([25]) nằm ngoài đợt xuất khóa dữ liệu.
+⚬ Xóa sạch dấu vết bài tập học phần và dọn sạch BibTeX: Các dòng nhãn HK261 coursework đã được gỡ hoàn toàn, mã nội bộ Rxxxx được rút gọn chỉ còn trong bảng kiểm toán S2 (Bảng 8), câu văn rào đón kiểu AI ở Mục 6.3 đã được viết lại tự nhiên, và các lỗi BibTeX lớn trước đây (p. 1-1., 31th, art. no., DOI bị cắt cụt) đã được sửa sạch.
+
+II. Các vấn đề lớn cần xử lý để qua vòng biên tập Q1/Q2 (Major Issues)
+
+1. Rào cản thẩm định con người (8/136 bài) và mâu thuẫn ngữ nghĩa trong Bảng 8
+
+⚬ Mức độ bao phủ còn quá thấp cho chuẩn Q1/Q2: Bảng 8 ghi nhận rõ mới chỉ có 8/136 bài (5,9%) được tác giả xác nhận quyết định cuối, 128/136 bài chưa có xác nhận, 0 cặp người chấm độc lập, và khâu xác minh trích xuất dữ liệu vẫn chưa được ghi nhận. Sự trung thực tuyệt đối này rất đáng trân trọng, nhưng về quy chuẩn xuất bản, bạn vẫn cần hoàn tất bước thẩm định con người (tối thiểu 100% bài chọn + mẫu phân tầng bài loại với 2 người chấm độc lập) trước khi bấm nút gửi tạp chí Q1/Q2.
+⚬ Lỗi hiển thị logic trong Bảng 8 (trang 24): Bảng ghi Final human decisions: 8, nhưng ngay bên dưới lại ghi Reviewer 1 / Reviewer 2 decisions: 0 / 0. Phản biện sẽ lập tức hỏi ngược: nếu Reviewer 1 và Reviewer 2 đều bằng 0 thì 8 quyết định con người kia đến từ đâu? Cần sửa nhãn hàng cho tường minh thành Independent dual-review decisions (R1 / R2): 0 / 0 (hoặc ghi rõ Single-author adjudications: 8; Independent R2 audits: 0) để không tự mâu thuẫn.
+
+2. Hai bài biên tự gắn cờ phạm vi nhưng vẫn giữ lại trong tập 46 nghiên cứu
+
+⚬ Tại Mục 4.2 (trang 9), tác giả tự nhận xét thẳng: "Two included planning systems warrant scope review. Wang and Deng evaluate coordinated planning and perception without isolating an inference assignment, while Xiao et al. report distinct edge and cloud model roles and timings whose standalone measurement does not establish a matched estimate for orchestration [40, 55].".
+⚬ Với một biên tập viên Q1/Q2, việc tác giả tự tuyên bố 2 bài đang nằm trong tập 46 bài chính thức "cần rà soát lại phạm vi" — nhất là [40] (Wang & Deng) không tách bạch được phân công suy luận, tức trái với tiêu chí Mục 2.1 — là dấu hiệu bản thảo chưa đóng sổ. Bạn nên dứt khoát phân xử 2 bài này (khuyến nghị mạnh: loại [40], còn [55] chỉ giữ nếu thực sự có đánh giá điều phối mô hình biên–đám mây khớp tiêu chí) thay vì giữ lại rồi tự phê bình ngay trong thân bài.
+⚬ Về LLHR ([22]): Mục 2.3 và 6.4 ghi nhận tác giả xác nhận bài hội nghị IEEE WCNC 2023 nhưng toàn bộ vị trí trích xuất vẫn lấy từ bản arXiv v1 do chưa đối chiếu được trang xuất bản. Trước khi nộp tạp chí, hãy tải bản PDF chính thức từ IEEE Xplore (10.1109/WCNC55385.2023.10118908) để kiểm tra xem bảng số liệu và mô hình có thay đổi gì so với bản arXiv hay không.
+
+3. Xung đột hai hệ mã hóa song song (Di chứng từ việc ghép main_3 và main_4)
+
+Dù Mục 2.5 đã cố gắng giải thích quy tắc ưu tiên mã hóa riêng cho các bảng tóm tắt, việc để tồn tại đồng thời hai bộ số đếm khác nhau cho cùng 46 nghiên cứu trong cùng một bài báo gây rối rất mạnh cho người đọc:
+
+⚬ Trục phân mảnh (Partition / Mechanism): Bảng 2 và Bảng 5 dùng nhóm Layers or stages (27), Spatial (5), Representation/state (5), Request/stream (6), Specialized (3). Trong khi đó Hình 4 và Mục 4.2 lại chia thành Sequential (17), Tiles/shards (8), Graph/early-exit (6), Model/representation (6), Expert/request/state (9).
+⚬ Trục mức độ thực nghiệm (Evaluation Modality): Hình 2d và Mục 5.1 đếm Software (27) + Trace/profile (10) = 37 phần mềm và Bench/HIL (7) + Outdoor (1) = 8 phần cứng/thực địa. Nhưng Bảng 2 (trang 7) lại đếm Software = 38 và Bench (4) + Physical (3) = 7. Sự lệch pha đúng 1 bài giữa 37/8 và 38/7 (do một bài dùng profiling kết hợp mô phỏng bị xếp sang Bench ở Bảng 4/Hình 2d nhưng xếp sang Software ở Bảng 2) rất dễ bị phản biện bắt lỗi "số liệu bất nhất giữa Bảng 2 và Hình 2d" nếu họ đọc lướt.
+⚬ Khuyến nghị: Hãy thống nhất về đúng một hệ mã hóa duy nhất cho cả 2 trục (hoặc ít nhất đồng bộ hoàn toàn phân chia Software = 37 vs. Hardware/Physical = 8 giữa Bảng 2, Hình 2d và Bảng 4) để bài viết đạt độ nhất quán tuyệt đối.
+
+III. Các lỗi kỹ thuật, trích dẫn, dàn trang và BibTeX cần sửa (Minor Issues)
+
+Đây là danh sách lỗi chi tiết theo đúng số trang để bạn xử lý dứt điểm trong một lượt sửa .tex và .bib:
+
+⚬ Lỗi trích dẫn sai nhóm chịu lỗi ở Mục 5.2 (trang 16): Dưới tiêu đề Level 2, planned reassignment (4/46 [10, 23, 24, 44]), câu giải thích viết: "Predictive migration models threshold-triggered reassignment. Transformer tracking evaluates planned state handoff in hardware-in-the-loop [5, 10].". Tuy nhiên [5] (Promise) thực tế được phân loại ở Level 5 ([5, 8, 29, 38, 52]) vì có tiêm lỗi ngẫu nhiên sập UAV, còn bài thực hiện di trú theo ngưỡng tải/năng lượng ở Level 2 là [44] (Meng et al.). Cần sửa [5, 10] thành [44, 10] (hoặc tách câu riêng cho rõ).
+⚬ Lỗi dàn trang nặng tại trang 20 (Bảng 5 trôi cắt ngang Bảng 4): Bảng 5 (Coverage of retained numerical outcomes) bị LaTeX đẩy lên đầu trang 20, nằm chèn đúng vào giữa longtable của Bảng 4 khiến hàng cuối cùng của Bảng 4 ([54] (2026)) bị đẩy rơi lẻ loi xuống phía dưới Bảng 5. Cần đặt mã nguồn Bảng 5 sau khi đóng \end{longtable} của Bảng 4 và dùng gói placeins (\FloatBarrier) để chặn trôi bảng.
+⚬ Kiểm tra hiển thị ký hiệu toán học/Unicode khi biên dịch PDF:
+  ⚬ Bảng 1 (trang 2): Phần tiêu đề 7 cột S U P J L F A đang hiển thị sát nhau thành SUPJLFA — cần tăng nhẹ khoảng đệm cột (\tabcolsep) và mở PDF kiểm tra trực quan xem các dấu \checkmark (đặc biệt trên hàng This review) có hiển thị rõ ràng, sắc nét hay không.
+  ⚬ Bảng 8 (trang 24): Kiểm tra trực quan hàng Cohen's \kappa on pairs để chắc chắn ký tự \kappa hiển thị đúng trên PDF (trong luồng trích xuất văn bản đang bị mất ký tự này thành Cohen's on pairs).
+⚬ Các lỗi đánh máy nhỏ trong văn bản và bảng biểu:
+  ⚬ Trang 10 (Mục 4.3): on link i -> j jis → sửa thành is.
+  ⚬ Bảng 3 (trang 11–14): Sửa các lỗi gạch nối và dấu câu sót từ bản trước: VGG16- ([19]), ResNet152- và Captureto- -result ([21], sửa thành Capture-to-result), VGG19- ([36]), 2026 () ([39], vỡ ngoặc xuống dòng), ResNet18-101/; ([50]), YOLOV5 ([42], nên là YOLOv5), VGG-16. VGG-13 ([44]), và ResNet-18: CIFAR10- requests ([46]).
+  ⚬ Bảng 4 (trang 17–19): Kiểm tra tràn cột ở hàng [27] và [30] (trang 17), dấu / lạc ở chân trang 18, và ký tự .. thừa trước NR ở hàng [45] (trang 19).
+  ⚬ Bảng 6 (trang 21): Hàng đầu của [50] vẫn còn lỗi mean ± C] (sửa thành mean ± CI) và thiếu dấu gạch chéo / giữa hai giá trị 90.4±0.5 và 89.5±0.5.
+⚬ Chỉ còn đúng 3 lỗi siêu nhỏ trong toàn bộ 55 tài liệu tham khảo (trang 25–29):
+  ⚬ [6] (trang 25): thiếu chữ p trước số trang (2025.  . 1-6.).
+  ⚬ [20] (trang 26): tên tác giả vẫn viết HOA toàn bộ (LI Y, QU Y, DONG C, QIN Z, ZHANG L, WU Q.).
+  ⚬ [49] (trang 29): vẫn dùng ký tự Cyrillic р. thay vì Latin p. (2025. р. 1280-1285.).
+
+IV. Khuyến nghị chốt phương án theo 2 mốc thời gian
+
+1. Nếu cần nộp ngay bản chốt cho học phần HK261: Chỉ cần sửa nhanh nhóm lỗi ở Mục III (chặn trôi Bảng 5 trên trang 20, sửa trích dẫn [5] → [44] ở Mục 5.2, sửa nhãn hàng Bảng 8, sửa jis, mean ± C] và 3 mục BibTeX [6], [20], [49]) — tổng thời gian chưa tới 1 giờ là bản thảo đạt độ sạch trình bày rất cao.
+2. Để chuyển hóa thành bài nộp chính thức cho tạp chí Q1/Q2: Thực hiện thêm 3 bước dứt điểm: (i) hoàn tất thẩm định độc lập 2 người trên sổ S2 (đạt tỷ lệ phủ toàn bộ bài chọn + mẫu bài loại kèm \kappa) và xác minh trích xuất; (ii) phân xử dứt khoát [40] và [55] (đồng thời đối chiếu bản PDF IEEE chính thức của LLHR [22]); và (iii) hợp nhất 2 hệ mã hóa phân mảnh/thực nghiệm giữa Bảng 2–5 và Hình 2d–4 thành một chuẩn duy nhất.
+
+Bạn đang muốn sửa dứt điểm các lỗi dàn trang/nội dung nhỏ để chốt bản nộp HK261 ngay, hay bắt đầu luôn bước chuẩn hóa để nộp cho một tạp chí Q1/Q2 cụ thể (như IEEE IoT-J, FGCS, hoặc JSA)?

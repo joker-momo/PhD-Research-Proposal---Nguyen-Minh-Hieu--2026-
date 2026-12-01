@@ -1,0 +1,149 @@
+# Referee report: "Collaborative Neural Inference in Multi-Drone Systems: A Systematic Technical Survey"
+
+## 0. Phạm vi và phương pháp của bản đánh giá
+
+Tôi đọc file `main.pdf` (17 trang), không có Supplement S1–S4, nên các nhận xét về supplement dựa trên mô tả trong bài. Tôi đã tự kiểm tra toàn bộ số học nội bộ (flow PRISMA, Table II, Table III/IV, Fig. 2 và Fig. 4, Table V, VII). Tôi cũng đối chiếu một số điểm với nguồn ngoài. Con số "giảm 81%" của Orion ở Table VI khớp với abstract bài gốc (1 − 8.864/46.522 = 80,9%). Tôi không xác minh được số liệu của RDI-LLM, các DOI năm 2026 và nội dung các supplement.
+
+Nếu đây là bản nộp lại của bản "interim" trước, đánh giá dưới đây có so sánh với bản đó.
+
+## 1. Khuyến nghị: Major revision
+
+So với bản trước, phần lớn các thiếu sót cấu trúc đã được sửa. Search lõi đã chạy trên IEEE, Scopus, ACM và OpenAlex. Flow PRISMA có số liệu đầy đủ (693 → 465 → 137 → 136 → 46). Không còn báo cáo "awaiting". Đơn vị phân tích là study. Appraisal phủ cả 46 study, domain 9 đã được xử lý. Table III và IV mô tả đủ 46 study. Bài cũng đã trích dẫn Hao et al. [17] (khảo sát DNN partitioning trên ACM CSUR) mà bản trước bỏ sót.
+
+Các vấn đề còn lại tập trung ở độ tin cậy của quy trình. Không có một quyết định screening nào được hai người độc lập đưa ra. Recall của search chưa được kiểm chứng và có một báo cáo đủ điều kiện bị bỏ sót có chủ đích. Quy tắc chọn số liệu để trích xuất là tùy ý. Các ranh giới phân loại chưa nhất quán. Phần tổng hợp cho RQ5 mỏng. Đây là những vấn đề sửa được, nên khuyến nghị là sửa lớn chứ không loại.
+
+### Bảng điểm (thang 1 đến 5, theo đánh giá của tôi, chưa hiệu chuẩn)
+
+| Tiêu chí | Điểm | Ghi chú |
+|---|---|---|
+| Mức liên quan của chủ đề | 4.5 | Rõ, đúng thời điểm |
+| Novelty và định vị | 3 | Table I chủ yếu là ô "?" |
+| Search và selection | 3 | Đã chạy, nhưng recall chưa kiểm chứng |
+| Extraction và appraisal | 3 | Log kỹ, phụ thuộc AI, quy tắc trích số tùy ý |
+| Chiều sâu synthesis | 3 | Phân loại tốt, so sánh định lượng mỏng |
+| Tính hợp lệ của kết luận | 3.5 | Hedge tốt |
+| Minh bạch và nhất quán nội bộ | 4.5 | Điểm mạnh nổi bật |
+| Trình bày | 4 | Rõ, hơi dày đặc |
+
+## 2. Điểm mạnh
+
+Độ nhất quán số học rất cao. Mọi tổng đều khớp: 63 + 110 + 404 + 116 = 693, 12 + 29 + 41 + 1 + 1 + 6 = 90, Table II khớp với Table IV (1 analytical, 27 simulation, 10 trace, 7 bench, 1 outdoor) và với Fig. 2, các danh sách tham chiếu trong Section IV khớp với số đếm 14/15/17 và 17/8/6/6/9. Table VII cộng đúng 46 ở mọi hàng. Đây là kỷ luật báo cáo hiếm gặp.
+
+Tác giả giữ ranh giới bằng chứng rất cẩn thận. Phân biệt "modeled stress", "planned reassignment", "controlled disconnect" và "node unavailable" là hữu ích. Phép đo "first correct resumed output" cho recovery là định nghĩa tốt. Các cảnh báo khi đọc số, như Orion chậm hơn Edge-Solo 10% khi mô hình vừa một thiết bị (8.864 so với 8.047 ms), RDI-LLM hoàn thành 30/30 nhiệm vụ trong khi Orion-DP chỉ 22/30, hay việc 22,4 so với 6,9 fps bị nhiễu bởi tổng số thread, đều đúng và đáng giá. Phần threats to validity trung thực. Việc khai báo sử dụng AI đầy đủ.
+
+## 3. Báo cáo theo từng góc nhìn
+
+### 3.1 Editor-in-Chief
+
+Chủ đề phù hợp và đóng góp 1, 3, 4 ổn. Đóng góp 2 (taxonomy) thô hơn bản trước, xem mục D3. Abstract có quá nhiều con số đếm (46, 136, 17, 15, 97, 51) nhưng không nêu ra một phát hiện nào mà người đọc có thể mang đi dùng. Phát hiện dẫn đầu ("15/17 nghiên cứu dùng simulation hoặc trace") là điều cộng đồng đã biết. Điều đáng nói hơn nằm ở phần sau: bằng chứng về continuity gần như không so sánh được giữa các nghiên cứu, và chỉ có 3/46 nghiên cứu có controlled disconnect. Nên nói thẳng ba phát hiện chính trong abstract, kèm "vậy thì sao".
+
+Fig. 4 được gọi là taxonomy nhưng là bốn biểu đồ cột đếm. Một taxonomy cần cấu trúc quan hệ giữa các chiều, ví dụ cây phân cấp hoặc heat map topology × partition × continuity.
+
+### 3.2 Reviewer 1, phương pháp luận
+
+**M1. Không có quyết định độc lập nào của hai người, và mức xác minh của người rất thấp.** Table VIII ghi 0 cặp quyết định full-text độc lập trước reconciliation. Gemini đề xuất toàn bộ phân loại cho 465 bản ghi title/abstract, Codex kiểm tra, người "xác nhận". Ở full text, chỉ 10/136 quyết định được ghi riêng (4 trong 10, tức 40%, đã đổi so với đề xuất của AI), còn 126/136 (92,6%) chỉ có "set-level confirmation". Source verification gồm hai bộ 887 kiểm tra do AI thực hiện, người tự giải quyết trực tiếp với PDF chỉ 12 mục ưu tiên (khoảng 1,4%). Cross-check giữa hai công cụ AI không thay thế được kiểm chứng của người. Tác giả còn thừa nhận khả năng anchoring bởi phân loại ban đầu của AI.
+
+Điểm nặng nhất là sai sót loại nhầm, vì không phục hồi được. Có 328 bản ghi bị loại ở title/abstract và 70/90 lần loại ở full text vì các lý do mang tính phán đoán ("no collaborative inference": 41, "no evaluated multi-UAV system": 29). Cần hai người độc lập screen một mẫu ngẫu nhiên (ví dụ 10% trong 328 bản ghi và toàn bộ 90 lần loại), báo cáo kappa và tỷ lệ loại nhầm. Cũng cần xác minh bởi người toàn bộ số liệu ở Table VI và một mẫu ngẫu nhiên của 887 kiểm tra. Lưu ý các Section II-C, III-A và VI-D, tức chính phần mô tả quy trình và giới hạn, do Codex soạn thảo.
+
+**M2. Recall chưa được kiểm chứng, và có bằng chứng trực tiếp về recall chưa hoàn hảo.** Báo cáo DistInference 2021 của Dhuheir [25] đủ điều kiện (nằm trong cửa sổ thời gian, từng được include ở bản trước) nhưng vắng mặt trong export. Tác giả giữ nó "cho cập nhật sau". Đây là quyết định sai về phương pháp. PRISMA 2020 có cột "records identified via other methods", và biểu đồ ở Fig. 1 thiếu cột này. Nên thêm [25] (corpus thành 47) rồi báo cáo. Hệ quả kèm theo là cột 2021 của Fig. 2 đang bằng 0 do thủ tục chứ không do văn liệu.
+
+Các biện pháp khác còn thiếu:
+
+- Bảng yield theo từng nguồn (bao nhiêu study đưa vào được tìm thấy bởi nguồn nào, đóng góp duy nhất của mỗi nguồn). IEEE chỉ trả 63 bản ghi trong khi ACM trả 404 (thu thập thủ công), tỷ lệ này cần giải thích.
+- Citation chaining (backward và forward) trên 46 study, hiện bằng 0 ngoại trừ một lần kiểm tra mục tiêu.
+- Tính recall của chuỗi tìm kiếm trên một gold set độc lập, hoặc ước lượng capture-recapture từ các nguồn trùng nhau.
+- Chuỗi truy vấn đưa vào phụ lục của bài chính (hiện chỉ ở Supplement S1), theo PRISMA-S.
+- Web of Science không dùng được, nên nói rõ tác động ước tính.
+
+"Eight selected runs" cho thấy còn các lần chạy khác không được chọn. Cần liệt kê tất cả các lần chạy và lý do chọn.
+
+**M3. Protocol được viết sau khi chạy search.** Bài nói protocol được lập "sau các lần search ban đầu và trước khi screen lại". Đây là cải tiến chấp nhận được so với tình trạng trước, nhưng vẫn có khả năng scope được chỉnh theo dữ liệu đã thấy. Cần tóm tắt trong bài chính những gì đã đổi giữa lần chạy ban đầu và lần chấp nhận (đang nằm trong S1), và đăng ký protocol công khai (ví dụ OSF) trước đợt cập nhật tiếp theo.
+
+**M4. Quy tắc trích số liệu "first eligible explicit numerical result in body reading order".** Đây là quy tắc lấy mẫu tùy ý. Kết quả đầu tiên trong văn bản thường là kịch bản đơn giản nhất hoặc số liệu động cơ, không phải outcome chính. Không có thứ bậc outcome nào được xác định trước cho sáu miền của RQ5 (latency, energy, communication, accuracy, reliability, scalability). Hệ quả:
+
+- 11/46 study (24%) bị loại khỏi phân tích số vì chỉ có đồ thị, trong đó có LLHR.
+- Một số mục "unresolved" vẫn xuất hiện trong phần diễn giải ([50] đơn vị phần trăm hay điểm phần trăm, [52], [55]), trong khi Table V ghi cột "Unresolved" bằng 0.
+- Không có bước liên hệ tác giả hay số hóa đồ thị.
+
+Cần xác định trước outcome chính cho từng miền, dùng quy trình số hóa đồ thị có sai số khai báo để thu hồi 11 study kia ở mức bằng chứng thứ cấp, và liên hệ tác giả cho các mục chưa rõ.
+
+**M5. Độ tin cậy của mã hóa taxonomy và modality.** Quy tắc "một nhãn chính cho mỗi chiều" làm mất thông tin với thiết kế lai ([19], [20] vừa chọn mô hình vừa chia lớp; [1] hai điểm cắt qua ba tầng). Ranh giới giữa "trace/profile" và "bench" chưa nhất quán. [35] (profile Jetson TX2 cộng liên kết mô hình hóa) được xếp trace/profile, nhưng [47] ("component profile plus software evaluation") và [54] ("physical profiling/deployment plus modeled links") được xếp bench, trong khi chính quy tắc nói "a device profile alone does not establish that the collaborative system ran on hardware". [52] có ghi chú "test modality unclear per outcome" nhưng vẫn được xếp bench và "node unavailable". Fig. 4(d) chỉ có một nhãn chính cho mỗi báo cáo nhưng không có quy tắc ưu tiên khi một study có nhiều sự kiện. Cần codebook công khai, mã hóa kép trên một mẫu kèm kappa, và cho phép gán nhiều nhãn kèm nhãn chính.
+
+**M6. Appraisal.** Công cụ mười domain tự xây, không có thống kê đồng thuận. Chỉ ba domain thực sự phân biệt được (D02 82,6%, D05 56,5%, D08 43,5% "yes"). D01 gần 98% còn D03 và D07 dưới 9% cho thấy hiệu ứng trần hoặc sàn. Việc chấm D03 "reproducible configuration" cho báo cáo ba trang ([1], pp. 1222–1224) hoặc mô hình giải tích thuần ([4]) bằng cùng thang với bài đầy đủ chưa công bằng, và "N/A: không có báo cáo nào" cần được xem lại ít nhất với D06 ở [4]. Nên phân tầng theo loại và độ dài báo cáo.
+
+### 3.3 Reviewer 2, chuyên môn lĩnh vực
+
+**D1. Định vị novelty vẫn yếu.** Table I chỉ so sánh bảy khảo sát, và theo bản text tôi nhận được thì hầu hết các ô là "?" (các ký hiệu ✓ và △ không hiển thị trong text extraction, nên tôi không đánh giá được chính xác). Một bảng so sánh mà phần lớn ô là "chưa xác lập" không chứng minh được khoảng trống. Giới hạn VI-D thừa nhận đây chỉ là "a sample". Trong khi đó chính bài đã có 12 báo cáo thuộc loại "secondary or non-primary" bị loại ở full text (Fig. 1). Đó là tập nguồn tự nhiên để xây Table I một cách có hệ thống.
+
+Qua tra cứu nhanh tôi thấy ít nhất các khảo sát sau chưa được nhắc đến (tôi chỉ đọc snippet, tác giả cần tự đánh giá mức phủ): arXiv 2301.00912 (distributed machine learning cho UAV swarm, có mục cooperative inference), arXiv 2601.14437 (agentic AI và edge computing trong UAV swarm), arXiv 2506.12710 (UAV swarm dùng multimodal LLM). Hao et al. [17] phân loại partitioning theo số lượng và độ chi tiết, nên cần chỉ rõ taxonomy của bài này khác gì ngoài bối cảnh UAV.
+
+**D2. Ranh giới eligibility.** Một số study được include dù không có UAV nào trong thực nghiệm: [6] (hai máy tính và hai Raspberry Pi, "UAV motion absent") và [39] (workstation với worker giả lập). [48], [42], [54] có UAV là client gửi dữ liệu lên edge, không có suy luận giữa các UAV. [40] và [55] là planning bằng LLM, nhưng tác giả đã làm sensitivity analysis loại cả hai, việc này tốt và nên mở rộng sang các nhóm biên còn lại. Cần tách "core" (suy luận chia giữa các UAV) và "adjacent", báo cáo hai bộ số. Cũng cần giải thích vì sao SwarmChain (Han et al., IEEE IoT Magazine 2025), từng nằm trong bản trước với bằng chứng khởi động lại tác vụ khi mất node, không còn trong corpus, trong khi [7] (một bài IEEE Communications Magazine dạng overview) vẫn được giữ.
+
+**D3. Taxonomy bị thô hóa so với bản trước.** Điểm mạnh lớn nhất của bản trước là phân biệt single selectable cut, per-layer host mapping và migration trên module cố định. "Sequential stages (17)" hiện gộp [5] (hai module phụ thuộc và service migration), [44] (cắt nhị phân kèm migration), [41] và [49] (một điểm cắt), [1] (hai điểm cắt qua ba tầng), và [22]–[24], [29] (mỗi lớp một UAV). Các không gian quyết định này khác nhau, và phương trình (1) với biến x, y đã mô tả được sự khác biệt đó. "Expert, request or state dispatch (9)" là nhóm gom đủ loại: chuyển trạng thái tracker [10], đấu giá [46], cấu hình luồng video [42], lấy mẫu khung hình [48]. Nên có bảng hai trục: số điểm cắt (một, nhiều, từng lớp) × tập host (UAV ngang hàng, edge, cloud).
+
+**D4. Tổng hợp RQ5 mỏng và có chỗ diễn giải quá tay.**
+
+- Ví dụ [50] dùng để minh họa "trade-off" độ chính xác và độ trễ, nhưng khoảng tin cậy 95% với ba seed chồng lấn: top-1 89,9–90,9 so với 89,0–90,0; độ trễ 117–123 so với 114–120 ms. Với n = 3, phát biểu hợp lý là "chưa kết luận được", chứ không phải trade-off.
+- [35] chỉ trích dẫn compute + radio (26,85 so với 38,81 ms) cho một cơ chế early exit mà không đi kèm accuracy.
+- ASAP [26] có một phát hiện về scalability mà bài bỏ qua: 4 → 20 thiết bị (5 lần) chỉ giảm từ 2,32 xuống 1,32 s/task, tức tăng tốc 1,76 lần, hiệu suất khoảng 35%.
+- Trong chín contrast ở Table VI, hầu như tất cả đều có phương pháp đề xuất thắng baseline do chính tác giả gốc cài. Bài không phân tích mô thức này (tỷ lệ thắng, loại baseline, ai cài baseline) và chỉ ghi chú rằng đánh giá reporting bias nằm ngoài phạm vi.
+
+Dù không pool được, hướng dẫn SWiM (Synthesis Without Meta-analysis, BMJ 2020) cho phép chuẩn hóa chỉ số (thay đổi %), vote-counting theo hướng hiệu ứng có caveat, và effect direction plot cho cả 51 entry matched.
+
+### 3.4 Reviewer 3, góc nhìn liên ngành và ứng dụng
+
+Section VI-B là phần có tiềm năng nhất nhưng hiện chỉ là phác thảo. Công thức (3), T_recover = T_detect + T_replan + T_transfer + T_recompute, bỏ sót thời gian nạp lại mô hình hoặc warm-up, hàng đợi tái nhận yêu cầu, và chi phí của việc phát hiện sai (spurious failover). Cần định nghĩa "correct output" khi early exit hoặc nén làm đầu ra khác kết quả không lỗi. Thiếu: công cụ fault injection, định dạng trace, số lần lặp và kiểm định thống kê, quy tắc công bằng khi "match compute budget", cách mô phỏng kênh không dây (NS-3 trace, emulator hay đo thực). Một benchmark "tool-agnostic" mà không có đặc tả tối thiểu hay dữ liệu thí điểm thì chưa kiểm chứng được. Hoặc đưa vào bài đặc tả kèm một thí điểm nhỏ chứng minh benchmark phân biệt được các phương pháp, hoặc giảm nhẹ tuyên bố.
+
+Về hệ phân tán, nên dùng thêm thuật ngữ chuẩn cho recovery: thiết kế failure detector (timeout, heartbeat), replication so với checkpointing, suy giảm có kiểm soát nhờ early exit, và KV cache như trạng thái cần phục hồi cho LLM (bài đã chạm tới ở VI-A). Về nhiệm vụ: chỉ số đều ở mức suy luận, chưa có chỉ số mức nhiệm vụ (thời gian phát hiện mục tiêu, mAP theo nhiệm vụ) hay năng lượng bay. Còn ngữ cảnh dual-use của [47] (UAV swarm combat) và an ninh liên kết, bài đã nhắc "inference integrity" ở mục thách thức, nên bổ sung thêm đối chiếu với corpus.
+
+### 3.5 Devil's Advocate
+
+**Phản biện mạnh nhất.** Cột sống định lượng của bài (97 entry, 51 matched, chín contrast) dựa trên quy tắc "số đầu tiên theo thứ tự đọc", được thực hiện bởi pipeline AI chỉ được người xác minh ở mức rất thấp. Taxonomy gán một nhãn chính, recall chưa kiểm chứng, và một báo cáo đủ điều kiện bị bỏ sót có chủ đích. Các con số tiêu đề ("15/17 simulation", "25/46 không có bằng chứng continuity đủ điều kiện") có thể phản ánh quy tắc mã hóa nhiều hơn văn liệu. Thêm vào đó là vấn đề độc lập: theo so khớp tên tác giả (cần xác minh), ít nhất 15/46 study thuộc bốn cụm nhóm tác giả. Dhuheir: [22]–[24]. Qu/Dong: [2], [7], [19], [20], [21], [26], [28], [41]. Li S/Shi J/Huang J: [1], [3]. Park & Lee: [9], [36]. Trong 17 study "sequential" của câu kết luận dẫn đầu, khoảng 10 thuộc các cụm này. Việc coi 28 cặp báo cáo liên quan là các study riêng, tuy có biện luận (ví dụ [19] so với [20]), cũng làm tăng số study, và sensitivity analysis hiện chỉ áp dụng cho hai báo cáo planning.
+
+**Kiểm tra "vậy thì sao".** Kết luận thực chất của bài là bằng chứng hiện không so sánh được và continuity hầu như chưa được đo đúng. Lời giải được đề xuất (benchmark) lại chưa được thử. Do đó thông điệp có xu hướng không kiểm chứng được.
+
+Phân loại vấn đề:
+
+- MAJOR: không có xác minh độc lập của người trên screening và extraction (M1).
+- MAJOR: recall chưa kiểm chứng và một báo cáo đủ điều kiện bị bỏ sót (M2).
+- MAJOR: quy tắc trích số và tổng hợp RQ5 (M4, D4).
+- MAJOR: độ tin cậy mã hóa, ranh giới bench/trace (M5).
+- MINOR: các mục ở mục 5.
+
+Không có vấn đề CRITICAL, nên quyết định Major revision hợp lệ.
+
+## 4. Quyết định biên tập và lộ trình sửa
+
+Quyết định: Major revision.
+
+| Ưu tiên | Việc cần làm | Mục |
+|---|---|---|
+| P0 | Hai người độc lập screen mẫu ngẫu nhiên (10% của 328, toàn bộ 90 lần loại), báo cáo kappa và tỷ lệ loại nhầm | M1 |
+| P0 | Người xác minh toàn bộ số liệu Table VI và mẫu ngẫu nhiên của 887 kiểm tra, báo cáo tỷ lệ lỗi | M1 |
+| P0 | Thêm [25] vào corpus, thêm cột "other methods" vào Fig. 1, chaining 46 study, bảng yield theo nguồn, tính recall trên gold set | M2 |
+| P0 | Thay "first eligible number" bằng outcome chính xác định trước cho sáu miền RQ5; số hóa đồ thị cho 11 study; liên hệ tác giả | M4 |
+| P1 | Codebook công khai, mã hóa kép trên mẫu kèm kappa, cho phép nhiều nhãn, thống nhất ranh giới trace/bench | M5 |
+| P1 | Tách core và adjacent, sensitivity analysis cho cụm bench không UAV và UAV-as-client, phân tích chồng lấn nhóm tác giả | D2, Devil's Advocate |
+| P1 | Xây Table I từ 12 khảo sát đã loại và các khảo sát bổ sung, đọc full text, nêu khác biệt với [17] | D1 |
+| P2 | Bảng taxonomy hai trục, hình taxonomy thật thay cho biểu đồ cột | D3 |
+| P2 | SWiM: chuẩn hóa chỉ số, effect direction plot, tỷ lệ thắng và loại baseline | D4 |
+| P2 | Bổ sung đặc tả benchmark và thí điểm nhỏ, hoàn thiện Eq. (3) | 3.4 |
+| P2 | Đăng ký protocol công khai, tóm tắt thay đổi giữa các lần chạy search trong bài chính | M3 |
+
+## 5. Lỗi nhỏ và trình bày
+
+- Section V-A nói Mid-Air cung cấp hình học mô phỏng cho "two studies [2], [19]", nhưng Table IV liệt kê ba ([19], [2], [20]).
+- Caption Table VI định nghĩa "±" là nửa độ rộng CI 95%, nhưng hàng [3] dùng SD (n = 30). Nên tách cột hoặc ghi rõ từng hàng.
+- "ResNet-18/101" ở [50] chưa nói rõ giá trị thuộc mô hình nào.
+- Cụm "remains unresolved" xuất hiện nhiều lần trong Results. Nên gom vào một bảng "mục chưa giải quyết" kèm kế hoạch xử lý.
+- Phương trình (1): định nghĩa A_inf, chuẩn hóa trọng số, và nêu rõ khi nào dùng kỳ vọng hay ràng buộc xác suất.
+- Fig. 2(a) có phần journal/conference nhưng không có số cụ thể trong văn bản. Venue được lọc chỉ bằng "peer-reviewed", trong khi một số venue ([43] ISPCE-ASIA, [52] ICoEIT, [33] Ucom) có độ chọn lọc không rõ. Nên báo cáo loại venue.
+- Tóm tắt nội dung khai báo AI nên có cả trong Methods, không chỉ ở Acknowledgment.
+- Data availability cần repository công khai có DOI cho S1–S4.
+- Bổ sung ngày truy cập khi kiểm tra DOI, đặc biệt các mục năm 2026 không có volume và trang.
+
+## 6. Ngoài vai reviewer
+
+Bản này tốt hơn bản trước rõ rệt, và các điểm P0 đều làm được trong thời gian ngắn mà tạo chênh lệch lớn nhất. Nếu chỉ làm một việc, hãy làm M1 (xác minh của người). Mọi kết luận khác đứng trên nền đó. Việc thêm [25] cũng rất rẻ và loại bỏ một điểm yếu dễ bị bắt lỗi nhất.
+
+Nếu bạn muốn, tôi có thể đưa bản review này vào một file (Word hoặc Claude Doc), hoặc soạn sẵn khung response-to-reviewers theo định dạng R→A→C.

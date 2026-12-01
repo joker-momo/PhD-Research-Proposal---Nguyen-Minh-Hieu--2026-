@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:51:15+07:00",
+  "updated_at": "2026-12-01T13:57:17+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "ieee_eligibility_revision_verified",
     "summary": "The official S2 register incorporates final R1/R2 decisions and subsequent author approvals. Both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-r0090-q05-outside-rq5",
+    "task_id": "hk261-ieee-review-regression-register",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T13:48:04+07:00",
-    "completed_at": "2026-12-01T13:51:15+07:00",
-    "updated_at": "2026-12-01T13:51:15+07:00",
-    "decision_id": "hk261-ieee-r0090-q05-outside-rq5-v1",
-    "checkpoint_path": "restart_2026_11_26/extraction/rq5_uniform/r0113_r0090_review_2026-12-01.md"
+    "started_at": "2026-12-01T13:52:52+07:00",
+    "completed_at": "2026-12-01T13:57:17+07:00",
+    "updated_at": "2026-12-01T13:57:17+07:00",
+    "decision_id": "hk261-ieee-review-regression-register-v1",
+    "checkpoint_path": "MUST_READ_AI_AGENT/REVIEW_REGRESSION_REGISTER.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-r0090-q05-outside-rq5-closeout",
+    "task_id": "hk261-ieee-review-regression-register-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await approval of the exact local revision before local integration.",
+    "action": "Await exact approval for the local HK261 IEEE revision and its review register before integration.",
     "acceptance": "The user approves the verified commit, then local merge and cleanup pass."
   },
   "project": {

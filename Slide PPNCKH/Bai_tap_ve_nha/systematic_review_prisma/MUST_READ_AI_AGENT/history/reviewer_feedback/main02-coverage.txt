@@ -1,0 +1,93 @@
+**Quyết định biên tập (Editorial Decision):** **Desk Reject** (nếu nộp ở trạng thái hiện tại cho tạp chí Q1/Q2 về Khoa học Máy tính).
+
+Ở phiên bản thứ 3 này (`main_2.pdf`, 13 trang), bạn đã **giải quyết xuất sắc nút thắt chí mạng nhất của bản 2**: tỷ lệ truy xuất toàn văn vọt từ 32,1% lên **99,3% (136/137 bài)**, hoàn thiện quy trình PRISMA 2020 với hệ số kiểm toán khớp tuyệt đối. Tuy nhiên, điểm nghẽn chuyển hẳn sang **chiều sâu tổng hợp học thuật và kiểm định chất lượng của con người**: phần thân bài chính vẫn mỏng tương đương một *short paper* (~6 trang), khiến **33/46 nghiên cứu được chọn (71,7%) hoàn toàn không được phân tích trong văn bản chính**, và dấu hiệu lọt bài sai phạm vi/kém chất lượng bắt đầu xuất hiện do chưa có tác giả con người thẩm định.
+
+| Tiêu chí đánh giá Q1/Q2 | Bản 1 (22 trang) | Bản 2 (10 trang) | Bản 3 (`main_2.pdf`, 13 trang) | Chuyển biến chính |
+| --- | --- | --- | --- | --- |
+| **Tìm kiếm PRISMA (Identification)** | 2/10 | 6.5/10 | 6.5/10 | Giữ nguyên 4 nguồn (693 bản ghi); vẫn thiếu WoS |
+| **Truy xuất toàn văn (Retrieval)** | Không rõ | 2/10 (mất 93/137) | **9.5/10 (136/137)** | **Bước nhảy vọt xuất sắc** (chỉ thiếu 1 bài R0116) |
+| **Tính đồng nhất thẩm định (Appraisal)** | 4/10 | 8/10 (25/25) | **8.5/10 (46/46)** | Chấm đủ 10 miền kỹ thuật cho toàn bộ 46 bài |
+| **Độ phủ tổng hợp trong thân bài** | 5.5/10 | 3/10 (10/25 ẩn) | **2.5/10 (33/46 ẩn)** | Tập bài tăng gấp đôi nhưng phần phân tích không mở rộng theo |
+| **Kiểm soát phạm vi & thẩm định người** | Chưa đạt (8 treo) | Chưa đạt (6 treo) | Chưa đạt (3 treo) | Vẫn 100% AI xử lý; lộ dấu hiệu lọt bài ngoài phạm vi |
+| **Định dạng LaTeX & Metadata** | 5/10 | 4.5/10 | 4.5/10 | Lỗi vỡ bảng trích dẫn và cắt cụt DOI vẫn lặp lại
+
+ |
+
+---
+
+## I. Những bước tiến rất đáng ghi nhận (Major Strengths)
+
+* **Khắc phục triệt để lỗ hổng truy xuất toàn văn:** Việc thu hồi thành công 92/93 bài bị thiếu trước đó để đạt 136/137 toàn văn được thẩm định (tỷ lệ thất lạc chỉ 0,7%) biến tập dữ liệu từ một mẫu thiên lệch nặng thành một kho bằng chứng có giá trị thống kê cao.
+* **Hệ thống số liệu PRISMA và Bảng thẩm định khớp tuyệt đối:** Mọi phép toán cộng dồn trong Hình 1 ($693 - 228 = 465$; $328 + 137 = 465$; $136 + 1 = 137$; $87 + 3 + 46 = 136$; phân rã 6 lý do loại $12+29+39+1+1+5 = 87$) và toàn bộ 10 hàng của Bảng 3 (tổng mỗi hàng đều đúng bằng 46) đều nhất quán 100%.
+* **Bổ sung Bảng 1 định lượng chuẩn mực:** Việc trình bày kết quả đối chiếu nội tại kèm trung bình, khoảng tin cậy 95% / độ lệch chuẩn, số lượng seed, điều kiện mạng, cấu hình mô hình và vị trí bảng gốc (R0080 Table I, R0092 Table V) thể hiện kỷ luật trích dẫn rất cao.
+* **Phát hiện xuyên suốt về lỗ hổng của ngành rất thuyết phục:** Các con số trên mẫu lớn $N=46$ ở Bảng 3 tạo ra luận điểm đánh giá sắc bén: 43/46 bài chỉ đạt *Partial* về độ chân thực mạng/di động, 42/46 chỉ đạt *Partial* về cấu hình tái lập, 40/46 chỉ đạt *Partial* về tính công bằng của baseline và 40/46 không công bố mã nguồn/dữ liệu.
+
+
+
+---
+
+## II. Các lỗ hổng chí mạng chặn đường xuất bản Q1/Q2 (Fatal & Major Issues)
+
+### 1. Hội chứng "bài tổng quan không tổng quan": 71,7% nghiên cứu bị bỏ rơi khỏi văn bản chính
+
+Dù số lượng nghiên cứu được chọn tăng gần gấp đôi từ 25 lên **46 bài**, dung lượng phân tích cốt lõi của bản thảo gần như không tăng (toàn bộ Mục 1 đến Mục 5 chỉ dài vỏn vẹn khoảng 6 trang chữ). Kiểm đếm trực tiếp cho thấy:
+
+* Phần văn bản chính (Mục 1–5 và Bảng 1) chỉ nhắc và trích dẫn đúng **13/46 nghiên cứu được chọn** (các mã `[1]`–`[3]` và `[5]`–`[14]`, vì `[4]` là PRISMA). Toàn bộ **33 nghiên cứu còn lại (`[15]` đến `[47]`) — chiếm 71,7% tổng kho bằng chứng — không hề được phân tích hay nhắc tới dù chỉ một câu** trong phần Kết quả và Thảo luận, mà chỉ nằm trơ trọi dưới dạng con số trong Bảng 2.
+* Mỗi tiểu mục RQ1–RQ4 chỉ dừng lại ở mức chọn 2 cặp ví dụ minh họa (*"we selected pairs of studies to illustrate contrasts"*), trong khi **vắng bóng hoàn toàn các con số phân bố tổng thể của 46 nghiên cứu** (ví dụ: bao nhiêu bài phân mảnh theo tầng vs. trong tầng vs. MoE; bao nhiêu bài dùng DRL vs. tối ưu lồi/đấu giá; bao nhiêu bài dùng CNN vs. ViT vs. LLM; bao nhiêu bài mô phỏng thuần vs. thử nghiệm ngoài trời).
+* Bảng 2 tiếp tục chỉ là một lưới số trích dẫn vô nghĩa thay vì bảng tổng hợp đặc trưng kỹ thuật của 46 công trình. Bài viết cũng vẫn thiếu phần đối chiếu các bài survey trước đó ở Mục 1, thiếu sơ đồ kiến trúc/cây phân loại (*Visual Taxonomy*) và thiếu khung mô hình toán học chung của lĩnh vực.
+
+
+
+### 2. Bất đối xứng nghiêm trọng trong trích xuất định lượng (Chỉ trích xuất 25/46 bài)
+
+Tại Mục 2.3, tác giả viết: *"Supplement S3 provides the extraction fields and 67 retained outcome entries across 25 studies. Outcome extraction was selective. The protocol did not specify an exhaustive rule for every metric variant..."*. Trong một bài *Systematic Review* 46 nghiên cứu nhưng chỉ trích xuất kết quả định lượng có chọn lọc trên 25 nghiên cứu mà không có quy tắc chọn lọc định trước (*pre-specified rule*), và cuối cùng chỉ đưa đúng 2 bài lên Bảng 1, phản biện Q1/Q2 sẽ lập tức quy kết đây là **thiên lệch báo cáo chọn lọc (*selective outcome reporting bias*)** ngay trong chính quy trình của nhóm tác giả.
+
+### 3. Lọt bài nghi vấn sai phạm vi và tạp chí chất lượng kém do thiếu thẩm định con người
+
+Mục 2.2 vẫn ghi nhận không có khâu sàng lọc độc lập hay thẩm định dữ liệu nào của con người (chỉ có 2 vai trò AI là Gemini.app và Codex), và vẫn còn 3 bài đang treo (`R0081`, `R0082`, `R0132`). Hệ quả trực tiếp của việc thiếu chuyên gia con người duyệt lại 92 bài mới thu hồi lộ rõ ngay trong danh mục tài liệu tham khảo:
+
+* **Nguy cơ lọt tạp chí kém chất lượng / săn mồi (*predatory venue*):** Tài liệu `[45]` (*"A Neuromorphic Spiking Neural Network-Based Continual Learning Framework..."*, đăng trên *American Journal of AI Cyber Computing Management*, 2026) không có DOI và tên tạp chí có dấu hiệu rất bất thường về uy tín học thuật, đồng thời nội dung về *continual learning* trên SNN có nguy cơ nằm ngoài trọng tâm suy luận phân tán.
+* **Nguy cơ lọt bài sai phạm vi (Task/Path Planning thay vì Collaborative Inference):** Tài liệu `[46]` (*"LLM-based UAV Path Planning for Autonomous and Adaptive Industry Systems"*) và `[47]` (*"Outdoor Multi-UAV Collaborative Task Planning System Based on Multi-Agent and Improved PPO Algorithm"*) mang đặc trưng của bài toán hoạch định quỹ đạo / phân công nhiệm vụ đa UAV bằng LLM hoặc MARL, chứ không phải phân mảnh hay điều phối thực thi suy luận mạng nơ-ron. Tương tự, `[14]` (*"Continuous Marine Monitoring via Autonomous UAV Handoff"*) cần được kiểm chứng kỹ xem có thực sự chia sẻ/di trú tải suy luận DNN hay chỉ bàn giao nhiệm vụ bay giám sát.
+* **Chưa giải trình rõ tiêu chí tách *study family*:** Tác giả kiểm tra 28 cặp và giữ nguyên 46 báo cáo = 46 nghiên cứu độc lập, nhưng các cặp cùng nhóm tác giả và rất gần nhau về đề tài như `[15]`–`[26]` (Li et al., WCSP 2023 và *CJA* 2025) hay `[17]`–`[18]` (Ren et al., BigCom 2023 và WCNC 2024) vẫn chưa được giải thích ngắn gọn trong văn bản chính vì sao không gộp thành cùng một *study family*.
+
+
+
+### 4. Hạn chế nguồn tìm kiếm chưa xử lý
+
+Việc thiếu Web of Science, trích xuất thủ công ACM Digital Library và không thực hiện *backward/forward citation chaining* vẫn là một điểm trừ phương pháp luận khi nhắm tới các tạp chí đầu bảng (*IEEE COMST*, *ACM CSUR*, *IEEE IoT-J*). Dù có thể chấp nhận được ở một số tạp chí Q2 nếu giải trình thuyết phục, nó vẫn làm giảm sức nặng của tuyên bố tổng quan hệ thống.
+
+---
+
+## III. Lỗi kỹ thuật LaTeX, Bảng biểu và Danh mục tham khảo (Minor & Technical Issues)
+
+* **Bảng 2 (trang 7) tiếp tục bị vỡ nặng cú pháp LaTeX:** Ở hàng 5–6 xuất hiện hàng loạt lỗi mất dấu ngoặc và lệch cột nghiêm trọng: `[2]` và `[37]` dồn vào cùng một ô, các mã `13]`, `38]`, `8]` bị mất dấu ngoặc mở `[`, một dấu `[` đứng cô độc bên dưới `8]`, còn `[40]` và `[5]` bị gãy dòng giữa dấu ngoặc và chữ số.
+* **Lỗi xuất BibTeX `p. 1-1.` cho các bài Early Access:** Bốn bài tạp chí IEEE năm 2026 là `[3]`, `[5]`, `[10]` và `[39]` đều ghi số trang là `p. 1-1.` — đây là lỗi đặc trưng khi xuất BibTeX tự động từ IEEE Xplore/Scopus đối với bài *Early Access* chưa đánh số trang mà không kiểm tra lại.
+* **Lỗi cắt cụt DOI và ký tự lỗi vẫn còn sót:**
+* `[26]`: DOI bị cắt cụt và thừa khoảng trắng (`[https://doi.org/10.1016/j.cja](https://doi.org/10.1016/j.cja). 2025.10`, thiếu `3564`), đồng thời tên tác giả viết HOA toàn bộ (`LI Y, QU Y...`).
+* `[30]`: DOI bị cắt cụt nghiêm trọng (`[https://doi.org/10.1109/ICC52391](https://doi.org/10.1109/ICC52391)`, mất toàn bộ đuôi `.2025.11162059`).
+* `[20]` và `[30]`: Ký tự `p.` trước số trang bị mất chữ `p` (hiển thị thành `  . 997-1002` và `  . 1280-1285`, nhiều khả năng do dính ký tự Cyrillic `р` không hiển thị được trong font LaTeX).
+* `[40]`: Thừa khoảng trắng trong DOI (`10.1016/j.sysarc. 2026.103804`).
+* `[6]`: Vẫn giữ lỗi số thứ tự `31th` (đúng là `31st`); `[36]` viết thường tên tạp chí; Mục 2.2 vẫn viết lẫn lộn `Open Alex` và `OpenAlex`.
+
+
+
+
+
+---
+
+## IV. Lộ trình 4 bước để bản thảo sẵn sàng nộp Q1/Q2
+
+Ở thời điểm này, **khâu khó nhất là tìm kiếm và thu hồi 99,3% toàn văn đã hoàn thành**. Bạn chỉ còn cách một bản nộp Q1/Q2 thực thụ đúng 4 bước cốt lõi sau:
+
+1. **Tác giả con người thẩm định lại toàn bộ 46 bài chọn + 3 bài treo:** Đọc kiểm tra trực tiếp các bài nghi vấn sai phạm vi hoặc kém chất lượng (đặc biệt là `[14]`, `[45]`, `[46]`, `[47]` và nhóm mới bổ sung từ 92 bài vừa thu hồi), chốt dứt điểm 3 bài `R0081`, `R0082`, `R0132`, và thực hiện quy trình đồng thuận giữa ít nhất 2 người (báo cáo rõ quy trình kiểm định để xóa bỏ tuyên bố *"no human screening"*).
+2. **Hoàn thiện trích xuất đồng đều trên toàn bộ tập nghiên cứu cuối cùng:** Bổ sung trích xuất đặc trưng và kết quả cho toàn bộ số bài còn lại (không dừng ở 25 bài) theo một bộ quy tắc rõ ràng, thống nhất.
+3. **Nâng cấp thân bài từ 6 trang lên chuẩn CS Survey (18–25 trang):**
+* Bổ sung tiểu mục *Related Surveys* kèm bảng so sánh ở Mục 1 để khẳng định đóng góp khác biệt.
+* Thay Bảng 2 (lưới số trích dẫn) bằng **2–3 bảng phân loại kỹ thuật đầy đủ** bao phủ 100% số bài được chọn (Kiến trúc & Phân mảnh; Tối ưu hóa & Thuật toán; Thực nghiệm, Mạng & Phục hồi lỗi).
+* Bổ sung tối thiểu **2 hình vẽ chuyên môn** (1 sơ đồ kiến trúc/cây phân loại *Taxonomy* và 1 biểu đồ phân bố định lượng theo năm, mô hình DNN, thuật toán giải và mức độ thực nghiệm trên toàn bộ tập nghiên cứu).
+* Viết lại Mục 3.2–3.6 sao cho **100% nghiên cứu được chọn đều được phân nhóm, thống kê tỷ lệ và trích dẫn trong mạch phân tích**, không chỉ chọn 2–3 ví dụ rời rạc.
+
+
+4. **Chạy kiểm tra tự động cho toàn bộ `.bib` và LaTeX:** Viết script kiểm tra HTTP 200 cho tất cả các đường link DOI, chuẩn hóa trường `Early Access` (xóa lỗi `p. 1-1.`), lọc bỏ ký tự ngoài bảng mã ASCII/Latin trong tệp `.bib` để sửa triệt để lỗi mất chữ `p.` và lỗi hiển thị bảng.
+
+Bạn đang muốn mình giúp thiết kế khung cấu trúc chi tiết (outline + cấu trúc các bảng/hình Taxonomy) để mở rộng bản này lên đúng chuẩn một bài survey Q1/Q2, hay bạn muốn rà soát sâu trước danh sách các bài nghi vấn sai phạm vi trong nhóm 46 bài?

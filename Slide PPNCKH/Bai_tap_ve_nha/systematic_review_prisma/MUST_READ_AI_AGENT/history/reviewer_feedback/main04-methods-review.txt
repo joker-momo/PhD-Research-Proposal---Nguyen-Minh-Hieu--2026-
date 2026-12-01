@@ -1,0 +1,111 @@
+**Quyết định biên tập (Editorial Decision):** **Desk Reject / Return to Author** (nếu nộp ở trạng thái hiện tại cho tạp chí Q1/Q2 về Khoa học Máy tính).
+
+Nếu đặt lên bàn cân với `main_3.pdf` (29 trang), bản `main_4.pdf` (16 trang) cho thấy một bước tiến **rất sắc sảo về độ chặt chẽ phương pháp luận (đặc biệt là khâu trích xuất định lượng RQ5 và kiểm định mã hóa)**, nhưng lại **hy sinh quá nhiều chiều sâu kỹ thuật** của một bài *CS Technical Survey*. Bản thảo hiện nay giống như nhánh nâng cấp trực tiếp từ `main_2.pdf` theo phong cách "báo cáo tổng quan PRISMA cô đọng", thay vì giữ lại bộ khung khảo sát kỹ thuật mạnh mẽ mà `main_3.pdf` vừa xây dựng được.
+
+| Tiêu chí đánh giá Q1/Q2 | `main_3.pdf` (29 trang) | `main_4.pdf` (16 trang) | So sánh & Nhận định biên tập |
+| --- | --- | --- | --- |
+| **Độ chặt chẽ trích xuất RQ5** | 6.0/10 (chỉ 25/46 bài) | **8.5/10 (reread 46/46 bài)** | **`main_4` vượt trội:** 98 mục xác thực trên 36/46 bài + minh bạch 9 *plot-only* và 1 *unresolved* |
+| **Luật mã hóa & giải trình *study family*** | 7.5/10 | **8.5/10** | **`main_4` tốt hơn:** quy tắc ưu tiên mã hóa rõ ràng, có ví dụ cụ thể lý do không gộp cặp nghiên cứu |
+| **Phân tích chéo (Cross-tabulation)** | 7.5/10 | **8.5/10** | **`main_4` sắc bén hơn:** Bảng 3 (Cơ chế × Mức thực nghiệm) và Bảng 4 (Độ phủ kết quả) rất giá trị |
+| **Chiều sâu kỹ thuật (Tables, Eq, Discussion)** | **8.5/10** | 5.0/10 | **`main_4` thụt lùi mạnh:** mất bảng 46 bài trong thân bài, mất hệ phương trình (1)–(3), mất phân tích LLM/Benchmark sâu |
+| **Độ sạch phạm vi & Thẩm định con người** | 3.0/10 | **3.0/10** | **Cả hai đều chưa đạt:** vẫn 100% AI sàng lọc/trích xuất, còn 3 bài treo, còn bài sai phạm vi |
+| **Trình bày, Trích dẫn & BibTeX** | 6.5/10 | 6.5/10 | Sửa được nhiều lỗi cũ (`p. 1-1.`, `31st`, tên viết hoa) nhưng phát sinh lỗi DOI mới và lọt mã nội bộ `Rxxxx`
+
+ |
+
+---
+
+## I. Những cải tiến phương pháp luận rất đáng khen ở `main_4.pdf` (Strengths)
+
+* **Xử lý triệt để lỗ hổng thiên lệch trích xuất RQ5:** Thay vì để ngỏ kho số liệu chỉ phủ 25/46 nghiên cứu như ở `main_3.pdf`, bản này áp dụng một quy tắc đọc lại thống nhất (*uniform post-protocol reread*) cho toàn bộ 46 nghiên cứu, thu về 98 mục định lượng có xác thực nguồn từ 36/46 nghiên cứu (51 mục đối chiếu khớp điều kiện từ 23 nghiên cứu, 47 mục mô tả), đồng thời minh bạch đúng 9 bài chỉ có đồ thị (*plot-only*) và 1 bài không đủ ngữ cảnh đo lường (`[40]`). Đây là cách khắc phục *selective outcome reporting bias* đúng chuẩn biên tập viên Q1 mong đợi.
+* **Hai bảng tổng hợp chéo mới (Bảng 3 và Bảng 4) mang sức nặng phân tích cao:** Bảng 3 đối chiếu *Cơ chế suy luận chính × Mức độ thực nghiệm mạnh nhất* phơi bày ngay nghịch lý cốt lõi của cả lĩnh vực: cơ chế phân mảnh theo tầng (*layers/stages*) chiếm áp đảo (26/46), nhưng tới 23/26 bài chỉ dừng ở phần mềm/trace và **0/26 bài có triển khai vật lý đa UAV**, trong khi bằng chứng vật lý đa UAV chỉ nằm ở nhóm phân mảnh không gian và định tuyến yêu cầu. Bảng 4 cho thấy rõ độ phủ định lượng theo từng cơ chế.
+* **Giải trình thuyết phục về *study-family linkage* và quy tắc mã hóa ưu tiên:** Mục 3.1 trực tiếp giải thích vì sao các cặp cùng nhóm tác giả được giữ độc lập (ví dụ `R0003` [8] xử lý đơn luồng còn `R0059` [9] xử lý đa luồng cạnh tranh; `R0015` [10] song song trong tầng còn `R0010` [11] pipeline tuần tự). Mục 2.4 cũng định nghĩa rành mạch luật ưu tiên khi một nghiên cứu kết hợp nhiều cơ chế hoặc nhiều họ mô hình (ví dụ Transformer được ưu tiên gán nhãn nếu dùng cùng CNN).
+* **Phát hiện sắc sảo về thiên lệch mẫu số (*denominator bias*) ở Mục 3.6:** Việc chỉ ra RDI-LLM và Orion-DP báo cáo tốc độ 0,8 so với 0,3 giây/token nhưng được tính trên hai tập con hoàn thành khác nhau (30/30 so với 22/30 nhiệm vụ) là một nhận xét phản biện rất chất lượng.
+* **Bao phủ trích dẫn 100% tập nghiên cứu ở Mục 3.2:** Cả 46 nghiên cứu (`[1]`–`[3]` và `[8]`–`[50]`) đều được phân nhóm và trích dẫn khớp hoàn toàn trong Mục 3.2 ($26 + 5 + 6 + 6 + 3 = 46$), xóa sạch tình trạng "nghiên cứu vô hình" của `main_2.pdf`.
+
+
+
+---
+
+## II. Các điểm thụt lùi đáng tiếc và lỗ hổng chặn xuất bản (Major / Blocking Issues)
+
+### 1. Rào cản đạo đức và thủ tục vẫn chưa được gỡ bỏ (Lỗi Desk Reject)
+
+* **Không có thẩm định độc lập của con người:** Tóm tắt, Mục 2.2, Mục 4.1 và *Statements and Declarations* vẫn khẳng định toàn bộ quá trình sàng lọc, trích xuất và đánh giá chất lượng do hai vai trò AI (Gemini.app và Codex) thực hiện mà chưa có xác thực độc lập của tác giả con người. Ở mọi tạp chí Q1/Q2 hiện nay, đây vẫn là điểm dừng bắt buộc trước khi gửi bình duyệt.
+* **Vẫn treo 3 bài chưa phân loại** (`R0081`, `R0082`, `R0132`) và giữ nguyên nhãn bài tập học phần (*HK261 coursework manuscript*) cùng các tuyên bố tác giả/tài trợ chưa xác nhận.
+
+
+
+### 2. Tự mâu thuẫn về tiêu chí phạm vi ngay trong văn bản chính
+
+Vấn đề lọc bài ở nhóm biên không những chưa được dọn sạch mà còn bộc lộ **mâu thuẫn trực diện ngay trong Mục 3.2**:
+
+* Tác giả viết về `R0223` (chính là `[41]`, Wang & Deng 2025): *"R0223 evaluates coordinated perception and planning and does not isolate distributed execution of either neural model."* Nếu một bài báo **không tách bạch được thực thi phân tán của mô hình nơ-ron**, nó vi phạm thẳng tiêu chí chọn bài cốt lõi tại Mục 2.1 và cần bị loại thay vì giữ lại trong tập 46 nghiên cứu.
+* Tương tự, `[40]` (Hemasri & Reddy, 2026, *American Journal of AI Cyber Computing Management*, không có DOI) tiếp tục bị chính tác giả chỉ ra hai điểm yếu nặng trong bài: không xác định nhất quán đâu là kết quả mô phỏng và đâu là HIL (`R0113`), đồng thời là bài duy nhất trong cả 46 bài có số liệu không rõ ngữ cảnh đo lường (Bảng 4). Việc giữ bài từ một tạp chí có dấu hiệu uy tín thấp như vậy sẽ khiến phản biện đặt nghi vấn về bộ lọc chất lượng nguồn.
+* `[48]` (Xiao et al., 2025, *LLM-based UAV Path Planning*) vẫn nằm ở vùng biên rất xa với suy luận phân tán.
+
+
+
+### 3. Thụt lùi nghiêm trọng về chiều sâu kỹ thuật so với `main_3.pdf`
+
+Nếu mục tiêu của bạn là tạp chí Q1/Q2 về Khoa học Máy tính, việc cắt gọn từ 29 trang xuống 16 trang đã làm mất đi những trụ cột giá trị nhất mà `main_3.pdf` đạt được:
+
+* **Đẩy toàn bộ bảng đặc trưng 46 nghiên cứu ra khỏi bài chính:** `main_4.pdf` không còn bảng liệt kê đặc trưng từng nghiên cứu (như Bảng 2 và Bảng 3 của `main_3.pdf`), buộc độc giả phải mở *Supplement S3* mới tra được từng công trình dùng mô hình gì, thuật toán gì, mô phỏng mạng gì. Đối với một bài *CS Survey*, đây là thiếu sót lớn.
+* **Định vị *Related Surveys* (Bảng 1) bị thu hẹp lệch hướng:** Bảng 1 cắt từ 7 bài xuống chỉ còn 3 bài khảo sát về Edge/IoT chung (Ren [4], Rodriguez-Conde [5], Hao [6]), **loại bỏ sạch các bài survey về UAV Edge AI / UAV Swarm** (McEnroe, Xia, Ning, Cao) từng có ở `main_3.pdf`. Phản biện chuyên ngành UAV sẽ lập tức phê bình rằng bạn bỏ sót các tổng quan trụ cột trên *IEEE COMST*, *ACM CSUR* và *IEEE IoT-J*.
+* **Mục 3.3 (RQ2), Mục 3.5 (RQ4) và Mục 4 (Discussion) quá mỏng:**
+* Mục 3.3 rút gọn khung toán học chỉ còn ký hiệu chung chung $J(x,r,z)$ và $\sum_{v \in V} x_{uv} = 1$, mất hoàn toàn phân rã độ trễ truyền thông (Eq. 2) và độ trễ phục hồi (Eq. 3) của `main_3.pdf`.
+* Mục 3.5 (RQ4) dài chưa tới nửa trang và không có thống kê phân tầng bao nhiêu trên 46 bài thuộc từng cấp độ phục hồi lỗi.
+* Bảng 2 (kết quả định lượng nội tại) chỉ trưng bày đúng **2 bài (3 hàng)** — tạo cảm giác rất khập khiễng khi ngay phía trên bạn vừa tốn công trích xuất được tới 98 mục định lượng trên 36 bài.
+* Mục 4 (Discussion) chỉ còn 2 đoạn ngắn (~20 dòng), mất hoàn toàn phân tích chuyển dịch công nghệ (CNN → Edge LLM / KV-cache / MoE), thiết kế benchmark 3 cấp độ và 4 thách thức mở.
+
+
+* **Trực quan hóa nghèo nàn hơn hẳn:** So với 5 hình vector trực quan (sơ đồ kiến trúc, cây phân loại 4 nhánh, biểu đồ 4 khung, biểu đồ thanh chồng 100%) ở `main_3.pdf`, `main_4.pdf` chỉ có Hình 1 (PRISMA) còn Hình 2 và Hình 3 ở dạng bảng/thanh tối giản.
+
+
+
+### 4. Lộ mã định danh nội bộ (`Rxxxx`) gây đứt mạch đọc
+
+Trong văn bản chính xuất hiện dày đặc các mã làm việc nội bộ như `R0003`, `R0059`, `R0015`, `R0010`, `R0223`, `R0292`, `R0038`, `R0113`, `R0014`, `R0090`, `R0137`, `R0080`, `R0092`, trong đó nhiều chỗ (`R0223`, `R0292`, `R0113`, `R0014`, `R0090`, `R0137`) **không hề đi kèm số trích dẫn `[x]` bên cạnh** và toàn bài không có bảng quy đổi mã `Rxxxx` sang `[x]`. Độc giả tạp chí không thể biết `R0113` hay `R0223` là bài báo nào nếu không tải phụ lục về dò thủ công.
+
+---
+
+## III. Các lỗi kỹ thuật, trình bày và BibTeX cần sửa ngay (Minor Issues)
+
+* **Lỗi DOI bị cắt cụt / sai lệch phát sinh mới trong tài liệu tham khảo:**
+* `[4]` (trang 12, Ren et al.): DOI ghi `[https://doi.org/10.1007/s11633-022-135](https://doi.org/10.1007/s11633-022-135)` — vừa bị cắt cụt vừa sai số (DOI đúng ở các bản trước là `10.1007/s11633-022-1391-7`).
+* `[15]` (trang 13, Li et al.): DOI bị cắt cụt thành `[https://doi.org/10.1109/ICCT67417.2025.113](https://doi.org/10.1109/ICCT67417.2025.113)` (thiếu `74232`).
+
+
+* **Lỗi ký tự và định dạng BibTeX còn sót:**
+* `[20]` (trang 13, Gao et al.): vẫn dùng ký tự Cyrillic `р.` thay vì Latin `p.` (`2025. р. 1280-1285`).
+* `[33]` (trang 14, Kasianchuk & Lastivka): tiêu đề tạp chí viết thường (`Infocommunication technologies and electronic engineering`).
+* `[44]` và `[48]` (trang 16): vẫn đặt tiền tố `p.` trước mã bài báo (`p. 2644002`, `p. 3774655`).
+
+
+* **Lỗi định dạng bảng biểu:**
+* **Bảng 2 (trang 9):** Chú thích dưới bảng bị mất ký hiệu `±` (hiển thị thành `mean  SD over 30 common-seed episodes`).
+* **Bảng 3 (trang 9):** Chú thích dưới bảng xuất hiện ký hiệu `b` lẻ loi phía trước hai câu giải thích nhưng thiếu mốc chỉ định rõ ràng cho từng cột (nhiều khả năng bị mất nhãn `a` cho câu đầu và nhãn `b` bị đẩy lên đầu dòng).
+
+
+
+
+
+---
+
+## IV. Lời khuyên chiến lược: Hãy hợp nhất thay vì chọn 1 trong 2 bản
+
+Hiện tại bạn đang có trong tay **hai nửa hoàn hảo của cùng một bài báo Q1/Q2**:
+
+* `main_3.pdf` mạnh về **thân xác của một CS Technical Survey** (5 hình vẽ chuẩn tạp chí, bảng đặc trưng đủ 100% nghiên cứu, mô hình toán học Eq. 1–3, phân tầng 5 cấp chịu lỗi, Thảo luận CNN → LLM/MoE và thiết kế Benchmark).
+* `main_4.pdf` mạnh về **xương sống phương pháp luận PRISMA** (reread định lượng đồng đều 46/46 bài ra 98 mục, Bảng 3 đối chiếu Cơ chế × Thực nghiệm, Bảng 4 độ phủ định lượng, giải trình *study-family* chặt chẽ và bộ `.bib` sạch hơn nhiều).
+
+**Công thức chốt bản nộp tối ưu nhất (làm đúng 4 việc này là đủ chuẩn gửi bình duyệt Q1/Q2):**
+
+1. **Lấy `main_3.pdf` làm khung nền chính**, tích hợp thẳng 4 nâng cấp đắt giá của `main_4.pdf` vào: (i) quy tắc reread định lượng 46/46 bài & Bảng 4 độ phủ định lượng, (ii) Bảng 3 đối chiếu Cơ chế × Thực nghiệm, (iii) quy tắc mã hóa ưu tiên & giải trình *study-family* có ví dụ cụ thể, và (iv) nhận xét về thiên lệch mẫu số của RDI-LLM vs. Orion-DP.
+2. **Thẩm định con người & làm sạch tập dữ liệu cuối cùng:** Tự kiểm định lại (cùng đồng tác giả/GVHD), chốt dứt điểm 3 bài treo (`R0081`, `R0082`, `R0132`), và mạnh dạn loại bỏ các bài tự mâu thuẫn phạm vi/nguồn yếu (trước hết là `R0223`/`[41]` và `[40]` Hemasri & Reddy) rồi cập nhật lại các con số đếm.
+3. **Thay sạch mọi mã `Rxxxx` trong văn bản chính bằng tên hệ thống/tác giả kèm trích dẫn `[x]**` (giữ mã `Rxxxx` chỉ trong phụ lục kiểm toán *Supplement S1–S3*).
+4. **Dọn sạch 100% lỗi DOI/BibTeX và gỡ bỏ toàn bộ dấu vết `HK261 coursework**` trước khi biên dịch bằng template chính thức của tạp chí đích.
+
+
+
+Nếu mục tiêu trước mắt của bạn là nộp chấm điểm học phần HK261 trước (rồi mới sửa tiếp để gửi tạp chí Q1/Q2), bạn cần tối ưu bản nào theo yêu cầu độ dài của môn học — bản ngắn ~16 trang như `main_4.pdf` hay bản đầy đủ ~25–29 trang như `main_3.pdf`?

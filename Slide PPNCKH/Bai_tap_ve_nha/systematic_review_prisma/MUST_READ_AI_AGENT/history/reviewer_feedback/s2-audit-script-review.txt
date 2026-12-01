@@ -1,0 +1,750 @@
+Cả 4 lỗi bạn phát hiện khi chạy thử trên sổ S2 thật đều hoàn toàn chính xác. Bản v1 mắc các lỗi nghiêm trọng về xử lý ô trống (ai_dec != "" thành đảo quyết định), đồng nhất số dòng trong sổ với số bài đã thẩm định, đối soát PRISMA sai trường dữ liệu, trả về \kappa = 1 tại điểm không xác định p_e = 1, và fail-open khi kiểm tra toàn vẹn thất bại.
+
+Dưới đây là bản audit_adjudication.py (v2) đã viết lại theo cơ chế fail-closed, phù hợp để dùng ngay cho báo cáo tiến độ thẩm định S2 của HK261 mà không làm sai lệch số liệu PRISMA:
+
+⚬ Tách bạch hoàn toàn 4 trạng thái trong sổ S2: (1) tổng hồ sơ trong sổ (136), (2) số quyết định cuối đã chốt INCLUDE/EXCLUDE (2: R0081, R0132), (3) số ca xác nhận tiếp tục chờ AWAITING (1: R0082), và (4) số dòng chưa thẩm định để trống (133). Ô trống không bao giờ bị tính vào mẫu số đồng thuận hay số ca đảo quyết định.
+⚬ Đối soát PRISMA từ nguồn chuẩn prisma_counts.json + Fail-Closed: Đọc trực tiếp số hiện hành (46 đưa vào, 89 loại, 1 chờ) từ tệp JSON của quy trình PRISMA và đối chiếu với trạng thái hiệu lực (Final_Human_Decision nếu có, ngược lại lấy AI_Decision). Nếu có bất kỳ lỗi toàn vẹn hoặc lệch sổ nào, script trả mã lỗi 1 và chặn không xuất bảng LaTeX (không cần cờ --strict).
+⚬ Chuẩn hóa chặt Cohen's \kappa và xấp xỉ mẫu lớn: Trả về N/A cho \kappa và CI khi n = 0 hoặc khi p_e = 1 (giữ nguyên tỷ lệ đồng thuận % nếu n > 0). Tự động khóa khoảng tin cậy 95% tiệm cận Fleiss–Cohen–Everitt khi n < 30, và khóa cả báo cáo \kappa khi n < 10 (chỉ xuất bảng chuyển trạng thái) để tránh suy rộng sai từ vài ca thẩm định đơn lẻ.
+⚬ Cổng kiểm định đầu vào trước khi tính số liệu: Từ chối ngay lập tức trước khi tính toán nếu phát hiện ID trùng, ID ngoài sổ (đối chiếu qua --ledger-ids), nhãn quyết định lạ, Changed_From_AI mâu thuẫn, hoặc Primary_Reason_Code không thuộc danh mục hợp lệ.
+
+1. Mã nguồn audit_adjudication.py (v2)
+
+#!/usr/bin/env python3
+"""
+Fail-closed audit script for PRISMA 2020 human adjudication logs (S2).
+- Strictly separates ledger rows, resolved human decisions, human-confirmed awaiting,
+  unadjudicated blank rows, and independent dual-human pairs.
+- Reconciles effective corpus status against authoritative prisma_counts.json.
+- Rejects duplicate IDs, out-of-ledger IDs, and invalid reason codes before computing stats.
+- Reports N/A for Cohen's kappa when n == 0 or p_e == 1, and gates large-sample CIs.
+- Blocks LaTeX export and exits non-zero on any integrity or reconciliation failure.
+"""
+
+import argparse
+import csv
+import json
+import math
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+
+VALID_DECISIONS = {"INCLUDE", "EXCLUDE", "AWAITING"}
+
+LABEL_ALIASES = {
+    "INC": "INCLUDE",
+    "INCLUDED": "INCLUDE",
+    "INCLUDE": "INCLUDE",
+    "EXC": "EXCLUDE",
+    "EXCLUDED": "EXCLUDE",
+    "EXCLUDE": "EXCLUDE",
+    "AWAIT": "AWAITING",
+    "PENDING": "AWAITING",
+    "AWAITING": "AWAITING",
+    "AWAITING_CLASSIFICATION": "AWAITING",
+    "AWAITING CLASSIFICATION": "AWAITING",
+}
+
+# Default canonical PRISMA exclusion codes/labels (overridable via --valid-reasons)
+DEFAULT_VALID_REASON_CODES = {
+    "E1", "E2", "E3", "E4", "E5", "E6", "E7",
+    "Secondary or non-primary report",
+    "No evaluated multi-UAV system",
+    "No collaborative inference",
+    "No evaluative evidence",
+    "Language ineligible",
+    "Incomplete or ineligible report type",
+}
+
+
+def normalize_decision(raw: Optional[str]) -> str:
+    if raw is None:
+        return ""
+    cleaned = raw.strip().upper().replace("-", "_")
+    if not cleaned:
+        return ""
+    return LABEL_ALIASES.get(cleaned, cleaned)
+
+
+def interpret_kappa(kappa: float) -> str:
+    if kappa < 0.0:
+        return "Poor (< 0.00)"
+    if kappa <= 0.20:
+        return "Slight (0.00-0.20)"
+    if kappa <= 0.40:
+        return "Fair (0.21-0.40)"
+    if kappa <= 0.60:
+        return "Moderate (0.41-0.60)"
+    if kappa <= 0.80:
+        return "Substantial (0.61-0.80)"
+    return "Almost perfect (0.81-1.00)"
+
+
+def compute_agreement_stats(
+    pairs: List[Tuple[str, str]],
+    min_n_kappa: int = 10,
+    min_n_ci: int = 30,
+) -> Dict[str, Any]:
+    """
+    Compute percent agreement, confusion matrix, and Cohen's kappa.
+    - kappa is None (N/A) when n == 0, p_e == 1.0, or n < min_n_kappa.
+    - Asymptotic 95% CI (Fleiss, Cohen, & Everitt, 1969) is computed only when
+      kappa is defined and n >= min_n_ci.
+    """
+    n = len(pairs)
+    if n == 0:
+        return {
+            "n": 0,
+            "agree_count": 0,
+            "disagree_count": 0,
+            "percent_agreement": None,
+            "p_o": None,
+            "p_e": None,
+            "kappa": None,
+            "se": None,
+            "ci_95": None,
+            "kappa_status": "N/A (no paired records)",
+            "ci_status": "N/A (no paired records)",
+            "categories": [],
+            "confusion_matrix": {},
+        }
+
+    cats = sorted({a for a, _ in pairs} | {b for _, b in pairs})
+    matrix = {r: {c: 0 for c in cats} for r in cats}
+    for r1, r2 in pairs:
+        matrix[r1][r2] += 1
+
+    agree = sum(matrix[c][c] for c in cats)
+    po = agree / n
+    row_marg = {r: sum(matrix[r][c] for c in cats) / n for r in cats}
+    col_marg = {c: sum(matrix[r][c] for r in cats) / n for c in cats}
+    pe = sum(row_marg[c] * col_marg[c] for c in cats)
+
+    kappa: Optional[float] = None
+    se: Optional[float] = None
+    ci_95: Optional[List[float]] = None
+
+    if math.isclose(1.0 - pe, 0.0, abs_tol=1e-12):
+        kappa_status = "N/A (undefined: p_e = 1.0, single category used)"
+        ci_status = "N/A (undefined: p_e = 1.0)"
+    elif n < min_n_kappa:
+        kappa_status = f"N/A (small sample: n = {n} < {min_n_kappa}; report transitions only)"
+        ci_status = f"N/A (asymptotic CI requires n >= {min_n_ci})"
+    else:
+        raw_kappa = (po - pe) / (1.0 - pe)
+        kappa = round(raw_kappa, 4)
+        kappa_status = interpret_kappa(raw_kappa)
+
+        if n < min_n_ci:
+            ci_status = f"Suppressed (asymptotic Fleiss-Cohen-Everitt CI requires n >= {min_n_ci})"
+        else:
+            one_minus_k = 1.0 - raw_kappa
+            term_a = sum(
+                (matrix[i][i] / n)
+                * ((1.0 - (row_marg[i] + col_marg[i]) * one_minus_k) ** 2)
+                for i in cats
+            )
+            term_b = (one_minus_k ** 2) * sum(
+                (matrix[i][j] / n) * ((col_marg[i] + row_marg[j]) ** 2)
+                for i in cats
+                for j in cats
+                if i != j
+            )
+            term_c = (raw_kappa - pe * one_minus_k) ** 2
+            var_k = (term_a + term_b - term_c) / (n * ((1.0 - pe) ** 2))
+            se_val = math.sqrt(max(0.0, var_k))
+            se = round(se_val, 4)
+            ci_95 = [
+                round(max(-1.0, raw_kappa - 1.96 * se_val), 4),
+                round(min(1.0, raw_kappa + 1.96 * se_val), 4),
+            ]
+            ci_status = "Asymptotic 95% CI (Fleiss, Cohen, & Everitt, 1969)"
+
+    return {
+        "n": n,
+        "agree_count": agree,
+        "disagree_count": n - agree,
+        "percent_agreement": round(po * 100.0, 2),
+        "p_o": round(po, 4),
+        "p_e": round(pe, 4),
+        "kappa": kappa,
+        "se": se,
+        "ci_95": ci_95,
+        "kappa_status": kappa_status,
+        "ci_status": ci_status,
+        "categories": cats,
+        "confusion_matrix": matrix,
+    }
+
+
+def load_allowed_ids(path: Optional[Path]) -> Optional[Set[str]]:
+    if path is None:
+        return None
+    suffix = path.suffix.lower()
+    if suffix == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return {str(x).strip() for x in data if str(x).strip()}
+        if isinstance(data, dict):
+            for key in ("record_ids", "assessed_ids", "ids"):
+                if isinstance(data.get(key), list):
+                    return {str(x).strip() for x in data[key] if str(x).strip()}
+        raise ValueError(f"Unsupported JSON format for --ledger-ids: {path}")
+    if suffix == ".csv":
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            if not reader.fieldnames:
+                raise ValueError(f"Empty CSV for --ledger-ids: {path}")
+            id_col = next(
+                (c for c in ("Record_ID", "record_id", "report_id", "id") if c in reader.fieldnames),
+                reader.fieldnames[0],
+            )
+            return {row[id_col].strip() for row in reader if (row.get(id_col) or "").strip()}
+    return {line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
+def load_valid_reasons(path: Optional[Path]) -> Set[str]:
+    if path is None:
+        return set(DEFAULT_VALID_REASON_CODES)
+    if path.suffix.lower() == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return {str(x).strip() for x in data if str(x).strip()}
+        if isinstance(data, dict):
+            return {str(k).strip() for k in data.keys() if str(k).strip()} | {
+                str(v).strip() for v in data.values() if isinstance(v, str) and v.strip()
+            }
+        raise ValueError(f"Unsupported JSON format for --valid-reasons: {path}")
+    return {line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
+def _find_int_key(obj: Any, candidate_keys: Iterable[str]) -> Optional[int]:
+    """Recursively locate an integer value matching any candidate key."""
+    if isinstance(obj, dict):
+        for k in candidate_keys:
+            if k in obj and isinstance(obj[k], int) and not isinstance(obj[k], bool):
+                return obj[k]
+        for v in obj.values():
+            if isinstance(v, dict):
+                found = _find_int_key(v, candidate_keys)
+                if found is not None:
+                    return found
+    return None
+
+
+def load_prisma_counts(prisma_json: Path) -> Tuple[Dict[str, Optional[int]], List[str]]:
+    raw = json.loads(prisma_json.read_text(encoding="utf-8"))
+    errors: List[str] = []
+
+    counts = {
+        "identified": _find_int_key(raw, ("records_identified", "identified", "identified_total")),
+        "duplicates": _find_int_key(raw, ("duplicates_removed", "duplicates")),
+        "screened": _find_int_key(raw, ("records_screened", "screened", "title_abstract_screened")),
+        "excluded_ta": _find_int_key(raw, ("records_excluded", "excluded_title_abstract", "excluded_ta")),
+        "sought": _find_int_key(raw, ("reports_sought", "sought_for_retrieval", "sought")),
+        "not_retrieved": _find_int_key(raw, ("reports_not_retrieved", "not_retrieved")),
+        "assessed": _find_int_key(raw, ("reports_assessed", "full_text_assessed", "assessed")),
+        "included": _find_int_key(raw, ("reports_included", "studies_included", "included", "included_reports")),
+        "excluded": _find_int_key(raw, ("reports_excluded", "full_text_excluded", "excluded_full_text", "excluded")),
+        "awaiting": _find_int_key(raw, ("reports_awaiting_classification", "awaiting_classification", "awaiting")),
+    }
+
+    for req in ("assessed", "included", "excluded", "awaiting"):
+        if counts[req] is None:
+            errors.append(
+                f"prisma_counts.json missing required integer key for '{req}'."
+            )
+
+    return counts, errors
+
+
+def load_and_validate_csv(
+    csv_path: Path,
+    allowed_ids: Optional[Set[str]],
+    valid_reasons: Set[str],
+) -> Tuple[List[Dict[str, Any]], List[str]]:
+    required_cols = {
+        "Record_ID",
+        "AI_Decision",
+        "Reviewer1_Decision",
+        "Reviewer2_Decision",
+        "Final_Human_Decision",
+        "Changed_From_AI",
+        "Primary_Reason_Code",
+        "PDF_Page_Evidence",
+        "Adjudication_Notes",
+    }
+
+    rows: List[Dict[str, Any]] = []
+    errors: List[str] = []
+    seen_ids: Set[str] = set()
+
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            return [], ["CSV file is empty or missing header row."]
+
+        missing_cols = required_cols - set(reader.fieldnames)
+        if missing_cols:
+            return [], [f"Missing required columns: {sorted(missing_cols)}"]
+
+        for line_no, row in enumerate(reader, start=2):
+            rec_id = (row.get("Record_ID") or "").strip()
+            if not rec_id:
+                errors.append(f"Line {line_no}: Empty Record_ID.")
+                continue
+            if rec_id in seen_ids:
+                errors.append(f"Line {line_no}: Duplicate Record_ID '{rec_id}'.")
+                continue
+            seen_ids.add(rec_id)
+
+            if allowed_ids is not None and rec_id not in allowed_ids:
+                errors.append(f"Line {line_no}: Out-of-ledger Record_ID '{rec_id}'.")
+
+            ai_dec = normalize_decision(row.get("AI_Decision"))
+            r1_dec = normalize_decision(row.get("Reviewer1_Decision"))
+            r2_dec = normalize_decision(row.get("Reviewer2_Decision"))
+            final_dec = normalize_decision(row.get("Final_Human_Decision"))
+            changed_col = (row.get("Changed_From_AI") or "").strip().upper()
+            reason = (row.get("Primary_Reason_Code") or "").strip()
+            locator = (row.get("PDF_Page_Evidence") or "").strip()
+
+            # AI_Decision must always be populated and valid
+            if ai_dec not in VALID_DECISIONS:
+                errors.append(
+                    f"{rec_id} (line {line_no}): Invalid/empty AI_Decision '{ai_dec}'."
+                )
+
+            # Human columns may be blank if not yet audited, but must be valid if non-empty
+            for col_name, val in [
+                ("Reviewer1_Decision", r1_dec),
+                ("Reviewer2_Decision", r2_dec),
+                ("Final_Human_Decision", final_dec),
+            ]:
+                if val and val not in VALID_DECISIONS:
+                    errors.append(
+                        f"{rec_id} (line {line_no}): Invalid {col_name} '{val}'."
+                    )
+
+            has_human_final = final_dec in VALID_DECISIONS
+            actual_changed: Optional[bool] = (ai_dec != final_dec) if has_human_final else None
+
+            if not has_human_final:
+                if changed_col == "YES":
+                    errors.append(
+                        f"{rec_id} (line {line_no}): Changed_From_AI='YES' on row with blank Final_Human_Decision."
+                    )
+            else:
+                expected_flag = "YES" if actual_changed else "NO"
+                if changed_col and changed_col != expected_flag:
+                    errors.append(
+                        f"{rec_id} (line {line_no}): Changed_From_AI='{changed_col}' "
+                        f"mismatches AI('{ai_dec}') vs Final('{final_dec}')."
+                    )
+
+            # Validate Primary_Reason_Code whenever non-empty or required by final EXCLUDE
+            if reason and reason not in valid_reasons:
+                errors.append(
+                    f"{rec_id} (line {line_no}): Invalid Primary_Reason_Code '{reason}'."
+                )
+            if final_dec == "EXCLUDE" and not reason:
+                errors.append(
+                    f"{rec_id} (line {line_no}): Final EXCLUDE missing Primary_Reason_Code."
+                )
+            if final_dec in {"INCLUDE", "EXCLUDE"} and not locator:
+                errors.append(
+                    f"{rec_id} (line {line_no}): Final {final_dec} missing PDF_Page_Evidence."
+                )
+
+            effective_dec = final_dec if has_human_final else ai_dec
+            rows.append(
+                {
+                    "Record_ID": rec_id,
+                    "AI_Decision": ai_dec,
+                    "Reviewer1_Decision": r1_dec,
+                    "Reviewer2_Decision": r2_dec,
+                    "Final_Human_Decision": final_dec,
+                    "Effective_Decision": effective_dec,
+                    "Has_Human_Final": has_human_final,
+                    "Actual_Changed_From_AI": actual_changed,
+                    "Primary_Reason_Code": reason,
+                    "PDF_Page_Evidence": locator,
+                    "Adjudication_Notes": (row.get("Adjudication_Notes") or "").strip(),
+                }
+            )
+
+    if allowed_ids is not None:
+        missing_from_csv = sorted(allowed_ids - seen_ids)
+        if missing_from_csv:
+            preview = ", ".join(missing_from_csv[:10])
+            suffix = f" (+{len(missing_from_csv) - 10} more)" if len(missing_from_csv) > 10 else ""
+            errors.append(
+                f"CSV missing {len(missing_from_csv)} ledger ID(s): {preview}{suffix}."
+            )
+
+    return rows, errors
+
+
+def reconcile_prisma(
+    rows: List[Dict[str, Any]],
+    prisma_counts: Dict[str, Optional[int]],
+    require_zero_awaiting: bool,
+) -> Tuple[Dict[str, Any], List[str]]:
+    errors: List[str] = []
+
+    eff_counts = Counter(r["Effective_Decision"] for r in rows)
+    n_log = len(rows)
+    eff_inc = eff_counts.get("INCLUDE", 0)
+    eff_exc = eff_counts.get("EXCLUDE", 0)
+    eff_await = eff_counts.get("AWAITING", 0)
+
+    # Check internal arithmetic of authoritative prisma_counts.json
+    p = prisma_counts
+    if p["identified"] is not None and p["duplicates"] is not None and p["screened"] is not None:
+        if p["identified"] - p["duplicates"] != p["screened"]:
+            errors.append(
+                f"PRISMA JSON arithmetic error: identified({p['identified']}) - duplicates({p['duplicates']}) != screened({p['screened']})."
+            )
+    if p["screened"] is not None and p["excluded_ta"] is not None and p["sought"] is not None:
+        if p["screened"] - p["excluded_ta"] != p["sought"]:
+            errors.append(
+                f"PRISMA JSON arithmetic error: screened({p['screened']}) - excluded_ta({p['excluded_ta']}) != sought({p['sought']})."
+            )
+    if p["sought"] is not None and p["not_retrieved"] is not None and p["assessed"] is not None:
+        if p["sought"] - p["not_retrieved"] != p["assessed"]:
+            errors.append(
+                f"PRISMA JSON arithmetic error: sought({p['sought']}) - not_retrieved({p['not_retrieved']}) != assessed({p['assessed']})."
+            )
+    if None not in (p["assessed"], p["included"], p["excluded"], p["awaiting"]):
+        if p["included"] + p["excluded"] + p["awaiting"] != p["assessed"]:
+            errors.append(
+                f"PRISMA JSON arithmetic error: included({p['included']}) + excluded({p['excluded']}) + awaiting({p['awaiting']}) != assessed({p['assessed']})."
+            )
+
+    # Cross-check effective ledger counts against authoritative PRISMA JSON
+    if p["assessed"] is not None and n_log != p["assessed"]:
+        errors.append(f"Ledger row count ({n_log}) != PRISMA assessed ({p['assessed']}).")
+    if p["included"] is not None and eff_inc != p["included"]:
+        errors.append(f"Effective INCLUDE ({eff_inc}) != PRISMA included ({p['included']}).")
+    if p["excluded"] is not None and eff_exc != p["excluded"]:
+        errors.append(f"Effective EXCLUDE ({eff_exc}) != PRISMA excluded ({p['excluded']}).")
+    if p["awaiting"] is not None and eff_await != p["awaiting"]:
+        errors.append(f"Effective AWAITING ({eff_await}) != PRISMA awaiting ({p['awaiting']}).")
+
+    if require_zero_awaiting and eff_await > 0:
+        errors.append(f"Strict check failed: {eff_await} report(s) remain AWAITING.")
+
+    summary = {
+        "authoritative_prisma": p,
+        "effective_from_ledger": {
+            "assessed_rows": n_log,
+            "included": eff_inc,
+            "excluded": eff_exc,
+            "awaiting": eff_await,
+        },
+        "reconciled_ok": len(errors) == 0,
+    }
+    return summary, errors
+
+
+def generate_latex_table(
+    coverage: Dict[str, Any],
+    r1_r2: Dict[str, Any],
+    ai_final: Dict[str, Any],
+    overturns: Dict[str, Any],
+    prisma: Dict[str, Any],
+) -> str:
+    def fmt_agreement(stat: Dict[str, Any]) -> str:
+        if stat["n"] == 0 or stat["percent_agreement"] is None:
+            return "N/A (0 pairs)"
+        return f"{stat['percent_agreement']:.1f}\\% ({stat['agree_count']}/{stat['n']})"
+
+    def fmt_kappa(stat: Dict[str, Any]) -> str:
+        if stat["kappa"] is None:
+            return "N/A"
+        if stat["ci_95"] is None:
+            return f"{stat['kappa']:.3f} (CI suppressed, $n < 30$)"
+        ci_l, ci_h = stat["ci_95"]
+        return f"{stat['kappa']:.3f} (95\\% CI: {ci_l:.3f}--{ci_h:.3f})"
+
+    eff = prisma["effective_from_ledger"]
+    lines = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\caption{S2 Human Adjudication Coverage and Reconciled PRISMA Status.}",
+        r"\label{tab:s2_adjudication_audit}",
+        r"\begin{tabular}{ll}",
+        r"\hline",
+        r"\textbf{Audit Metric} & \textbf{Observed Value} \\",
+        r"\hline",
+        f"Total full-text records in S2 ledger & {coverage['ledger_rows']} \\\\",
+        f"Reconciled PRISMA status (included / excluded / awaiting) & {eff['included']} / {eff['excluded']} / {eff['awaiting']} \\\\",
+        f"Human final decisions resolved (include / exclude) & {coverage['human_resolved_total']} ({coverage['human_resolved_include']} / {coverage['human_resolved_exclude']}) \\\\",
+        f"Human-confirmed awaiting records & {coverage['human_confirmed_awaiting']} \\\\",
+        f"Unadjudicated ledger records (blank final decision) & {coverage['unadjudicated_blank']} \\\\",
+        f"Independent dual-human screening pairs ($n$) & {r1_r2['n']} \\\\",
+        f"Reviewer 1 vs.\\ Reviewer 2 agreement / $\\kappa$ & {fmt_agreement(r1_r2)} / {fmt_kappa(r1_r2)} \\\\",
+        f"AI vs.\\ human-adjudicated subset ($n$) & {ai_final['n']} \\\\",
+        f"AI vs.\\ human-adjudicated agreement / $\\kappa$ & {fmt_agreement(ai_final)} / {fmt_kappa(ai_final)} \\\\",
+        f"Confirmed AI status changes (over adjudicated rows) & {overturns['total_overturned']} / {coverage['human_adjudicated_total']} \\\\",
+    ]
+
+    for transition, count in sorted(overturns["transitions"].items()):
+        t_clean = transition.replace("->", r"$\rightarrow$")
+        lines.append(f"\\quad Transition: {t_clean} & {count} \\\\")
+
+    lines.extend([
+        r"\hline",
+        r"\end{tabular}",
+        r"\end{table}",
+    ])
+    return "\n".join(lines)
+
+
+def print_agreement_block(title: str, stat: Dict[str, Any]) -> None:
+    print(f"\n--- {title} (n = {stat['n']}) ---")
+    if stat["n"] == 0:
+        print("  No paired records available (N/A).")
+        return
+    print(
+        f"  Percent agreement : {stat['percent_agreement']:.2f}% "
+        f"({stat['agree_count']}/{stat['n']}; disagreements = {stat['disagree_count']})"
+    )
+    kappa_disp = "N/A" if stat["kappa"] is None else f"{stat['kappa']:.4f}"
+    print(f"  Cohen's kappa     : {kappa_disp}  [{stat['kappa_status']}]")
+    if stat["ci_95"] is not None:
+        print(
+            f"  95% CI            : [{stat['ci_95'][0]:.4f}, {stat['ci_95'][1]:.4f}] "
+            f"(SE = {stat['se']:.4f}; {stat['ci_status']})"
+        )
+    else:
+        print(f"  95% CI            : N/A  [{stat['ci_status']}]")
+
+    cats = stat["categories"]
+    header = "  " + f"{'Row \\ Col':<12}" + "".join(f"{c:>10}" for c in cats)
+    print("\n  Confusion Matrix:")
+    print(header)
+    for r in cats:
+        row_str = "  " + f"{r:<12}" + "".join(f"{stat['confusion_matrix'][r][c]:>10}" for c in cats)
+        print(row_str)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Fail-closed PRISMA 2020 S2 adjudication auditor."
+    )
+    parser.add_argument("csv_file", type=Path, help="Path to human_adjudication_log.csv")
+    parser.add_argument(
+        "--prisma-json",
+        type=Path,
+        required=True,
+        help="Authoritative prisma_counts.json for PRISMA reconciliation.",
+    )
+    parser.add_argument(
+        "--ledger-ids",
+        type=Path,
+        default=None,
+        help="Optional CSV/JSON/TXT listing exact valid Record_IDs in the ledger.",
+    )
+    parser.add_argument(
+        "--valid-reasons",
+        type=Path,
+        default=None,
+        help="Optional TXT/JSON listing allowed Primary_Reason_Code values.",
+    )
+    parser.add_argument("--min-n-kappa", type=int, default=10)
+    parser.add_argument("--min-n-ci", type=int, default=30)
+    parser.add_argument(
+        "--require-zero-awaiting",
+        action="store_true",
+        help="Fail reconciliation if any report remains AWAITING.",
+    )
+    parser.add_argument("--json-out", type=Path, default=None, help="Write diagnostic JSON report.")
+    parser.add_argument(
+        "--latex-out",
+        type=Path,
+        default=None,
+        help="Write LaTeX summary table (BLOCKED automatically if any check fails).",
+    )
+    args = parser.parse_args()
+
+    # Step 1: Load reference constraints
+    allowed_ids = load_allowed_ids(args.ledger_ids)
+    valid_reasons = load_valid_reasons(args.valid_reasons)
+    prisma_counts, prisma_load_errors = load_prisma_counts(args.prisma_json)
+
+    # Step 2: Fail-fast CSV integrity validation BEFORE computing metrics
+    rows, validation_errors = load_and_validate_csv(args.csv_file, allowed_ids, valid_reasons)
+    all_preflight_errors = prisma_load_errors + validation_errors
+
+    if all_preflight_errors:
+        print("=" * 72)
+        print("AUDIT ABORTED: INPUT INTEGRITY VALIDATION FAILED")
+        print("=" * 72)
+        for err in all_preflight_errors:
+            print(f"  [ERROR] {err}")
+        if args.latex_out:
+            print(f"\n[BLOCKED] Refusing to write LaTeX table to {args.latex_out}.")
+        if args.json_out:
+            args.json_out.write_text(
+                json.dumps({"audit_passed": False, "validation_errors": all_preflight_errors}, indent=2),
+                encoding="utf-8",
+            )
+        return 1
+
+    # Step 3: Coverage accounting (strictly separating blank vs adjudicated)
+    adjudicated_rows = [r for r in rows if r["Has_Human_Final"]]
+    resolved_inc = [r for r in adjudicated_rows if r["Final_Human_Decision"] == "INCLUDE"]
+    resolved_exc = [r for r in adjudicated_rows if r["Final_Human_Decision"] == "EXCLUDE"]
+    confirmed_await = [r for r in adjudicated_rows if r["Final_Human_Decision"] == "AWAITING"]
+    unadjudicated_rows = [r for r in rows if not r["Has_Human_Final"]]
+
+    coverage = {
+        "ledger_rows": len(rows),
+        "human_adjudicated_total": len(adjudicated_rows),
+        "human_resolved_total": len(resolved_inc) + len(resolved_exc),
+        "human_resolved_include": len(resolved_inc),
+        "human_resolved_exclude": len(resolved_exc),
+        "human_confirmed_awaiting": len(confirmed_await),
+        "human_confirmed_awaiting_ids": [r["Record_ID"] for r in confirmed_await],
+        "unadjudicated_blank": len(unadjudicated_rows),
+    }
+
+    # Step 4: Agreement statistics (ONLY on populated pairs)
+    r1_r2_pairs = [
+        (r["Reviewer1_Decision"], r["Reviewer2_Decision"])
+        for r in rows
+        if r["Reviewer1_Decision"] and r["Reviewer2_Decision"]
+    ]
+    r1_r2_stats = compute_agreement_stats(
+        r1_r2_pairs, min_n_kappa=args.min_n_kappa, min_n_ci=args.min_n_ci
+    )
+
+    ai_final_pairs = [
+        (r["AI_Decision"], r["Final_Human_Decision"])
+        for r in adjudicated_rows
+    ]
+    ai_final_stats = compute_agreement_stats(
+        ai_final_pairs, min_n_kappa=args.min_n_kappa, min_n_ci=args.min_n_ci
+    )
+
+    # Step 5: Confirmed AI transitions (ONLY among adjudicated rows)
+    overturned_rows = [r for r in adjudicated_rows if r["Actual_Changed_From_AI"]]
+    transitions = Counter(
+        f"{r['AI_Decision']} -> {r['Final_Human_Decision']}" for r in overturned_rows
+    )
+    overturn_ids_by_type = defaultdict(list)
+    for r in overturned_rows:
+        key = f"{r['AI_Decision']} -> {r['Final_Human_Decision']}"
+        overturn_ids_by_type[key].append(r["Record_ID"])
+
+    overturns_summary = {
+        "total_overturned": len(overturned_rows),
+        "adjudicated_denominator": len(adjudicated_rows),
+        "overturn_rate_within_adjudicated_pct": (
+            round((len(overturned_rows) / len(adjudicated_rows)) * 100.0, 2)
+            if adjudicated_rows
+            else None
+        ),
+        "transitions": dict(sorted(transitions.items())),
+        "record_ids": dict(sorted(overturn_ids_by_type.items())),
+    }
+
+    # Step 6: Authoritative PRISMA reconciliation
+    prisma_summary, prisma_errors = reconcile_prisma(
+        rows, prisma_counts, require_zero_awaiting=args.require_zero_awaiting
+    )
+    audit_passed = len(prisma_errors) == 0
+
+    # Console Report
+    print("=" * 72)
+    print("PRISMA 2020 S2 HUMAN ADJUDICATION AUDIT REPORT (v2)")
+    print("=" * 72)
+    print(f"S2 log file                 : {args.csv_file}")
+    print(f"Authoritative PRISMA JSON   : {args.prisma_json}")
+    print("\n--- Adjudication Coverage ---")
+    print(f"  Records in S2 ledger      : {coverage['ledger_rows']}")
+    print(
+        f"  Human resolved decisions  : {coverage['human_resolved_total']} "
+        f"(INCLUDE: {coverage['human_resolved_include']}, EXCLUDE: {coverage['human_resolved_exclude']})"
+    )
+    print(
+        f"  Human confirmed awaiting  : {coverage['human_confirmed_awaiting']} "
+        f"{coverage['human_confirmed_awaiting_ids']}"
+    )
+    print(f"  Unadjudicated (blank)     : {coverage['unadjudicated_blank']}")
+    print(f"  Dual-human pairs (R1&R2)  : {r1_r2_stats['n']}")
+
+    print_agreement_block("Inter-Rater Reliability: Reviewer 1 vs. Reviewer 2", r1_r2_stats)
+    print_agreement_block("Audited Subset: AI Triage vs. Final Human Decision", ai_final_stats)
+
+    print("\n--- Confirmed AI Status Changes (Adjudicated Rows Only) ---")
+    print(
+        f"  Changed from AI           : {overturns_summary['total_overturned']} / "
+        f"{overturns_summary['adjudicated_denominator']} adjudicated row(s)"
+    )
+    for trans, cnt in overturns_summary["transitions"].items():
+        ids = ", ".join(overturns_summary["record_ids"][trans])
+        print(f"    - {trans:<22}: {cnt:>3}  [{ids}]")
+
+    eff = prisma_summary["effective_from_ledger"]
+    auth = prisma_summary["authoritative_prisma"]
+    print("\n--- PRISMA Reconciliation (Effective Ledger vs. Authoritative JSON) ---")
+    print(
+        f"  Authoritative JSON        : assessed={auth['assessed']}, "
+        f"included={auth['included']}, excluded={auth['excluded']}, awaiting={auth['awaiting']}"
+    )
+    print(
+        f"  Effective ledger          : assessed={eff['assessed_rows']}, "
+        f"included={eff['included']}, excluded={eff['excluded']}, awaiting={eff['awaiting']}"
+    )
+    print(f"  Reconciliation Status     : {'PASS (EXACT MATCH)' if audit_passed else 'FAIL'}")
+    for err in prisma_errors:
+        print(f"    [ERROR] {err}")
+
+    report = {
+        "audit_passed": audit_passed,
+        "coverage": coverage,
+        "reviewer1_vs_reviewer2": r1_r2_stats,
+        "ai_vs_human_adjudicated": ai_final_stats,
+        "ai_overturns": overturns_summary,
+        "prisma_reconciliation": prisma_summary,
+        "prisma_errors": prisma_errors,
+    }
+
+    if args.json_out:
+        args.json_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(f"\nSaved JSON report to        : {args.json_out}")
+
+    if args.latex_out:
+        if audit_passed:
+            tex = generate_latex_table(
+                coverage, r1_r2_stats, ai_final_stats, overturns_summary, prisma_summary
+            )
+            args.latex_out.write_text(tex, encoding="utf-8")
+            print(f"Saved LaTeX table to        : {args.latex_out}")
+        else:
+            print(f"[BLOCKED] PRISMA reconciliation failed; LaTeX table NOT written to {args.latex_out}.")
+
+    return 0 if audit_passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+2. Chạy thử trên đúng đường dẫn sổ S2 và PRISMA hiện có
+
+python3 audit_adjudication.py \
+  "/Users/joker/.codex/worktrees/6a18/PhD Research Proposal - Nguyen Minh Hieu (2026) (v3)/Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/manuscript/sn_computer_science/human_adjudication_log.csv" \
+  --prisma-json "/Users/joker/.codex/worktrees/6a18/PhD Research Proposal - Nguyen Minh Hieu (2026) (v3)/Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/restart_2026_11_26/prisma/prisma_counts.json" \
+  --json-out /tmp/s2_audit_report.json \
+  --latex-out /tmp/s2_adjudication_table.tex
+
+
+Nếu prisma_counts.json khớp cấu trúc số hiện hành (46 đưa vào, 89 loại, 1 chờ), đầu ra sẽ báo chính xác:
+
+⚬ 136 hồ sơ trong sổ S2, 2 quyết định cuối đã chốt (0 INCLUDE / 2 EXCLUDE), 1 xác nhận giữ chờ (['R0082']), 133 ô chưa thẩm định, 0 cặp chấm độc lập (R1 & R2).
+⚬ 2 / 3 thay đổi so với AI trên tập đã xử lý (AWAITING -> EXCLUDE: 2 [R0081, R0132]).
+⚬ Cohen's \kappa và 95% CI: hiển thị N/A (cả do n = 0 ở cặp người chấm độc lập lẫn do n = 3 < 10 và p_e suy biến trên 3 ca AI–con người), chỉ giữ bảng chuyển trạng thái trung thực.
+⚬ Nếu bất kỳ khóa nào trong prisma_counts.json mang tên khác với danh sách mặc định ở load_prisma_counts() hoặc mã lý do Primary_Reason_Code trong sổ S2 có mã riêng, bạn chỉ cần truyền --valid-reasons <file> hoặc gửi 10 dòng đầu của prisma_counts.json để tôi ánh xạ đúng tên khóa.

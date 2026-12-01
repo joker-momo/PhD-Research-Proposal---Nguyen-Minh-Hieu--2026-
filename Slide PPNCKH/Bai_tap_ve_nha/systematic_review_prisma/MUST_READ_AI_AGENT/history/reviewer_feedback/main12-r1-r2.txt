@@ -1,0 +1,57 @@
+Chưa — phần R1/R2 trong main_12.pdf vẫn chưa trực quan. Toàn bộ thông tin về vai trò của R1, R2 và đợt rà soát chung 47 bài đang nằm rải rác bằng văn xuôi ở 3 mục cách xa nhau (Mục II-C, III-A và VI-D), trong khi Bảng VIII hoàn toàn vắng bóng R2 và đợt rà soát chung 47 bài, chỉ liệt kê lại 4 dòng của đợt kiểm toán AI sơ bộ ban đầu.
+
+Ngoài tính trực quan, đợt cập nhật R1/R2 lần này còn phát sinh một rủi ro biên tập lớn cần xử lý dứt điểm trước khi nộp tạp chí.
+
+I. 4 lý do khiến phần R1/R2 hiện tại chưa đạt chuẩn trực quan & minh bạch
+
+1. Bảng VIII bị "lệch pha" so với nội dung mới cập nhật
+
+Độc giả hoặc phản biện khi muốn kiểm tra quy trình R1/R2 sẽ nhìn ngay vào Bảng VIII (trang 16). Hiện tại bảng này chỉ mang tiêu đề Initial AI-Assisted Audit và có đúng 4 dòng: 136 bài được R1 duyệt, 10 quyết định ghi riêng, 126 bài không có mục riêng, và 4/10 thay đổi so với AI sơ bộ. Toàn bộ công sức kiểm chứng mới bổ sung — gồm đợt rà soát chung 47 bài của R1 và R2 ngày 1/12/2026 (38 khớp, 9 khác biệt), 244 dòng bảng kết quả/mã hóa do R1 kiểm tra trực tiếp, và 460 phán đoán D01–D10 được R1 xác minh ngày 30/11/2026 — đều không xuất hiện trong bất kỳ bảng hay hình nào.
+
+2. Chưa giải thích nguồn gốc con số "47 bài"
+
+Mục II-C và III-A cho biết R1 và R2 thảo luận và thống nhất kết quả rà soát chung trên 47 bài vào ngày 1/12/2026. Tuy nhiên, văn bản không hề giải thích 47 bài này là tập nào: đây là toàn bộ 47 ca bất đồng giữa R1 và R2 trong 136 bài, là tập 46 bài chọn + 1 bài biên, hay là một mẫu chọn có chủ đích? Thiếu mẫu số và tiêu chí chọn tập 47 bài, người đọc không thể suy ra mức độ đồng thuận giữa R1 và R2 trên toàn bộ 136 toàn văn.
+
+3. Mâu thuẫn nghiêm trọng: Đã đồng thuận R1+R2 có 9 khác biệt nhưng không cập nhật vào bài
+
+Mục III-A công bố rất rõ: trong 47 bài rà soát chung, R1 và R2 đã thống nhất 9 điểm khác với sổ S2, gồm 2 đề xuất đưa thêm vào tập chọn (proposed inclusions), 2 bài chờ xác minh, và 5 thay đổi mã lý do loại trừ chính. Thế nhưng ngay câu sau, bản thảo chốt "The synthesis uses the archived S2 set" và Mục VI-D thừa nhận "Applying the joint re-review after eligibility and version reconciliation could change the synthesis".
+
+⚬ Dưới góc nhìn Tổng biên tập Q1/Q2, đây là lỗi rất khó giải trình: nếu hai tác giả đã đọc lại và tự đồng thuận rằng sổ cũ đang bỏ sót 2 bài hợp lệ và ghi sai 5 lý do loại, phản biện sẽ lập tức yêu cầu Major Revision để chốt nốt 2 bài chờ xác minh và cập nhật thẳng kết quả đồng thuận vào Hình 1 và toàn bộ phần tổng hợp (thay vì giữ phiên bản cũ đã biết có sai lệch).
+
+4. Vẫn còn độ vênh giữa Abstract và Mục VI-D
+
+⚬ Abstract viết dứt khoát: "Two reviewers independently assessed all 136 original full texts" mà không có bất kỳ câu rào đón nào về tính độc lập trước đối chiếu hay đợt rà soát lại 47 bài.
+⚬ Mục VI-D (trang 15) lại viết ngược lại: "Reviewers' prior exposure to those suggestions is unknown. The archive lacks verifiable pre-comparison decision pairs for estimating agreement".
+⚬ Cần thêm 1 câu ngắn vào Abstract (ví dụ: "Pre-comparison decision pairs were not locked for agreement estimation, and a later 47-report joint re-review is archived separately.") để tránh cảm giác làm nhẹ hạn chế ở Abstract.
+
+II. Những nâng cấp tốt ở main_12.pdf đáng giữ nguyên
+
+Ngoài trục R1/R2, main_12.pdf đã giải quyết rất gọn 3 điểm từng bị bắt lỗi ở main_11.pdf:
+
+⚬ Loại bỏ giọng văn "AI dẫn lời tác giả": Abstract và Mục II-C đã xóa sạch các cụm rào đón ngôi thứ ba ("The lead reviewer confirmed that...", "attested") và viết trực diện, tự nhiên hơn hẳn.
+⚬ Chốt chuẩn ranh giới phân loại NetMoE vs. PPO-DMCP: Mục II-E giải thích rõ quy tắc mã hóa theo quyết định phân bổ suy luận ("NetMoE learns expert routing with a separate planner. PPO-DMCP couples learned partitioning with a cache heuristic").
+⚬ Làm rõ ranh giới Trace/profile vs. Bench/emulation: Mục II-E nêu rõ tiêu chí Bench/emulation đòi hỏi có thành phần suy luận hoặc prototype chạy trên phần cứng/emulated workers, đồng thời Bảng IV cập nhật chi tiết hơn cho [47] (Split inference deployment; simulated scenarios), [52] (Reported hardware prototype; Fig. 5 test setting unclear), và [54] (Three-UAV testbed; profiled inputs and modeled links).
+
+III. Đề xuất thiết kế lại Bảng VIII để trực quan hóa 100% vai trò R1/R2
+
+Thay vì để người đọc tự chắp nối vai trò AI, R1 và R2 qua 3 trang khác nhau, bạn nên nâng cấp Bảng VIII thành một bảng ma trận quy trình kiểm định theo từng giai đoạn (Review Workflow, Human Verification, and Audit Summary). Khi nhìn vào bảng này, phản biện sẽ nắm trọn bức tranh trong 5 giây:
+
+Review Stage	Scope (n)	AI Assistance	Human Verification (R1 / R2)	Audit Outcome & Status
+Title & Abstract	465 records	Gemini triage; Codex criteria check	R1 screened all 465	328 excluded, 137 sought
+Full-Text Screening (S2)	136 PDFs	Gemini initial batch; Codex check	R1 & R2 read 136 PDFs; R1 finalized archived set	46 incl., 90 excl. (10 separate entries; 4/10 changed; pre-comparison pairs unverified)
+Joint Re-Review (1 Dec 2026)	47 reports (ghi rõ tiêu chí chọn 47 bài)	None (human consensus)	R1 & R2 joint discussion	38 matched S2; 9 differed (2 incl., 2 awaiting, 5 excl.-code changes; archived in S4)
+Extraction & Coding	244 rows / 46 studies	Two 887-check AI-assisted sets	R1 checked all 244 rows on PDFs; resolved 12 priority items	Verified against primary PDFs (duplicate extraction undocumented)
+Appraisal (D01–D10)	460 judgments	Initial Gemini/Codex support	R1 verified all 460 on 30 Nov 2026	Complete rationale + PDF locators in S4
+
+Ghi chú chiến lược: Nếu đây là bản nộp tạp chí chính thức (không bị khóa mốc thời gian học phần), cách tốt nhất vẫn là hoàn tất xác minh nốt 2 ca chờ trong nhóm 47 bài và hợp nhất kết quả đồng thuận R1+R2 vào thẳng tập tổng hợp chính, thay vì giữ hai tập kết quả song song S2 và S4.
+
+IV. Vài lỗi dàn trang và đánh máy nhỏ cần mở PDF kiểm tra trước khi chốt
+
+⚬ Bảng VIII (trang 16): Kiểm tra trực quan PDF xem hàng 10 (7 included, 3 excluded) có bị vỡ dấu ngoặc xuống dòng không (luồng trích xuất hiện tách rời thành 3 ) và excluded).
+⚬ Công thức (1)–(3) & Bảng V: Kiểm tra trực quan PDF tại trang 5 (chỉ số dưới Công thức 1 bị đọc thành x,y,a,r), trang 7 (Công thức 2), trang 14 (Công thức 3 đọc thành Tctfirst.c- tevent. và cột Bảng V bị nén số 60 / 62201).
+⚬ Lỗi nhỏ còn sót ở Bảng III, IV, VI & Mục V-D:
+  ⚬ Bảng III (trang 9): [54] vẫn còn airedge--cloud và [44] còn dấu chấm VGG-16. VGG-13.
+  ⚬ Bảng IV (trang 11–12): [23] vỡ ngoặc 2023) (; [19, 2] dính Mid-Airdriven-; [41] dính Profiledriven -simulation.
+  ⚬ Mục V-D (trang 13): thiếu dấu phẩy sau 42/46, 40/46 và thiếu dấu chấm sau 43/46.
+  ⚬ Bảng VI (trang 14): [3] còn CommMin-, [7] kiểm tra ký tự / trong ~2 / ~3.
+⚬ References (trang 16–17): Phát sinh lỗi mới ở [29] (mất chữ p thành no. 23,  . 10832) và [30] (thừa khoảng trắng trong DOI sysarc. 2026.103804); đồng thời kiểm tra lại ký tự Latin JIOT trong tệp .bib cho [11], [23] và [44]. Khối tác giả và tuyên bố đóng góp/tài trợ vẫn đang để pending confirmation.

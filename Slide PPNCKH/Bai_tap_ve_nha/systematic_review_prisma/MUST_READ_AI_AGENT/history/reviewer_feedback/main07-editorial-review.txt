@@ -1,0 +1,61 @@
+Quyết định biên tập (Editorial Decision):
+
+⚬ Với nhóm tạp chí Q2 uy tín (như IEEE Access, Journal of Systems Architecture, Computer Networks, Ad Hoc Networks): Đạt ngưỡng gửi bình duyệt (Send to Peer Review) ngay sau khi bạn điền đủ thông tin tác giả/tuyên bố và dọn nốt vài lỗi đánh máy nhỏ ở Mục III (dự kiến kết quả vòng 1 ở mức Minor-to-Major Revision).
+⚬ Với nhóm tạp chí Q1 đầu bảng (như IEEE COMST, ACM CSUR, IEEE IoT-J): Đạt chuẩn về chiều sâu kỹ thuật, hình thức trình bày và minh bạch đạo đức, nhưng vẫn đứng trước nguy cơ Major Revision / Reject ở vòng phản biện phương pháp vì quy trình sàng lọc toàn văn có 0 cặp quyết định độc lập mù đôi của con người (126/136 bài mới ở mức xác nhận gộp) và còn khuyết Web of Science / citation chaining.
+
+Phiên bản main_8.pdf (17 trang, chuẩn IEEEtran 2 cột) là bản hoàn thiện, mạch lạc và chuẩn mực đạo đức nhất trong cả 8 phiên bản. Việc bạn khôi phục công bố công cụ AI một cách tường minh đúng chuẩn IEEE ngay trong Mục II.C, Mục VI.D, Bảng VIII và mục Acknowledgment đã gỡ bỏ hoàn toàn rủi ro vi phạm đạo đức xuất bản của bản 7.
+
+Tiêu chí đánh giá Q1/Q2	main_6 (30p)	main_7 (17p)	main_8 (17p, IEEE)	Chuyển biến ở bản 8
+Hình thức & Dàn trang 2 cột	8.0/10	8.5/10	9.2/10	Bảng I, Công thức (1), Bảng VII và Bảng VIII được sắp lại rất sạch sẽ
+Đạo đức & Minh bạch công bố AI	4.0/10	3.0/10	9.0/10	Cải thiện đột phá: Khai báo Gemini & Codex rõ ràng, đúng vị trí chuẩn IEEE
+Chiều sâu CS & Độ chặt chẽ RQ5	9.0/10	9.5/10	9.5/10	Giữ trọn 46 bài khớp số học 100%, 97 mục định lượng, phân tích độ nhạy chặt chẽ
+Chuẩn mực BibTeX & Chi tiết nhỏ	8.0/10	8.0/10	8.8/10	Sửa xong R0003/R0145, [27], [22]; chỉ còn vài lỗi siêu nhỏ ở Bảng VI và Mục V.D
+Độ chặt phương pháp PRISMA (cho Q1)	5.5/10	5.5/10	6.0/10	Vẫn vướng trần 0 cặp chấm độc lập, thiếu WoS/citation chaining và chưa có DOI kho mở
+
+I. Những điểm cải thiện xuất sắc ở main_8.pdf (Strengths)
+
+⚬ Khai báo sử dụng AI đạt chuẩn mực minh bạch của IEEE và COPE: Thay vì che giấu hoặc nói úp mở như bản 7, main_8.pdf ghi rõ vai trò hỗ trợ của Google Gemini và OpenAI Codex ở đúng 4 vị trí cần có: Mục II.C (Screening and eligibility & Source verification), Mục III.A, Mục VI.D (Threats to validity), và tiểu mục Use of AI tools trong Acknowledgment. Việc nêu đích danh cả phần Codex hỗ trợ biên tập văn bản và tạo bảng LaTeX đáp ứng trọn vẹn chính sách công bố AI hiện hành của IEEE.
+⚬ Tái thiết kế Bảng VIII gọn gàng và trung thực tuyệt đối: Bảng VIII rút xuống còn 5 dòng sắc gọn, loại bỏ hoàn toàn các lỗi hiển thị ngoặc và nhãn mâu thuẫn trước đây, phản ánh rõ 136 hồ sơ xác nhận gộp, 10 quyết định ghi riêng (4 ca đổi so với phân loại AI sơ bộ), 126 hồ sơ nằm trong xác nhận cấp tập hợp, và 0 cặp quyết định độc lập trước đối chiếu.
+⚬ Xử lý triệt để các lỗi dàn trang nặng của bản 7:
+  ⚬ Bảng I (trang 1): 7 cột S | U | P | J | L | F | A đã tách rõ ràng từng cột và khôi phục trọn vẹn tiêu đề bảng không còn bị đứt đoạn.
+  ⚬ Công thức (1) (trang 6): Đã sửa sạch lỗi vỡ khối \end{aligned} và mất chữ rec ở C_{\text{rec}}, ngắt 2 dòng vừa vặn trong cột hẹp IEEE.
+  ⚬ Bảng VII (trang 14): Các cột Not reported và No đã tách bạch hoàn toàn (hết hiện tượng dính số 00, 01, 30).
+  ⚬ Mục V.D (trang 13): Đã gỡ sạch hai mã nội bộ R0003 và R0145, thay bằng trích dẫn chuẩn Li et al. [19] và Xiao et al. [55].
+  ⚬ Mục IV.B (trang 6): Cụ thể hóa rõ cơ sở chọn bài [40] (Wang and Deng) qua thiết kế lập kế hoạch LLM phía máy chủ kết hợp phản hồi VLM trên thiết bị và so sánh cấu hình điều phối ở Bảng 2 gốc.
+  ⚬ Tài liệu tham khảo: Sửa sạch lỗi mất chữ p. và thừa dấu cách DOI ở [27] (nay chuẩn Art. no. 410, doi: 10.3390/drones10060410) và xóa chữ . IEEE, thừa ở [22].
+
+II. Những rào cản thực chất cần cân nhắc trước khi nộp (Major / Strategic Points)
+
+1. Bắt buộc hoàn thiện khối tác giả và tuyên bố xuất bản trước khi gửi hệ thống
+
+⚬ Trang 1 vẫn chưa có tên tác giả và đơn vị công tác, còn phần Statements and Declarations (trang 15–16) vẫn để trạng thái chờ ("The final authorship list, formal contribution roles, funding disclosure, and competing-interest declarations are pending confirmation.").
+⚬ Nếu người đồng nghiệp tham gia rà soát biểu mẫu 887 mục (R2) đồng ý đứng tên đồng tác giả, hãy đưa trực tiếp vào danh sách tác giả và phân công CRediT (tránh giữ cách diễn đạt gián tiếp "documented the colleague's agreement with the Gemini-assisted set" ở Mục II.C vì phản biện có thể thắc mắc vì sao đồng nghiệp không trực tiếp xác nhận).
+
+2. Một câu diễn đạt còn gợn nhẹ ở Mục II.C
+
+⚬ Ngay sau khi mô tả Gemini đề xuất phân loại và Codex kiểm tra theo từng lô, Mục II.C viết: "The lead reviewer and a colleague contributed screening and appraisal judgments. Item-level reviewer assignments and independence could not be reconstructed.".
+⚬ Phản biện kỹ tính có thể hỏi: nếu chính hai người thực hiện các phán đoán đó trong năm 2026, vì sao lại "không thể tái dựng phân công theo từng bài" (could not be reconstructed)? Nên đổi sang câu trực diện và tự nhiên hơn: "Because item-level reviewer assignments were not logged separately during screening, independent dual-reviewer agreement could not be computed."
+
+3. Trần phương pháp luận quyết định khả năng đỗ Q1 so với Q2
+
+⚬ Mức độ tự động hóa sàng lọc (0 cặp độc lập): Việc để AI đề xuất phân loại sơ bộ cho toàn bộ 465 bản ghi T&A và 136 toàn văn, trong khi 126/136 toàn văn chỉ có xác nhận gộp cấp tập hợp và 0 cặp độc lập trước đối chiếu, là lý do chính khiến các tạp chí Q1 cực gắt về PRISMA (như IEEE COMST, ACM CSUR) rất dễ yêu cầu bổ sung vòng chấm mù độc lập của 2 người trước khi chấp nhận.
+⚬ Độ phủ cơ sở dữ liệu và kho lưu trữ mở: Chưa chạy Web of Science và citation chaining (dẫn đến 0 bài năm 2021 dù đã nhận diện được bài nền tảng DistInference [25]), đồng thời gói Supplements S1–S4 chưa có liên kết lưu trữ công khai ổn định (như OSF hoặc Zenodo DOI). Với tạp chí Q2, cách giải trình hạn chế hiện tại ở Mục VI.D thường đủ thuyết phục để qua vòng biên tập; nhưng nếu nhắm Q1 đầu bảng, việc bổ sung vòng chấm cặp độc lập + DOI lưu trữ S1–S4 trên Zenodo/OSF sẽ tạo khác biệt rất lớn.
+
+III. Checklist lỗi siêu nhỏ cuối cùng cần dọn trong .tex và .bib (Minor Issues)
+
+Chỉ còn đúng một danh sách lỗi nhỏ rải rác — bạn có thể sửa gọn toàn bộ trong khoảng 20–30 phút:
+
+⚬ Trang 6, Công thức (1): Kết thúc công thức hiện là dấu chấm (].) nhưng dòng kế tiếp bắt đầu bằng chữ thường (where) — hãy đổi dấu chấm thành dấu phẩy (],). Đồng thời mở PDF trang 6 kiểm tra trực quan phần chỉ số dưới toán tử \min_{x,y,q,r} để chắc chắn không bị dính chữ.
+⚬ Trang 6, Mục IV.B: Kiểm tra lại dấu gạch nối phạm vi trích dẫn giữa [22] và [24] trong dòng đầu tiên của Sequential layers or stages (đảm bảo hiển thị đủ [22]–[24] chứ không mất dấu gạch nối).
+⚬ Trang 9, Bảng III: Sửa dấu chấm thành dấu phẩy ở [44] (AlexNet, VGG-16, VGG-13) và đổi dấu hai chấm ở [46] thành dấu chấm phẩy (ResNet-18; CIFAR-10 requests) cho đồng nhất.
+⚬ Trang 11–12, Bảng IV: Kiểm tra trực quan PDF hai cụm dính dấu gạch nối ở [19], [2] (Mid-Airdriven-) và [41] (Profiledriven -simulation) để sửa thành Mid-Air-driven và Profile-driven simulation nếu lỗi xuất phát từ mã .tex.
+⚬ Trang 13, Mục V.D: Sửa lỗi dấu câu ở câu thứ hai: in 42/46., (dư dấu chấm trước dấu phẩy) và bổ sung dấu chấm kết câu sau 43/46 trước câu D06 received 41 partial ratings..
+⚬ Trang 14, Bảng V: Hãy mở trực tiếp PDF trang 14 kiểm tra bảng này — trong luồng trích xuất chữ, cột Studies và Plot only bị nén dồn số (8660, 62201). Nếu khoảng cách cột trong khổ 1 cột quá hẹp, hãy chuyển Bảng V sang môi trường table* (rộng 2 cột giống Bảng VI) hoặc nới \tabcolsep.
+⚬ Trang 14, Bảng VI: Còn sót 3 lỗi chính tả nhỏ từ bản 7: [3] viết CommMin- (sửa thành Comm-Min) và thiếu dấu ± trong Mean  SD (sửa thành Mean $\pm$ SD); [7] viết UAVS (sửa thành UAVs).
+⚬ Trang 16–17, References:
+  ⚬ Kiểm tra trực tiếp tệp .bib cho chuỗi DOI của 3 bài IEEE Internet of Things Journal là [11], [23] và [44] (trong luồng đọc PDF, [11] và [23] đọc thành ЛОТ còn [44] đọc thành IOT thay vì JIOT — nếu trong .bib là ký tự Latin chuẩn JIOT và chỉ do kerning chữ JI của font Times thì không sao, nhưng nếu [44] thực sự thiếu chữ J thì cần bổ sung ngay).
+  ⚬ Thống nhất cách viết tên hội nghị WCNC giữa [2] (viết đầy đủ 2024 IEEE Wireless Communications and Networking Conference (WCNC)) và [22] (viết tắt Proc. IEEE Wireless Commun. Netw. Conf. (WCNC)).
+
+Tóm lại, ở phiên bản main_8.pdf, bài báo đã hoàn thiện về kiến trúc khoa học, số liệu đối soát và chuẩn mực công bố đạo đức AI. Chỉ cần điền khối tác giả/tuyên bố và sửa nốt danh sách lỗi nhỏ ở Mục III là bạn đã có một bản thảo sạch đẹp để nộp tạp chí Q2 (hoặc bổ sung thêm vòng chấm mù độc lập R1/R2 + DOI kho mở nếu đặt mục tiêu Q1 hàng đầu).
+
+Bạn dự định nộp bản này cho một tạp chí IEEE/Elsevier cụ thể nào chưa, hay bạn cần tôi soạn giúp luôn Cover Letter gửi Tổng biên tập nhấn mạnh đúng 4 đóng góp cốt lõi và tính minh bạch quy trình của bài?

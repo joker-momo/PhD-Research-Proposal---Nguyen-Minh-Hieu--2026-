@@ -1,0 +1,175 @@
+Dưới đây là bản thiết kế khung cấu trúc hoàn chỉnh để nâng cấp `main_2.pdf` (13 trang) thành một bài **Systematic Technical Survey** đạt chuẩn tạp chí Q1/Q2 về Khoa học Máy tính (*IEEE COMST*, *ACM CSUR*, *IEEE IoT-J*, *FGCS*, *JSA*).
+
+Khung này giữ trọn bộ máy PRISMA 2020 kỷ luật của bản mới nhất, đồng thời đưa toàn bộ chiều sâu kỹ thuật, phân loại trực quan và đối chiếu 100% tập nghiên cứu quay trở lại thân bài với dung lượng mục tiêu **20–24 trang** (định dạng 2 cột IEEE/Elsevier) hoặc **26–30 trang** (định dạng 1 cột Springer/ACM).
+
+---
+
+## 1. Kiến trúc tổng thể và phân bổ dung lượng
+
+| Phần (Section) | Trang mục tiêu | Trọng tâm học thuật | Bảng & Hình chủ chốt |
+| --- | --- | --- | --- |
+| **1. Introduction** | 2,0 – 2,5 | Động lực bài toán, đối chiếu survey tiền nhiệm, 5 RQs, tóm tắt đóng góp | **Table 1** (So sánh các Survey liên quan 2022–2026) |
+| **2. Review Methodology** | 2,5 – 3,0 | Giao thức PRISMA 2020, truy vấn 4 nguồn, thẩm định con người, tiêu chí trích xuất & 10 miền đánh giá | — *(Chuỗi truy vấn chi tiết đưa vào Supplement S1)* |
+| **3. Selection & Corpus Overview** | 2,0 – 2,5 | Kết quả sàng lọc PRISMA, phân bố tổng quan theo năm, tạp chí/hội nghị, họ mô hình DNN và cấp độ thực nghiệm | **Fig. 1** (PRISMA Flow), **Fig. 2** (Biểu đồ phân bố vĩ mô) |
+| **4. Architectures, Partitioning & Optimization (RQ1–RQ2)** | 5,0 – 6,0 | Kiến trúc hệ thống, cây phân loại cơ chế phân mảnh, mô hình toán học thống nhất, phương pháp giải tối ưu | **Fig. 3** (Kiến trúc), **Fig. 4** (Visual Taxonomy), **Table 2** (Đặc trưng kỹ thuật 100% bài) |
+| **5. Evaluation, Resilience & Evidence Appraisal (RQ3–RQ5)** | 5,0 – 6,0 | Độ chân thực mạng/di động, phân tầng cơ chế chịu lỗi, tổng hợp định lượng có kiểm soát, kiểm toán 10 miền | **Table 3** (Mạng, Thực nghiệm & Phục hồi lỗi), **Table 4** (Kết quả định lượng nội tại), **Table 5** & **Fig. 5** (Thẩm định 10 miền) |
+| **6. Discussion, Open Challenges & Future Agenda** | 3,0 – 3,5 | Luận giải chéo, sự dịch chuyển CNN → LLM/MoE, chuẩn benchmark độc lập công cụ, hạn chế nghiên cứu | **Fig. 6** *(Tùy chọn)* (Khung chuẩn đánh giá chịu lỗi) |
+| **7. Conclusion** | 0,5 – 1,0 | Tổng kết câu trả lời cho 5 RQs và khuyến nghị cốt lõi | — |
+
+---
+
+## 2. Đề cương chi tiết từng mục (Section-by-Section Blueprint)
+
+### Section 1: Introduction
+
+* **1.1 Motivation & Technical Coupling:** Nêu rõ nghịch lý cốt lõi của suy luận DNN cộng tác trên bầy đàn UAV: quyết định phân mảnh mô hình làm thay đổi kích thước tensor kích hoạt truyền qua liên kết không dây biến thiên theo quỹ đạo, khiến tối ưu cục bộ về tính toán có thể làm sập độ trễ truyền thông hoặc tính liên tục dịch vụ khi UAV rời mạng.
+
+
+* **1.2 Comparison with Related Surveys:** Khôi phục lại nhóm 6 bài survey nền tảng từ bản thảo đầu tiên (McEnroe et al. 2022, Ren et al. 2023, Xia et al. 2024, Ning et al. 2024, Cao et al. 2024, Wang et al. 2024) và bổ sung các survey 2025–2026 nếu có, trình bày qua **Table 1** để chứng minh chưa có tổng quan hệ thống nào nối liền cả 3 trục: *Phân mảnh DNN* + *Điều phối đa UAV* + *Khả năng phục hồi sau sự cố*.
+
+
+* **1.3 Research Questions & Contributions:** Trình bày gọn 5 RQs (`RQ1–RQ5`) và liệt kê 4 đóng góp cụ thể (bản đồ bằng chứng chuẩn PRISMA, cây phân loại kỹ thuật & khung toán học chung, phân tích sâu cơ chế phục hồi lỗi, kiểm toán phương pháp luận 10 miền) kèm sơ đồ cấu trúc bài báo.
+
+
+
+### Section 2: Review Methodology
+
+* **2.1 Protocol & Eligibility Criteria:** Nêu rõ phiên bản giao thức (v1.1), khung thời gian (01/01/2021 – 26/11/2026), phạm vi đa UAV/FANET có suy luận mạng nơ-ron tường minh, tiêu chuẩn loại trừ bài *preprint*, *task offloading* chung chung, *path planning* thuần túy và bài huấn luyện (*training-only*).
+
+
+* **2.2 Information Sources & Search Strategy:** Báo cáo cấu trúc tìm kiếm cặp đôi (*high-recall* + *complementary*) trên IEEE Xplore, Scopus, ACM Digital Library và OpenAlex, ghi rõ giới hạn ngày/tháng của ACM và lý do vắng mặt Web of Science.
+
+
+* **2.3 Screening, Retrieval & Human Adjudication:** Mô tả quy trình khử trùng lặp, truy xuất toàn văn (bổ sung tỷ lệ thành công 136/137), **quy trình thẩm định độc lập của tác giả con người** (sau khi bạn hoàn tất rà soát lại đầu ra AI, báo cáo rõ số người tham gia, cách phân xử bất đồng và hệ số đồng thuận nếu tính được), và quy tắc tách/gộp *study family* (giải thích ngắn gọn vì sao các cặp cùng nhóm tác giả được giữ độc lập hoặc gộp lại).
+
+
+* **2.4 Data Extraction & Ten-Domain Engineering Appraisal:** Định nghĩa rõ bộ trường trích xuất, **quy tắc chọn lọc định lượng nhất quán** (tránh cảm giác chọn bài tùy hứng như nhận xét ở bản 3), và bảng tiêu chí chấm 10 miền kỹ thuật (`Yes / Partial / Not reported / No / N/A`).
+
+
+* **2.5 Synthesis Strategy:** Giải thích lý do sử dụng *structured narrative synthesis* kết hợp thống kê tần suất có mẫu số tường minh ($n/N$) thay vì *meta-analysis* do tính dị thể của mô hình, độ đo và môi trường mạng.
+
+
+
+### Section 3: Study Selection and Corpus Overview
+
+* **3.1 PRISMA Selection Results:** Trình bày ngắn gọn con số luồng PRISMA 2020 kèm **Fig. 1** (từ 693 → 465 → 137 → 136 toàn văn → $N$ nghiên cứu cuối cùng sau khi đóng 3 bài treo và loại các bài sai phạm vi).
+
+
+* **3.2 Macro-Level Corpus Trends:** Phân tích toàn cảnh kho dữ liệu qua **Fig. 2** (4 tiểu biểu đồ gộp thành 1 hình lớn):
+1. Phân bố số lượng bài theo năm (2021–2026) tách theo Tạp chí vs. Hội nghị.
+2. Phân bố họ mô hình DNN được đánh giá (CNN cổ điển như AlexNet/VGG/ResNet, Detector như YOLO/Faster R-CNN, Transformer/ViT, Edge LLM/MoE, SNN/khác).
+3. Phân bố thuật toán giải (Exact/Convex/SCA, Heuristic/Auction, DRL/MARL, Hybrid).
+4. Phân bố mức độ thực nghiệm (Analytical, Simulation, Trace/Profile-driven, Emulation/Bench, Outdoor Flight).
+
+
+
+### Section 4: Architectures, Partitioning, and Optimization (RQ1 & RQ2)
+
+*Nguyên tắc bắt buộc: Mọi tiểu mục phải thống kê tỷ lệ ($n/N$) và gắn trích dẫn đầy đủ cho **toàn bộ** tập bài thuộc nhóm đó, tuyệt đối không chỉ lấy 2 ví dụ rồi bỏ rơi phần còn lại.*
+
+* **4.1 Execution Topologies & Architectural Patterns:** Minh họa bằng **Fig. 3** và phân tách rõ 3 mô hình kiến trúc:
+* *Intra-Swarm Peer-to-Peer / Mesh:* Các UAV trực tiếp truyền tensor trung gian cho nhau.
+* *Clustered / Head-Worker Aerial Topology:* Chia cụm UAV xử lý song song hoặc phân cấp trưởng nhóm.
+* *Hierarchical Air–Edge–Cloud (2-tier / 3-tier):* Kết hợp UAV cảm biến, UAV tính toán/chuyển tiếp, máy chủ biên (MEC/ship/ground) và đám mây.
+
+
+
+
+* **4.2 Taxonomy of Partitioning & Dispatch Granularity:** Minh họa bằng **Fig. 4 (Visual Taxonomy)** và phân tích chi tiết 5 cơ chế với đầy đủ danh sách trích dẫn và đánh đổi băng thông – tính toán:
+1. *Sequential Layer-wise Cuts* (cắt một điểm hoặc nhiều điểm liên tiếp giữa các tầng).
+2. *Sub-layer / Spatial / Feature-map & Tensor Parallelism* (chia hàng/cột bản đồ đặc trưng, chia tensor cho LLM).
+3. *DAG & Branchy / Early-Exit Partitioning* (đồ thị có hướng, nhánh thoát sớm thích nghi độ tin cậy).
+4. *Adaptive Model Switching & Compression* (chuyển đổi giữa mô hình nhẹ cục bộ và mô hình lớn phân tán, nén ngữ nghĩa/lượng tử hóa kích hoạt).
+5. *Expert Dispatch (MoE) & Whole-Request Orchestration* (định tuyến truy vấn đến UAV lưu chuyên gia hoặc hàng đợi phù hợp).
+
+
+
+
+* **4.3 Unified Mathematical Problem Formulation:** Chuẩn hóa không gian bài toán chung của toàn lĩnh vực bằng một khung toán học cô đọng để kết nối các trục biến quyết định rời rạc và liên tục:
+
+$$\min_{\mathbf{x}, \mathbf{y}, \mathbf{q}, \mathbf{r}} \; \mathbb{E}\Big[\alpha_T T_{\text{e2e}}(\mathbf{x}, \mathbf{y}, \mathbf{q}, \mathbf{r}) + \alpha_E E_{\text{tot}}(\mathbf{x}, \mathbf{y}, \mathbf{q}, \mathbf{r}) - \alpha_A A_{\text{inf}}(\mathbf{x}, \mathbf{r}) + \alpha_R C_{\text{rec}}(\mathbf{y}, \mathbf{q})\Big]$$
+
+
+
+với $\mathbf{x}$ là quyết định phân mảnh/nhánh thoát sớm, $\mathbf{y}$ là ánh xạ nút–tầng hoặc di trú dịch vụ, $\mathbf{q}$ là quỹ đạo/vị trí 2D–3D của UAV, và $\mathbf{r} = (\mathbf{f}, \mathbf{p}, \mathbf{b})$ là phân bổ CPU, công suất phát và băng thông; chịu ràng buộc về bộ nhớ từng UAV, ngân sách năng lượng, thời hạn suy luận (*deadline*), độ tin cậy liên kết và tránh va chạm. Phân tích rõ các nghiên cứu hiện có chỉ đang giải từng lát cắt con của khung tổng quát này.
+* **4.4 Optimization Scopes & Solution Methods:** Nhóm toàn bộ tập nghiên cứu theo phương pháp giải (Tối ưu lồi/SCA/DP/ILP; Heuristic/Đấu giá phân tán; DRL đơn tác tử; MARL/Hierarchical RL/Meta-RL/GNN), so sánh độ phức tạp trực tuyến (*online inference time*), khả năng mở rộng theo kích thước bầy đàn ($M$ UAV) và độ thích nghi với mạng biến động. Chốt mục bằng **Table 2** (bao phủ 100% tập nghiên cứu).
+
+### Section 5: Evaluation Realism, Resilience, and Methodological Appraisal (RQ3, RQ4 & RQ5)
+
+* **5.1 Evaluation Modalities, Wireless & Mobility Models:** Phân loại định lượng toàn bộ tập nghiên cứu theo 4 mức độ chân thực thực nghiệm và 2 trục mô hình môi trường:
+* *Kênh truyền:* Khoảng cách lý tưởng vs. LoS/NLoS xác suất (3GPP/Air-to-Ground) vs. Fading (Rician/Rayleigh) vs. Tranh chấp tầng MAC (802.11n/s, NS-3, packet-level).
+* *Di động:* Lơ lửng tĩnh (*hovering*) vs. Quỹ đạo 2D/3D tối ưu hóa vs. Quỹ đạo ngẫu nhiên (RWP/RPGM) vs. Dữ liệu bay thực (*flight traces*) vs. Bay thực địa.
+
+
+* **5.2 Spectrum of Resilience & Fault Recovery Mechanisms:** Trình bày phổ 5 cấp độ chịu lỗi từ yếu đến mạnh (đây là điểm mạnh lý luận đặc trưng của bạn), liệt kê rõ nhóm nghiên cứu thuộc từng cấp:
+1. *Analytical Reliability Constraints:* Chỉ ràng buộc xác suất đứt gãy trong hàm mục tiêu, không mô phỏng lỗi thực.
+2. *Proactive Threshold-Based Migration:* Di trú chủ động khi pin thấp hoặc tải CPU cao.
+3. *Link Disruption & Tier Fallback:* Chuyển dự phòng về biên hoặc tính toán cục bộ khi mất kết nối đám mây/đồng đẳng.
+4. *Controlled Software Disconnection & Checkpoint Resume:* Tắt tiến trình mạng trên bàn thử nghiệm (bench) và khôi phục từ checkpoint (ví dụ Redis) hoặc tái phân mảnh.
+5. *Abrupt Node Failure & Recovery Evaluation:* Tiêm lỗi sập UAV ngẫu nhiên/đột ngột, đo tách bạch thời gian phát hiện lỗi, tái phân công và tỷ lệ hoàn thành tác vụ. Chốt mục bằng **Table 3** (bao phủ 100% tập nghiên cứu).
+
+
+
+
+* **5.3 Scoped Quantitative Evidence & Performance Trade-offs:** Trình bày **Table 4** mở rộng (6–10 đối chiếu nội tại đại diện cho các nhóm kiến trúc khác nhau: CNN split, Early-exit/Semantic, Edge-Cloud, Edge LLM/MoE, Fault Recovery — theo quy tắc chọn lọc minh bạch: ưu tiên các bài có báo cáo độ bất định/seed và điều kiện baseline rõ ràng). Rút ra quy luật định điều kiện (*conditional superiority*): khi nào suy luận cộng tác thắng thực thi cục bộ và khi nào chi phí truyền kích hoạt/điều phối gây đảo ngược hiệu năng.
+* **5.4 Ten-Domain Engineering Appraisal & Reproducibility Audit:** Trình bày **Table 5** (số liệu 10 miền từ Bảng 3 hiện tại) kết hợp **Fig. 5** (biểu đồ thanh ngang chồng tỷ lệ % `Yes / Partial / Not reported / No`) để làm nổi bật 4 nút thắt của toàn ngành: tái lập cấu hình, công bằng baseline, độ chân thực mạng/di động và tính sẵn có của mã nguồn.
+
+
+
+### Section 6: Discussion, Open Challenges, and Future Research Agenda
+
+* **6.1 Cross-Cutting Synthesis & Paradigm Shift (CNN to Edge LLM/MoE):** Phân tích sự chuyển dịch từ CNN cổ điển (tối ưu kích thước feature map qua 1–2 điểm cắt) sang kiến trúc đa phương thức và LLM/MoE trên bầy đàn UAV (nơi nút thắt chuyển sang KV-cache, bộ nhớ VRAM phân tán, độ trễ *prefill/decode* và định tuyến chuyên gia).
+* **6.2 Blueprint for a Tool-Agnostic Evaluation Benchmark:** Chuẩn hóa yêu cầu cho một bộ benchmark mở (độc lập phần mềm cụ thể): bộ workload đa tầng (Vision nhẹ + Detector + Edge LLM), ngân sách phần cứng/năng lượng cố định, giao thức tiêm lỗi chuẩn hóa phân rã đủ 4 thành phần độ trễ phục hồi ($T_{\text{detect}} + T_{\text{replan}} + T_{\text{transfer}} + T_{\text{recompute}}$), và đánh đổi giữa *activation checkpointing* vs. *full restart*.
+* **6.3 Open Research Challenges:** 4 hướng mở ngắn gọn, sắc bén: (1) Dự báo thời gian chạy có nhận thức phần cứng và nhiệt năng (*thermal/power-aware profiling*); (2) Co-design liên tầng MAC/vật lý với nén đặc trưng ngữ nghĩa dưới di động 3D; (3) Cơ chế phục hồi chịu lỗi thời gian thực có đảm bảo *deadline*; (4) Bảo mật và toàn vẹn suy luận phân tán trong mạng bầy đàn thù địch.
+* **6.4 Threats to Validity & Review Limitations:** Đóng gói gọn, trung thực và không lặp lại trong 1 tiểu mục duy nhất (phạm vi CSDL/WoS, truy xuất thủ công ACM, bài không truy xuất được, giới hạn tổng hợp định lượng và vai trò hỗ trợ của AI kèm mức độ thẩm định của con người).
+
+
+
+### Section 7: Conclusion
+
+Tóm tắt trực tiếp 5 câu trả lời ngắn gọn tương ứng với `RQ1–RQ5` và một thông điệp chốt về định hướng đánh giá thực nghiệm chuẩn hóa cho cộng đồng nghiên cứu.
+
+---
+
+## 3. Thiết kế chi tiết Schema của 5 Bảng và 5 Hình
+
+### Cấu trúc các Bảng (Thay thế hoàn toàn Bảng 2 lưới số hiện tại)
+
+* **Table 1 — Comparison with Existing Surveys (2022–2026):**
+`Survey [Ref]` | `Year` | `Time Window` | `PRISMA / Systematic?` | `Multi-UAV / Swarm Focus` | `DNN Partitioning` | `Joint Orchestration / Trajectory` | `Fault Recovery & Continuity` | `Methodological Appraisal`
+*(Dùng ký hiệu chuẩn $\checkmark$ đầy đủ, $\triangle$ một phần, $\times$ không đề cập).*
+* **Table 2 — Architectural, Partitioning, and Optimization Characteristics (100% Included Studies):**
+*Nhóm các hàng theo Kiến trúc (`Peer-to-Peer`, `Clustered`, `Hierarchical Air-Edge-Cloud`) và sắp xếp theo năm:*
+`Ref (Year)` | `Topology` | `DNN Family & Task` | `Partition / Dispatch Unit` | `Decision Variables` | `Objective(s)` | `Solution Method`
+* **Table 3 — Evaluation Realism, Network/Mobility Modeling, and Resilience Mechanisms (100% Included Studies):**
+`Ref (Year)` | `Eval. Modality` | `Hardware / Simulator` | `Wireless & Mobility Model` | `Disruption / Failure Type` | `Continuity / Recovery Action` | `Code / Artifact`
+* **Table 4 — Verified Within-Study Quantitative Comparisons (Scoped Benchmark Evidence):**
+`Study [Ref]` | `Workload & Setup` | `Proposed Method` | `Named Comparator` | `Metric & Units` | `Reported Value (Mean ± Uncertainty)` | `Conditions & Source Locator`
+* **Table 5 — Ten-Domain Engineering Appraisal Summary ($N$ Studies):**
+Giữ nguyên cấu trúc 10 hàng và 4 cột (`Yes`, `Partial`, `Not reported`, `No`) như Bảng 3 của `main_2.pdf`, bổ sung cột tỷ lệ `% Yes` để người đọc nắm bắt nhanh.
+
+
+
+### Danh mục 5 Hình vẽ trực quan (Nên vẽ bằng TikZ/PGFPlots hoặc Python Matplotlib xuất vector PDF)
+
+1. **Fig. 1:** Sơ đồ luồng PRISMA 2020 (đã rất tốt ở `main_2.pdf`, chỉ cần cập nhật số liệu cuối sau khi đóng 3 bài treo và rà soát phạm vi).
+
+
+2. **Fig. 2:** Biểu đồ 4 khung (*2×2 multi-panel chart*) thống kê phân bố kho dữ liệu (Năm & Venue; Họ DNN; Phương pháp tối ưu; Mức độ thực nghiệm).
+3. **Fig. 3:** Sơ đồ kiến trúc minh họa 3 mô hình triển khai (*Intra-Swarm P2P*, *Clustered Swarm*, *Hierarchical Air–Edge–Cloud*) thể hiện rõ luồng dữ liệu đầu vào, luồng tensor trung gian và luồng điều khiển/khôi phục.
+4. **Fig. 4:** Cây phân loại tổng thể (*Visual Taxonomy Tree*) gồm 4 nhánh chính: *Execution Topology*, *Partition/Dispatch Granularity*, *Optimization Paradigm*, và *Resilience Level*, kèm số lượng bài ($n$) ở từng lá.
+5. **Fig. 5:** Biểu đồ thanh ngang chồng 100% (*100% Stacked Horizontal Bar Chart*) trực quan hóa kết quả thẩm định 10 miền kỹ thuật (giúp biên tập viên và phản biện nhìn thấy ngay "bản đồ điểm yếu" của ngành trong 5 giây).
+
+---
+
+## 4. Quy tắc kiểm soát chất lượng trước khi bắt đầu viết mở rộng
+
+1. **Chốt sổ tập bài trước khi vẽ hình và lập bảng:** Rà soát thủ công dứt điểm 3 bài treo (`R0081`, `R0082`, `R0132`) và nhóm bài nghi vấn sai phạm vi/tạp chí yếu (`[14]`, `[45]`, `[46]`, `[47]` cùng các bài mới từ đợt thu hồi 92 PDF) để đóng băng con số $N$ cuối cùng.
+
+
+2. **Quy tắc "Không nghiên cứu vô hình":** Sau khi viết xong, chạy một script nhỏ kiểm tra toàn bộ các mã trích dẫn thuộc tập $N$ nghiên cứu được chọn—đảm bảo 100% mã xuất hiện ít nhất ở **Table 2**, **Table 3** và **tối thiểu 1 lần trong văn bản phân tích của Section 4 hoặc Section 5**.
+3. **Xử lý triệt để lỗi BibTeX:** Chuẩn hóa mọi trường `Early Access` (xóa lỗi `p. 1-1.`), kiểm tra HTTP status của 100% DOI và dọn sạch ký tự non-ASCII trong file `.bib` trước khi biên dịch PDF.
+
+
+
+Bạn muốn mình bắt tay ngay vào bước nào tiếp theo: (1) viết sẵn bộ mã khung LaTeX chuẩn IEEE/Elsevier cho các bảng `Table 1–5` và cây phân loại TikZ `Fig. 4`, hay (2) lập danh sách tiêu chí kiểm tra nhanh để bạn rà soát thủ công nhóm bài nghi vấn trong tập 46 bài trước khi chốt số $N$ cuối cùng?

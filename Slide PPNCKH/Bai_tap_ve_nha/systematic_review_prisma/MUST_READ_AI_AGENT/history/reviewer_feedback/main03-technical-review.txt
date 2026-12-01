@@ -1,0 +1,126 @@
+**Quyết định biên tập (Editorial Decision):**
+
+* **Xét về kiến trúc học thuật và chiều sâu kỹ thuật:** Đạt ngưỡng **Major Revision** tại các tạp chí Q2 (như *Journal of Systems Architecture*, *Future Generation Computer Systems*, *Ad Hoc Networks*, *Computer Networks*) và đã đủ hình hài để gửi bình duyệt tại Q1 (như *IEEE IoT-J*, *ACM CSUR* sau khi bổ sung độ phủ).
+* **Xét về điều kiện xuất bản thực tế ở trạng thái hiện tại:** Vẫn sẽ bị **Desk Reject / Return to Author** trước vòng bình duyệt vì lý do thủ tục và đạo đức nghiên cứu cốt lõi — toàn bộ khâu sàng lọc, trích xuất và thẩm định vẫn do AI thực hiện mà chưa có xác nhận thẩm định độc lập của tác giả con người, 3 bài vẫn đang treo chưa phân loại, phần trích xuất định lượng mới dừng ở 25/46 bài, và bản thảo vẫn mang nhãn bài tập học phần (*HK261 coursework comparison draft*).
+
+
+
+Bước nhảy vọt từ bản 3 (`main_2.pdf`, 13 trang) lên bản 4 (`main_3.pdf`, 29 trang) là **một cuộc lột xác thực sự**. Lần đầu tiên trong cả bốn phiên bản, bản thảo mang đúng tầm vóc, nhịp điệu và chất lượng phân tích của một bài *Systematic Technical Survey* thực thụ trong Khoa học Máy tính.
+
+| Tiêu chí đánh giá Q1/Q2 | Bản 1 (22p) | Bản 2 (10p) | Bản 3 (13p) | Bản 4 (`main_3.pdf`, 29p) | Nhận xét bản mới nhất |
+| --- | --- | --- | --- | --- | --- |
+| **Truy vấn & Truy xuất PRISMA** | 2/10 | 4/10 | 8/10 | **8.5/10** | 136/137 toàn văn (99,3%), khớp tuyệt đối mọi nút luồng |
+| **Độ phủ tổng hợp trong thân bài** | 5.5/10 | 3/10 | 2.5/10 | **9.0/10** | **100% (46/46) nghiên cứu** được mã hóa, phân nhóm và trích dẫn |
+| **Chiều sâu CS (Toán học & Taxonomy)** | 5/10 | 3/10 | 3.5/10 | **8.5/10** | Có 5 hình vector sắc nét, 5 bảng chuyên sâu, 3 phương trình chuẩn hóa |
+| **Trích xuất định lượng (RQ5)** | 5/10 | 5/10 | 4.5/10 | **6.0/10** | Bảng 4 rất chặt chẽ nhưng kho số liệu vẫn chỉ phủ 25/46 bài |
+| **Thẩm định con người & Sạch phạm vi** | 2/10 | 2/10 | 2/10 | **3.0/10** | **Nút thắt chặn nộp bài duy nhất còn lại ở mức lớn** |
+| **Chuẩn mực LaTeX, Bảng & BibTeX** | 5/10 | 4.5/10 | 4.5/10 | **6.5/10** | Cải thiện lớn, nhưng vẫn sót vài lỗi tràn bảng và DOI cắt cụt
+
+ |
+
+---
+
+## I. Những điểm mạnh nổi bật đã đạt chuẩn Q1/Q2 (Strengths)
+
+* **Tính nhất quán toán học và kế toán dữ liệu đạt mức xuất sắc:** Kiểm tra chéo toàn bộ số liệu cho thấy không có một sai lệch đếm nào trên toàn văn 29 trang:
+* Luồng PRISMA (Hình 1): $693 - 228 = 465$; $328 + 137 = 465$; $136 + 1 = 137$; $87 + 3 + 46 = 136$.
+* Toàn bộ 4 nhánh của Hình 2 và Hình 4 đều cộng đúng bằng 46 nghiên cứu (Kiến trúc: $14 + 15 + 17$; Phân mảnh: $16 + 8 + 6 + 6 + 10$; Tối ưu: $4 + 11 + 16 + 10 + 5$; Thực nghiệm: $1 + 27 + 9 + 8 + 1$; Phục hồi lỗi: $4 + 4 + 5 + 3 + 5 + 25$), và từng tập trích dẫn trong Mục 4–5 khớp từng mã một với Bảng 2 và Bảng 3.
+* Cột *Code/data* ở Bảng 3 (`Yes`: 2, `Partial`: 3, `No`: 1, `NR`: 40) khớp tuyệt đối với hàng *Artifact availability* ở Bảng 5.
+
+
+* **Giải quyết triệt để hội chứng "nghiên cứu vô hình":** Cả 46 nghiên cứu đều xuất hiện đầy đủ trong **Bảng 2** (Kiến trúc, DNN, phân mảnh, quyết định, mục tiêu, thuật toán), **Bảng 3** (Thực nghiệm, phần cứng/mô phỏng, mạng/di động, sự cố, phục hồi, mã nguồn) và được phân nhóm, trích dẫn xuyên suốt Mục 4 và Mục 5.
+* **Hệ thống hình ảnh và khung lý thuyết mang chuẩn mực tạp chí hàng đầu:** Năm hình vẽ vector (Hình 1–5) bố cục rất sạch, trực quan và giàu thông tin — đặc biệt **Hình 4** (cây phân loại 4 nhánh gắn sẵn số lượng bài) và **Hình 5** (biểu đồ thanh chồng 100% cho 10 miền thẩm định) giúp biên tập viên nắm trọn cấu trúc lĩnh vực và lỗ hổng tái lập chỉ trong vài giây. Ba phương trình (1)–(3) kết nối mạch lạc giữa tối ưu đa mục tiêu, độ trễ liên kết phân rã và độ trễ phục hồi $T_{\text{recover}} = T_{\text{detect}} + T_{\text{replan}} + T_{\text{transfer}} + T_{\text{recompute}}$.
+* **Thảo luận sâu, cập nhật và khách quan (Mục 6):** Phân tích sự dịch chuyển từ truyền tensor kích hoạt trong thị giác (CNN/Detector) sang trạng thái KV-cache và định tuyến chuyên gia trong mô hình ngôn ngữ/MoE (Mục 6.1), cùng đề xuất benchmark độc lập công cụ ở 3 quy mô tải (Mục 6.2) đạt chất lượng tư duy rất cao. Việc đưa thêm bài khảo sát năm 2026 trên *ACM Computing Surveys* (Hao et al. [16]) vào Bảng 1 cũng giúp định vị bài viết rất cập nhật.
+
+
+
+---
+
+## II. Các vấn đề lớn bắt buộc phải giải quyết trước khi nộp (Major / Blocking Issues)
+
+### 1. Rào cản đạo đức và quy trình: Chưa có thẩm định của tác giả con người & còn 3 bài treo
+
+Mục 2.3, Mục 6.4 và Tóm tắt vẫn ghi nhận: *"Independent duplicate human screening, extraction, and substantive author adjudication are undocumented"* và 3 bài `R0081`, `R0082`, `R0132` vẫn ở trạng thái chờ phân loại.
+
+* Tại bất kỳ tạp chí Q1/Q2 uy tín nào, AI không được phép là chủ thể duy nhất thực hiện sàng lọc và đánh giá bài báo. Bạn cần tự mình (và tốt nhất cùng 1 đồng tác giả/giảng viên hướng dẫn) **kiểm tra độc lập lại toàn bộ quyết định chọn/loại và dữ liệu trích xuất**, ghi rõ quy trình phân xử của con người để thay thế hoàn toàn câu thừa nhận hiện tại.
+* Ba bài treo cần được chốt dứt điểm: `R0081` (ACM demo) cần áp dụng nhất quán tiêu chí loại demo ngắn; `R0082` (bản arXiv của bài đã xuất bản) cần kiểm tra bản xuất bản chính thức hoặc loại có lý do rõ; `R0132` cần đọc trực tiếp toàn văn để quyết định chọn/loại thay vì để lửng.
+
+
+
+### 2. Rà soát lại độ sạch phạm vi và chất lượng tạp chí của một số bài biên
+
+Do chưa qua bước lọc cuối bằng chuyên môn của tác giả con người, một vài bài trong nhóm 46 bài vẫn rất dễ bị phản biện chất vấn gay gắt về **phạm vi** hoặc **uy tín nguồn**:
+
+* **Nghi vấn nguồn kém uy tín (*predatory/unindexed venue*):** Tài liệu `[26]` (Hemasri & Reddy, 2026, *American Journal of AI Cyber Computing Management*) không có DOI, chủ đề là học liên tục bằng mạng xung (SNN) cho điều hướng; ngay tại Bảng 3 bài này cũng bị ghi nhận thông số mạng không rõ ràng (*"detailed settings unclear"*, *"author-reported claims"*). Nên kiểm chứng nguồn chỉ mục của tạp chí này và cân nhắc loại nếu không đạt chuẩn *peer-reviewed* uy tín.
+* **Bài toán hoạch định quỹ đạo/nhiệm vụ thay vì suy luận cộng tác:** Tài liệu `[39]` (Wang & Deng, 2025, *Outdoor Multi-UAV Collaborative Task Planning System*) và `[54]` (Xiao et al., 2025, *LLM-based UAV Path Planning*) thiên về điều phối nhiệm vụ/đường bay hơn là phân tán thực thi suy luận DNN. Đoạn mở rộng tiêu chí ở Mục 2.1 (*"An evaluated inference component could still qualify in a larger planning or training system"*) dễ bị phản biện xem là cách nới rào sau khi đã chọn bài (*post-hoc justification*).
+* **Tính nhất quán độ dài bài hội nghị và cặp *study family*:** Tài liệu `[1]` (*IEEE ICWS 2026*, 3 trang) được chọn trong khi `R0081` (demo) bị treo. Đồng thời, dù Mục 2.3 đã nêu tiêu chí tách *study family* tốt hơn trước, phản biện vẫn sẽ soi cặp `[18]`–`[21]` (Li et al., WCSP 2023 và *CJA* 2025) và `[2]`–`[20]` (Ren et al., BigCom 2023 và WCNC 2024) — nên bổ sung 1 câu ví dụ ngắn giải thích cụ thể sự khác biệt hệ thống/thực nghiệm giữa các cặp này để thuyết phục tuyệt đối.
+
+
+
+### 3. Bất đối xứng ở kho trích xuất định lượng (Chỉ trích xuất 25/46 bài)
+
+Mục 2.4 và 6.4 tiếp tục thừa nhận bảng số liệu định lượng (*numerical ledger*) có 67 mục nhưng chỉ lấy từ **25 trên tổng số 46 bài** (chính là tập 25 bài của phiên bản `main.pdf` trước khi bổ sung thêm 21 bài mới). Dù quy tắc chọn hiển thị cho Bảng 4 ở Mục 2.5 được viết rất chặt chẽ, bản thân tác giả cũng thừa nhận quy tắc hiển thị không thể bù đắp cho việc trích xuất ban đầu chưa bao phủ 21 bài còn lại. Để bịt hoàn toàn kẽ hở *selective outcome reporting bias*, bạn nên hoàn tất trích xuất định lượng tối thiểu cho toàn bộ 21 bài bổ sung vào *Supplement S3* (sau khi đã dọn sạch các bài ngoài phạm vi).
+
+### 4. Độ sâu của Bảng 1 (So sánh các bài Survey) và độ phủ tìm kiếm năm 2021
+
+* **Bảng 1 (trang 2)** hiện mới có 3 cột mô tả ngắn bằng văn bản (`Survey | Year | Stated focus`). Đối với tạp chí Q1/Q2, bạn nên chuyển Bảng 1 sang dạng **ma trận dấu kiểm** ($\checkmark / \triangle / \times$) qua 6–7 trục: *PRISMA/Systematic*, *Multi-UAV/Swarm*, *DNN Partitioning*, *Joint Trajectory/Radio*, *LLM/MoE Coverage*, *Fault Recovery*, và *Engineering Appraisal*. Như vậy giá trị khác biệt của bài viết sẽ bật lên ngay lập tức.
+* **Lỗ hổng độ phủ năm 2021 (Hình 2a):** Biểu đồ cho thấy có **0 bài vào năm 2021**, dù ở bản thảo đầu tiên bạn từng có bài nền tảng rất kinh điển năm 2021 là Dhuheir et al. (*IWCMC 2021*). Việc bài này biến mất sau khi chạy lại tìm kiếm cho thấy việc thiếu *Web of Science* và không chạy *backward/forward citation chaining* đang làm lọt một số công trình gốc giai đoạn đầu. Nếu nhắm các tạp chí Q1 hàng đầu (*IEEE COMST*, *ACM CSUR*), bổ sung thêm vòng *citation chaining* (từ 46 bài hiện có) là khoản đầu tư rất nhỏ nhưng tăng mạnh uy tín khoa học.
+
+
+
+---
+
+## III. Các lỗi trình bày, Bảng biểu, LaTeX và BibTeX cần rà soát kỹ (Minor Issues)
+
+Đây là các lỗi cụ thể theo đúng vị trí trang để bạn sửa nhanh trong tệp nguồn `.tex` và `.bib`:
+
+* **Dấu vết bài tập học phần còn sót (Bắt buộc xóa trước khi nộp tạp chí):**
+* Dòng `"HK261 coursework comparison draft"` đang nằm lơ lửng ngay dưới tiêu đề `1 Introduction` (trang 1).
+* Chú thích Hình 1 ghi `"at the HK261 comparison checkpoint"` (trang 6).
+* Phần *Statements and Declarations* ghi `"This coursework draft..."` và thông tin tác giả chưa hoàn tất (trang 25).
+
+
+* **Lỗi vỡ dòng và tràn cột trong các bảng (LaTeX layout bugs):**
+* **Bảng 1 (trang 2):** Dòng của Xia et al. [11] và Ning et al. [12] bị dính/trộn chữ, làm từ `"in"` rơi lạc xuống cuối bảng.
+* **Bảng 2 (trang 11–14):** Hàng loạt lỗi dấu gạch nối và chính tả nhỏ: `VGG16-`, `ResNet152-`, `VGG19-`, `CIFAR10-` (dấu gạch ngang đặt sai vị trí); `Captureto- -result` (trang 11, nên sửa thành `Capture-to-result`); `Intra-peers swarm` ở `[7]` (trang 12, bị đảo chữ); `ResNet18-101/;` ở `[49]` (trang 14); `YOLOV5` ở `[41]` (nên là `YOLOv5`); `VGG-16. VGG-13` ở `[43]` (dấu chấm thay vì dấu phẩy).
+* **Bảng 3 (trang 17–19):**
+* Lỗi vỡ dấu ngoặc trích dẫn còn sót lại đúng 2 chỗ: `4[]` (trang 18) và `48[]` (trang 19) — cần sửa thành `[4]` và `[48]`.
+* Lỗi thiếu chữ/bỏ trống ô: `[39]` và `[32]` (trang 18) bị trống hoàn toàn ở cột *Disruption/failure* (thiếu chữ `NR`); `[36]` bị cụt câu (`Simulated loss of participating` — thiếu chữ `UAVs/nodes`); `[5]` bị cụt câu (`Random node` — thiếu chữ `failures`).
+* Lỗi tràn ô giữa hàng `[37]` và `[38]` (trang 19): chữ `stress` và `phases NR` của hàng `[37]` bị rơi tràn sang hàng `[38]`.
+* Lỗi dính chữ `Mid-Airdriven-` ở `[18]` (trang 17).
+
+
+* **Bảng 4 (trang 21):**
+* `[49]` (hàng 1): lỗi ký tự `mean ± C]` (đúng là `mean ± CI`), và thiếu dấu gạch chéo `/` giữa hai giá trị A và B ở cả 2 hàng của `[49]`.
+* `[24]`: `FP16. 64 tokens` (dấu chấm thay vì dấu phẩy); `[7]`: chữ `program` bị rơi lẻ xuống dòng cuối ô.
+
+
+
+
+* **Lỗi danh mục tài liệu tham khảo (BibTeX — trang 25–29):**
+* `[9]` (trang 26): mất chữ `p` trước số trang (`  . 711-716`, nhiều khả năng dính ký tự Cyrillic `р` không hiển thị).
+* `[19]` (trang 26): vẫn giữ lỗi số thứ tự `31th` (sửa thành `31st`).
+* `[20]` (trang 27): DOI vẫn bị cắt cụt (`[https://doi.org/10.1109/BIGCOM61073](https://doi.org/10.1109/BIGCOM61073).`, thiếu `2023.00034`).
+* `[21]` (trang 27): tên tác giả vẫn viết HOA toàn bộ (`LI Y, QU Y...`) và thừa khoảng trắng trong DOI (`10.1016/j.cja. 2025.103564`).
+* `[4]` (trang 25): tên tạp chí viết thường (`Infocommunication technologies and electronic engineering`).
+* `[52]` (trang 29): thiếu dấu chấm kết thúc sau URL DOI.
+* `[45]` và `[54]`: dùng tiền tố `p.` trước mã bài báo (`p. 2644002`, `p. 3774655`) — nên bỏ `p.` hoặc ghi rõ mã bài (*art. no.*).
+
+
+* **Câu văn hơi mang âm hưởng AI ở Mục 6.3 (trang 24):** Câu cuối tiểu mục *Inference integrity* (*"This agenda concerns integrity and measurement of recovery in lawful civilian settings."*) nghe giống câu rào đón chính sách của AI hơn là văn phong học thuật. Nên viết tự nhiên theo ngữ cảnh hệ thống UAV dân sự hoặc lược bỏ hẳn vế đó.
+
+
+
+---
+
+## IV. Danh mục hành động chốt hạ trước khi gửi nộp tạp chí (Pre-Submission Checklist)
+
+Bản thảo của bạn hiện đã đi được **khoảng 85–90% chặng đường** tới một bài báo Q1/Q2 hoàn chỉnh. Chỉ cần hoàn tất đúng 5 việc sau (không cần viết lại cấu trúc nữa):
+
+1. **Thực hiện thẩm định con người & đóng 3 bài treo:** Đích thân rà soát độc lập toàn bộ tập bài được chọn + 3 bài `R0081`, `R0082`, `R0132` (cùng đồng tác giả nếu có), xử lý dứt điểm các bài biên/nghi vấn (`[26]`, `[39]`, `[54]`), và cập nhật Mục 2.3 về quy trình kiểm định con người.
+2. **Mở rộng kho trích xuất định lượng cho phần bài bổ sung:** Trích xuất đồng đều các chỉ số định lượng chính cho nhóm bài mới thu hồi để xóa bỏ lỗ hổng "25/46" ở Mục 2.4 và 6.4.
+3. **Nâng cấp Bảng 1 thành ma trận so sánh dấu kiểm** ($\checkmark / \triangle / \times$) và cân nhắc chạy nhanh 1 vòng *backward citation chaining* để kiểm tra xem có bổ sung thêm các bài nền tảng năm 2021–2022 hay không.
+4. **Dọn sạch 100% lỗi trình bày và BibTeX** theo danh sách ở Mục III (đặc biệt sửa tràn hàng `[37]`–`[38]` ở Bảng 3, sửa `4[]`/`48[]`, sửa `mean ± C]` ở Bảng 4, và kiểm tra HTTP 200 cho toàn bộ DOI).
+5. **Hoàn thiện thủ tục nộp bài:** Điền đầy đủ tác giả, đơn vị công tác, tuyên bố xung đột lợi ích/tài trợ, gỡ bỏ mọi dòng `HK261 coursework`, và định dạng theo template chính thức của tạp chí đích.
+
+Nếu bạn đã nhắm sẵn 1–2 tạp chí đích cụ thể (ví dụ *IEEE IoT-J*, *FGCS*, *JSA*, hay *ACM CSUR*), cho mình biết tên tạp chí — mình có thể giúp tinh chỉnh riêng *Cover Letter* và chỉ rõ tiêu chuẩn riêng của tạp chí đó (như giới hạn độ dài, chuẩn trích dẫn, hay yêu cầu *Highlights/Graphical Abstract*) để tăng tối đa tỷ lệ qua vòng *Editorial Screening*.

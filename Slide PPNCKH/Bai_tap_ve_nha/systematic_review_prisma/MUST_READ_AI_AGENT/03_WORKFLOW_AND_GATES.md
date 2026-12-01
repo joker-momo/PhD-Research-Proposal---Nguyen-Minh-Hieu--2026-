@@ -84,6 +84,19 @@ For every material change:
    can only see an input from the canonical checkout, keep the checkpoint
    isolated until the user approves integration.
 
+## Manuscript review regression gate
+
+Use the [HK261 review register](REVIEW_REGRESSION_REGISTER.md) as the entry
+point for reviewer comments and previously observed defects. Before a
+manuscript, data, or supplement revision, record the baseline and identify the
+affected issue IDs and PRISMA items. Add new findings with their source. Reuse
+the existing ID when a finding recurs. After revision, run its checks on the
+affected deliverables and record the tested revision, verdict, and locator.
+Reopen failed issues. Before calling a package final or ready to submit, run
+all applicable checks, including checks for closed issues, alongside the PRISMA
+release gate. Resolve applicable failures or document a justified scope decision
+before release.
+
 ## Status language
 
 Use only evidence-bounded labels:

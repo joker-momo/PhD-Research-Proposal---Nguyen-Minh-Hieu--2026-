@@ -1,0 +1,87 @@
+# Re-review (vòng 2): "Collaborative Neural Inference in Multi-Drone Systems: A Systematic Technical Survey"
+
+## 0. Cách tôi đối chiếu
+
+Tôi không có response letter hay bản tracked changes, nên tôi đọc lại toàn bộ `main_1.pdf` và so với bản trước cùng các nhận xét của tôi, rồi kiểm từng điểm vào văn bản mới. Tôi cũng kiểm lại các tổng (flow PRISMA, Table II, IV, V, VII, Fig. 2, Fig. 4). Chúng không đổi và vẫn khớp nhau. Tôi không thấy Supplement S1–S4, nên nếu việc xử lý nằm trong đó mà bài chính không nói, tôi không ghi nhận được.
+
+## 1. Kết luận: vẫn Major revision
+
+Bản sửa này chủ yếu là chỉnh văn bản và chú thích. Những chỗ được sửa đều đúng và tôi ghi nhận. Nhưng các vấn đề lớn nhất của vòng 1 (xác minh độc lập, recall, quy tắc trích số liệu, độ tin cậy của mã hóa) hầu như không đổi về bản chất. Trong 17 nhận xét lớn của tôi, 1 được xử lý, 6 xử lý một phần, 10 chưa xử lý. Các nhận xét nhỏ thì phần lớn đã sửa.
+
+Điểm số gần như giữ nguyên so với vòng trước (xem bảng ở mục 4). Có nhích nhẹ ở độ chính xác diễn giải và trình bày, bù lại bằng một vấn đề mới về cách diễn đạt vai trò của người (mục 3).
+
+## 2. Những gì đã cải thiện
+
+Các sửa đổi sau đã được xác minh trong văn bản:
+
+- Phần [50] không còn gọi hai điểm số liệu là "trade-off". Bài nay nói khoảng tin cậy 95% với ba seed chồng lấn ở cả hai chỉ số và coi đây là so sánh mô tả của các giá trị trung bình quan sát. Đây là cách xử lý đúng. Table VI cũng ghi rõ ResNet-18 ở edge, ResNet-101 ở cloud.
+- Chú thích Table VI nay phân biệt CI và SD. Hàng [3] dùng SD và được ghi đúng như vậy.
+- Table V nói rõ "Unresolved" là trạng thái cấp study, các mục bị giữ được liệt kê ở S3. Mâu thuẫn bề ngoài với phần văn bản đã được giải quyết.
+- Mid-Air nay là ba study ([2], [19], [20]), khớp Table IV.
+- Phương trình (1) rõ hơn. A^inf được định nghĩa, cách chuẩn hóa trọng số được nói, và kỳ vọng so với ràng buộc độ tin cậy được tách bạch. Phần benchmark nay có thêm model loading, warm-up, độ trễ hàng đợi, false failover, và định nghĩa "first output meets declared quality criterion".
+- ASAP nay có tỷ lệ 1,76 lần giữa 4 và 20 thiết bị.
+- Phần II-A nêu hai thay đổi cụ thể của protocol (làm rõ yêu cầu peer-reviewed full text, sửa query OpenAlex). Đây là bước tiến nhỏ về minh bạch protocol.
+- Số liệu journal/conference đã có (28/18), khớp với đếm của tôi (magazine tính vào journal).
+- Abstract thêm "three studies classified under controlled disconnection" và bỏ con số "51 matched" gây loãng.
+
+## 3. Vấn đề mới hoặc phát sinh từ chính bản sửa
+
+**N1. Cách diễn đạt vai trò của người đã đổi, nhưng quy trình thì không.** Abstract, II-C, III-A và Table VIII nay viết "the lead reviewer made the final eligibility decisions for all 136" (trước đây là "confirmed"). Nhưng Table VIII vẫn ghi 126 quyết định "documented by set-level confirmation", mục II-C vẫn nói "the author's confirmation of the full set", và Acknowledgment vẫn nói "confirmed the final eligibility set". Bài tự mâu thuẫn. Hơn nữa, 0 cặp quyết định độc lập, 4/10 quyết định được xem xét riêng bị đổi so với AI, và 12 trên 887 mục kiểm tra được người giải quyết trực tiếp với PDF đều không đổi. Hoặc người thực sự quyết định từng báo cáo, và cần có bằng chứng ở mức từng mục. Hoặc người duyệt một tập do AI đề xuất, và bài phải nói đúng như vậy. Tôi không nói tác giả cố ý làm lệch, nhưng với người đọc kỹ, việc đổi động từ mà không đổi quy trình có thể bị hiểu là làm nhẹ hạn chế. Tôi khuyên viết thẳng: "Người duyệt đề xuất của AI cho 136 báo cáo; 10 quyết định được ghi riêng, 126 được xác nhận ở mức tập."
+
+Câu mở đầu của abstract cũng nên sửa ngữ pháp ("including 46 reports ... and excluding 90").
+
+**N2. Lỗi dàn trang.** Sau phương trình (1) văn bản của tôi hiển thị "Amathrminf" (có thể là artifact trích xuất, nhưng cần xem lại LaTeX). "SAC2reports" ở V-C thiếu dấu cách/ký hiệu mũ.
+
+**N3. Chuyển chi tiết sang supplement.** Việc đưa yield theo nguồn, mục "unresolved" của [50], [52], [55] sang S3 và S4 là chấp nhận được. Nhưng kết luận chính (recall, độ tin cậy của screening) phải tự đứng được trong bài chính. Tôi không đánh giá được những gì nằm trong S4.
+
+## 4. Bảng đối chiếu các nhận xét lớn của vòng 1
+
+| # | Nhận xét | Trạng thái | Ghi chú |
+|---|---|---|---|
+| 1 | M1. Xác minh độc lập bởi hai người, mẫu kiểm tra loại nhầm | Chưa xử lý | Quy trình không đổi, xem N1 |
+| 2 | M2. Thêm [25], thêm cột "other methods" trong Fig. 1 | Chưa xử lý | Chuyển từ "retained for future update" sang "eligibility assessment deferred" |
+| 3 | M2. Kiểm chứng recall (gold set, citation chaining, bảng yield theo nguồn) | Một phần | Yield theo nguồn chỉ ở S4. Chaining vẫn bằng 0, WoS vẫn thiếu, chưa có gold set. IEEE 63 so với ACM 404 chưa được giải thích |
+| 4 | M3. Protocol: tóm tắt thay đổi trong bài chính, đăng ký | Một phần | Đã tóm tắt hai thay đổi. Protocol vẫn viết sau khi chạy search, vẫn chưa đăng ký |
+| 5 | M4. Quy tắc "first eligible number", 11 study chỉ có đồ thị, liên hệ tác giả | Một phần | Đã thừa nhận ở V-C ("may differ from the primary outcome"), nhưng quy tắc, việc bỏ 11 study, thiếu số hóa đồ thị và liên hệ tác giả đều giữ nguyên |
+| 6 | M5. Codebook, kappa, ranh giới trace/bench | Chưa xử lý | [35] (profile + liên kết mô hình hóa) vẫn là trace, trong khi [47] và [54] vẫn là bench. [52] vẫn là bench dù "modality unclear per outcome". Fig. 4(d) vẫn thiếu quy tắc ưu tiên |
+| 7 | M6. Công cụ appraisal | Chưa xử lý | Table VII y hệt |
+| 8 | D1. Table I, các khảo sát liên quan | Chưa xử lý | Table I không đổi, không dùng 12 báo cáo "secondary" đã loại ở full text |
+| 9 | D2. Tách core/adjacent, bench không UAV, SwarmChain | Chưa xử lý | Sensitivity vẫn chỉ cho hai study planning |
+| 10 | D3. Taxonomy hai trục | Một phần | Chú thích Fig. 4 trỏ tới cross-tab ở S4. "Sequential 17" vẫn gộp nhiều không gian quyết định |
+| 11 | D4a. Diễn giải "trade-off" của [50] | Đã xử lý | Xem mục 2 |
+| 12 | D4b. [35] chỉ có độ trễ, thiếu accuracy | Chưa xử lý | |
+| 13 | D4c. Scalability của ASAP | Một phần | Đã có tỷ lệ 1,76 lần, nhưng chưa nêu hiệu suất khoảng 35% so với mức tăng 5 lần thiết bị |
+| 14 | D4d. Tỷ lệ thắng, loại baseline, SWiM | Chưa xử lý | |
+| 15 | R3. Benchmark: model loading, false failover, tiêu chí "correct" | Một phần | Có trong văn xuôi, nhưng Eq. (3) không đổi |
+| 16 | R3. Đặc tả benchmark và thí điểm | Chưa xử lý | Chưa có fault injection, số lần lặp, kiểm định, cách mô phỏng kênh |
+| 17 | DA. Cụm tác giả, 28 cặp báo cáo liên quan | Chưa xử lý | Không có phân tích độ nhạy |
+
+Các nhận xét nhỏ còn lại: Mid-Air, chú thích ± của Table VI, ResNet-18/101, Table V "Unresolved", định nghĩa trong Eq. (1), số journal/conference đã sửa. Cụm "remains unresolved" được giảm bớt. Chưa xử lý: đánh giá chất lượng venue (ví dụ [43], [52], [33]), repository công khai có DOI cho S1–S4, ngày truy cập khi kiểm tra DOI.
+
+### Điểm số
+
+| Tiêu chí | Vòng 1 | Vòng 2 |
+|---|---|---|
+| Mức liên quan | 4.5 | 4.5 |
+| Novelty và định vị | 3 | 3 |
+| Search và selection | 3 | 3 |
+| Extraction và appraisal | 3 | 3 |
+| Chiều sâu synthesis | 3 | 3 |
+| Tính hợp lệ của kết luận | 3.5 | 3.5 |
+| Minh bạch và nhất quán | 4.5 | 4.5, nhưng xem N1 |
+| Trình bày | 4 | 4 |
+
+## 4b. Điều gì cần để chuyển sang Minor revision
+
+Các việc dưới đây là việc làm thật, không thể giải quyết bằng viết lại, nhưng đều khả thi:
+
+1. **Xác minh bởi người.** Hai người độc lập screen một mẫu ngẫu nhiên (ví dụ 10% của 328 bản ghi loại ở title/abstract, và toàn bộ 90 lần loại ở full text), báo cáo kappa và tỷ lệ loại nhầm. Xác minh bằng người toàn bộ số liệu ở Table VI và một mẫu ngẫu nhiên của 887 kiểm tra. Làm xong thì sửa N1 theo kết quả thực tế.
+2. **Recall.** Đưa [25] vào xử lý (chi phí rất thấp), thêm cột "other methods" vào Fig. 1, làm citation chaining trên 46 study, đưa bảng yield theo nguồn vào bài chính, đánh giá recall trên một gold set độc lập.
+3. **Trích số liệu.** Thay "first eligible number" bằng outcome chính xác định trước cho từng miền của RQ5, số hóa đồ thị cho 11 study, liên hệ tác giả cho các mục chưa rõ.
+4. **Mã hóa.** Công bố codebook, mã hóa kép một mẫu kèm kappa, thống nhất ranh giới trace/bench.
+
+Nếu chưa thể làm hết, có một hướng thay thế trung thực: đổi định vị thành một structured technical survey hoặc scoping review có AI hỗ trợ, bỏ chữ "systematic" và nói rõ không có screening độc lập. Việc gắn nhãn "systematic" khi có 0 cặp quyết định độc lập là điều reviewer khó chấp nhận, và tôi nghĩ nó gây thiệt hơn là lợi cho bài.
+
+## 5. Nhận định công tâm
+
+Bài này có chất lượng báo cáo cao và tác giả không che giấu hạn chế. Đó là lý do tôi không đề xuất loại. Nhưng khai báo hạn chế không thay thế được việc kiểm chứng, và đó là khác biệt giữa một khảo sát đáng tin và một khảo sát minh bạch về việc mình chưa kiểm chứng. Bản sửa này giải quyết đúng các lỗi nhỏ, nhưng lại không động đến các việc cốt lõi ở vòng 1. Nếu bạn muốn, tôi có thể soạn khung response-to-reviewers (R→A→C) dựa trên bảng ở mục 4, hoặc đưa bản đánh giá này vào file.

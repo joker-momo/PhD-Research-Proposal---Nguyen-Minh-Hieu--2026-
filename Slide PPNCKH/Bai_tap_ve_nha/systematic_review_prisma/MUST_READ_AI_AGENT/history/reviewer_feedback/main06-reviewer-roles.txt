@@ -1,0 +1,79 @@
+Quyết định biên tập (Editorial Decision):
+
+⚬ Về chất lượng học thuật, kỹ thuật và cấu trúc tổng quan: Đạt chuẩn Minor Revision cho tạp chí Q2 (Journal of Systems Architecture, Future Generation Computer Systems, Computer Networks, Ad Hoc Networks) và đã đủ tầm vóc chuyên môn để vào vòng bình duyệt tại tạp chí Q1 (IEEE IoT-J, ACM CSUR).
+⚬ Về điều kiện nộp bài thực tế ngay hiện tại: Vẫn sẽ bị Return to Author tại khâu kiểm tra biên tập đầu vào vì một vấn đề mới lộ rất rõ ở bản 6: văn phong ngôi thứ ba mang dấu ấn AI viết về tác giả ("The author reports that they and a colleague...") đi kèm mâu thuẫn nội tại giữa tuyên bố con người thực hiện toàn bộ vòng sàng lọc với số liệu kiểm toán ở Bảng 8 (0/0 quyết định độc lập theo cặp, 126 bài không có mục ghi tác giả riêng), cộng thêm phần khai báo tác giả/tài trợ vẫn đang để trống chờ xác nhận.
+
+So với main_5.pdf, phiên bản main_6.pdf (30 trang) đã giải quyết dứt điểm gần như toàn bộ các điểm nghẽn kỹ thuật lớn nhất mà tôi nêu ở vòng trước: hợp nhất 100% hai hệ mã hóa từng xung đột, đối chiếu xong bản PDF kỷ yếu IEEE chính thức của LLHR, làm sạch phân loại NetMoE và số liệu tham chiếu chưa xác thực của Xiao et al., bổ sung phân tích độ nhạy loại trừ cho hai bài biên, và khắc phục lỗi trôi bảng nghiêm trọng ở trang 20.
+
+Tiêu chí đánh giá Q1/Q2	main_5 (29p)	main_6 (30p)	Chuyển biến cốt lõi ở bản 6
+PRISMA & Độ phủ toàn văn	9.0/10	9.5/10	Khớp tuyệt đối 693 → 136 → 46/90/0; đã đối chiếu xong bản PDF IEEE của LLHR
+Tính thống nhất hệ mã hóa	7.0/10	9.5/10	Bước tiến lớn nhất: Bảng 2, Bảng 5, Hình 2d và Hình 4 nay khớp hoàn toàn trên một chuẩn duy nhất
+Chiều sâu kỹ thuật & RQ5	8.5/10	9.0/10	Rà soát sâu hơn (97 mục trên 35 bài, 0 unresolved); thêm phân tích độ nhạy loại trừ [40, 55]
+Trình bày & Dàn trang	8.0/10	8.0/10	Hết lỗi Bảng 5 cắt ngang Bảng 4; nhưng vẫn sót lỗi nhỏ ở Bảng 1, 3, 4, 6, 8 và 3 mục .bib
+Tường thuật thẩm định & Quyền tác giả	4.5/10	4.0/10	Cảnh báo mới: Câu chữ ngôi thứ ba tách biệt AI với tác giả và mâu thuẫn giữa tường thuật với Bảng 8
+
+I. Những cải tiến rất đáng khen ở main_6.pdf (Strengths)
+
+⚬ Hợp nhất triệt để hai hệ mã hóa từng xung đột: Ở bản 5, Bảng 2/Bảng 5 và Hình 2d/Hình 4 dùng hai bộ phân loại và hai phép đếm khác nhau (lệch giữa 38/7 và 37/8 ở trục thực nghiệm). Bản 6 đã thống nhất 100% về đúng một khung mã hóa cho cả 46 nghiên cứu:
+  ⚬ Trục cơ chế phân mảnh/điều phối ở Bảng 2, Bảng 5 và Hình 4 khớp tuyệt đối từng con số: Sequential stages (17), Tiles/shards/tensor transport (8), Graph/early exit (6), Model/representation adaptation (6), và Expert/request/state dispatch (9) (17 + 8 + 6 + 6 + 9 = 46).
+  ⚬ Trục mức độ thực nghiệm ở Bảng 2, Hình 2d và Bảng 4 khớp tuyệt đối: Analytical (1), Simulation (27), Trace/profile (10), Bench/HIL (7), và Outdoor (1) (1 + 27 + 10 + 7 + 1 = 46).
+⚬ Nâng độ chính xác kiểm chứng dữ liệu gốc thêm một bậc:
+  ⚬ Đã đối chiếu trực tiếp toàn bộ vị trí trích xuất và thẩm định của LLHR [22] với bản PDF kỷ yếu hội nghị IEEE WCNC 2023 và xác nhận trùng khớp số trang vật lý với bản arXiv v1.
+  ⚬ Chỉnh sửa chính xác phân loại workload của NetMoE [9] sang nhóm phân loại ảnh CIFAR-100 theo cấu hình đại diện ở Mục VI.B (đưa nhóm CNN classifiers lên 24 và Language models về 5 ở Hình 2b).
+  ⚬ Loại các con số tham chiếu chưa xác định nguồn đo cục bộ (như TTFT/TPOT trong [55]) ra khỏi kho số liệu định lượng được giữ lại, tinh lọc thành 97 mục xác thực từ 35/46 nghiên cứu (51 mục đối chiếu khớp điều kiện trên 23 nghiên cứu, 46 mục mô tả, 11 bài plot-only và 0 bài unresolved).
+⚬ Xử lý khéo léo hai bài biên bằng phân tích độ nhạy (sensitivity check): Thay vì tự mâu thuẫn như ở bản 5, Mục 2.5 và Mục 4.2 giải trình rõ căn cứ giữ [40] và [55] theo luật điều phối cấp yêu cầu, đồng thời công bố luôn kết quả tính lại khi loại bỏ cả hai bài (nhóm điều phối giảm từ 9 xuống 7; số nghiên cứu có mục định lượng giảm từ 35 xuống 34). Đây là cách xử lý bài biên chuẩn mực mà phản biện Q1/Q2 đánh giá cao.
+⚬ Khắc phục triệt để các lỗi cấu trúc và trích dẫn của bản 5: Bảng 5 đã nằm gọn gàng trên trang 21 sau khi Bảng 4 kết thúc hoàn toàn ở trang 20; lỗi trích dẫn nhầm [5] ở Level 2 (Mục 5.2) đã được sửa chính xác thành Meng et al. [44]; và các lỗi BibTeX ở [6] và [20] đã được dọn sạch.
+
+II. Vấn đề nghiêm trọng nhất còn lại cần sửa trước khi nộp (Major / Blocking Issues)
+
+1. Lộ rõ "giọng AI tường thuật về tác giả" và mâu thuẫn nội tại trong quy trình thẩm định (Rất nhạy cảm với Tổng biên tập Q1/Q2)
+
+Đây là điểm yếu lớn nhất của bản 6 và rất dễ kích hoạt quyết định từ chối ngay vòng biên tập nếu không viết lại thật cẩn trọng:
+
+⚬ Văn phong ngôi thứ ba bất thường: Xuyên suốt Tóm tắt, Mục 2.3 và Mục 6.4 xuất hiện các câu như "The author reports that they and a colleague conducted all screening rounds...", "R2 records a colleague's endorsement of the Gemini-assisted review, as confirmed by the author", "The author attributes the screening judgments and appraisal ratings to the author and a colleague". Trong một bài báo khoa học do chính các tác giả đứng tên, cách dùng ngôi thứ ba mang sắc thái rào đón ("tác giả báo cáo rằng...", "theo xác nhận của tác giả") là dấu hiệu nhận diện ngay lập tức việc AI (Codex) tự soạn thảo bản thảo và cố giữ khoảng cách trách nhiệm với lời khẳng định của tác giả con người.
+⚬ Mâu thuẫn trực diện giữa tường thuật và bằng chứng kiểm toán (Bảng 8):
+  ⚬ Ở Mục 2.3, bài viết ghi: "The author reports that they and a colleague conducted all screening rounds and assigned the appraisal ratings, using AI for file handling in their review." (tức khẳng định con người làm toàn bộ sàng lọc/chấm điểm, AI chỉ xử lý tệp).
+  ⚬ Nhưng ngay câu kế tiếp và ở Bảng 8 lại ghi: kho lưu trữ chứa đầu ra sơ bộ của Gemini.app cho sàng lọc, trích xuất và thẩm định; Codex kiểm tra nguồn và viết bản thảo; phiếu R1/R2 là phiếu xác nhận lại (endorsement) của bản rà soát có AI hỗ trợ; còn Bảng 8 ghi Independent reviewer decisions (R1/R2): 0/0, Paired independent decisions: 0, và Reports without a separate final author entry: 126.
+  ⚬ Phản biện Q1/Q2 sẽ lập tức chất vấn: Nếu hai người thật sự làm toàn bộ các vòng sàng lọc và AI chỉ quản lý tệp, tại sao trong sổ S2 có tới 126/136 bài không có quyết định riêng của tác giả và 0/136 cặp quyết định độc lập? Đồng thời, việc xác nhận lại hai bảng AI (R1 duyệt Codex, R2 duyệt Gemini) không thay thế được quy trình sàng lọc độc lập mù đôi của hai con người (independent duplicate human screening).
+⚬ Cách khắc phục dứt điểm:
+  1. Viết lại toàn bộ bằng ngôi thứ nhất nhất quán ("We...") trên cương vị chính tác giả chịu trách nhiệm về bản thảo — xóa sạch mọi cụm từ kiểu "The author reports that...", "The author attributes...", "as confirmed by the author".
+  2. Thống nhất một sự thật duy nhất giữa văn bản và Bảng 8: Không tuyên bố "AI chỉ dùng để xử lý tệp" nếu thực tế quy trình dùng Gemini/Codex sàng lọc sơ bộ rồi con người rà soát lại.
+  3. Để vượt qua vòng bình duyệt Q1/Q2: Trước khi gửi tạp chí, hãy thực sự nhờ đồng nghiệp/đồng tác giả (R2) tự đánh giá độc lập (không nhìn trước nhãn của R1/AI) ít nhất trên toàn bộ 46 bài chọn + 10–20% mẫu ngẫu nhiên của 90 bài loại, điền vào hai cột Reviewer1_Decision và Reviewer2_Decision trong sổ S2 để có tỷ lệ đồng thuận và Cohen's \kappa thực tế (thay vì 0/0 và N/A như hiện tại).
+
+2. Thông tin tác giả và tuyên bố xuất bản vẫn để dạng chờ
+
+Phần Statements and Declarations (trang 25) vẫn giữ nguyên câu "Author details, contributions, funding, competing interests, and redistribution permissions await author confirmation". Cần điền đủ tên tác giả, đơn vị công tác, phân công đóng góp theo chuẩn CRediT, tuyên bố tài trợ và xung đột lợi ích trước khi nộp.
+
+III. Các lỗi kỹ thuật, dàn trang, bảng biểu và BibTeX cần sửa nhanh (Minor Issues)
+
+Kiểm tra chi tiết từng trang của main_6.pdf ghi nhận một số lỗi nhỏ rải rác cần dọn sạch trong lượt biên dịch cuối:
+
+⚬ Văn bản chính (Prose & Citations):
+  ⚬ Trang 20 (Mục 5.3): Thiếu dấu ± trong (mean  SD, 30 common-seed episodes).
+  ⚬ Trang 22 (Mục 5.4): Lọt lại 2 mã định danh nội bộ R0003 và R0145 ngay trong thân bài ("R0003 varies request and UAV counts, and R0145 compares 20 generated scenarios... [19, 55]") — nên thay bằng tên tác giả (Li et al. [19] và Xiao et al. [55]).
+  ⚬ Trang 23 (Mục 6.1): Thiếu dấu ngoặc vuông đóng ở trích dẫn early exits [2, 26, 35 . (sửa thành [2, 26, 35].).
+⚬ Bảng biểu & Kiểm tra hiển thị PDF trực quan:
+  ⚬ Bảng 1 (trang 2): Phần tiêu đề 7 cột S U P J L F A vẫn dính sát thành SUPJLFA, một số mã trích dẫn bị ngắt dòng xấu (Ren et al. [ 15], Xia et al. [ 12]), và cần mở trực tiếp trang 2 PDF kiểm tra xem các ký hiệu \checkmark và \triangle có bị vỡ font hay tràn cột không (trong luồng trích xuất văn bản xuất hiện dấu A thay cho tam giác/dấu kiểm ở vài hàng).
+  ⚬ Bảng 3 (trang 11–14):
+    ⚬ Trang 14 ([48] — Fan et al.): Cột Solver bị mất từ MAPPO, chỉ còn lại chữ Hybrid-action (so với bản trước là Hybrid-action MAPPO).
+    ⚬ Trang 14 ([6]): Dấu ngoặc năm bị đảo vỡ thành ) (2025.
+    ⚬ Trang 13 (đầu trang): Cần kiểm tra trực quan hàng đầu trang 13 của longtable xem hàng [40] có bị vỡ tách dòng lên đầu trang hay không.
+    ⚬ Sửa các lỗi gạch nối và chính tả nhỏ còn sót: VGG16- ([19], [33], [44]), VGG13- ([44]), Captureto- -result ([21], sửa thành Capture-to-result), Groundto--UAV ([41]), YOLOV5 ([42], nên là YOLOv5).
+  ⚬ Bảng 4 (trang 17–19):
+    ⚬ Trang 19: Lỗi vỡ dấu ngoặc trích dẫn 41[] (sửa thành [41]).
+    ⚬ Trang 17–18: Hãy mở trực tiếp file PDF ở trang 17 (hàng [4], cột cuối xuất hiện chuỗi ký tự lạ/tràn khung trong luồng đọc) và trang 18 (nhiều cột giữa bị nén hoặc che khuất trong luồng đọc) để xác nhận bảng không bị lỗi longtable hay tràn lề cột.
+  ⚬ Bảng 6 (trang 21): Hàng đầu của [50] có lỗi ResNet18-/101, dấu chấm p. 5. Table I (sửa thành dấu phẩy), và thiếu dấu gạch chéo / phân tách cặp giá trị A / B ở hàng 1 ([50]) và hàng 3 ([3]).
+  ⚬ Bảng 8 (trang 25): Hàng Cohen's kappa ( ) on pairs bị trống trong ngoặc tròn do ký tự \kappa không hiển thị trong luồng chữ — cần kiểm tra xem có dùng đúng $\kappa$ trong LaTeX hay không.
+⚬ Danh mục tài liệu tham khảo (chỉ còn đúng 3 lỗi siêu nhỏ trên toàn bộ 55 mục):
+  ⚬ [22] (trang 27) và [49] (trang 30): Vẫn dùng ký tự Cyrillic р. thay vì Latin p. (IEEE; 2023. р. 1-6. và 2025. р. 1280-1285.).
+  ⚬ [31] (trang 28): Thiếu chữ p trước số trang (2025.  . 997-1002.).
+
+IV. Ba việc cuối cùng để bản thảo sẵn sàng nộp tạp chí Q1/Q2
+
+Về mặt nội dung khảo sát kỹ thuật (5 hình vẽ, 3 phương trình, Bảng 1–7, phân tích độ nhạy, đối chiếu IEEE của LLHR, và bộ số liệu 46 nghiên cứu / 97 mục định lượng khớp tuyệt đối), bản thảo hiện đã đạt độ chín rất cao. Bạn chỉ còn cách bản nộp chính thức đúng 3 thao tác cuối:
+
+1. Viết lại toàn bộ phần tường thuật về sàng lọc/AI (Tóm tắt, Mục 2.3, Mục 6.4) bằng ngôi thứ nhất ("We..."), loại bỏ sự mâu thuẫn giữa câu "AI for file handling" và Bảng 8, đồng thời hoàn tất vòng chấm cặp độc lập thực thụ (R1 vs R2) trên sổ S2 nếu nộp tạp chí Q1/Q2.
+2. Mở PDF rà soát trực quan các trang 2, 13, 17, 18, 21, 25 và sửa trọn gói danh sách lỗi nhỏ ở Mục III (đặc biệt bổ sung lại chữ MAPPO ở [48], sửa 41[], [2, 26, 35 ., bỏ R0003/R0145, và sửa 3 chữ p. ở [22], [31], [49]).
+3. Điền đầy đủ thông tin tác giả, đơn vị công tác, đóng góp CRediT và tuyên bố tài trợ/xung đột lợi ích, sau đó biên dịch theo đúng tệp mẫu (template) của tạp chí đích.
+
+Bạn có muốn tôi viết lại sẵn đoạn văn chuẩn ngôi thứ nhất cho Tóm tắt, Mục 2.3 và Mục 6.4 để xử lý triệt để mâu thuẫn giọng văn AI–tác giả trước khi bạn điền dữ liệu chấm cặp độc lập vào Bảng 8 không?

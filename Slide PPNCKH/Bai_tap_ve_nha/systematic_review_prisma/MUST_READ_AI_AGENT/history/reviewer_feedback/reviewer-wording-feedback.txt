@@ -1,0 +1,77 @@
+Dưới đây là bộ đoạn văn viết lại chuẩn ngôi thứ nhất ("We...") cho Abstract, Section 2.3, Section 6.4, Statements and Declarations và nhãn dòng Table 8, nhằm xóa bỏ hoàn toàn giọng tường thuật ngôi thứ ba kiểu AI ("The author reports...", "as confirmed by the author") và gỡ bỏ mâu thuẫn giữa câu "using AI for file handling" với dữ liệu kiểm toán thực tế trong sổ S2.
+
+Tôi chia làm 2 phiên bản rõ ràng:
+
+⚬ Phương án A (Dùng ngay cho trạng thái sổ S2 hiện tại): Khớp chính xác 100% các con số đang có trong main_6.pdf (136 hồ sơ, 46 chọn / 90 loại, 10 quyết định ghi mục riêng với 4/10 thay đổi, 12 mục ưu tiên đã phân xử, 2 phiếu kiểm nguồn 887 mục, và 0 cặp chấm độc lập mù đôi được lưu).
+⚬ Phương án B (Dùng khi nộp tạp chí Q1/Q2 sau khi chạy vòng chấm cặp độc lập R1/R2): Để sẵn các ô [...] để bạn điền trực tiếp kết quả từ script kiểm toán S2.
+
+1. Phần Abstract (Thay thế 6 câu cuối ở trang 1)
+
+Thay thế đoạn từ "The author reports that..." đến hết Abstract trong main_6.pdf.
+
+Phương án A (Trạng thái S2 hiện tại):
+
+Large language model tools (Gemini and Codex) assisted preliminary triage, source-located extraction, and manuscript drafting. We reviewed and endorsed the final 46 inclusions and 90 exclusions, recorded separate adjudication entries for 10 full-text reports (overturning four preliminary AI dispositions), and resolved 12 priority discrepancies across extraction, technical coding, and appraisal. Because independent, blinded dual-human full-text decisions were not separately logged in the adjudication register, inter-rater agreement metrics remain undefined. The review protocol was documented locally without public registration.
+
+Phương án B (Sau khi có cặp chấm độc lập R1/R2 cho bản nộp Q1/Q2):
+
+Large language model tools (Gemini and Codex) assisted preliminary triage, source-located extraction, and manuscript drafting; all final eligibility decisions, extracted values, and appraisal ratings were verified by human reviewers. Two independent reviewers audited [n] full-text reports, achieving [XX.X%] agreement (Cohen's \kappa = [0.\text{XX}], 95% CI [0.XX–0.XX]), and resolved [k] discrepancies by consensus. The review protocol was documented locally without public registration.
+
+2. Mục 2.3 — Screening, retrieval, and adjudication (Thay đoạn cuối mục 2.3 ở trang 4–5)
+
+Thay thế đoạn từ "The author reports that they and a colleague..." đến hết đoạn kiểm tra LLHR [22]. Bản sửa giữ nguyên mọi chi tiết kiểm toán thật (Gemini.app, Codex, 2 phiếu 887 mục, 12 mục ưu tiên, đối chiếu bản PDF IEEE của LLHR [22]), nhưng diễn đạt thống nhất về vai trò hỗ trợ của AI thay vì nói AI chỉ xử lý tệp.
+
+Phương án A (Trạng thái S2 hiện tại):
+
+AI-Assisted Workflow and Human Verification. We used large language model tools as structured assistants rather than autonomous decision-makers: Gemini.app generated preliminary outputs for screening triage, extraction, and appraisal, while Codex cross-checked source locators and assisted manuscript preparation. We reviewed and endorsed the final eligibility disposition for all 136 assessed full-text reports (46 inclusions and 90 exclusions) and documented separate adjudication entries in Supplement S2 for 10 borderline or priority reports (seven inclusions and three exclusions), four of which overturned the preliminary AI dispositions (Table 8). For extraction, coding, and appraisal across the 46 included studies, Supplement S2 archives two AI-assisted source-verification forms containing 887 entries each: the first records our endorsement of the Codex-assisted verification, and the second records a colleague's endorsement of the Gemini-assisted verification. Comparing both forms surfaced 12 priority disagreements or evidence gaps, which we resolved directly against the primary PDFs (documented in Supplement S3). Because the S2 register records post-assistance endorsements rather than blinded, independent dual-reviewer screening logs on the same reports, paired inter-rater agreement and Cohen's \kappa are reported as undefined (N/A). For LLHR [22], we confirmed eligibility using the published IEEE proceedings version and verified that all extracted fields and appraisal locators match the physical page numbers of the IEEE proceedings PDF.
+
+Phương án B (Sau khi bổ sung chấm cặp độc lập R1/R2 trước khi nộp Q1/Q2):
+
+AI-Assisted Workflow and Independent Human Verification. Gemini.app and Codex assisted initial metadata normalization, preliminary screening triage, source-located extraction, and manuscript formatting. All final eligibility decisions, extracted characteristics, and appraisal judgments were verified by human reviewers. Following preliminary triage, Reviewer 1 audited 100% of full-text eligibility records (n = 136), and Reviewer 2 independently audited a blinded subset of [n] reports ([100% of included/borderline studies and XX% of excluded full texts]), yielding [XX.X%] observed agreement and Cohen's \kappa = [0.\text{XX}] ([95% CI: 0.XX--0.XX]; Table 8). All [d] reviewer disagreements were resolved through consensus discussion against the source PDFs, overturning [m] preliminary AI dispositions overall (Supplement S2). Across the 46 included studies, two reviewers independently verified the extracted data and ten-domain appraisal entries (887 fields per form in Supplement S2) and resolved 12 priority discrepancies by consensus (Supplement S3). For LLHR [22], eligibility and all extracted field and appraisal locators were verified directly against the published IEEE proceedings PDF.
+
+3. Mục 6.4 — Threats to validity and review limitations (Thay đoạn 2 ở trang 25)
+
+Thay thế đoạn từ "The author attributes the screening judgments..." đến câu "Automation bias can influence decisions and extracted values at this stage.".
+
+Phương án A (Trạng thái S2 hiện tại):
+
+A primary methodological limitation of this review is the absence of blinded, independent duplicate human screening and extraction. Although we reviewed and endorsed all 46 inclusions and 90 exclusions, recorded 10 separate adjudication entries, cross-checked 887 extraction and appraisal fields across two AI-assisted verification forms, and resolved 12 priority items directly against source PDFs, the S2 adjudication log contains zero paired independent full-text decisions (Table 8). Consequently, observed inter-rater agreement and Cohen's \kappa remain undefined, and both status-change ratios (4/10) reflect only the separately adjudicated subset rather than a random audit of all 136 full texts. Relying on AI-assisted triage and verification forms can introduce automation bias into eligibility judgments and extracted values; to mitigate this risk and enable external auditing, we archive the complete eligibility register, verification forms, and PDF source locators in Supplements S2 and S3.
+
+Phương án B (Sau khi có chấm cặp độc lập R1/R2):
+
+Although human reviewers conducted independent verification on [n] full-text reports (Table 8) and resolved all discrepancies by consensus, the use of AI tools during initial triage and draft extraction may still introduce automation bias—particularly for records outside the dual-reviewed exclusion sample. To support independent verification, the full eligibility register, paired adjudication log, and PDF source locators are archived in Supplements S2 and S3.
+
+4. Điều chỉnh nhãn dòng ở Table 8 (trang 25) để khớp tuyệt đối văn bản
+
+Hiện tại trong main_6.pdf, Table 8 đã rất gọn nhưng còn 2 điểm nhỏ dễ gây hiểu lầm: ký hiệu \kappa trong ( ) bị mất khi hiển thị và hai dòng Changes among separately documented reports / Changes among separate final decisions mang giá trị giống hệt nhau (4/10) vì số ca deferrals đã về 0. Bạn có thể chuẩn hóa lại nhãn tiếng Anh trong Table 8 như sau (giữ nguyên toàn bộ số liệu hiện có):
+
+Measure (đề xuất chuẩn hóa)	Value (trạng thái hiện tại)
+Full-text reports in S2 register	136
+Final PRISMA disposition (included / excluded / awaiting)	46 / 90 / 0
+Full-text decisions reviewed and endorsed by authors	136 (46 / 90)
+Reports with separate adjudication entries (include / exclude / defer)	10 (7 / 3 / 0)
+Separately adjudicated exclusions	R0081 (E7), R0113 (E3), R0132 (E3)
+Confirmed status changes vs. preliminary AI triage (within separate entries)	4 / 10
+Blinded independent dual-reviewer decisions (R1 / R2)	0 / 0
+Paired independent full-text decisions (n)	0
+Observed agreement / Cohen's \kappa on independent pairs	N/A / N/A
+
+(Lưu ý kỹ thuật LaTeX: viết rõ Cohen's $\kappa$ trong math mode thay vì dán ký tự Unicode κ để tránh lỗi mất ký tự khi biên dịch pdflatex.)
+
+5. Phần Statements and Declarations (Thay đoạn ở trang 25)
+
+Bổ sung tách riêng mục Use of Generative AI and AI-Assisted Technologies theo đúng chuẩn công bố bắt buộc của IEEE, Elsevier, ACM và Springer Nature, đồng thời xóa các dòng "await confirmation" khi bạn chốt thông tin tác giả.
+
+Author Contributions: [Author 1]: Conceptualization, Methodology, Investigation, Data curation, Validation, Writing – original draft, Writing – review & editing. [Author 2 / Colleague]: Validation, Formal verification, Writing – review & editing. [Supervisor, if applicable]: Supervision, Methodology, Writing – review & editing.
+
+Funding: This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. (Hoặc điền mã đề tài cụ thể nếu có.)
+
+Competing Interests: The authors declare that they have no competing financial or non-financial interests relevant to the content of this article.
+
+Data Availability: The review protocol, database search queries, full-text eligibility register, adjudication log, extraction matrices, appraisal records, and figure/table reproduction scripts are provided in Supplements S1–S4. Copyrighted publisher PDFs are not redistributed.
+
+Declaration of Generative AI and AI-Assisted Technologies: During the preparation of this review, we used Gemini.app for preliminary screening triage, structured data extraction, and initial appraisal assistance, and Codex for source-locator verification and manuscript drafting support, as detailed in Section 2.3. All final study selections, numerical entries, interpretations, and manuscript text were reviewed and approved by the authors, who take full responsibility for the accuracy and integrity of the published work.
+
+Điểm kiểm tra nhất quán trước khi biên dịch lại PDF
+
+Sau khi dán các đoạn trên vào .tex, hãy tìm kiếm nhanh toàn tệp (Ctrl+F) các cụm từ "The author", "using AI for file handling", và "await author confirmation" để đảm bảo không còn sót câu ngôi thứ ba hay câu mâu thuẫn nào ở các mục khác (đặc biệt ở Mục 3.1 trang 6: câu "The author endorsed all 46 inclusions and 90 exclusions..." cũng nên đổi sang ngôi thứ nhất thành "We endorsed all 46 inclusions and 90 exclusions as the final eligibility judgment. Ten reports have separate adjudication entries...").

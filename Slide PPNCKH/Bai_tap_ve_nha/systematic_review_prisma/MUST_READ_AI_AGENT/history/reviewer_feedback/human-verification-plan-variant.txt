@@ -1,0 +1,65 @@
+Để nâng điểm mục Độ sạch phạm vi & Thẩm định con người từ 3/10 lên chuẩn nộp Q1/Q2 (8–9/10), bạn cần thực hiện dứt điểm 4 công đoạn theo đúng trình tự (tuyệt đối không chỉ sửa câu chữ mà không làm thật, vì phản biện có thể yêu cầu xem nhật ký thẩm định trong Supplementary Material).
+
+Bước 1: Đóng dứt điểm 3 bài đang treo (Awaiting classification)
+
+Một bản nộp tạp chí Q1/Q2 không nên để tồn bài chờ phân loại khi bạn đã có sẵn tài liệu hoặc DOI. Hãy xử lý gọn cả 3 mã sau và cập nhật thẳng vào luồng PRISMA (đưa Reports awaiting classification về n = 0):
+
+Mã bài	Tình trạng hiện tại trong bản thảo	Hành động dứt điểm khuyến nghị	Lý do chuẩn hóa
+R0081	ACM demo paper có phương pháp và kết quả, chưa rõ quy trình bình duyệt theo tiêu chí E7.	LOẠI (vào nhóm Incomplete or ineligible report type).	Demo/poster track của ACM thường là lightweight/curated review, không tương đương full research paper. Loại dứt khoát sẽ giữ tính đồng nhất học thuật cao hơn.
+R0082	Có DOI kỷ yếu hội nghị đã xuất bản, nhưng tệp đọc hiện tại là bản arXiv preprint chưa đối chiếu bản xuất bản chính thức.	TẢI BẢN CHÍNH THỨC qua DOI (VPN trường/thư viện). Nếu khớp nội dung → CHỌN theo bản xuất bản. Nếu không truy cập được bản chính thức → chuyển sang Reports not retrieved (hoặc loại theo tiêu chí không nhận preprint).	Không được đánh giá chất lượng và trích xuất số liệu từ bản arXiv rồi gán DOI của bản hội nghị khi chưa xác minh độ trùng khớp.
+R0132	Chưa rõ có thỏa mãn tiêu chí đa UAV và suy luận cộng tác (E2/E3) hay không.	TỰ ĐỌC TRỰC TIẾP Mục System Model và Evaluation trong PDF gốc (mất ~10 phút) để quyết định CHỌN hoặc LOẠI với 1 lý do chính xác.	Chỉ cần kiểm tra 2 câu hỏi: (1) có \ge 2 UAV trong kịch bản thực nghiệm không? (2) có tải suy luận mạng nơ-ron được chia/điều phối không?
+
+Bước 2: Rà soát và thanh lọc các bài biên / sai phạm vi trong tập 46 bài
+
+Dùng quy tắc "3 không" để quét lại toàn bộ 46 bài (trọng tâm vào 5 bài đang có nguy cơ bị phản biện đánh rớt cao nhất): (1) Không nhận bài chỉ làm hoạch định quỹ đạo/nhiệm vụ mà không phân tán suy luận DNN; (2) Không nhận tạp chí ngoài danh mục uy tín (predatory/unindexed); (3) Áp dụng đồng nhất ngưỡng độ dài bài hội nghị.
+
+Bài báo (mã main_4 / main_3)	Vấn đề lộ rõ trong bản thảo	Khuyến nghị xử lý
+Wang & Deng (2025) — R0223 ([41] / [39])	Chính Mục 3.2 thú nhận bài này "does not isolate distributed execution of either neural model" — tức vi phạm trực diện tiêu chí chọn bài.	NÊN LOẠI (lý do: No collaborative inference). Loại bài này sẽ xóa bỏ mâu thuẫn nội tại lớn nhất của bản thảo.
+Hemasri & Reddy (2026) — R0113 ([40] / [26])	Đăng trên American Journal of AI Cyber Computing Management (không có DOI, không thuộc Scopus/WoS/IEEE/ACM), chủ đề SNN continual learning, số liệu không rõ ngữ cảnh đo (unresolved).	NÊN LOẠI bằng cách bổ sung tiêu chí tường minh trong Mục 2.1: chỉ chấp nhận bài đăng trên tạp chí/hội nghị có chỉ mục chính thức (IEEE Xplore, ACM DL, Scopus, hoặc SCI/SCIE/EI) và có định danh xuất bản xác thực (DOI/ISBN/ISSN).
+Xiao et al. (2025) — ACM TAAS ([48] / [54])	Trọng tâm là LLM-based UAV Path Planning, sử dụng mô hình nhỏ ở biên và mô hình lớn trên đám mây cho tác vụ hoạch định đường bay.	KIỂM TRA KỸ: Nếu bài có đánh giá định lượng sự phân bổ suy luận LLM (độ trễ/chi phí giữa edge–cloud) cho đội đa UAV thì GIỮ (nhưng ghi rõ thuộc nhánh whole-request orchestration); nếu chỉ dùng LLM làm bộ lập kế hoạch quỹ đạo thông thường thì LOẠI.
+Kim et al. (2025) — R0292, MobiSys ([42] / [9])	Bàn giao trạng thái bộ theo dõi (OSTrack tracking-state handoff) giữa các UAV khi giám sát biển.	CÓ THỂ GIỮ (vì MobiSys là hội nghị đầu bảng và cơ chế chuyển giao trạng thái suy luận đang chạy rất có giá trị cho RQ4), nhưng cần diễn giải nhất quán ngay ở Mục 2.1 rằng stateful inference handoff across UAVs nằm trong phạm vi điều phối liên tục dịch vụ.
+Dong et al. (2026) — IEEE ICWS, 3 trang ([1] / [1])	Bài dài 3 trang (dạng short/WiP paper) được giữ lại trong khi loại các demo ngắn.	GIỮ NHƯNG CHUẨN HÓA LUẬT: Đổi tiêu chí Mục 2.1 từ "full reports" (dễ bị bắt bẻ vì 3 trang không phải full paper) thành "peer-reviewed research papers (including short research papers with complete system model and quantitative evaluation, excluding 2-page demos, posters, and extended abstracts)".
+
+Mẹo thực hành: Ngoài 5 bài trên, bạn nên dành 1–2 giờ lướt nhanh tiêu đề + Mục System Model của toàn bộ nhóm bài mới thu hồi từ đợt 92 PDF để chắc chắn không còn bài path planning hoặc tạp chí thiếu kiểm định nào sót lại.
+
+Bước 3: Thiết lập và thực thi quy trình "Thẩm định con người" có chứng cứ kiểm toán
+
+Các nhà xuất bản Q1/Q2 (IEEE, Elsevier, ACM, Springer Nature) cho phép dùng AI hỗ trợ sàng lọc và trích xuất sơ bộ, nhưng bắt buộc con người phải chịu trách nhiệm kiểm định độc lập toàn bộ quyết định chọn/loại và số liệu. Bạn cần thực hiện thật quy trình sau:
+
+1. Tổ chức nhân sự thẩm định (2 phương án thực tế)
+
+⚬ Phương án chuẩn Q1 (Khuyên dùng — cần 2 người): Bạn (Tác giả 1) + 1 đồng tác giả / giảng viên hướng dẫn / nghiên cứu sinh cùng phòng lab (Tác giả 2).
+  ⚬ Vòng Full-text Eligibility (136 bài): Tác giả 1 kiểm tra độc lập 100% quyết định của AI (46 chọn + 87 loại + 3 treo). Tác giả 2 kiểm tra độc lập 100% các bài chọn + bài biên + ít nhất 20–25% mẫu ngẫu nhiên các bài bị loại (khoảng 65–70 bài).
+  ⚬ Vòng Extraction & Appraisal (N bài cuối cùng): Tác giả 1 xác minh 100% ô trích xuất và điểm 10 miền trực tiếp trên PDF gốc; Tác giả 2 kiểm tra chéo độc lập tối thiểu 30–50% tập bài (hoặc 100% các con số đưa vào bảng định lượng chính).
+  ⚬ Tính chỉ số đồng thuận: Tính tỷ lệ đồng thuận phần trăm (percent agreement) và hệ số Cohen's \kappa giữa hai người (hoặc giữa quyết định AI sơ bộ và quyết định cuối cùng của con người), đồng thời ghi lại số ca thay đổi quyết định sau thẩm định con người (ví dụ: "Human verification overturned X AI-proposed decisions: Y moved from include to exclude, Z resolved from awaiting classification"). Chi tiết này tạo độ tin cậy cực cao trước mặt phản biện.
+⚬ Phương án tối thiểu (nếu hiện tại bạn đang làm một mình cho mốc học phần HK261): Bạn tự thực hiện rà soát 100% toàn văn của 46 bài chọn + 3 bài treo + toàn bộ các trường hợp biên trong 87 bài loại, ký xác nhận nhật ký kiểm định (single-author full audit), và ghi rõ trong bản thảo HK261 là "Single-author verification completed; independent dual-reviewer verification planned prior to journal submission". Tuy nhiên, trước khi gửi tạp chí Q1/Q2 vẫn bắt buộc phải có người thứ 2 kiểm tra chéo.
+
+2. Tạo tệp nhật ký kiểm định (human_adjudication_log.csv) đưa vào Supplement S2/S3
+
+Mỗi dòng tương ứng với 1 bài báo (136 dòng cho vòng toàn văn) gồm các cột tối thiểu sau:
+Record_ID | AI_Decision | Reviewer1_Decision | Reviewer2_Decision | Final_Human_Decision | Changed_From_AI (Yes/No) | Primary_Reason_Code | PDF_Page_Evidence | Adjudication_Notes
+
+Chỉ cần có tệp CSV này kèm số liệu tổng hợp (ví dụ: bao nhiêu bài bị đảo quyết định so với AI, \kappa đạt bao nhiêu), bạn sẽ chuyển từ điểm yếu chí mạng ("no human adjudication") thành điểm cộng về tính minh bạch quy trình AI-assisted systematic review.
+
+Bước 4: Cập nhật đồng bộ số liệu và viết lại 3 đoạn văn bản mẫu
+
+Sau khi hoàn tất Bước 1–3, bạn cập nhật lại con số N mới (giả sử từ 46 rút gọn về 43 hoặc 44 nghiên cứu sạch) trên toàn bộ Hình 1–5, Bảng 2–5 và văn bản chính, sau đó thay thế hoàn toàn các đoạn tự thừa nhận "không có con người kiểm định" ở Tóm tắt, Mục 2.2/2.3 và Mục 4.1/6.4 bằng văn phong chuẩn xuất bản (chỉ sử dụng đúng những gì bạn đã thực sự thực hiện):
+
+1. Mẫu sửa cho Mục Methods (Screening, Verification, and AI Assistance)
+
+Human-in-the-Loop Screening and Verification: Large language model tools (Gemini and Codex) were used strictly as assistive instruments for initial metadata normalization, preliminary screening triage, and structured draft extraction against source locators. Following AI-assisted preparation, human authors conducted substantive verification and adjudication. Specifically, the first author independently audited 100% of full-text eligibility decisions (n = 136), resolved all previously pending records, and verified all extracted characteristics, quantitative entries, and ten-domain appraisal judgments directly against the original PDFs. A second reviewer independently audited [100% of included/borderline studies and a 25% stratified random sample of excluded full texts / 100% of included studies], yielding an inter-rater agreement of [XX.X%] (Cohen's \kappa = [0.\text{XX}]). Disagreements were resolved through consensus discussion. Overall, human adjudication overturned [X] preliminary AI-assisted decisions (detailed in Supplement S2). All final eligibility decisions, extracted data, and interpretations reflect author-verified consensus.
+
+2. Mẫu sửa cho phần Abstract (thay câu cuối)
+
+Thay câu cũ: "Independent human screening and public registration were undocumented."
+Bằng câu mới: "AI tools assisted initial triage and structured extraction; all final eligibility decisions, numerical entries, and quality appraisals were verified and adjudicated by human authors. The protocol was locally documented without public registration."
+
+3. Mẫu sửa cho phần Limitations / Threats to Validity
+
+"While AI tools assisted initial record organization and preliminary extraction, reliance on an AI-assisted triage stage may still introduce automation bias despite subsequent human full-text verification and consensus adjudication. To mitigate this risk, all final inclusion/exclusion decisions, overridden cases, and PDF source locators are archived in Supplements S2–S3 for independent audit."
+
+Tóm tắt thứ tự làm nhanh gọn trong 1–2 ngày
+
+1. Giờ 1–2: Đọc trực tiếp PDF của 3 bài treo (R0081, R0082, R0132) và 5 bài biên (R0223, R0113, [48], R0292, [1]), chốt sổ danh sách N bài sạch.
+2. Giờ 3–6: Lập tệp human_adjudication_log.csv, tự kiểm định lại toàn bộ nhóm bài chọn + mẫu bài loại (và mời 1 đồng tác giả/GVHD rà soát độc lập để tính Cohen's \kappa).
+3. Giờ 7–8: Chạy lại script cập nhật số đếm cho PRISMA, các bảng/hình từ tệp CSV đã chốt, rồi thay 3 đoạn văn bản ở Bước 4 (nhớ gỡ sạch các dòng HK261 coursework trước khi nộp tạp chí).

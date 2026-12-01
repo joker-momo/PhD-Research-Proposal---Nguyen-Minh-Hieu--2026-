@@ -1,0 +1,32 @@
+Tôi đã đọc toàn bộ PRISMA_COMPLETION_SPEC.md (bản HK261-PRISMA-COMPLETION-SPEC-v1 trong thư mục dự án đã kết nối) và đối chiếu trực tiếp với protocol.md, formal_search_log_v0.2.csv, prisma_2020_checklist_working.md và references.bib.
+
+(Lưu ý đường dẫn: tôi không truy cập được thư mục /Users/joker/.codex/worktrees/... vì nằm ngoài thư mục kết nối; đánh giá dưới đây dựa trên bản specs/PRISMA_COMPLETION_SPEC.md hiện có trong thư mục chính. Nếu bản trong worktree có chỉnh sửa mới hơn chưa đồng bộ, bạn cần kết nối thêm thư mục đó hoặc chép đè sang.)
+
+Kết luận tổng quát: Đạt ~8.5/10 — Thiết kế chặt chẽ, nhưng nên sửa 6 điểm trước khi phê duyệt (G-01)
+
+Bản spec này chuyển hóa tốt cả hai bài phản biện thành một lộ trình thực thi có kỷ luật, có ranh giới nghiệm thu rõ ràng và tránh được bẫy sửa theo phản biện sai. Tuy nhiên, nếu phê duyệt nguyên trạng ngay bây giờ, dự án sẽ gặp lỗi ngược thứ tự phụ thuộc, sót 1 lỗi tiêu chí sàng lọc có thật, và quá tải thủ tục Git/worktree.
+
+Những điểm spec làm rất tốt
+
+⚬ Phân tách 3 cấp độ hoàn thành (Mục 1 & 8): Tách rạch ròi Level 1 (Review complete), Level 2 (Submission-ready) và Level 3 (HK261 coursework complete), giúp công việc khoa học chạy tiếp mà không bị treo chờ ngày thi hay thông tin tác giả.
+⚬ Lọc đúng các lỗi báo giả từ bản review AI (Mục 11): Kiểm tra trực tiếp references.bib xác nhận Ref 9 (10.1109/TMC.2025.3628608) và Ref 44 (10.1109/MIOT.2025.3575886, chữ Latin bình thường) không bị cắt cụt hay lỗi ký tự Hy Lạp. Việc chặn các false positives này khỏi danh sách task rất chuẩn xác.
+⚬ Tiếp thu chọn lọc các góp ý kỹ thuật đúng trọng tâm: Đưa vào taxonomy tách biệt peer-to-peer intra-swarm vs. hierarchical edge/cloud (Y-02), yêu cầu ít nhất 2 hình vector có nguồn dữ liệu (Y-03), gỡ bỏ doctoral-alignment map khỏi Methods công khai (Y-05), và đẩy các hạng mục không bắt buộc của PRISMA (dual-human screening, công thức toán học thống nhất, Zenodo) sang Mục 12 (Optional).
+
+6 lỗ hổng & điểm cần chỉnh sửa trước khi chốt spec
+
+#	Vị trí trong spec	Vấn đề phát hiện	Đề xuất sửa cụ thể
+1	S-06 & D-01	Ngược thứ tự phụ thuộc PRISMA: S-06 (backward/forward citation searching) đặt sau S-02..S-05 và trước D-01, trong khi citation searching phải chạy trên tập included studies (chỉ có sau E-03/E-05).	Chuyển S-06 thành nhánh chạy sau E-03/E-05 (trên tập included mới + 6 bài review nền), rồi đưa kết quả bổ sung qua vòng lọc delta và nhập vào P-01.
+2	G-04 & E-04	Sót lỗi nhất quán về short/demo paper: Kiểm tra references.bib dòng 230 xác nhận S19 dài 3 trang (1222--1224) nhưng được đưa vào working include, trong khi S03 (2 trang) bị loại. Spec chưa định nghĩa rõ ranh giới full paper vs. short/demo paper.	Thêm vào G-04 một quy tắc tường minh về độ dài/loại hình bài hội nghị (full vs. short/WIP/demo) và áp dụng lại cho cả S19 lẫn tập delta.
+3	D-03 → E-01	Nguy cơ sàng lọc lại 46 bài cũ: E-01 yêu cầu 100% bản ghi sau deduplication phải qua title/abstract screening nhưng không nối rõ với D-03 để miễn sàng lọc lại các báo cáo đã có quyết định full-text.	Ghi rõ trong E-01/E-02/E-03 cơ chế chỉ sàng lọc và tải full-text cho tập delta (những bản ghi chưa có mặt trong 46 báo cáo đã kiểm soát).
+4	S-02..S-05	Thiếu cổng kiểm tra quyền truy cập thực tế: Theo formal_search_log_v0.2.csv, cả 4 nguồn cốt lõi đều đang bị chặn hoặc chưa chạy. Nếu không có tài khoản thư viện HCMUT cho Scopus/WoS, toàn bộ pipeline từ D-01 trở đi sẽ bị treo.	Thêm 1 bước kiểm tra quyền truy cập thực tế của 4 CSDL ngay tại G-04/S-01; nếu nguồn nào bất khả thi thì lập protocol_amendment_003 trước khi chạy tìm kiếm cuối (đúng yêu cầu Mục 8.1).
+5	Mục 7 & Mục 10	Quá tải thủ tục với 35 task tuần tự: Bắt buộc mỗi task trong 35 task phải mở 1 worktree/branch riêng, commit, cập nhật current_state.json/events.jsonl/decision_log.jsonl và xuất báo cáo 7 mục sẽ tốn nhiều công quản trị hơn làm khoa học (đặc biệt cụm M-01..M-09 và P-01..P-04).	Cho phép gom commit theo cụm logic/phase con (ví dụ: M-01..M-06 viết nháp theo vòng rồi kiểm toán chung; P-01..P-03 gom thành 1 cụm PRISMA), vẫn giữ cổng nghiệm thu từng tiêu chí.
+6	X-05, M-07, Q-02	Phạm vi kiểm toán nguồn & đường dẫn template còn hẹp: X-05 chỉ ghi kiểm tra included sources (dễ sót 6 bài review nền & tài liệu phương pháp trong references.bib); Q-02 và Mục 13 gắn cứng đường dẫn sn_computer_science và tectonic dù DEC-01/DEC-02 vẫn để ngỏ khả năng đổi sang IEEE.	Mở rộng X-05 sang 100% mục trong references.bib; để đường dẫn và lệnh biên dịch ở Q-02/Mục 13 tham chiếu động theo quyết định G-03.
+
+Ngoài ra, ở E-05 (Human adjudication), nên quy định rõ Codex xuất 1 gói bảng duyệt hợp nhất (CSV/Markdown gồm ID, quyết định đề xuất, lý do, trích dẫn trang) để bạn duyệt một lần cho toàn bộ full-text thay vì hỏi lẻ tẻ từng đợt.
+
+Gợi ý bước tiếp theo
+
+Nếu bạn đồng ý với các điểm trên, bạn có thể yêu cầu Codex cập nhật 6 sửa đổi này thành HK261-PRISMA-COMPLETION-SPEC-v2, đồng thời chốt ngay 2 quyết định đầu vào quan trọng nhất để mở khóa thực thi:
+
+1. Chốt DEC-01/DEC-02: Giữ SN Computer Science (Springer LaTeX) hay chuyển sang IEEE template?
+2. Xác nhận quyền truy cập 4 CSDL: Bạn có xuất tay được BibTeX/RIS/CSV từ cổng thư viện trường cho IEEE Xplore, ACM DL, Scopus, Web of Science không?

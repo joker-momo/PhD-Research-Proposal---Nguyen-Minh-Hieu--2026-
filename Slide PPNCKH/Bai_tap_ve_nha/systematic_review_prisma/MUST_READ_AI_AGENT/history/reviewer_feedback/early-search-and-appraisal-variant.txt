@@ -1,0 +1,107 @@
+**Quyết định biên tập (Editorial Decision):** **Desk Reject / Reject & Encourage Resubmission** (nếu nộp ở trạng thái hiện tại cho tạp chí Q1/Q2 về Khoa học Máy tính như *IEEE COMST*, *ACM CSUR*, *IEEE IoT-J*, *FGCS*, hoặc *JSA*).
+
+Nếu xét trong phạm vi bài tập học phần (*coursework review copy*) hoặc báo cáo tiến độ nghiên cứu sinh, bản thảo thể hiện tư duy phương pháp luận rất kỷ luật và trung thực. Tuy nhiên, ở chuẩn xuất bản Q1/Q2, bài viết hiện chưa hoàn thiện ở những khâu cốt lõi của một *Systematic Review* (tìm kiếm dữ liệu bị đứt gãy, 8 bài chưa phân loại, 12 bài chưa trích xuất sâu và chưa đánh giá chất lượng, chưa có thẩm định độc lập của con người), đồng thời thiếu chiều sâu tổng hợp kỹ thuật đặc trưng của một bài khảo sát (survey) khoa học máy tính.
+
+| Tiêu chí đánh giá Q1/Q2 | Mức đạt hiện tại | Nhận xét cốt lõi |
+| --- | --- | --- |
+| **Tính cấp thiết & Phạm vi** | Khá (7/10) | Giao điểm giữa phân mảnh DNN, điều phối bầy đàn UAV và khả năng phục hồi lỗi là chủ đề nóng và có giá trị thực tiễn cao. |
+| **Độ chặt chẽ phương pháp (PRISMA)** | Chưa đạt (3/10) | Quy trình tìm kiếm trên các CSDL cốt lõi bị gián đoạn hoặc chưa chạy; chưa gộp *study families*; dữ liệu trích xuất không đồng đều. |
+| **Chiều sâu kỹ thuật (CS Survey)** | Trung bình (5/10) | Phân biệt sắc bén về ngữ nghĩa kỹ thuật, nhưng thiếu mô hình toán học tổng quát, sơ đồ phân loại và đối chiếu định lượng sâu. |
+| **Minh bạch & Đạo đức nghiên cứu** | Rất tốt (8.5/10) | Trung thực hiếm có về giới hạn dữ liệu và vai trò của AI, nhưng vẫn vi phạm yêu cầu hoàn tất thẩm định con người trước khi nộp. |
+| **Trình bày & Chuẩn hóa học thuật** | Trung bình (5.5/10) | Văn phong quá nhiều câu rào đón lặp lại; xuất hiện lỗi DOI bị cắt cụt, ký tự lỗi font và định dạng bảng chưa sạch.
+
+ |
+
+---
+
+## I. Những điểm mạnh đáng ghi nhận (Strengths)
+
+* **Kỷ luật trung thực khoa học vượt trội (*Epistemic Honesty*):** Khác với phần lớn các bản thảo *systematic review* bị loại sớm vì cố tình che giấu lỗi tìm kiếm hoặc thổi phồng số liệu, tác giả minh bạch tuyệt đối ranh giới bằng chứng. Việc tách bạch số đếm cấp *report* thay vì ngộ nhận là *independent studies*, không nội suy dữ liệu từ nhóm 24 bài sang toàn bộ 36 bài, và chủ động tạm giữ (withhold) kết quả Domain 9 khi phát hiện lệch chuẩn mã hóa cho thấy tư duy nghiên cứu bài bản.
+* **Tư duy tách bạch ngữ nghĩa kỹ thuật rất sắc bén:** Đây là đóng góp giá trị nhất về mặt khoa học máy tính của bản thảo. Tác giả phân định rõ những khái niệm mà nhiều bài survey khác thường đánh đồng:
+* Phân biệt *partition semantics* (cắt hai phía linh hoạt, ánh xạ tầng lên nút, di trú mô-đun cố định, song song dưới mức tầng, và định tuyến yêu cầu nguyên mô hình).
+* Phân biệt ràng buộc độ tin cậy giải tích (*analytical reliability constraints*) hoặc di trú chủ động theo ngưỡng pin/tải với khả năng phục hồi thực sự sau sự cố sập nút đột ngột (*hard-failure recovery*).
+* Phê phán việc đánh đồng tỷ lệ thỏa mãn ràng buộc (*constraint-satisfaction rate*) với độ chính xác phân loại (*classification accuracy*).
+
+
+* **Kết luận có tính phản biện và định điều kiện (*Conditional Synthesis*):** Thay vì tuyên bố một chiều rằng suy luận cộng tác luôn tốt hơn, bài viết chứng minh được lợi ích phụ thuộc chặt chẽ vào tải hệ thống, độ lớn tensor kích hoạt trung gian, mật độ kết nối và chi phí điều phối (dẫn chứng qua các hiện tượng đảo ngược hiệu năng ở S16 và S17).
+
+
+
+---
+
+## II. Các vấn đề nghiêm trọng cần khắc phục triệt để (Major / Fatal Issues)
+
+### 1. Quy trình tìm kiếm PRISMA 2020 bị đứt gãy hoàn toàn (Lỗi Desk Reject)
+
+Một bài báo tự định danh là *Systematic Review* tuân theo PRISMA 2020 bắt buộc phải có quy trình tìm kiếm toàn diện, tái lập được trên các cơ sở dữ liệu chuẩn. Tại Mục 2.4, tác giả thừa nhận IEEE Xplore trả về HTTP 420, Semantic Scholar trả về HTTP 429, ACM DL bị chặn ở trang xác minh bảo mật, còn Scopus và Web of Science hoàn toàn chưa được thực thi. Truy vấn duy nhất chạy xong là arXiv API nhưng chỉ trả về 4 bản ghi và thậm chí chưa được đối chiếu vào tập 46 bài.
+
+Hệ quả là tập 46 bài hiện tại thực chất là một **mẫu tiện lợi (*convenience sample*)** gom từ tìm kiếm thử nghiệm và tài liệu người dùng cung cấp sẵn, với tổng số bản ghi ban đầu và số bài loại ở vòng tiêu đề/tóm tắt đều bằng "không xác định". Không một tổng biên tập Q1/Q2 nào chấp nhận xuất bản một *Systematic Review* khi bước *Identification* bị khuyết trắng như Hình 1.
+
+### 2. Bản thảo đang ở trạng thái dở dang trên mọi khâu xử lý dữ liệu
+
+* **8/46 bài vẫn đang "Awaiting classification":** Trong số này có nhiều công trình công bố năm 2026 trên các tạp chí hàng đầu (*IEEE TCSVT*, *IEEE IoT-J*, *IEEE TVT*) về những hướng rất mới như Mixture-of-Experts phân tán (*NetMoE*, C09), LLM chịu lỗi trên bầy đàn UAV (*RDI-LLM*, C13), và early-exit chưng cất (*CIDER*, C14). Việc để lơ lửng 17% kho dữ liệu khiến bức tranh tổng quan bị khuyết đúng phần tiền tuyến (state-of-the-art).
+* **Trích xuất và thẩm định chất lượng bị phân mảnh:** 24 bài được trích xuất chi tiết, 12 bài chỉ trích xuất tối thiểu; phần đánh giá chất lượng (Bảng 2) bỏ qua 12 bài này và bỏ trống hoàn toàn Domain 9. Bản thảo khoa học hoàn chỉnh không được phép có hai mặt bằng dữ liệu chênh lệch như vậy.
+* **Chưa hợp nhất cụm nghiên cứu (*Study-family adjudication*):** Một số bài trong danh mục có khả năng cao là phiên bản mở rộng từ hội nghị lên tạp chí hoặc cùng một chuỗi hệ thống (ví dụ chuỗi của Dhuheir et al. [19, 20, 23, 38], Li et al. [32, 52], Ren et al. [50, 51]). Nếu không gộp nhóm nghiên cứu trước khi thống kê, mọi tỷ lệ tần suất về mô hình, thuật toán hay phương pháp đánh giá đều bị thiên lệch do đếm trùng.
+
+
+
+### 3. Quy trình dựa vào AI nhưng chưa hoàn tất thẩm định của con người
+
+Mục 2.5 và phần *Use of Artificial Intelligence* ghi rõ Gemini và Codex thực hiện phần lớn công việc trích xuất, kiểm tra và soạn thảo, trong khi thẩm định của tác giả con người (*human adjudication*) vẫn đang chờ xử lý. Theo chính sách đạo đức xuất bản hiện hành của IEEE, ACM, Elsevier và Springer Nature, AI có thể đóng vai trò công cụ hỗ trợ nhưng **không thể thay thế sàng lọc độc lập của con người**, và mọi quyết định chọn/loại bài, dữ liệu trích xuất lẫn kết luận phải được các tác giả con người thẩm định xong *trước khi nộp*.
+
+### 4. Thiếu chiều sâu tổng hợp kỹ thuật chuẩn Survey Khoa học Máy tính
+
+Hiện tại, cấu trúc và văn phong của bản thảo thiên về một **báo cáo kiểm toán quy trình PRISMA theo phong cách y sinh** hơn là một bài *CS Technical Survey* có sức ảnh hưởng cao. Cụ thể, bài viết đang thiếu những trụ cột quan trọng nhất mà độc giả tạp chí Q1/Q2 tìm kiếm:
+
+* **Thiếu sơ đồ phân loại tổng thể (*Visual Taxonomy*):** Toàn bài dài 22 trang nhưng chỉ có đúng 1 hình vẽ là sơ đồ hộp PRISMA đơn giản (Hình 1). Cần bổ sung ít nhất 2–3 hình minh họa chuyên môn: (i) kiến trúc suy luận phân tán trong bầy đàn UAV (peer-to-peer vs. hierarchical air-edge-cloud), (ii) cây phân loại cơ chế phân mảnh – điều phối – phục hồi lỗi, và (iii) biểu đồ phân bố xu hướng theo năm/mô hình/phương pháp giải.
+* **Thiếu khung bài toán toán học thống nhất (*Unified Problem Formulation*):** Bài viết nhắc nhiều đến sự ràng buộc chéo giữa tính toán, truyền thông, quỹ đạo và độ tin cậy, nhưng không có bất kỳ phương trình hay mô hình hóa tổng quát nào để chuẩn hóa không gian biến quyết định, hàm mục tiêu và ràng buộc của lĩnh vực này.
+* **Bảng so sánh còn quá sơ lược:** Bảng 1 chỉ liệt kê 5 cột ở mức rất khái quát. Một bài Q1/Q2 cần các bảng đối chiếu chuyên sâu theo từng trục: (a) Tối ưu hóa & thuật toán (ILP/MILP, SCA, PPO, MADDPG, GNN, độ phức tạp tính toán, khả năng chạy thời gian thực); (b) Mô hình mạng & di động (kênh truyền LoS/NLoS, Rician/Rayleigh, 802.11s/n, giao thức MAC, quỹ đạo); (c) Kiến trúc phần cứng & độ chân thực thực nghiệm (Jetson/RPi/mô phỏng thuần, định lượng độ trễ/năng lượng/băng thông).
+* **Lạm dụng ngôn ngữ rào đón (*Defensive Hedging*):** Các cụm từ như *"does not establish"*, *"is not extrapolated"*, *"is not assumed"*, *"within this interim evidence boundary"* xuất hiện dày đặc ở hầu hết mọi tiểu mục, khiến mạch văn khô cứng, lặp ý và làm lu mờ phân tích chuyên môn sâu.
+
+
+
+### 5. Lộ dấu hiệu "lái" hướng nghiên cứu tương lai theo đề tài cá nhân
+
+Ở Mục 2.8 xuất hiện khái niệm *"doctoral-alignment map"*, sau đó ở Mục 3.4, 4.3 và 5, bản thảo nhiều lần chỉ định đích danh một cấu hình benchmark rất cụ thể: **ResNet-18 + NS-3 + ROS 2 / PX4 SITL / Gazebo**. Dưới góc nhìn reviewer giàu kinh nghiệm, đây là điểm trừ lớn về tính khách quan:
+
+* Trong một bài review khách quan, tiêu chí ưu tiên theo đề tài tiến sĩ cá nhân (*doctoral-alignment map*) không nên xuất hiện trong mục phương pháp của bản thảo công bố công khai.
+* Về mặt kỹ thuật, chính Bảng 1 của bài viết cho thấy xu hướng 2025–2026 đang dịch chuyển nhanh từ CNN cổ điển sang **Vision Transformers, YOLO thế hệ mới và Edge LLM/MoE** (như Orion [37], SwarmChain [44], C11 [43], NetMoE [11], RDI-LLM [13]). Việc chỉ đề xuất ResNet-18 làm benchmark trung tâm mà thiếu phân tích so sánh với kiến trúc Transformer/LLM (nơi cơ chế KV-cache, chuỗi token và phân mảnh tensor khác hẳn bản đồ đặc trưng CNN) khiến đề xuất hướng đi tương lai bị thu hẹp và có phần chậm nhịp so với chính dữ liệu tác giả đã thu thập.
+
+
+
+---
+
+## III. Các lỗi trung bình và chi tiết kỹ thuật cần rà soát (Minor & Technical Issues)
+
+* **Thiếu nhất quán trong tiêu chí loại trừ độ dài bài báo:** Báo cáo S03 [8] bị loại vì chỉ dài 2 trang (demo paper), nhưng S19 [18] (*IEEE ICWS 2026*, trang 1222–1224) cũng chỉ dài 3 trang (dạng short/work-in-progress paper) lại được đưa vào danh sách chấp nhận (*working included*). Cần rà soát lại định nghĩa "full conference paper" và áp dụng đồng nhất cho toàn bộ tập dữ liệu.
+* **Phạm vi kiến trúc bị giãn rộng làm loãng chủ đề:** Một số bài trong nhóm 36 bài thực chất không thực hiện suy luận cộng tác giữa các UAV theo nghĩa chặt—ví dụ C16 [46] gồm 1 UAV suy luận kết hợp 1 UAV gây nhiễu bảo mật (*jammer UAV*), còn C11 [43] định tuyến yêu cầu LLM lên máy chủ biên chứ không chia tầng giữa các UAV. Thay vì gộp chung rồi phải giải thích rào đón nhiều lần, tác giả nên tách rõ thành 2 phân nhóm kiến trúc ngay từ Bảng 1 và Mục 3.3: *Peer-to-Peer Intra-Swarm Inference* và *Multi-UAV Assisted Hierarchical Edge/Cloud Inference*.
+* **Lỗi dữ liệu tham khảo và dấu hiệu lỗi trích xuất tự động (Cần kiểm tra thủ công 100%):**
+* DOI bị cắt cụt (không thể truy cập): Ref [9] (`10.1109/TMC.2025.3628`), Ref [17] (`10.1007/s42979-025-0406`), Ref [29] (`10.1109/icct67417.2025.113742`).
+* Lỗi bảng mã ký tự Hy Lạp lẫn trong DOI: Ref [44] ghi `10.1109/ΜΙΟΤ.2025.3575886` (chữ `ΜΙΟΤ` dùng bộ ký tự Hy Lạp thay vì Latin `MIOT`—dấu hiệu rất điển hình của lỗi OCR hoặc LLM trích xuất metadata).
+* Lỗi trình bày danh mục tài liệu tham khảo: Ref [28] viết sai số thứ tự `31th` (đúng là `31st`); Ref [32] viết HOA toàn bộ tên tác giả (`LI Y, QU Y...`) không nhất quán với 52 mục còn lại; nhiều bài năm 2026 thiếu trường *Early Access* hoặc số trang/tập.
+
+
+* **Lỗi định dạng bảng biểu và lỗi chính tả nhỏ:**
+* Bảng 1 (trang 7–9): S08 viết `VGG16: YOLO` (dấu hai chấm thay vì chấm phẩy); S13 có lỗi dấu câu `CPU and bandwidth power, ;`; C01 viết `Llama-2 7B13B//70B` (thiếu và thừa dấu gạch chéo); C04 bị vỡ mã trích dẫn LaTeX thành `C04 []` và số `40` rơi xuống dòng dưới.
+* Bảng 2 (trang 13): Hàng `Artifacts or implementation details` bị bỏ trắng cả 3 cột số liệu mà không có ký hiệu `Withheld*` hay chú thích ngay dưới bảng.
+
+
+
+
+
+---
+
+## IV. Lộ trình nâng cấp để đạt chuẩn xuất bản Q1/Q2 (Actionable Roadmap)
+
+1. **Hoàn tất tìm kiếm có hệ thống qua giao diện xuất chuẩn (ưu tiên số 1):** Thay vì dùng script gọi API bị chặn rate-limit, hãy xuất trực tiếp tệp BibTeX/RIS/CSV từ cổng thư viện trường cho cả 4 cơ sở dữ liệu cốt lõi (**IEEE Xplore, ACM DL, Scopus, Web of Science**) với chuỗi truy vấn đã thiết kế sẵn. Chạy khử trùng lặp có log đầy đủ để vẽ lại sơ đồ luồng PRISMA 2020 hoàn chỉnh với đầy đủ số liệu từ vòng *Identification* đến *Included*.
+2. **Đóng băng tập dữ liệu và thẩm định con người:** Xử lý dứt điểm 8 bài đang chờ phân loại, hoàn thiện trích xuất chi tiết và đánh giá chất lượng cho toàn bộ bài được chọn (thống nhất lại tiêu chí Domain 9 rồi chấm lại toàn bộ tập), gộp các *study families* trùng nhóm tác giả/hệ thống, và thực hiện kiểm tra chéo độc lập bởi ít nhất 2 thành viên con người (kèm hệ số đồng thuận như Cohen's $\kappa$).
+3. **Nâng cấp bài viết từ "Báo cáo PRISMA" thành "Technical CS Survey":**
+* Bổ sung 1 sơ đồ kiến trúc + 1 cây phân loại (*Taxonomy*) + 1 khung mô hình toán học tổng quát cho bài toán phân mảnh – điều phối – chịu lỗi trên bầy đàn UAV.
+* Tách Bảng 1 thành 2–3 bảng kỹ thuật chuyên sâu (Kiến trúc & Phân mảnh; Tối ưu hóa & Mạng/Di động; Thực nghiệm & Cơ chế phục hồi lỗi).
+* Rút gọn các câu rào đón lặp lại; chuyển toàn bộ bằng chứng kiểm toán chi tiết (như log trích xuất, codebook, PRISMA checklist) sang tệp *Supplementary Material* hoặc kho GitHub/Zenodo mở.
+
+
+4. **Cân bằng lại phần Thảo luận & Hướng phát triển tương lai:** Gỡ bỏ hoàn toàn tham chiếu mang tính cá nhân (*doctoral-alignment map*). Mở rộng đề xuất benchmark tương lai theo cấu trúc đa tầng: hỗ trợ cả mô hình thị giác gọn nhẹ (CNN/YOLO/ViT cho điều hướng thời gian thực) lẫn mô hình lớn/đa phương thức (Edge LLM/MoE cho tác vụ suy luận cấp cao), với các tiêu chuẩn đánh giá độc lập công cụ (tool-agnostic) thay vì bó cứng vào một bộ công cụ mô phỏng đơn lẻ.
+5. **Kiểm định thủ công 100% tài liệu tham khảo:** Xác minh trực tiếp từng DOI, tiêu đề, số trang, tình trạng xuất bản (đặc biệt với các bài năm 2026) trên trang gốc của nhà xuất bản để loại bỏ hoàn toàn lỗi metadata do AI tạo ra.
+
+Bạn dự định chỉnh sửa bản thảo này để nộp trực tiếp cho một tạp chí Q1/Q2 cụ thể nào (ví dụ *IEEE IoT-J*, *ACM CSUR*, *FGCS*), hay trước mắt cần hoàn thiện cho mốc chấm điểm học phần HK261 trước?

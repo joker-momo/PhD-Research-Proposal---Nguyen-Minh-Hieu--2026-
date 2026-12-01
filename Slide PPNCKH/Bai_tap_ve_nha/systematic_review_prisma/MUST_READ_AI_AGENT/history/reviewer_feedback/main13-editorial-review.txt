@@ -1,0 +1,87 @@
+Quyết định biên tập (Editorial Decision):
+
+⚬ Về bước tiến quy trình và độ đồng bộ nội dung: main_13.pdf (18 trang) đã gỡ bỏ hoàn toàn lỗi chia đôi dữ liệu song song của main_12.pdf bằng cách đóng nốt 2 ca chờ xác minh và hợp nhất kết quả rà soát chung R1/R2 trực tiếp vào tập tổng hợp chính (48 nghiên cứu chọn / 88 báo cáo loại).
+⚬ Về tình trạng sẵn sàng nộp Q1/Q2 ngay lúc này: Chưa thể nộp nguyên trạng — cần sửa gấp 1 lỗi mâu thuẫn số liệu trực diện giữa văn bản và Hình 1 (nhầm lẫn giữa mã loại E4 và E6), cân nhắc rất kỹ việc đưa ngược bài R0113 ([31]) không có DOI trở lại tập chọn, và hoàn thiện khối tác giả cùng vài lỗi chính tả/dàn trang mới phát sinh.
+
+Tiêu chí đánh giá Q1/Q2	main_12 (17p, N=46)	main_13 (18p, N=48)	Chuyển biến chính ở bản 13
+Tính thống nhất kết quả R1/R2	6.0/10 (tách S2/S4)	8.2/10	Hợp nhất kết quả rà soát chung vào thân bài, không còn chạy song song 2 tập
+Độ khớp số học PRISMA & Bảng	9.5/10	7.5/10	Mọi bảng N=48 đều khớp, nhưng Hình 1 mâu thuẫn trực diện với Mục III-A về E4 vs E6
+Chất lượng tập bài chọn (Venue/Scope)	8.5/10	7.5/10	Thêm [57] (ACM/IEEE SEC) rất chất lượng, nhưng đưa lại [31] (R0113, không DOI, tạp chí yếu)
+Trực quan hóa quy trình R1/R2	6.5/10	7.5/10	Bảng VIII mới minh bạch 9 ca phân xử kèm số trang PDF, nhưng còn khuyết quy tắc chọn 47 bài và ca R0238
+Độ sạch LaTeX, Bảng & BibTeX	8.5/10	7.8/10	Phát sinh lỗi đánh máy mới (workload- orkload-specific) và 4 lỗi vỡ ngoặc năm ở Bảng III–IV
+
+I. Những điểm tiến bộ nổi bật ở main_13.pdf (Strengths)
+
+⚬ Xử lý dứt điểm mâu thuẫn giữa sổ S2 và đợt rà soát chung R1/R2: Ở main_12.pdf, việc hai tác giả đồng thuận có 9 điểm khác nhưng lại giữ nguyên bộ số cũ 46 bài là lỗ hổng logic rất lớn. Bản 13 đã giải quyết trọn vẹn bằng cách đóng dứt điểm 2 bài chờ xác minh (R1 kiểm tra và loại cả hai), đưa 2 bài đồng thuận chọn (R0157 và R0113) cùng 4 ca đổi mã loại trừ vào thẳng tập chính (48 chọn, 88 loại, 0 chờ).
+⚬ Cập nhật đồng bộ gần như tuyệt đối trên toàn bộ 18 trang cho N=48: Tất cả các phân rã mới đều cộng khớp chính xác bằng 48 nghiên cứu:
+  ⚬ Kiến trúc thực thi (Mục IV-A & Hình 4a): 16 + 14 + 18 = 48.
+  ⚬ Phân mảnh/điều phối (Mục IV-B, Bảng II, Hình 4b, Bảng V): 17 + 8 + 6 + 6 + 11 = 48.
+  ⚬ Tối ưu hóa (Mục IV-D, Hình 2c, Hình 4c): 4 + 11 + 17 + 10 + 6 = 48.
+  ⚬ Mức độ thực nghiệm (Mục V-A, Bảng II, Hình 2d): 1 + 28 + 10 + 8 + 1 = 48 (trong đó phần mềm + trace = 38/48).
+  ⚬ Tính liên tục dịch vụ (Mục V-B & Hình 4d): 5 + 3 + 5 + 3 + 5 + 27 = 48.
+  ⚬ Phân bố năm & loại xuất bản (Mục III-B & Hình 2a): 29 tạp chí + 19 hội nghị = 48 (0 + 1 + 6 + 5 + 15 + 21 = 48).
+  ⚬ Thẩm định 10 miền (Bảng VII & Hình 5): cả 10 hàng đều cộng đủ 48 và 41/48 not reported ở miền Artifact availability khớp hoàn toàn.
+  ⚬ Độ phủ định lượng (Mục V-C & Bảng V): 99 mục từ 36/48 bài (52 mục khớp điều kiện từ 24 bài + 47 mục mô tả, 11 plot-only, 1 unresolved), đồng thời phân tích độ nhạy loại [41] và [56] cũng được cập nhật chuẩn xác (9/46 bài điều phối, 35 bài có số liệu, giữ nguyên 52 mục khớp).
+⚬ Bổ sung bài [57] (E2AR, ACM/IEEE SEC 2025) rất giá trị: Đây là công trình hội nghị hàng đầu về Edge Computing đánh giá thực nghiệm trên phần cứng Crazyflie/GAP8 + HoloLens, làm giàu thêm nhánh Bench/emulation.
+⚬ Bảng VIII mới minh bạch hóa các ca phân xử biên: Việc liệt kê từng mã bài trong 9 ca được gắn cờ kèm mã cũ, quyết định cuối và số trang PDF đối chứng giúp phản biện nhìn rõ căn cứ phân xử thay vì phải tin vào con số gộp.
+
+II. Các lỗi nghiêm trọng và vấn đề lớn cần sửa ngay (Critical & Major Issues)
+
+1. Lỗi mâu thuẫn dữ liệu trực diện giữa Mục III-A và Hình 1 (Bắt buộc sửa ngay)
+
+Kiểm tra chéo lý do loại trừ cho 88 báo cáo phát hiện sai lệch trực tiếp giữa văn bản và sơ đồ PRISMA:
+
+⚬ Tại Mục III-A (trang 4), văn bản ghi 5 mã loại trừ gồm: E1 (12), E2 (29), E3 (38), E6 (1) (Language ineligible), và E7 (8) (tổng = 88, tức E4 = 0 sau khi R0007 chuyển từ E4 sang E7 ở Bảng VIII).
+⚬ Nhưng tại Hình 1 (trang 5), hộp Reports excluded (n = 88) lại in No evaluative evidence: 1 (mã E4) và bỏ mất hoàn toàn dòng Language ineligible: 1 (mã E6).
+⚬ Đây là lỗi biên dịch/cập nhật nhãn TikZ trên Hình 1 khi xóa một dòng ở danh sách loại trừ — cần sửa ngay dòng No evaluative evidence: 1 thành Language ineligible: 1 trong mã nguồn Hình 1 để khớp tuyệt đối với Mục III-A và Bảng VIII.
+
+2. Rủi ro chất lượng học thuật khi đưa ngược R0113 ([31]) trở lại tập chọn
+
+Bản 13 đưa ngược bài Hemasri & Reddy (2026) (R0113, [31]) vào danh sách 48 nghiên cứu với lý do "Neighbor-graph inference has a dedicated ablation (pp. 7-9, 12-13)". Dưới góc nhìn biên tập viên Q1/Q2, quyết định này kéo theo 3 hệ lụy rất dễ bị phản biện bắt bẻ:
+
+⚬ Uy tín nguồn xuất bản đáng ngại: Bài đăng trên American Journal of AI Cyber Computing Management (vol. 6, no. 1, pp. 448–464, 2026) và là tài liệu duy nhất trong toàn bộ 57 tài liệu tham khảo không có DOI.
+⚬ Làm tái xuất hiện điểm yếu Unresolved = 1 ở Bảng V: Chính bài [31] là bài duy nhất khiến bạn phải giữ lại toàn bộ số liệu định lượng vì Bảng 3 của bài đó không ghi rõ kết quả độ trễ điều hướng là từ mô phỏng hay hardware-in-the-loop.
+⚬ Cân nhắc biên tập: Nếu tạp chí của [31] thực sự không nằm trong các danh mục bình duyệt chuẩn (Scopus/WoS/IEEE/ACM), việc giữ nó lại chỉ làm yếu độ sạch học thuật của bộ dữ liệu; còn nếu bạn quyết định giữ theo đúng phạm vi đã đặt ra từ OpenAlex/hồ sơ gốc, bạn nên ghi nhận rõ 1 câu về việc [31] thiếu DOI và chưa xác định được bối cảnh đo lường của Bảng 3 ngay tại Mục VI-D (Threats to validity).
+
+3. Bốn khe hở trong tường thuật R1/R2 và Bảng VIII
+
+⚬ Chưa giải thích tiêu chí chọn tập "47 bài": Mục II-C chỉ gọi đây là "a targeted set of 47 reports" mà không giải thích 47 bài này được rút ra từ 136 toàn văn theo tiêu chí nào (là toàn bộ các ca bất đồng R1–R2, hay một nhóm biên được chọn lọc?). Phản biện sẽ hỏi ngay nguồn gốc mẫu số 47.
+⚬ Lệch đếm giữa Mục III-A ("4 thay đổi mã loại") và Bảng VIII (chỉ có 3 ca đổi mã loại): Mục III-A nói có "two inclusions and four primary exclusion-code changes were adopted" và nhắc thêm R0238 nằm ngoài 9 ca gắn cờ. Nhìn vào Bảng VIII (9 hàng), thực tế chỉ có 3 ca đổi mã loại (R0023: E3→E2, R0170: E3→E7, R0007: E4→E7) và 4 hàng không đổi mã (R0028, R0081, R0271, R0308). Để tránh gây rối khi phản biện tự đếm:
+  1. Nêu ngắn gọn trong Mục III-A rằng 3 thay đổi mã loại nằm trong Bảng VIII và thay đổi thứ 4 là R0238 (ghi rõ đổi từ mã nào sang mã nào, theo phép trừ sổ là E2 → E3).
+  2. Gắn số trích dẫn [57] cạnh R0157 và [31] cạnh R0113 trong Bảng VIII để người đọc nối trực tiếp sang danh mục tài liệu tham khảo.
+  3. Chú thích rõ 2 ca nào trong 4 hàng không đổi mã của Bảng VIII là "two reports left for verification" đã bị R1 loại sau đó.
+⚬ Vẫn còn độ vênh giữa Abstract và Mục VI-D: Abstract khẳng định "Two reviewers independently assessed all 136 original full texts" nhưng không nhắc tới việc thiếu các cặp quyết định khóa trước đối chiếu để tính hệ số đồng thuận \kappa — thông tin này chỉ xuất hiện mãi ở trang 15 (Mục VI-D). Nên thêm 1 câu ngắn vào Abstract cho đồng bộ hoàn toàn.
+⚬ Khối tác giả và tuyên bố xuất bản chưa hoàn thiện: Trang 1 vẫn khuyết danh sách tác giả/đơn vị công tác, và trang 16 vẫn ghi pending confirmation cho tác giả, vai trò CRediT, tài trợ và xung đột lợi ích.
+
+III. Checklist các lỗi đánh máy, bảng biểu và BibTeX cần dọn sạch (Minor Issues)
+
+Kiểm tra từng trang main_13.pdf ghi nhận danh sách lỗi cụ thể sau (có thể sửa trọn gói trong ~25 phút):
+
+⚬ Trang 3 (Mục II-E): Lỗi đánh máy rõ ràng: for a workload- orkload-specific ranking (dư chuỗi orkload- — sửa thành workload-specific ranking).
+⚬ Trang 8–9 (Bảng III):
+  ⚬ [7] (trang 8): Vỡ ngoặc năm 2024) ( → sửa thành (2024).
+  ⚬ [29] (trang 8): Dùng dấu hai chấm ILP formulation: PPO policy → sửa thành dấu chấm phẩy ;.
+  ⚬ [31] (trang 8): Dính chữ Eventdriven- → sửa thành Event-driven.
+  ⚬ [55] (trang 9): Vẫn còn lỗi airedge--cloud → sửa thành air-edge-cloud.
+  ⚬ Mở trực tiếp PDF trang 8–9 rà nhanh cột Solver của [26], [32] (trang 8) và [8], [9] (trang 9) để đảm bảo căn dòng không bị trượt giữa các hàng.
+⚬ Trang 10 (Mục V-A): Kiểm tra dấu gạch nối trong phạm vi trích dẫn [27] [32] ở nhóm Software simulation (đảm bảo hiển thị [27]–[32]).
+⚬ Trang 11 (Mục V-D): Thiếu dấu phẩy sau 42/48 và thiếu dấu chấm kết câu sau 45/48 trước câu D06 received 43 partial ratings..
+⚬ Trang 12–13 (Bảng IV):
+  ⚬ Vỡ ngoặc năm ở 3 hàng mới phát sinh: [37] () (2025, trang 12), [9] (2026) (, trang 13), và [49] (2025) (, trang 13).
+  ⚬ [56] (trang 13): Kiểm tra ngắt dòng trong ngoặc trích dẫn [ 56].
+  ⚬ [26] (trang 12): Sửa Indoor WiFi-; thành Indoor Wi-Fi;.
+  ⚬ [19], [2] (trang 12) và [42] (trang 13): Vẫn còn dính dấu gạch nối Mid-Airdriven- và Profiledriven -simulation.
+  ⚬ [53] (trang 13): Thiếu dấu chấm phẩy trong Reported hardware prototype Fig. 5 test setting unclear.
+⚬ Trang 14 (Bảng V, VI, VII & Công thức 3):
+  ⚬ Bảng V: Mở PDF kiểm tra khoảng cách cột Plot only (luồng trích xuất vẫn nén thành 62201).
+  ⚬ Bảng VI: Hàng [3] vẫn viết CommMin- (sửa thành Comm-Min), và kiểm tra ký tự / trong ~2 / ~3 ở hàng [7].
+  ⚬ Bảng VII: Hàng Network and mobility realism có 3/48 = 6.25% đang làm tròn xuống thành 6.2 (theo kiểu round-half-to-even của Python) thay vì chuẩn làm tròn khoa học thông thường 6.3 — nên thống nhất quy tắc làm tròn.
+  ⚬ Công thức (3): Mở PDF trang 14 kiểm tra trực quan dòng T_c = t_{first,c} - t_{event}.
+⚬ Trang 16–18 (References):
+  ⚬ [14] (trang 17): Sửa dấu chấm thành dấu phẩy sau số 4 (vol. 26, no. 4. pp. 2684-2728 → no. 4, pp.).
+  ⚬ [11] (trang 16): Luồng trích xuất đọc DOI là 10.1109/IOT.2022.3176400 (thiếu chữ J so với chuẩn JIOT — cần kiểm tra ngay trong tệp .bib, đồng thời kiểm tra lại ký tự Latin JIOT cho [23] và [45]).
+  ⚬ [57] (trang 18): Kiểm tra bổ sung số trang (pp.) hoặc mã bài của kỷ yếu ACM/IEEE SEC 2025 nếu nhà xuất bản đã cấp.
+
+Nhìn chung, việc hợp nhất kết quả rà soát chung R1/R2 vào thẳng thân bài (N=48) là bước quyết định giúp main_13.pdf khép kín hoàn toàn về mặt logic tổng hợp. Nếu sửa dứt điểm lỗi nhầm E4/E6 trên Hình 1, bổ sung 2 dòng giải trình nguồn gốc tập 47 bài + R0238, rà sạch các lỗi đánh máy/vỡ ngoặc ở Mục III và điền đầy đủ thông tin tác giả/tuyên bố, bài viết sẽ đạt trạng thái rất gọn gàng và chắc chắn để gửi nộp cho các tạp chí Q2 đúng phạm vi (như IET Cyber-Systems and Robotics, Journal of Systems Architecture hoặc Computer Networks).
+
+Bạn dự định giữ lại [31] (R0113) trong tập 48 bài (và thêm câu giải thích về việc thiếu DOI/tạp chí tại Mục VI-D) hay cân nhắc loại lại [31] theo tiêu chuẩn chỉ mục nguồn xuất bản trước khi sửa Hình 1?

@@ -1,0 +1,59 @@
+Để main_7.pdf đạt ngưỡng 10/10 (vượt qua vòng kiểm duyệt biên tập không cần trả sửa và đứng vững trước phản biện khó tính nhất của tạp chí IEEE/Elsevier hạng Q1/Q2), bạn cần xử lý trọn gói 3 nhóm việc theo thứ tự ưu tiên: đóng 2 lỗ hổng phương pháp luận lớn nhất, chuẩn hóa lại tường thuật quy trình thủ công + đồng bộ phụ lục, và dọn sạch toàn bộ lỗi dàn trang 2 cột/BibTeX còn sót.
+
+I. Nâng cấp phương pháp luận để chốt điểm tối đa ở vòng phản biện (Bắt buộc cho Q1)
+
+Ở một bài Systematic Review chuẩn PRISMA 2020, chiều sâu kỹ thuật hiện tại của main_7.pdf đã rất mạnh, nên điểm trừ quyết định đỗ/trượt nằm hoàn toàn ở 3 khâu phương pháp sau:
+
+1. Xóa con số 0/0 ở Bảng VIII bằng một vòng chấm độc lập mù đôi thực thụ
+
+Hiện tại, Tóm tắt và Bảng VIII ghi nhận 0 cặp quyết định độc lập của con người trước khi đối chiếu (Independent human decisions recorded (R1 / R2): 0 / 0, Observed agreement: N/A). Với phản biện Q1, đây là điểm yếu lớn nhất.
+
+⚬ Cách làm thực tế (mất 1–2 ngày): Mời đồng nghiệp/đồng tác giả (R2) thực hiện chấm mù độc lập (tạo một bản copy sổ S2 đã xóa trắng cột quyết định của bạn) trên tối thiểu toàn bộ 46 bài được chọn + 25–30% mẫu ngẫu nhiên phân tầng của 90 bài bị loại (khoảng 70–75 bài), tốt nhất là toàn bộ 136 bài toàn văn.
+⚬ Tương tự cho phần trích xuất & chấm 10 miền: Cho R2 trích xuất/chấm điểm độc lập trên ít nhất 20–30% tập bài chọn (khoảng 10–14 bài) trước khi đối chiếu chéo để xóa câu "Independent duplicate extraction and the division of appraisal work by report are undocumented".
+⚬ Kết quả cần đạt để đưa vào Bảng VIII: Báo cáo được con số thực về tỷ lệ đồng thuận phần trăm (observed agreement), hệ số Cohen's \kappa kèm khoảng tin cậy 95% (cỡ mẫu n \ge 30 đủ điều kiện dùng công thức tiệm cận), và số ca bất đồng đã phân xử thống nhất.
+
+2. Vá lỗ hổng độ phủ nguồn tìm kiếm (Web of Science & Citation Chaining)
+
+Bản thảo hiện ghi nhận chưa tìm kiếm Web of Science Core Collection, không thực hiện backward/forward citation chaining, lấy dữ liệu ACM thủ công theo giới hạn tháng, và tập khóa dữ liệu có 0 bài năm 2021 dù chính bạn đã phát hiện ra bài nền tảng DistInference (2021) bị lọt khỏi đợt xuất.
+
+⚬ Để đạt 10/10 cho Q1 (như IEEE COMST, IEEE IoT-J):
+  1. Chạy bổ sung đúng chuỗi truy vấn đã thiết kế trên Web of Science (qua VPN thư viện trường) và chạy 1 vòng backward/forward citation chaining từ 46 bài hiện có (trong đó đưa bài DistInference 2021 và mọi bài đạt chuẩn khác qua đúng luồng sàng lọc PRISMA).
+  2. Cập nhật nhánh "Identification of studies via other methods" trên sơ đồ PRISMA 2020 (Hình 1) để khép kín hoàn toàn lỗ hổng độ phủ năm 2021.
+⚬ Nếu không có quyền truy cập Web of Science: Ít nhất hãy thực hiện vòng backward/forward citation chaining (miễn phí qua OpenAlex/Google Scholar/Crossref) để chứng minh không bỏ sót công trình gốc năm 2021–2022, đồng thời bổ sung lập luận định lượng rằng Scopus + IEEE Xplore + ACM DL đã bao phủ phần lớn tạp chí/hội nghị cốt lõi của lĩnh vực kỹ thuật máy tính.
+
+3. Đăng ký công khai giao thức & lưu trữ gói Phụ lục S1–S4 có DOI cố định
+
+Bản thảo hiện ghi "No public registration is documented" và "The protocol was documented locally".
+
+⚬ Dù không thể đăng ký hồi cứu (prospective registration) sau khi đã sàng lọc, bạn hãy tải trọn gói Giao thức v1.1 + Supplements S1–S4 lên OSF (Open Science Framework) hoặc Zenodo (chế độ public hoặc view-only anonymized link khi nộp) để lấy một đường link DOI vĩnh viễn chèn thẳng vào Mục Data Availability. Hành động này tăng vọt điểm minh bạch và tái lập trong mắt Tổng biên tập.
+
+II. Chuẩn hóa tường thuật quy trình thủ công và đồng bộ gói Phụ lục S1–S4
+
+Vì bạn khẳng định tự làm toàn bộ không dùng AI, bạn bắt buộc phải xóa sạch mọi dấu vết câu chữ lấp lửng đang khiến người đọc tưởng quy trình có một bên thứ ba tạo nháp sẵn, đồng thời kiểm tra chéo gói phụ lục để đảm bảo nhất quán 100%:
+
+⚬ Sửa Mục II.C (trang 2–3) và Mục III.A (trang 4):
+  ⚬ Xóa toàn bộ các cụm từ gây hiểu nhầm: "The record does not establish who reviewed each item...", "preliminary classifications", "archived preliminary dispositions", "endorsed all 136 final dispositions", "endorsed R1", và "the colleague's endorsement of R2 was relayed by the lead reviewer".
+  ⚬ Thay bằng mô tả trực tiếp vai trò từng tác giả (ví dụ: Tác giả 1 và Tác giả 2 thực hiện sàng lọc/xác minh độc lập các mục nào, dùng phương pháp đồng thuận nào để giải quyết bất đồng).
+⚬ Sửa Mục VI.D (trang 15): Thay câu "Prior classifications and draft extractions can influence later judgments" bằng đánh giá đúng bản chất thiên lệch của quy trình bạn thực sự làm (nếu đã làm mù đôi ở Bước I.1 thì ghi nhận sai số đo lường/thiên lệch ngôn ngữ và thời điểm tìm kiếm; nếu vẫn làm tuần tự 1 người chính + 1 người kiểm tra thì gọi thẳng tên là single-reviewer primary screening with sequential verification).
+⚬ Kiểm toán 100% gói Supplements S1–S4 trước khi tải lên: Rà soát kỹ supplement_s2_eligibility.csv, sổ phân xử, và hai phiếu kiểm nguồn R1/R2 để đảm bảo không còn bất kỳ tên cột, ghi chú hay siêu dữ liệu nào trái ngược với mô tả trong thân bài. Mọi tuyên bố đạo đức nghiên cứu đều phải phản ánh đúng thực tế thực hiện.
+
+III. Dọn sạch 100% lỗi dàn trang 2 cột IEEE, Bảng biểu và BibTeX trong main_7.pdf
+
+Dưới đây là toàn bộ các lỗi kỹ thuật còn sót trong main_7.pdf cần sửa dứt điểm trước khi xuất PDF nộp bài:
+
+Vị trí	Lỗi hiện tại trong main_7.pdf	Cách sửa để đạt chuẩn 10/10
+Trang 1, Bảng I	Tiêu đề 7 cột S U P J L F A dính sát thành SUPJLFA; chữ SEVEN DIMENSIONS. bị tách khỏi phần đầu tiêu đề bảng; ký hiệu \checkmark/\triangle có dấu hiệu mất hoặc nén trong ô.	Tăng nhẹ \tabcolsep (hoặc đặt Bảng I ở môi trường table* hoặc giảm nhẹ cỡ chữ cột Survey), dùng đúng gói amssymb/pifont cho ký hiệu dấu kiểm và tam giác, kiểm tra trực quan PDF trang 1.
+Trang 5, Công thức (1)	Công thức bị gãy khối aligned trong cột hẹp (\end{aligned} lọt ra ngoài, mất chữ rec ở C_{rec}, chữ x bị nén sát dưới toán tử cực tiểu).	Bỏ khối aligned lồng trong phân số/dấu ngoặc; chuyển sang môi trường multline hoặc IEEEeqnarray ngắt làm 2 dòng gọn gàng: dòng 1 là \min_{x,y,q,r} \mathbb{E}_{\omega}[\alpha_T T_{\text{e2e}} + \alpha_E E_{\text{tot}} và dòng 2 là -\alpha_A A_{\text{inf}} + \alpha_R C_{\text{rec}}].
+Trang 9, Bảng III	[44] ghi dấu chấm thay vì dấu phẩy (AlexNet, VGG-16. VGG-13); [46] ghi dấu hai chấm (ResNet-18: CIFAR-10 requests).	Sửa thành AlexNet, VGG-16, VGG-13 và ResNet-18; CIFAR-10 requests cho đồng nhất toàn bảng.
+Trang 11–12, Bảng IV	Dính/lệch dấu gạch nối ở [19], [2] (Mid-Airdriven-) và [41] (Profiledriven -simulation).	Sửa thành Mid-Air-driven simulation và Profile-driven simulation.
+Trang 13, Mục V.D	Lọt 2 mã nội bộ R0003 và R0145 ngay trong văn bản chính; thiếu dấu phẩy/chấm ở chuỗi liệt kê 42/46, 40/46, 43/46.	Thay R0003 bằng Li et al. [19] và R0145 bằng Xiao et al. [55]; kiểm tra lại dấu phẩy và dấu chấm kết thúc câu trước D06 received 41 partial ratings..
+Trang 14, Bảng V & VII	Khoảng cách cột quá hẹp khiến số liệu bị dính/nhiễu khi hiển thị (46, -20 ở Bảng V; 00, 01, 30 ở Bảng VII).	Chuyển Bảng V và Bảng VII sang căn cột rõ ràng bằng \setlength{\tabcolsep}{4pt} hoặc mở rộng sang môi trường table* (2 cột) nếu cần, kiểm tra trực quan từng ô số trên PDF.
+Trang 14, Bảng VI	[3] viết sai CommMin- và mất dấu ± trong Mean  SD; [7] viết hoa sai UAVS.	Sửa thành Comm-Min, Mean ± SD (dùng $\pm$), và UAVs.
+Trang 15, Bảng VIII	Dấu ngoặc và số bị dính/lặp ở 136 ( (46/90) và 10 0(7/3/0).	Sửa sạch dấu ngoặc thành 136 (46/90) và 10 (7/3/0), cập nhật số liệu chấm cặp độc lập mới từ Bước I.1.
+Trang 16, Statements	Thông tin tác giả, CRediT, tài trợ và xung đột lợi ích vẫn ghi pending confirmation; trang 1 chưa có tên tác giả và đơn vị công tác.	Điền đầy đủ tên tác giả, cơ quan công tác, email/ORCID, phân công CRediT, nguồn tài trợ và tuyên bố không có xung đột lợi ích.
+Trang 16–17, References	[11], [23], [44] hiển thị ký tự lỗi ЛОТ thay cho JIOT trong DOI; [27] mất chữ p (no. 6,  . 410) và thừa dấu cách trong DOI (drones 10060410); [22] thừa . IEEE, trước năm 2023; tiêu đề bài báo trộn lẫn Title Case và Sentence case.	Thay lại đúng ký tự Latin chuẩn JIOT trong file .bib (chạy kiểm tra HTTP 200 cho toàn bộ 55 DOI), sửa p. 410 và xóa khoảng trắng trong DOI [27], bỏ . IEEE, ở [22], và chuẩn hóa toàn bộ tiêu đề về Sentence case theo chuẩn IEEE (dùng {...} giữ viết hoa từ viết tắt như {UAV}, {DNN}, {LLM}, {CNN}).
+
+IV. Thang chốt mức độ sẵn sàng sau khi sửa
+
+⚬ Đạt chuẩn Q2 vững chắc (9/10 – 9.5/10): Hoàn thành Mục II + Mục III + Đăng ký kho lưu trữ OSF/Zenodo (Mục I.3) + chấm cặp độc lập trên mẫu phân tầng của sổ S2 (Mục I.1).
+⚬ Đạt chuẩn Q1 đầu bảng (10/10 — IEEE IoT-J, IEEE COMST, ACM CSUR): Hoàn thành toàn bộ Mục I + Mục II + Mục III, đặc biệt có đủ Web of Science + vòng citation chaining (đưa các bài nền tảng năm 2021 vào luồng PRISMA) và chấm cặp độc lập mù đôi có Cohen's \kappa + 95% CI trên toàn bộ vòng toàn văn.

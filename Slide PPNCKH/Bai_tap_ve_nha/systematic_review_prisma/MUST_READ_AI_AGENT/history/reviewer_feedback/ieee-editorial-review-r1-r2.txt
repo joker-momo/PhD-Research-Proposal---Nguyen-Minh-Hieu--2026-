@@ -1,0 +1,74 @@
+Quyết định biên tập (Editorial Decision):
+
+⚬ Với tạp chí Q2 đúng phạm vi (như IET Cyber-Systems and Robotics, Journal of Systems Architecture, Computer Networks, Ad Hoc Networks): Đạt ngưỡng Gửi bình duyệt (Send to Peer Review) ngay sau khi hoàn thiện khối tác giả/tuyên bố và sửa các lỗi kỹ thuật nhỏ ở Mục III (dự kiến kết quả vòng 1: Minor-to-Major Revision).
+⚬ Với tạp chí Q1 đầu bảng (như IEEE IoT-J, IEEE COMST, ACM CSUR): Vẫn đứng ở ngưỡng Major Revision, vì cốt lõi phương pháp sàng lọc độc lập trước đối chiếu vẫn chưa có bằng chứng khóa sổ (0 cặp xác thực ở Bảng VIII), và bản 10 phát sinh một độ vênh đáng chú ý giữa Abstract và Mục VI-D trong cách tường thuật quá trình rà soát R2.
+
+So với main_9.pdf, phiên bản main_10.pdf (17 trang) đã sửa chuẩn xác hàng loạt lỗi kỹ thuật và mã hóa quan trọng, đồng thời gỡ bỏ thành công chi tiết phiếu R2 lỗi 45/136 khỏi Abstract và khắc phục mâu thuẫn động từ N1. Đây là bản sạch nhất về mặt số liệu phân loại từ trước tới nay.
+
+Tiêu chí đánh giá Q1/Q2	main_9 (17p)	main_10 (17p)	Chuyển biến ở bản 10
+Chất lượng Abstract & Nhất quán N1	6.5/10	8.0/10	Gỡ phiếu R2 lỗi khỏi Abstract; đổi made thành approved khớp Bảng VIII; nhưng Abstract lại hơi "làm mịn" hạn chế R2 so với VI-D
+Độ chính xác phân loại kỹ thuật	9.0/10	9.4/10	Hiệu chỉnh chuẩn 3 bài [23], [24], [43] khớp 100% toàn bài; lộ 1 điểm biên nhỏ ở [9]
+Độ sạch Công thức, Bảng & BibTeX	8.3/10	8.7/10	Sửa xong $A_{\mathrm{inf}}$, dấu phẩy Eq. (1), dấu phẩy Ref [18]; còn sót vài lỗi nhỏ ở Bảng III–VI
+Độ chặt phương pháp PRISMA (Q1)	6.0/10	6.0/10	Vẫn 0 cặp độc lập khóa trước đối chiếu, chưa xử lý [25]/WoS/chaining, vẫn lệch ranh giới Trace/Bench
+Hoàn thiện thủ tục nộp bài	Chưa đạt	Chưa đạt	Vẫn thiếu khối tác giả ở trang 1, các tuyên bố vẫn pending confirmation, chưa có DOI kho mở cho S1–S4
+
+I. Các điểm đã sửa rất tốt ở main_10.pdf (Strengths)
+
+⚬ Hiệu chỉnh kỹ thuật sâu và đồng bộ tuyệt đối 100% toàn bài:
+  ⚬ Chuyển [23] (Dhuheir et al. 2023) từ nhóm Head-worker sang Intra-swarm peers, cập nhật khớp hoàn toàn tỷ lệ 15 / 14 / 17 trên Mục IV-A, Hình 4(a), Bảng III và Bảng IV.
+  ⚬ Chuyển [43] (Wang et al. 2024, Bat search with subgradient/KKT allocation) từ Mathematical sang Hybrid, và chuyển [24] (Dhuheir et al. 2025, Online multi-agent meta-RL (A3C)) từ Hybrid sang Learning-led. Nhánh tối ưu mới (4 / 11 / 16 / 10 / 5) khớp chính xác từng trích dẫn trên Mục IV-D, Hình 2(c), Hình 4(c) và Bảng III.
+⚬ Xử lý sạch các lỗi biên tập nhạy cảm của bản 9:
+  ⚬ Gỡ hoàn toàn câu "45 matching dispositions across 136 reports / 95 deferrals" khỏi Abstract và viết lại câu mở đầu Abstract gọn, chuẩn ngữ pháp hơn.
+  ⚬ Khắc phục mâu thuẫn động từ N1 bằng cách đổi thành "approved the final set" ở Mục III-A và "Reports in the final set approved by the lead reviewer" ở Bảng VIII, đồng thời bổ sung khẳng định thẳng thắn ở Mục III-B rằng độ phủ tìm kiếm (search recall) chưa được kiểm định độc lập.
+  ⚬ Sửa triệt để lỗi LaTeX $A_{mathrminf}$ thành $A_{\mathrm{inf}}$ cùng dấu phẩy sau Công thức (1), xóa dấu chấm lỗi trong Bảng VIII (46 included, 90 excluded), và sửa xong dấu chấm giữa tên các tác giả ở Ref [18].
+
+II. Những vấn đề lớn cần xử lý dứt điểm (Major Issues)
+
+1. Độ vênh giữa Abstract và Mục VI-D cùng giọng văn "bên thứ ba" quay lại ở Mục II-C
+
+Đây là điểm phản biện kỹ tính sẽ soi đầu tiên ở main_10.pdf:
+
+⚬ Abstract thiếu cảnh báo quan trọng đã có ở các bản trước: Abstract viết "The lead reviewer and a colleague each reviewed all 136 original PDFs, and the lead reviewer finalized eligibility" mà không còn nhắc tới việc thiếu các cặp quyết định độc lập được khóa trước khi đối chiếu (như main_8 và main_9 từng nêu rõ ngay trong Abstract). Người đọc chỉ xem Abstract sẽ tưởng hai người đã sàng lọc độc lập hoàn chỉnh trên toàn bộ 136 PDF; nhưng lật sang Mục II-C và VI-D mới thấy sổ R2 được xác nhận ngày 30/11/2026 là lập sau khi đối chiếu (post-comparison), mức độ tiếp xúc với quyết định trước/AI không thể tái dựng, và số cặp độc lập xác thực vẫn là 0. Cần thêm đúng 1 câu ngắn vào Abstract (ví dụ: "Pre-comparison paired independent decisions were not verified.") để Abstract và VI-D không vênh nhau.
+⚬ Quay lại cách viết ngôi thứ ba như AI viết biên bản kiểm toán về tác giả: Mục II-C xuất hiện cụm "each read the 136 original PDFs and recorded eligibility judgments, according to the lead reviewer, who confirmed that R2 did not consult S2 during review". Trong một bài báo khoa học do chính tác giả đứng tên, việc viết "theo lời người đánh giá chính" (according to the lead reviewer) tạo cảm giác rất bất tự nhiên và lộ dấu hiệu Codex viết báo cáo khách quan về tác giả. Hãy viết trực tiếp bằng ngôi thứ nhất ("The lead reviewer (R1) and a colleague (R2) each read the 136 original PDFs... R2 did not consult S2 during review; however, because the confirmed R2 workbook was finalized post-comparison, pre-comparison independence could not be verified.").
+⚬ Câu thừa nhận mới ở Mục VI-D rất nhạy cảm: Mục VI-D bổ sung câu "Complete direct human verification of the retained numbers and Table III is undocumented". Nếu nộp Q1/Q2, bạn nên tự kiểm tra trực tiếp 9 mục số liệu trong Bảng VI và các ô của Bảng III để có thể xóa câu thừa nhận gây mất điểm nặng này (chỉ mất vài giờ rà soát trực tiếp trên PDF gốc).
+
+2. Hai chi tiết cần đối soát chéo về tính nhất quán kỹ thuật
+
+⚬ Tính nhất quán của phân loại Learning-led vs. Hybrid cho [9] (NetMoE): Ở bản 10, Bảng III cập nhật rất rõ thuật toán của [9] là "PPO expert routing with heuristic trajectory planning". Tuy nhiên, [9] vẫn đang được xếp vào nhóm Learning-led (16/46) thay vì Hybrid (10/46), trong khi [37] (PPO plus cache heuristic) lại được xếp vào Hybrid. Bạn nên kiểm tra lại chuẩn phân tách giữa Learning-led và Hybrid cho [9] và [40] (Task-graph rules plus PPO variant) để tránh bị phản biện bắt bẻ.
+⚬ Đối soát Hình 1 sau khi cập nhật 3 lý do loại trừ: Mục III-A ghi mới: "Three primary exclusion reasons were updated without changing any inclusion or exclusion status (Supplement S4)". Tuy nhiên, 6 con số lý do loại trong Hình 1 (12 / 29 / 41 / 1 / 1 / 6) vẫn giữ nguyên y hệt main_9.pdf. Hãy kiểm tra nhanh xem 3 ca cập nhật đó có đổi sang mã lý do khác nhóm không (hay chỉ đổi giữa hai mã cùng nhóm hoặc hai ca triệt tiêu nhau) và chú thích gọn nếu cần để đảm bảo khớp tuyệt đối giữa S2, S4 và Hình 1.
+
+3. Các điểm tồn đọng quen thuộc từ vòng trước (quyết định trần Q1 vs. Q2)
+
+⚬ Ranh giới Trace vs. Bench ở Bảng IV chưa thống nhất: [35] (Jetson TX2 profiles + modeled links) vẫn xếp Trace, trong khi [47] (component profile + software evaluation), [54] (physical profiling/deployment + modeled links) và [52] (test modality unclear per outcome) vẫn xếp Bench.
+⚬ Độ phủ nguồn & [25] (2021): Bài nền tảng 2021 ([25]) vẫn bị hoãn (deferred), chưa có Web of Science và citation chaining, và bảng yield theo nguồn vẫn để ở S4 thay vì đưa một bảng nhỏ hoặc một câu số liệu vào thân bài để giải thích chênh lệch IEEE (63) vs. ACM (404).
+⚬ Thủ tục nộp bài chưa đóng sổ: Trang 1 chưa có tên tác giả/đơn vị công tác, trang 16 vẫn ghi pending confirmation cho tác giả/CRediT/tài trợ/xung đột lợi ích, và bộ Supplements S1–S4 chưa có liên kết kho mở có DOI (OSF/Zenodo).
+
+III. Checklist lỗi dàn trang, bảng biểu và BibTeX còn sót (Minor Issues)
+
+Kiểm tra từng trang main_10.pdf còn đúng các lỗi nhỏ sau (sửa sạch trong 15–20 phút):
+
+⚬ Bảng III (Trang 8–9):
+  ⚬ [29] (trang 8): Sửa AlexNet VGG-16. YOLO thành AlexNet, VGG-16, YOLO và sửa ILP formulation: PPO policy thành ILP formulation; PPO policy.
+  ⚬ [50] (trang 9): Sửa airedge--cloud thành air-edge-cloud.
+  ⚬ [44] (trang 9): Sửa AlexNet, VGG-16. VGG-13 thành AlexNet, VGG-16, VGG-13.
+  ⚬ [46] (trang 9): Sửa ResNet-18: CIFAR-10 requests thành ResNet-18; CIFAR-10 requests.
+⚬ Bảng IV (Trang 11–12):
+  ⚬ [19], [2] (trang 11): Sửa dính chữ Mid-Airdriven- thành Mid-Air-driven.
+  ⚬ [41] (trang 12): Sửa Profiledriven -simulation thành Profile-driven simulation.
+⚬ Văn bản trang 13 & Bảng V–VI trang 14:
+  ⚬ Trang 13 (Mục V-D): Bổ sung dấu phẩy bị thiếu sau 42/46 trong câu configuration reproducibility in 42/46 baseline comparability in 40/46.
+  ⚬ Trang 13 (Công thức 3) & Trang 13–14 (luồng cột): Mở trực tiếp PDF trang 13–14 kiểm tra vị trí số phương trình (3) và đoạn câu ngắt quanh cụm Bảng V–VII ("divide the number of unique eligible arrivals that" sang "receive a correct result...") để đảm bảo không bị tráo thứ tự đọc giữa hai cột.
+  ⚬ Trang 14 (Bảng V): Mở PDF kiểm tra trực quan hàng Graph or early exit (luồng đọc bị dồn số 60, 62201 do khoảng cách cột hẹp) — cân nhắc tăng \tabcolsep hoặc chuyển sang table*.
+  ⚬ Trang 14 (Bảng VI): Sửa CommMin- thành Comm-Min ở hàng [3], và kiểm tra ký tự / trong ~2 / ~3 ở hàng [7].
+⚬ References (Trang 16–17): Kiểm tra lại chuỗi DOI trong tệp .bib gốc của 3 bài IEEE Internet of Things Journal ([11], [23], [44]) — đặc biệt [23] đang trích xuất thành 10.1109/ЛОТΤ.2022.3231341 (dư ký tự Τ lạ sau ЛОТ). Nếu tệp .bib sạch ký tự Latin JIOT thì không đáng ngại, nhưng nên chạy grep non-ASCII 1 giây để chắc chắn 100%.
+
+IV. Chốt hành động cuối trước khi bấm nộp
+
+main_10.pdf đã đạt độ chín rất cao về kỹ thuật và cấu trúc. Trước khi gửi nộp cho tạp chí Q2 (như IET Cyber-Systems and Robotics hoặc Journal of Systems Architecture / Computer Networks), bạn chỉ cần làm gọn 4 bước chốt:
+
+1. Thêm 1 câu vào Abstract cho đồng bộ với Mục VI-D về 0 cặp độc lập khóa trước đối chiếu, và xóa cụm ngôi thứ ba "according to the lead reviewer" ở Mục II-C.
+2. Kiểm tra lại phân loại Hybrid vs. Learning-led của [9] (NetMoE), khớp lại 6 nhóm lý do loại Hình 1 sau khi sửa 3 lý do ở S4, và rà nhanh 9 dòng Bảng VI / Bảng III trực tiếp trên PDF để không phải giữ câu "Complete direct human verification... is undocumented".
+3. Sửa nốt danh sách lỗi nhỏ ở Mục III (chỉ mất ~20 phút).
+4. Điền đầy đủ khối tác giả, đóng góp CRediT, tuyên bố tài trợ/xung đột lợi ích và đẩy S1–S4 lên OSF/Zenodo lấy DOI cố định.
+
+Bạn đang định chốt nộp bản này cho IET Cyber-Systems and Robotics, một tạp chí Elsevier (như JSA / Computer Networks), hay vẫn giữ lộ trình bổ sung sàng lọc mù đôi cho IEEE IoT-J?
