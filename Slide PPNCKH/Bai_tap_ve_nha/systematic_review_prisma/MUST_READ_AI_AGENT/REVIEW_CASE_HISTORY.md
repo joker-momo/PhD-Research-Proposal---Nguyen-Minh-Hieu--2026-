@@ -1,7 +1,7 @@
 # HK261 — Hồ sơ phản biện và lịch sử xử lý
 
 Quay về [Sổ nhận xét](REVIEW_REGRESSION_REGISTER.md) để tra theo mã, từ khóa
-hoặc tài liệu gốc F01–F22. Hồ sơ này ghi **đánh giá nội bộ dựa trên bằng
+hoặc tài liệu gốc F01–F23. Hồ sơ này ghi **đánh giá nội bộ dựa trên bằng
 chứng**. Một đề xuất của Codex chỉ trở thành quyết định tác giả khi có xác
 nhận truy được. Các đánh giá được hồi cứu từ bản góp ý và Git; các ngày dưới
 đây là ngày của mốc có chứng cứ. Với nguồn thiếu ngày nhận hoặc chưa xác định
@@ -24,6 +24,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 14:12 | Bản sửa trên nền `97e77b8` | Sửa Hình 1, mô tả 47 hồ sơ, Bảng VIII và trang của [57]. Kiểm hai bản IEEE và ZIP. [Đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21). |
 | 2026-12-01 14:54 | Bản sửa trên nền `891449b` | Đưa số đối chiếu hai phiếu vào S4, giữ mô tả đánh giá độc lập của R1/R2. [F22](#đối-chiếu-sau-sửa-f22). |
 | 2026-12-01 15:00 | Kiểm độc lập bản sửa F22 sau `d26b12e` | [Đối chiếu phạm vi](#kiểm-độc-lập-phạm-vi-f22). Sửa thiếu trang 5 ở checklist mục 13 và kiểm lại. |
+| 2026-12-01 15:09 | F23 trên nền `bbcd4c1` | [Kiểm đủ yêu cầu và đúng phạm vi](#đối-chiếu-sau-sửa-f23). S4, ngoại lệ R0308 và hai bản dựng đã qua kiểm độc lập. |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -521,3 +522,46 @@ bảng kỹ thuật, tài liệu tham khảo, khai báo AI, kết luận, S2 và
 SHA-256 của ZIP sau kiểm lại là `95f802fc16064af83135d476711ea3e560d46bb89c7606f0d9c0b49bab988d00`. Bản ghi kiểm và
 trạng thái được bổ sung sau kiểm tra. Commit chứa bản ghi gắn kết quả PASS
 với đúng nội dung đã kiểm. Quy tắc được lưu tại [phạm vi sửa bản thảo và kiểm độc lập](03_WORKFLOW_AND_GATES.md#manuscript-edit-scope-and-independent-check).
+
+## Đối chiếu sau sửa F23
+
+Phiếu phạm vi ghi lúc `2026-12-01T15:05:22+07:00` trước khi sửa. Nguồn [F23](history/reviewer_feedback/main12-post-f22-editorial-review.txt). Phạm vi do tác giả phê duyệt qua yêu cầu sửa S4 và ghi ngoại lệ R0308.
+
+```text
+BASELINE: bbcd4c17813025995e563f1fc9a52c22178f5310; góp ý mới F23; mục PRISMA 27.
+ALLOWED_EDITS:
+- supplement_s4.md, “Numerical evidence from the two additions” và “Open interpretation questions for RQ5”: R0113 [56]→[31], R0080 [50]→[51], R0090 [52]→[53], R0145 [55]→[56].
+- supplement_s4.md, “Primary coding boundaries”: R0075 [35]→[36], R0063 [47]→[48], R0090 [52]→[53], R0137 [54]→[55], R0095 [37]→[38]. Cả 9 số phải khớp danh mục bản hiện hành.
+- supplement_s4.md, “IEEE manuscript claims with bounded evidence”: tại bốn dòng Mid-Air, ASAP, NetMoE và R0019, đổi trang văn bản §V-A/§V-B bản Anh từ 10 sang 8; giữ vị trí hình, bảng và PDF gốc trong cùng dòng.
+- main.tex, Statements and Declarations, câu cuối đoạn “Data Availability”: ghi ngoại lệ R0308, bản MobiSys 2026, CC BY 4.0.
+- main_vi.tex, phần khai báo, câu cuối đoạn “Dữ liệu sẵn có”: ghi cùng ngoại lệ R0308, bản MobiSys 2026, CC BY 4.0.
+- README IEEE trong repo, bản README IEEE trong ZIP và README gốc của ZIP: ghi cùng ngoại lệ, liên kết đúng tệp đã có.
+ALLOWED_SYNC: Dựng lại main.pdf và main_vi.pdf; kiểm vị trí trang và mục checklist liên quan. Trong ZIP cập nhật hai nguồn LaTeX, hai PDF, S4, hai README và manifest. Lưu góp ý F23, phiếu phạm vi, kết quả kiểm và trạng thái tác vụ vào sổ hiện có.
+LOCKED: Mọi đoạn và dữ liệu khác, S1–S3, checklist, tài liệu tham khảo, hai bản khai báo AI, tệp PDF R0308, S2 và PRISMA 48/88/0. ZIP giữ nguyên các tệp ngoài danh sách, kể cả PDF R0308.
+```
+
+| Hạng mục | Đánh giá và lý do | Xử lý và kết quả đối chiếu |
+| --- | --- | --- |
+| Truy vết S4, HK-V08 và HK-V10 | **Đồng ý.** Bốn chỗ ở phần minh chứng định lượng, năm chỗ ở phần ranh giới mã hóa và bốn mốc trang trong chỉ mục không khớp bản IEEE kiểm tra. | Sửa 9/9 số trích dẫn, đối chiếu với danh mục dựng của hai bản. Cả bốn đoạn Mid-Air, ASAP, NetMoE và R0019 nằm ở tr. 8 vật lý bản Anh. Giữ vị trí bảng, hình và nguồn gốc. |
+| PDF trong gói, HK-V10 và mục PRISMA 27 | **Đồng ý.** ZIP nền đã có bản nhà xuất bản R0308. Trang 1 của tệp này ghi giấy phép CC BY 4.0. | Hai bản IEEE tr. 16 và các README nêu cùng một ngoại lệ. Hai đường dẫn tương đối trong ZIP mở đúng PDF hiện có. Checklist mục 27 vẫn dẫn tr. 16 và ghi trạng thái công bố công khai chưa xác nhận. |
+| Câu giới hạn κ trong Abstract, HK-R02 | **Đồng ý một phần.** Độc lập khi đánh giá và khả năng truy vết hai phiên bản phiếu là hai thông tin cần phân biệt. §VI-D và S4 đã nêu giới hạn của các phiếu lưu. | Giữ cách trình bày đã chốt ở F22. |
+| DOI R0113 và Acknowledgment, HK-P07 và HK-X01 | **Đồng ý một phần.** DOI cấp bài và hồ sơ phản biện riêng của R0113 chưa xác minh. Phạm vi kiểm nguồn của người đánh giá đã có ở phần phương pháp và S4. | Giữ cách trình bày tại §V-C và giữ cả năm mục R0113 ngoài tổng RQ5. Giữ nguyên khai báo AI và lời cảm ơn. |
+| Thông tin nộp và các gợi ý dàn trang, HK-V02/V09 và HK-X01 | **Đồng ý một phần.** Hồ sơ tác giả và bản công khai cần căn cứ do tác giả chốt. Danh sách lỗi dàn trang phải được đối chiếu với bản dựng hiện hành trước khi sửa. | Hai nhóm việc nằm ngoài phạm vi tác giả giao tại F23. |
+
+Task `hk261-ieee-s4-traceability-r0308` do Codex thực hiện. Kết quả kiểm độc lập ghi lúc
+`2026-12-01T15:09:54+07:00` theo giờ Việt Nam.
+
+| Người kiểm | Bản đã kiểm | Đủ yêu cầu | Đúng phạm vi | Minh chứng |
+| --- | --- | --- | --- | --- |
+| `hk261_f23_scope_audit` | Nền `bbcd4c1`. SHA-256 diff thư mục IEEE `ee94d830f45b604d3de8e2310ab78ffaccef05ee1298f076fe0106113783f1b7`. | **PASS** | **PASS**, 0 thay đổi ngoài phạm vi. | 9/9 số trích dẫn, 4/4 vị trí trang. Hai câu khai báo ở tr. 16 và ba README chỉ đến cùng bản R0308. Hai PDF 18 trang, chỉ tr. 16 đổi so với nền. Hai bản dựng từ ZIP khớp văn bản và ảnh trang trên 36/36 trang. 111/111 mã băm hợp lệ. S2 có 136 mã duy nhất, khớp PRISMA 48/88/0. |
+
+Kết luận **đạt đủ phạm vi F23 được giao**. Bảy bài kiểm đối soát PRISMA
+đều đạt. ZIP có bảy nội dung đã đồng bộ và manifest. 104 thành viên còn
+lại giữ nguyên từng byte. PDF R0308 là bản ACM MobiSys 2026 theo CC BY 4.0
+(SHA-256 `88558ca267bdfff4baa99344e84516589b1f6113cbe711f9572d5bc9e2997dad`).
+Bản ghi kiểm và trạng thái tác vụ được bổ sung sau khi nhận kết quả, với
+cùng mã băm diff IEEE.
+
+- `main.pdf` SHA-256 `72834fd57b2597ed450b657b4f9f613111a6ea1fe5e916142dda0ec68c97e56b`.
+- `main_vi.pdf` SHA-256 `e428dd64756d300de1ec11937d50cf1abda1d5624fabb0b0ab39447233c7006f`.
+- `HK261_IEEE_S1-S4.zip` SHA-256 `c33832751c31f4dfe7d8a634bb865465c4613165e442a05e49663636b195f887`.

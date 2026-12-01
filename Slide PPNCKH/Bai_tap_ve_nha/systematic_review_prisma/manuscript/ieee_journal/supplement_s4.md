@@ -175,15 +175,15 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 R0157 [57] contributes two retained component-level RQ5 entries. Physical p. 2, §2.1 and Fig. 2 report up to 2.3× energy with Wi-Fi transmission versus no transmission on GAP8 using the same one-block ResNet. Physical p. 6, §4.2 and Fig. 6 report a nearly sixfold throughput increase when image size was reduced. A later result of up to 56% energy savings remains in the source workbook because the first qualifying energy result already occupies that report-domain slot. The approximately three-minute operating duration describes the integrated indoor demonstration (physical p. 6, §4.2 and Fig. 8). The component results do not quantify end-to-end multi-UAV performance.
 
-R0113 [56] remains in the architecture and appraisal synthesis. The signed workbook preserves the reported values in Tables 1–4 (physical pp. 10–13). The outcome ledger holds five result domains. The paper describes both simulation and hardware-in-the-loop testing (physical p. 9). Table 3 (physical p. 12) reports average navigation latency by swarm size without assigning those values to either test setting. These numerical results are outside the retained RQ5 count.
+R0113 [31] remains in the architecture and appraisal synthesis. The signed workbook preserves the reported values in Tables 1–4 (physical pp. 10–13). The outcome ledger holds five result domains. The paper describes both simulation and hardware-in-the-loop testing (physical p. 9). Table 3 (physical p. 12) reports average navigation latency by swarm size without assigning those values to either test setting. These numerical results are outside the retained RQ5 count.
 
 ### Open interpretation questions for RQ5
 
 | Report | Source and unresolved question |
 | --- | --- |
-| R0080 [50] | Original pp. 5–6, Fig. 3 and discussion. In the separate 100 MHz, 20-UAV sweep the prose reports 0.9% over GSUP and 1.5% over Raw-Only. Relative percentage versus percentage points is unspecified. The legend says GDUP while the prose says GSUP. |
-| R0090 [52] | Original p. 5, Fig. 5 labels 91% task completion at 20 UAVs. R0090-Q05 is held outside the retained count because the test setting for that value is unspecified. The prose instead describes throughput above 90%. |
-| R0145 [55] | Original pp. 8 and 15, §3.4 and Fig. 4. Benchmark-reference TTFT values are 0.68 s and 0.19 s, and TPOT values are 1/53 s and 1/246 s, for DeepSeek-R1-Distill-Llama-8B and LLaMA-3.2-3B respectively. Local measurement is unverified. |
+| R0080 [51] | Original pp. 5–6, Fig. 3 and discussion. In the separate 100 MHz, 20-UAV sweep the prose reports 0.9% over GSUP and 1.5% over Raw-Only. Relative percentage versus percentage points is unspecified. The legend says GDUP while the prose says GSUP. |
+| R0090 [53] | Original p. 5, Fig. 5 labels 91% task completion at 20 UAVs. R0090-Q05 is held outside the retained count because the test setting for that value is unspecified. The prose instead describes throughput above 90%. |
+| R0145 [56] | Original pp. 8 and 15, §3.4 and Fig. 4. Benchmark-reference TTFT values are 0.68 s and 0.19 s, and TPOT values are 1/53 s and 1/246 s, for DeepSeek-R1-Distill-Llama-8B and LLaMA-3.2-3B respectively. Local measurement is unverified. |
 
 ## Human verification coverage
 
@@ -215,10 +215,10 @@ The item-level workbooks document who performed the direct checks and when, toge
 | Reference 22, p. 17 (R0082, LLHR) | [IEEE conference paper](https://doi.org/10.1109/WCNC55385.2023.10118908), WCNC 2023, pp. 1–6. The [IEEE bibliography](references.bib) abbreviates the proceedings title. The DOI and cited version are unchanged. |
 | §IV-A–IV-B, pp. 4–5 (R0223/R0145) | R0223 §3.2 and Fig. 3 describe the roles and data flow. §4.2 and Table 2 (physical p. 7) compare planning-system response time and task success across orchestration configurations. R0145 §§3.1 and 6.2, Figs. 2 and 7–10, describe local or cloud assignment and compare use policies. Use the report IDs in the [S2 register](../sn_computer_science/supplement_s2_eligibility.csv) and [S3 sensitivity](../sn_computer_science/supplement_s3.md#unified-coding-and-scope-sensitivity). |
 | §IV-D, p. 7 (layer-cut and hover co-design, [28]) | [Coding ledger](../sn_computer_science/technical_coding.psv) classifies R0006 as hybrid. The mathematical paragraph refers to the hover-position subproblem. |
-| §V-A, p. 10, and Table IV (Mid-Air) | R0003 and R0010 describe Mid-Air-driven simulations. R0059 [20], on original physical p. 3, uses it to specify UAV motion. These are simulation inputs. |
-| §V-A–B, p. 10 (R0014, ASAP) | Original physical p. 4, Fig. 3 and p. 6, §IV.B describe spatial subtasks within layer pipelines. Pp. 10–12, §VIII separate outdoor five-UAV evaluation, indoor testing and the head-disconnection result. The review assigns the primary spatial partition code. |
-| §V-B, p. 10, and Table IV, p. 12 (R0118, NetMoE) | Original physical pp. 7–8, Algorithms 1–2 distinguish the trajectory response from expert routing. The mission metrics in Tables VIII and XI do not specify recovery times. |
-| §V-B, p. 10, Fig. 4, p. 7, and Table IV, pp. 12–13 (R0019) | Original physical p. 15 (printed 8199), Fig. 19. PPO reward reconverges after modeled active-set changes. Transfer in progress and time to the first correct resumed inference output are unreported. [S3 continuity rationale](../sn_computer_science/supplement_s3.md#historical-continuity-correction-for-r0019). |
+| §V-A, p. 8, and Table IV (Mid-Air) | R0003 and R0010 describe Mid-Air-driven simulations. R0059 [20], on original physical p. 3, uses it to specify UAV motion. These are simulation inputs. |
+| §V-A–B, p. 8 (R0014, ASAP) | Original physical p. 4, Fig. 3 and p. 6, §IV.B describe spatial subtasks within layer pipelines. Pp. 10–12, §VIII separate outdoor five-UAV evaluation, indoor testing and the head-disconnection result. The review assigns the primary spatial partition code. |
+| §V-B, p. 8, and Table IV, p. 12 (R0118, NetMoE) | Original physical pp. 7–8, Algorithms 1–2 distinguish the trajectory response from expert routing. The mission metrics in Tables VIII and XI do not specify recovery times. |
+| §V-B, p. 8, Fig. 4, p. 7, and Table IV, pp. 12–13 (R0019) | Original physical p. 15 (printed 8199), Fig. 19. PPO reward reconverges after modeled active-set changes. Transfer in progress and time to the first correct resumed inference output are unreported. [S3 continuity rationale](../sn_computer_science/supplement_s3.md#historical-continuity-correction-for-r0019). |
 | §V-C, p. 11, and Tables V–VI, p. 14 (RQ5) | [RQ5 source map](../../restart_2026_11_26/synthesis/final_46/rq5_claim_sources.csv) and the contrast map above. The 98 retained entries include 52 matched entries and 46 descriptive entries. The nine illustrative contrasts are a separate table selection. |
 | §II-C, §III-A and §VI-D, pp. 2–4, 15–16 | See the screening workflow below and [S2 reviewer roles](../sn_computer_science/supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities). Table VIII summarizes the final decisions for the nine cases flagged in the joint re-review. The [form history](#post-reconciliation-screening-form-comparison) includes the [archived-form agreement](#agreement-between-the-archived-screening-forms). The [joint re-review](#joint-r1r2-re-review-on-1-december-2026) documents a later stage. The two AI-assisted evidence forms record source checks for the included studies. Independent duplicate extraction remains undocumented. See the acknowledgment on p. 16 for the AI-use disclosure. |
 
@@ -228,12 +228,12 @@ Section II-E defines the reporting unit for the primary codes used in Tables II�
 
 | Boundary case | Primary code and evidence |
 | --- | --- |
-| R0075 [35], CIDER | Trace/profile. Original physical pp. 8–9 and Table I use Jetson TX2 compute profiles as simulation inputs with modeled radio links. |
-| R0063 [47] | Bench/emulation. Original physical pp. 11–12, §5.1, describe separate inference deployment on workstation and embedded hardware. The scenario and link tests use simulation. |
-| R0090 [52], AeroAgriNet | Bench/emulation at study level. Original physical pp. 4–6, §V, describe both prototype and simulation. Fig. 5 labels 91% task completion at 20 UAVs. Its test setting remains unclear. |
-| R0137 [54] | Bench/emulation. Original physical pp. 10–11, §V-A and Tables II–IV, report a three-UAV testbed and physical measurements used to parameterize simulation. The communication model uses probabilistic path loss. |
+| R0075 [36], CIDER | Trace/profile. Original physical pp. 8–9 and Table I use Jetson TX2 compute profiles as simulation inputs with modeled radio links. |
+| R0063 [48] | Bench/emulation. Original physical pp. 11–12, §5.1, describe separate inference deployment on workstation and embedded hardware. The scenario and link tests use simulation. |
+| R0090 [53], AeroAgriNet | Bench/emulation at study level. Original physical pp. 4–6, §V, describe both prototype and simulation. Fig. 5 labels 91% task completion at 20 UAVs. Its test setting remains unclear. |
+| R0137 [55] | Bench/emulation. Original physical pp. 10–11, §V-A and Tables II–IV, report a three-UAV testbed and physical measurements used to parameterize simulation. The communication model uses probabilistic path loss. |
 | R0118 [9], NetMoE | Learning-led for expert routing. Original physical pp. 7–8 distinguish the per-step trajectory planner from the PPO router. Pp. 13–14, §VI-E and Table IX, compare routers under the same planner. |
-| R0095 [37], PPO-DMCP | Hybrid. Original physical pp. 5–8, §§3.4–4 and Algorithm 1, link the cache heuristic to PPO outputs and feed cache and delay observations back into the decision process. |
+| R0095 [38], PPO-DMCP | Hybrid. Original physical pp. 5–8, §§3.4–4 and Algorithm 1, link the cache heuristic to PPO outputs and feed cache and delay observations back into the decision process. |
 
 ## Post-reconciliation screening-form comparison
 

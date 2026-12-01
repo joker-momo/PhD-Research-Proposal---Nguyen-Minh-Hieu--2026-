@@ -1,0 +1,49 @@
+Quyết định biên tập (Editorial Decision): main_12.pdf là bản thảo tốt nhất và cân bằng nhất từ trước đến nay — khắc phục hoàn toàn bước đi mạo hiểm về mặt thống kê ở main_11.pdf và đưa bài trở lại trạng thái sẵn sàng gửi nộp (Submission-Ready) cho các tạp chí Q2 đúng phạm vi (như IET Cyber-Systems and Robotics, Journal of Systems Architecture, Computer Networks, Ad Hoc Networks) ngay sau khi điền khối tác giả/tuyên bố và sửa nốt danh sách lỗi đánh máy nhỏ.
+
+So với main_11.pdf, phiên bản main_12.pdf đã rút bỏ hoàn toàn con số Cohen's \kappa = 0.613 (tính từ tệp R2 mang nhãn post-comparison) ra khỏi thân bài, xóa cụm văn phong ngôi thứ ba gây gợn ở Mục II-C, và diễn đạt lại hạn chế đối chiếu ở Mục VI-D rất rõ ràng, trung thực.
+
+Tiêu chí đánh giá Q1/Q2	main_11.pdf (18p)	main_12.pdf (18p)	Chuyển biến chính ở bản mới
+Độ chặt thống kê & Phòng thủ phản biện	6.5/10	9.2/10	Gỡ sạch \kappa = 0.613 hậu đối chiếu khỏi Abstract, II-C và III-A; chuyển toàn bộ đối chiếu hai phiếu về Supplement S4
+Văn phong học thuật (Mục II-C & VI-D)	8.2/10	9.3/10	Xóa cụm "as confirmed by the lead reviewer" và lỗi mất ký hiệu \kappa ở II-C; viết trực diện ở VI-D
+Độ khớp số học & Nội dung kỹ thuật	10/10	10/10	Giữ nguyên khớp tuyệt đối N=48, 98 mục định lượng, Hình 1–5 và Bảng I–VIII
+Tính nhất quán Abstract vs. VI-D	7.0/10	8.5/10	Sạch hơn nhiều, nhưng Abstract hơi thiếu 1 câu rào đón về cặp khóa trước đối chiếu so với VI-D
+Sạch lỗi bảng biểu & BibTeX	8.5/10	8.6/10	Sửa xong dấu cách DOI [27], nhưng các lỗi đánh máy nhỏ cũ trong Bảng III–VI vẫn chưa quét
+Thủ tục nộp bài (Metadata & Archive)	Chưa đạt	Chưa đạt	Vẫn trống tác giả trang 1, tuyên bố xuất bản còn pending confirmation, chưa có DOI kho mở cho S1–S4
+
+I. Các điểm đã khắc phục chuẩn xác ở main_12.pdf
+
+⚬ Gỡ bỏ triệt để bẫy thống kê ở Abstract, Mục II-C và Mục III-A: Không còn trích dẫn tỷ lệ 80.9% và Cohen's $\kappa = 0.613$ trên tệp R2 hậu đối chiếu; thay vào đó, Mục III-A dẫn chiếu gọn sang Supplement S4 ("Supplement S4 compares the two archived screening forms"). Điều này cũng đồng thời xóa sạch lỗi rớt ký hiệu \kappa từng xuất hiện ở Mục II-C của main_11.pdf.
+⚬ Làm sạch giọng văn học thuật: Câu "R2 personally made all 136 decisions, as confirmed by the lead reviewer" đã được viết lại gọn gàng và tự nhiên thành "R2 made all 136 decisions recorded on the R2 form". Tương tự, Mục VI-D bỏ cách dẫn gián tiếp "The lead reviewer identified..." và nêu cụ thể, thẳng thắn rằng tệp R2 ngày 30/11 mang nhãn post-comparison, có đúng hai quyết định thay đổi giữa các phiên bản tệp, và chưa xác minh được cặp biểu mẫu khóa trước đối chiếu.
+⚬ Giữ nguyên toàn vẹn độ chính xác số liệu (N=48): Mọi tổng số đều khớp 100% giữa thân bài, 5 hình và 8 bảng: 693 → 465 → 136 → 48 chọn / 88 loại / 0 chờ, 5 mã loại trừ khớp tuyệt đối giữa Mục III-A và Hình 1 (12 / 29 / 38 / 1 / 8), phân bố 98 mục định lượng trên 36/48 nghiên cứu khớp giữa Abstract, Mục V-C và Bảng V, và Bảng VIII liệt kê minh bạch 9 ca gắn cờ kèm số trang PDF.
+⚬ Sửa xong DOI của [27]: Chuỗi doi: 10.3390/drones10060410 ở trang 17 đã hết lỗi thừa khoảng trắng.
+
+II. Bốn điểm cuối cần chốt trước khi bấm nộp
+
+1. Bổ sung 1 câu ngắn vào Abstract để khớp kín với Mục VI-D
+
+Khi rút đoạn \kappa = 0.613 khỏi Abstract, bạn cũng rút luôn câu rào đón về cặp khóa trước đối chiếu từng có ở main_10.pdf. Hiện tại Abstract chỉ ghi "Two reviewers independently assessed all 136 original full texts", trong khi Mục VI-D lại ghi "A pair of locked pre-comparison forms could not be verified". Chỉ cần chèn lại đúng 1 câu ngắn ngay sau câu đó (ví dụ: "Locked pre-comparison decision pairs were not verified for agreement estimation.") là Abstract và Mục VI-D đồng bộ 100%, không còn kẽ hở cho phản biện bắt lỗi làm nhẹ hạn chế.
+
+2. Hoàn thiện thông tin tác giả, tuyên bố xuất bản và liên kết kho mở
+
+⚬ Điền đầy đủ tên tác giả, đơn vị công tác, email/ORCID ở trang 1.
+⚬ Thay câu "The final authorship list, formal contribution roles, funding disclosure, and competing-interest declarations are pending confirmation" ở mục Statements and Declarations (trang 16) bằng thông tin chính thức.
+⚬ Tải gói Supplements S1–S4 lên OSF hoặc Zenodo để chèn đường link/DOI cố định vào mục Data Availability.
+
+3. Hai điểm gia cố nhỏ ở Mục VI-D và Acknowledgment (rất nên thêm)
+
+⚬ Bọc lót cho [31] (R0113) tại Mục VI-D: Vì [31] (Hemasri & Reddy, 2026) là tài liệu duy nhất trong 57 tài liệu tham khảo không có DOI và cũng là bài duy nhất bị xếp Unresolved = 1 ở Bảng V do Bảng 3 thiếu thông tin bối cảnh đo, nên thêm 1 câu ngắn ở Mục VI-D ghi nhận rõ thực tế này để chủ động phòng thủ trước câu hỏi về chất lượng nguồn xuất bản.
+⚬ Khép kín câu cuối mục Acknowledgment: Câu cuối hiện mới nhắc "The lead reviewer confirmed the final eligibility set and resolved the 12 priority evidence items" — có thể bổ sung ngắn việc R1 kiểm tra trực tiếp 244 dòng bảng nguồn cùng 460 + 20 phán đoán thẩm định đã nêu ở Mục II-C để nhất quán hoàn toàn.
+
+4. Quét sạch danh sách lỗi đánh máy và hiển thị nhỏ còn sót trong .tex
+
+Các lỗi nhỏ sau vẫn giữ nguyên từ những bản trước và có thể sửa xong toàn bộ trong 10–15 phút:
+
+⚬ Bảng III (trang 9–10): [29] sửa dấu hai chấm ILP formulation: PPO policy thành ;; [31] sửa Eventdriven- thành Event-driven; [55] sửa airedge--cloud thành air-edge-cloud. Mở PDF kiểm tra nhanh cột đầu [7]/[29] và cột Solver của [32]/[44] xem hiển thị dấu ngoặc và khoảng trắng đã gọn chưa.
+⚬ Bảng IV (trang 12–13): [19], [2] sửa Mid-Airdriven- → Mid-Air-driven; [26] sửa Indoor WiFi-; → Indoor Wi-Fi;; [42] sửa Profiledriven -simulation → Profile-driven simulation; [53] thêm dấu chấm phẩy sau prototype (Reported hardware prototype; Fig. 5 test setting unclear). Mở PDF rà nhanh dấu ngoặc năm của [37], [9], [49] và [56].
+⚬ Bảng V, VI & VII (trang 14): Bảng VI sửa CommMin- ([3]) thành Comm-Min và kiểm tra trực quan dấu / trong ~2 / ~3 ([7]); Bảng V kiểm tra độ rộng cột Plot only trên PDF; Bảng VII cân nhắc làm tròn 3/48 = 6.25% thành 6.3 thay vì 6.2 (tùy chọn).
+⚬ References (trang 16–18): Kiểm tra nhanh dấu chấm thay vì dấu phẩy ở cuối tiêu đề [21] (...UAV Swarm." in 2023) và xác nhận chuỗi Latin JIOT trong file .bib gốc cho [11], [23], [45].
+⚬ Vị trí Bảng III (trang 8–11): Đoạn cuối Mục V-B bị ngắt đúng nửa câu cuối trang 8 ("A recovery-time") rồi nối sang đầu trang 11 ("claim needs a defined start event...") do 2 trang Bảng III chen giữa — đây là hành vi mặc định của môi trường table* trong IEEEtran, không phải lỗi, chỉ cần xem qua PDF để chắc chắn bạn ưng mắt.
+
+Tóm lại, về mặt lập luận khoa học, độ khớp dữ liệu và chuẩn mực đạo đức AI/PRISMA, main_12.pdf đã đạt độ chín rất cao và không cần chỉnh sửa cấu trúc nội dung nào nữa. Bạn chỉ còn bước chốt cuối là điền thông tin tác giả/tuyên bố, thêm 1 câu rào đón ngắn ở Abstract + [31] ở VI-D, dọn nốt vài lỗi gõ ở Bảng III–VI, và xuất bản gói phụ lục S1–S4 lên OSF/Zenodo.
+
+Bạn đã chốt tạp chí đích cụ thể cho lần nộp này chưa (ví dụ IET Cyber-Systems and Robotics hay một tạp chí Elsevier như Journal of Systems Architecture), để mình giúp kiểm tra định dạng template và soạn Cover Letter khớp đúng tiêu chí của tạp chí đó?

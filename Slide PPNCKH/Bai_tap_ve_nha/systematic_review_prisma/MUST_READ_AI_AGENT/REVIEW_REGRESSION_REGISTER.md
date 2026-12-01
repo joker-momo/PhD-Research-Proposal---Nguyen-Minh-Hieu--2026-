@@ -6,10 +6,11 @@ Sổ duy nhất để tra các nhận xét về bản thảo, bộ dữ liệu v
 
 - [Dòng thời gian có căn cứ](REVIEW_CASE_HISTORY.md#dòng-thời-gian-có-căn-cứ)
 - [Hồ sơ theo mã](REVIEW_CASE_HISTORY.md#hồ-sơ-theo-mã)
-- [Nguồn góp ý F01–F22](#nguồn-nhận-xét)
+- [Nguồn góp ý F01–F23](#nguồn-nhận-xét)
 - [Từng ý trong nhận xét F21, bản main_13](REVIEW_CASE_HISTORY.md#chỉ-mục-f21)
 - [Đối chiếu sau sửa F21](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f21)
 - [Đối chiếu sau sửa F22, bản main_15](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22)
+- [Đối chiếu sau sửa F23](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f23)
 - [Mẫu ghi phạm vi sửa và kiểm tra độc lập](REVIEW_CASE_HISTORY.md#phạm-vi-sửa-và-kiểm-tra-độc-lập)
 - [Nhật ký chạy kiểm](#nhật-ký-chạy-kiểm)
 
@@ -118,6 +119,7 @@ hồi được nguồn cũ khác, bổ sung vào đây và gắn với mã đang
 | F20 | [Tường thuật R1/R2, main_12](history/reviewer_feedback/main12-r1-r2.txt) | HK-P02, HK-R01–R04, HK-X01 |
 | F21 | [Biên tập main_13](history/reviewer_feedback/main13-editorial-review.txt) | HK-P01–P02/P06–P07, HK-R01–R04, HK-Q01–Q02/Q04–Q05, HK-C04, HK-S02–S03, HK-X01, HK-V01–V10 |
 | F22 | [Biên tập main_15](history/reviewer_feedback/main15-editorial-review.txt) | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 |
+| F23 | [Biên tập main_12, nguồn nhận sau F22](history/reviewer_feedback/main12-post-f22-editorial-review.txt) | HK-R02, HK-P07, HK-V02/V08–V10, HK-X01 |
 
 ### Hồ sơ đối chiếu trong repo
 
@@ -139,3 +141,4 @@ Các lần kiểm trong bảng này tra theo mã. Mở [hồ sơ phản biện](
 | 2026-12-01 14:19 (+07) | Nền `bfbc462`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#xác-minh-bổ-sung-f21) | Codex | HK-P07, HK-R02, HK-V10 | **PASS** cho xác minh bản xuất bản R0113, bổ sung giới hạn tính κ ở tr. 1 hai bản và tái dựng từ ZIP. DOI cấp bài và hồ sơ phản biện riêng còn thiếu bằng chứng công khai. S2, PRISMA 48/88/0 và RQ5 giữ nguyên. |
 | 2026-12-01 14:54 (+07) | Nền `891449b`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22) | Codex | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 | **PASS** cho sửa cách trình bày, đối chiếu bảng chéo, bản dựng, checklist và gói. Chờ tác giả về hồ sơ nộp. |
 | 2026-12-01 15:00 (+07) | Nền `d26b12e`, [kiểm độc lập phạm vi F22](REVIEW_CASE_HISTORY.md#kiểm-độc-lập-phạm-vi-f22) | Codex và subagent độc lập | F22, HK-V10 | **FAIL → PASS**. Bổ sung trang 5 vào checklist mục 13, đồng bộ ZIP. Đủ vị trí sửa, 0 thay đổi ngoài phạm vi. |
+| 2026-12-01 15:09 (+07) | Nền `bbcd4c1`, [đối chiếu F23](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f23) | Codex và subagent độc lập | F23, HK-V08, HK-V10 | **PASS**. S4 9 số trích dẫn và 4 vị trí; hai PDF và README ghi ngoại lệ R0308; 111/111 mã băm ZIP khớp. 0 thay đổi ngoài phạm vi. S2 và PRISMA 48/88/0 giữ nguyên. |

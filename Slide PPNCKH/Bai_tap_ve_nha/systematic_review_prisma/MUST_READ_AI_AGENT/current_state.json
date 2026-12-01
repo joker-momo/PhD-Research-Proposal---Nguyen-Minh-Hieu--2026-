@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T15:00:09+07:00",
+  "updated_at": "2026-12-01T15:09:54+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_s4_agreement_pending_local_approval",
-    "summary": "The bilingual IEEE revision keeps archived-form statistics in S4. The HK261 task brief now locks edit locations and requires an independent scope check. F22 passed recheck after a checklist locator correction. The checked revision awaits local approval; PRISMA remains 48/88/0."
+    "status": "ieee_s4_traceability_pending_local_approval",
+    "summary": "F22 is integrated in local main at bbcd4c1. F23 aligns nine S4 citations and four page locators, discloses the R0308 publisher-PDF exception and passes independent scope review. The checked F23 revision awaits local approval. PRISMA remains 48/88/0."
   },
   "task": {
-    "task_id": "hk261-ieee-s4-descriptive-agreement",
+    "task_id": "hk261-ieee-s4-traceability-r0308",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T14:51:15+07:00",
-    "completed_at": "2026-12-01T15:00:09+07:00",
-    "updated_at": "2026-12-01T15:00:09+07:00",
-    "decision_id": "hk261-ieee-s4-descriptive-agreement-v2",
+    "started_at": "2026-12-01T15:05:22+07:00",
+    "completed_at": "2026-12-01T15:09:54+07:00",
+    "updated_at": "2026-12-01T15:09:54+07:00",
+    "decision_id": "hk261-ieee-s4-traceability-r0308-v1",
     "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-s4-descriptive-agreement-closeout",
+    "task_id": "hk261-ieee-s4-traceability-r0308-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await approval of the exact F22 revision with the manuscript edit scope rule and independent audit.",
-    "acceptance": "Merge the approved commit locally, verify both PDFs and the supplement archive, and clean the task branch and worktree."
+    "action": "Await author approval of the exact local F23 commit.",
+    "acceptance": "Merge the approved commit locally, verify both IEEE PDFs and S1–S4, and clean the merged branch and worktree. Preserve S2 and PRISMA 48/88/0."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -1983,6 +1983,31 @@
       },
       "prisma_counts_path": "restart_2026_11_26/prisma/prisma_counts.json",
       "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md"
+    },
+    "ieee_f23_traceability_and_r0308": {
+      "baseline_commit": "bbcd4c17813025995e563f1fc9a52c22178f5310",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "s4_citation_markers_corrected": 9,
+      "s4_page_locators_corrected": 4,
+      "archive_payload_hashes_verified": 111,
+      "portable_pages_verified": 36,
+      "ieee_outputs_sha256": {
+        "main.pdf": "72834fd57b2597ed450b657b4f9f613111a6ea1fe5e916142dda0ec68c97e56b",
+        "main_vi.pdf": "e428dd64756d300de1ec11937d50cf1abda1d5624fabb0b0ab39447233c7006f",
+        "HK261_IEEE_S1-S4.zip": "c33832751c31f4dfe7d8a634bb865465c4613165e442a05e49663636b195f887"
+      },
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "S2_unchanged": true,
+      "scope_audit": {
+        "agent": "hk261_f23_scope_audit",
+        "result": "PASS",
+        "unauthorized_changes": 0,
+        "ieee_diff_sha256": "ee94d830f45b604d3de8e2310ab78ffaccef05ee1298f076fe0106113783f1b7"
+      }
     }
   },
   "blockers": [],
