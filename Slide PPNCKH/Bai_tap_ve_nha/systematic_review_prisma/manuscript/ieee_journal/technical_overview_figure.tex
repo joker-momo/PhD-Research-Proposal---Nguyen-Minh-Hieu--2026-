@@ -1,5 +1,8 @@
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[font=\rmfamily\footnotesize, x=1cm, y=1cm]
+\begin{tikzpicture}[font=\rmfamily\footnotesize, x=1cm, y=1cm,
+  % Compensate for resizebox scaling to match the topology panel headings.
+  panel heading/.style={anchor=west,font=\rmfamily\bfseries\fontsize{8.98}{11}\selectfont,
+    execute at begin node={\vphantom{\normalsize (Ay)}}}]
 \definecolor{panelblue}{HTML}{236183}
 \definecolor{panelteal}{HTML}{27786D}
 \newcommand{\overviewbar}[5]{%
@@ -7,10 +10,10 @@
   \fill[#5] (#1+.07,#2-.12) rectangle (#1+.07+#4*.115,#2+.12);
   \node[anchor=west,inner sep=1pt] at (#1+.14+#4*.115,#2) {#4};
 }
-\node[anchor=west,font=\rmfamily\bfseries] at (0,4.15) {(a) Publication year and venue};
-\node[anchor=west,font=\rmfamily\bfseries] at (6.9,4.15) {(b) Evaluated model families};
-\node[anchor=west,font=\rmfamily\bfseries] at (0,-.42) {(c) Optimization approaches};
-\node[anchor=west,font=\rmfamily\bfseries] at (6.9,-.42) {(d) Evaluation modalities};
+\node[panel heading] at (0,4.15) {(a) Publication year and venue};
+\node[panel heading] at (6.9,4.15) {(b) Evaluated model families};
+\node[panel heading] at (0,-.42) {(c) Optimization approaches};
+\node[panel heading] at (6.9,-.42) {(d) Evaluation modalities};
 \foreach \level in {0,5,10,15,20}{
   \pgfmathsetmacro{\tickheight}{.7+.14*\level}
   \draw[black!16] (.60,\tickheight)--(6.39,\tickheight);

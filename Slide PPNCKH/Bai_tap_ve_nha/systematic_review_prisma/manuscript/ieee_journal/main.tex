@@ -12,6 +12,8 @@
 \makeatother
 \usetikzlibrary{arrows.meta,patterns}\newcommand{\surveycheck}{\tikz[x=.8ex,y=.8ex]{\draw[line width=.44pt] (0,.49)--(.35,.13)--(1.13,.99);}}\newcommand{\surveyadj}{\tikz[x=.8ex,y=.8ex]{\draw[line width=.44pt] (0,0)--(1.1,0)--(.55,.99)--cycle;}}
 \newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Keep right-aligned numeric columns in place when reducing their heading font.
+\newcommand{\compactcolumnheading}[1]{\phantom{#1}\llap{\footnotesize #1}}
 \newcommand{\groupcite}[2]{\csname grp#1#2\endcsname}
 \newcommand{\groupn}[2]{\csname num#1#2\endcsname}
 \input{technical_macros}

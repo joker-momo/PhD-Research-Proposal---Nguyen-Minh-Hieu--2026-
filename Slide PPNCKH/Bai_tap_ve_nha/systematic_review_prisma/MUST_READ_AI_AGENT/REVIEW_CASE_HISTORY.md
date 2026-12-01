@@ -883,3 +883,22 @@ LOCKED: captions’ text, figure art, table captions, manuscript sections, citat
 
 - Cả hai bản dùng cùng cách căn giữa chú thích hình vừa một dòng. Hình 1 và Hình 5 đổi vị trí theo chiều ngang. So ảnh ở tỷ lệ 2× trên đủ 37 trang xác nhận chỉ hai vùng chú thích mỗi bản đổi. Lớp chữ, số trang và đích điều hướng khớp bản nền. ZIP giữ 136 thành viên và 135 dòng SHA-256. S2 khớp và PRISMA vẫn 48/88/0.
 - Kiểm độc lập lúc `2026-12-01T19:23:12+07:00`, `caption_scope`, SHA-256 diff `73d8dd5ce592f09d495348744b17edd2f175c7f723c368a734cdee7413e7349e`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hình 1 và 5 trong hai PDF lệch tâm dưới 0,05 pt. Hình 2–4, chữ và đích PDF giữ nguyên. 135 mã băm hợp lệ; S2 và PRISMA 48/88/0 giữ nguyên. Hai lượt dựng lại từ ZIP khớp ảnh và lớp chữ trên 37 trang.
+
+
+### Đồng bộ cỡ chữ tiêu đề hình và đầu cột bảng IEEE Anh
+
+- Bàn giao hai lượt sửa trên nhánh Hình 3. Kiểm lại lúc `2026-12-02T06:35:54+07:00`. Chấp nhận yêu cầu đồng bộ cỡ chữ. Đối chiếu HK-V03 và quy tắc phạm vi bản thảo. Không thay đổi nội dung báo cáo PRISMA hay vị trí các mục.
+
+```text
+BASELINE: abc60c2e0d7306d394f82bff67d54745ff00b953. Author-authorized typography handoff. No PRISMA reporting item changes.
+ALLOWED_EDITS:
+- F3 | IEEE technical_architecture_figure.tex | three Fig. 3 panel headings | use footnotesize bold and retain boxes.
+- F2/F4 | IEEE technical_overview_figure.tex and technical_taxonomy_figure.tex | four panel headings per figure | match the effective Fig. 3 type size and retain geometry.
+- T2/T5/T8 | IEEE editorial_mechanism_setting.tex, editorial_outcome_coverage.tex and adjudication_audit_table.tex | Table II, V and VIII headers | use regular type near 8 pt and retain text, wraps and column geometry.
+- T-width | IEEE main.tex | near Y column definition | preserve original numeric heading widths.
+ALLOWED_SYNC: English main.pdf only; review history and automation decision log.
+LOCKED: all other typography and layout, scientific content and data, captions, citations, declarations, Vietnamese edition, S1–S4, S2, PRISMA 48/88/0.
+```
+
+- Kiểm độc lập chỉ đọc `typography_takeover_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. SHA-256 diff ứng viên `3335aa441aaf4609de4065d4c304b531faf78b5aa42cc4643bd107034434ae9f` gồm bảy tệp nguồn và PDF Anh. So PyMuPDF ở 288 dpi trên 18 trang. Không có pixel thay đổi ngoài 11 tiêu đề Hình 2–4 và đầu cột Bảng II, V và VIII. Văn bản, kích thước trang và liên kết giữ nguyên. Cỡ đo được khoảng 11,58 pt đậm cho tiêu đề hình và 7,97 pt thường cho đầu cột. Lượt dựng LaTeX riêng khớp chữ và ảnh trên cả 18 trang.
+- Kiểm S2, sơ đồ và PRISMA 48/88/0, bản Việt và gói giữ nguyên trên nhánh này. Kết quả áp dụng cho ứng viên dựa trên `abc60c2`. Khi tích hợp cần dựng PDF trên nền `main` có phần khai báo đã duyệt.
