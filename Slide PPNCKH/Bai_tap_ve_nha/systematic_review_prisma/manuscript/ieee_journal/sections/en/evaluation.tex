@@ -56,15 +56,15 @@ Across the indoor task sequence, ASAP reports 2.32 s/task with four devices and 
 \toprule
 Study & Workload / setup & Method A & Baseline B & Metric & Values A / B & Conditions and locator \\
 \midrule
-\cite{R0080} & CIFAR-10, edge and cloud & Proposed policy & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (edge), ResNet-101 (cloud), 100 Mb/s, three seeds, \mbox{mean $\pm$ CI}, p. 5, Table I \\
-\cite{R0080} & Same model and data pair & Proposed policy & GSUP & Latency (ms) & $120\pm3$ / $117\pm3$ & Same condition and uncertainty; edge, transfer and cloud, p. 5, Table I \\
+\cite{R0080} & CIFAR-10, edge and cloud & Proposed policy & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (edge), ResNet-101 (cloud), 100 Mb/s, three seeds, \mbox{mean $\pm$ CI}, Table I (p. 5), rate on p. 6 \\
+\cite{R0080} & Same model and data pair & Proposed policy & GSUP & Latency (ms) & $120\pm3$ / $117\pm3$ & Per sample, including edge, transfer and cloud. Same conditions and CI, Table I (p. 5) \\
 \cite{R0092} & VGG-16, two UAVs in simulation & DDCI & Comm-Min & Deadline success (\%) & $71.6\pm3.4$ / $64.4\pm4.3$ & \mbox{Mean $\pm$ SD} over 30 common-seed episodes; all arrivals, p. 13, Table V \\
 \cite{R0075} & CIFAR-10, profiled and modeled links & CIDER & Full Final Exit & Compute + radio (ms) & 26.85 / 38.81 & Routing boundary only; frozen test router, p. 10, Table III \\
 \cite{R0074} & Llama-2 7B FP16, 64 tokens & Orion & Cloud-Edge-Opt & Prefill (ms) & 8,864 / 46,522 & Simulated four-node case, 1,000 Mb/s inter-UAV, 200 Mb/s air--ground, p. 16, Sect. 4.2 and Fig. 4 \\
 \cite{R0074} & Same parameterized simulation & Orion & Edge-Solo & Prefill (ms) & 8,864 / 8,047 & Same workload; single-device fit in this setting, p. 16, Sect. 4.2 and Fig. 4 \\
 \cite{R0014} & ResNet-152, 720 by 1280 video & ASAP, 20 devices & ASAP, four devices & Task sequence (s/task) & 1.32 / 2.32 & Indoor devices; span of 100 tasks divided by 100, p. 12, Table III \\
 \cite{R0062} & Faster R-CNN stream, embedded prototype & Three participating UAVs & Four participating UAVs & Rate (fps) & $\sim$2 / $\sim$3 & Stages reallocated after disabling device communication, p. 6, UAV unavailability test \\
-\cite{R0125} & YOLO11m frame detection & Four workers & One worker & Rate (fps) & 22.4 / 6.9 & Four threads per worker; total worker thread allocations are 16 and 4, p. 3, Table I and Sect. IV.B \\
+\cite{R0125} & YOLO11m frame detection & Four workers & One worker & Rate (fps) & 22.4 / 6.9 & Four threads per worker; 16 vs. 4 total threads. Fig. 1 (four workers) and Table I (one worker), p. 3 \\
 \bottomrule
 \end{tabular}
 \end{table*}

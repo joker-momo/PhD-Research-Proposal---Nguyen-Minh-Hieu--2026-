@@ -56,15 +56,15 @@ Với chuỗi tác vụ trong nhà, ASAP báo cáo 2.32 s/tác vụ khi dùng b�
 \toprule
 Nghiên cứu & Tải / thiết lập & Phương pháp A & Đối chứng B & Chỉ số & Giá trị A / B & Điều kiện và vị trí nguồn \\
 \midrule
-\cite{R0080} & CIFAR-10, biên và đám mây & Chính sách đề xuất & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (biên), ResNet-101 (đám mây), 100 Mb/s, ba hạt giống, \mbox{trung bình $\pm$ CI}, tr. 5, Bảng I \\
-\cite{R0080} & Cùng cặp mô hình và dữ liệu & Chính sách đề xuất & GSUP & Độ trễ (ms) & $120\pm3$ / $117\pm3$ & Cùng điều kiện và thước đo bất định, gồm xử lý ở biên, truyền và xử lý trên đám mây, tr. 5, Bảng I \\
+\cite{R0080} & CIFAR-10, biên và đám mây & Chính sách đề xuất & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (biên), ResNet-101 (đám mây), 100 Mb/s, ba hạt giống, \mbox{trung bình $\pm$ CI}, Bảng I (tr. 5), tốc độ ở tr. 6 \\
+\cite{R0080} & Cùng cặp mô hình và dữ liệu & Chính sách đề xuất & GSUP & Độ trễ (ms) & $120\pm3$ / $117\pm3$ & Độ trễ mỗi mẫu gồm biên, truyền và đám mây. Cùng điều kiện và CI. Bảng I, tr. 5 \\
 \cite{R0092} & VGG-16, hai UAV mô phỏng & DDCI & Comm-Min & Đạt hạn chót (\%) & $71.6\pm3.4$ / $64.4\pm4.3$ & \mbox{Trung bình $\pm$ SD} trên 30 lượt dùng cùng bộ hạt giống, tính mọi yêu cầu đến, tr. 13, Bảng V \\
 \cite{R0075} & CIFAR-10, liên kết được đo đặc trưng và mô hình hóa & CIDER & Full Final Exit & Tính toán + vô tuyến (ms) & 26.85 / 38.81 & Chỉ trong phạm vi định tuyến, bộ định tuyến cố định khi thử, tr. 10, Bảng III \\
 \cite{R0074} & Llama-2 7B FP16, 64 token & Orion & Cloud-Edge-Opt & Nạp trước (ms) & 8,864 / 46,522 & Mô phỏng bốn nút, 1,000 Mb/s giữa UAV, 200 Mb/s không--đất, tr. 16, Mục 4.2 và Hình 4 \\
 \cite{R0074} & Cùng mô phỏng tham số hóa & Orion & Edge-Solo & Nạp trước (ms) & 8,864 / 8,047 & Cùng tải, mô hình vừa một thiết bị trong cấu hình này, tr. 16, Mục 4.2 và Hình 4 \\
 \cite{R0014} & ResNet-152, video 720 × 1280 & ASAP, 20 thiết bị & ASAP, bốn thiết bị & Chuỗi tác vụ (s/tác vụ) & 1.32 / 2.32 & Các thiết bị trong nhà, tổng thời gian của 100 tác vụ chia 100, tr. 12, Bảng III \\
 \cite{R0062} & Luồng Faster R-CNN, nguyên mẫu nhúng & Ba UAV tham gia & Bốn UAV tham gia & Tốc độ (fps) & $\sim$2 / $\sim$3 & Phân bổ lại các giai đoạn sau khi tắt liên lạc của thiết bị, tr. 6, phép thử mất khả dụng UAV \\
-\cite{R0125} & Phát hiện trên khung hình với YOLO11m & Bốn nút xử lý & Một nút xử lý & Tốc độ (fps) & 22.4 / 6.9 & Bốn luồng mỗi nút, tổng số luồng lần lượt 16 và 4, tr. 3, Bảng I và Mục IV.B \\
+\cite{R0125} & Phát hiện trên khung hình với YOLO11m & Bốn nút xử lý & Một nút xử lý & Tốc độ (fps) & 22.4 / 6.9 & 4 luồng mỗi nút, tổng 16 và 4. Hình 1 (4 nút), Bảng I (1 nút), tr. 3 \\
 \bottomrule
 \end{tabular}
 \end{table*}

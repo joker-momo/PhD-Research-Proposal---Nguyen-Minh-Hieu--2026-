@@ -824,3 +824,27 @@ LOCKED: other manuscript source, keywords, citations, bibliography, figures/tabl
 - **Tái kiểm.** Hai PDF đều 18 trang. Bản dựng từ ZIP khớp văn bản, pixel render và tọa độ đích của liên kết trên từng trang. Giữ 136 thành viên, 7 thành viên cập nhật hợp lệ và 135/135 checksum khớp. Kiểm thử PRISMA 7/7 và kiểm thử phạm vi 15/15. S2 giữ nguyên, PRISMA 48/88/0.
 
 SHA-256: PDF Anh `6423f943e5a47990b92c8fe7fec16db0b02272ca8f13fba72df60bbca0b173a4`, PDF Việt `c80c0144f04e8458fc8e6021789217e937655d949020f7afae4fe14d17148ddd`, ZIP `48a307ad20714aa9d8a6730f65f53c4d3bb5b21451eaf2cb3aaf9d617e0ece93`.
+
+
+## Rà trích dẫn và đơn vị IEEE bằng K-Dense
+
+- 2026-12-01T18:12:35+07:00. Nền `36112f405e74cdef4d1f69110e446305b12be30a`. Ý kiến HK-Q04, HK-S02, HK-S03, HK-V08, HK-V10. PRISMA 10a, 19 và 27.
+- Phạm vi do tác giả giao: rà toàn bài bằng hai skill mới và liệt kê đầy đủ các sửa đổi. Giữ số liệu, mức kết luận và đóng băng S2 cùng PRISMA 48/88/0.
+- A1, `sections/en/architectures.tex` và bản dịch `sections/vi/architectures.tex`, câu ngay sau `eq:link`: ghi đơn vị bit, bit/s và giây, giữ công thức.
+- A2, `sections/en/evaluation.tex` và bản dịch `sections/vi/evaluation.tex`, hai dòng R0080 tại `tab:outcomes`: phân biệt Bảng I ở trang 5 với điều kiện 100 Mb/s ở trang 6; độ trễ tính trên mỗi mẫu, gồm biên, truyền và đám mây. Giữ kiểu CI, giá trị và cùng điều kiện.
+- A3, cùng hai tệp và bảng, dòng R0125: chỉ rõ Hình 1 cho bốn worker và Bảng I cho một worker. Giữ fps, giá trị và số luồng.
+- A4, `references.bib`, R0113: thêm URL nhà xuất bản. Kiểm DOI vẫn bỏ trống, 57 khóa và thứ tự trích dẫn giữ nguyên.
+- A5, `supplement_s4.md`, các mục Công thức (2), Bảng VI và R0157: đồng bộ đơn vị, điều kiện và vị trí, tách Hình 6 trang 5 khỏi phần diễn giải trang 6.
+- Chỉ được đồng bộ `main.pdf`, `main_vi.pdf`, checklist nếu vị trí trang thay đổi, bản ZIP S1–S4 và các bản ghi tác vụ. Các phần còn lại của hai bản thảo, S1–S3, dữ liệu gốc, quyết định, khai báo AI và giới hạn của hồ sơ R1/R2 được khóa.
+- Đồng ý với các chỉnh sửa về khả năng truy nguyên và biên độ diễn giải. Cảnh báo BibTeX do Early Access hoặc mã bài không phải căn cứ để điền tập hay số trang. Giữ các kết quả có điều kiện chưa xác minh ngoài phần tổng hợp tương ứng.
+- Áp dụng Citation Management và Uncertainty and Units. Soạn các chỉnh sửa nguồn Anh theo Scientific Writing rồi rà văn phong bằng Humanizer. Bản Việt chuyển ngữ các chỗ tương ứng từ bản Anh.
+
+### Đối chiếu sau khi sửa
+
+- Trích dẫn: 57 khóa được gọi và xuất ở mỗi bản, không có khóa thiếu, thừa hoặc trùng. So metadata Crossref cho 53 DOI. Crossref trả 429 đối với R0002, R0006 và R0022. Ba DOI, tiêu đề và hội nghị tương ứng đều có ở trang đầu PDF nhà xuất bản lưu trong repo. Với R0113, trang bài xác nhận danh tính và chỉ cho tiền tố DOI. Liên kết trực tiếp đến trang nhà xuất bản hoạt động trong hai PDF. Cảnh báo về tập, trang của bài Early Access hoặc mã bài được giữ theo mức metadata xác minh được. R0058 và R0145 có mã bài lưu trong BibTeX nhưng mẫu IEEE hiện không in trường eid. DOI của hai bài vẫn được in.
+- Đơn vị và số đo: cả 98 mục giữ lại từ 36 nghiên cứu có giá trị, đơn vị, vị trí nguồn, điều kiện và dòng đối chiếu của người đọc. So PDF gốc: lớp văn bản đủ kiểm 91 mục. Kiểm bằng render cho bảy mục ở R0048 tr. 12 Bảng III, R0054 tr. 5 Bảng I và R0095 tr. 10 Hình 9(c). Chín đối sánh được kiểm theo phương pháp, đối chứng và điều kiện nguồn. Cách ghi CI của R0080 và SD của R0092 giữ nguyên. Không gộp số đo hoặc suy độ bất định mới từ số liệu rời.
+- Bản Anh và bản Việt đều 18 trang. Hình, bảng, công thức và các mục trong checklist giữ nguyên trang. Gói S1–S4 giữ đủ 136 tệp và 135 SHA-256. Hai bản dựng từ gói khớp 18/18 trang mỗi bản về hình ảnh, lớp chữ, đích liên kết và URL.
+- Giữ nguyên S2, dòng dữ liệu RQ5, hai Abstract, khai báo AI và PRISMA 48/88/0. Tái lập κ = 0,613467 với 110 cặp trùng và 26 cặp khác từ 136 cặp lưu trữ. Bộ kiểm PRISMA và đối chiếu phạm vi chạy qua 22 kiểm thử.
+- 2026-12-01T18:19:58+07:00. Kiểm độc lập bởi subagent kdense_scope. Lần đầu FAIL A5 vì tên mục R0157 và ghi nhận câu dịch A2 chưa chỉ đúng đối tượng đo. Sau sửa, PASS cả A1–A5 và phạm vi. Đối chiếu Công thức (2) tr. 7, Bảng VI tr. 14, [31] tr. 17 Anh và tr. 18 Việt với PDF, nguồn gốc và ZIP. Không phát hiện sửa ngoài phạm vi.
+
+SHA-256: main.pdf a8fde8436524fec5ff4aec0ea0495a056d74248d6474483971142381d3a6dbeb, main_vi.pdf abf34fbd644fe0e43d6604b34cf1c10e11d733889028ea36df645134785db4af, HK261_IEEE_S1-S4.zip 6229e25e958e564a946336c5f3b523fffbdd5547de0d356eb23c4e9146bf0e5d.
