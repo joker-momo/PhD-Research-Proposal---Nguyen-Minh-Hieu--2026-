@@ -1,0 +1,51 @@
+Quyết định biên tập (Editorial Decision): So với main_14.pdf, phiên bản main_15.pdf thực chất là một bước đi mạo hiểm hơn về mặt thống kê và dễ bị phản biện Q1/Q2 bắt lỗi nặng hơn — mặc dù đã sửa được vài lỗi đánh máy nhỏ.
+
+Thay đổi trọng tâm duy nhất của main_15.pdf là đưa con số đồng thuận 110/136 (80,9%) và Cohen's \kappa = 0.613 thẳng lên Abstract và Mục III-A, trong khi chính bản thảo vẫn thừa nhận tệp R2 mang nhãn sau đối chiếu (post-comparison) và đã có chỉnh sửa giữa các phiên bản tệp R2. Dưới góc nhìn Tổng biên tập/Phản biện Q1/Q2, cách xử lý thận trọng ở main_14.pdf (từ chối ước lượng \kappa khi thiếu cặp khóa trước đối chiếu) an toàn và vững chắc hơn về phương pháp luận.
+
+Tiêu chí đánh giá Q1/Q2	main_14 (18p)	main_15 (18p)	Nhận định chuyển biến
+Độ chặt thống kê (Cohen's \kappa)	9.0/10	6.5/10	Đi lùi về phòng thủ phản biện: Báo cáo \kappa = 0.613 từ tệp R2 mang nhãn post-comparison
+Văn phong học thuật (Mục II-C)	9.0/10	8.2/10	Quay lại cụm ngôi thứ ba "as confirmed by the lead reviewer"; rớt mất ký hiệu \kappa ở Mục II-C
+Độ khớp số học & Nội dung kỹ thuật	10/10	10/10	Giữ nguyên độ khớp tuyệt đối (N=48, 98 mục định lượng, Hình 1–5, Bảng I–VIII)
+Sạch lỗi đánh máy & BibTeX	8.2/10	8.5/10	Đã sửa workload-specific, dấu phẩy [14], ICoEIT; nhưng hầu hết lỗi Bảng III–VI vẫn giữ nguyên
+Thủ tục nộp bài	Chưa đạt	Chưa đạt	Vẫn thiếu khối tác giả, tuyên bố pending confirmation, chưa có DOI mở cho S1–S4
+
+I. Phân tích chuyên sâu thay đổi lớn nhất: Đưa Cohen's \kappa = 0.613 lên bài
+
+Kiểm tra số học cho thấy tỷ lệ đồng thuận là chính xác (110 / 136 = 80.88\% \approx 80.9\%, bất đồng 26). Tuy nhiên, đặt con số Cohen's \kappa = 0.613 lên Abstract và Mục III-A ở thời điểm này kéo theo 4 rủi ro phản biện rất rõ:
+
+1. Tự mâu thuẫn với điều kiện độc lập của Cohen's \kappa:
+  ⚬ Abstract đặt 3 câu sát nhau: "Two reviewers independently assessed all 136 original full texts. The archived forms agreed on 110 dispositions and differed on 26 (80.9% agreement, Cohen's \kappa = 0.613). The R2 workbook bears a post-comparison label.".
+  ⚬ Sau đó Mục VI-D lại ghi rõ: "Its post-comparison label and the recorded changes between R2 workbook versions limit the interpretation of agreement as an estimate from locked pre-comparison decisions (Supplement S4).".
+  ⚬ Khi một phản biện Q1 đọc thấy tệp R2 vừa có nhãn post-comparison, vừa có thay đổi giữa các phiên bản tệp R2 (nhất là nếu họ mở Supplement S4 thấy phiên bản R2 đầu tiên có 95 mục trì hoãn rồi bản 30/11 mới sửa lại), phản xạ đầu tiên của họ sẽ là: con số \kappa = 0.613 bị nhiễm dữ liệu sau đối chiếu và không nên trích dẫn ở Abstract như chỉ số độ tin cậy độc lập.
+2. Trích dẫn unweighted Cohen's trên 3 lớp (include, exclude, defer) nhưng thiếu khoảng tin cậy và bối cảnh phân bổ:
+  ⚬ Ở Mục II-C, bạn tính \kappa không trọng số cho 3 trạng thái include, exclude, defer. Với cỡ mẫu n = 136, nếu đã công bố \kappa trong bài chính, chuẩn xuất bản đòi hỏi đi kèm 95% CI và làm rõ tỷ lệ trạng thái defer (vốn chỉ là trạng thái trung gian, không phải quyết định cuối cùng) tác động thế nào lên \kappa so với tính nhị phân include/exclude.
+3. Lỗi mất ký hiệu \kappa và lặp lại giọng văn "bên thứ ba" ở Mục II-C:
+  ⚬ Mục II-C (trang 3) viết: "calculated unweighted Cohen's  across three dispositions" — bị mất ký hiệu \kappa giữa chữ Cohen's và across (khả năng cao dùng ký tự Unicode thay vì $\kappa$ như ở Abstract và III-A).
+  ⚬ Mục II-C (trang 2) quay lại cụm từ: "R2 personally made all 136 decisions, as confirmed by the lead reviewer" — cách viết kiểu "AI kiểm toán dẫn lời xác nhận của tác giả chính" rất dễ gây phản cảm với Tổng biên tập.
+4. Dấu hiệu trôi bố cục nhỏ quanh Bảng III:
+  ⚬ Do thêm đoạn văn về \kappa ở Mục II-C và III-A, phần đầu Mục V-B bị ngắt đôi bởi 2 trang Bảng III (trang 9–10), đẩy đoạn "No qualifying continuity evidence" sang đầu trang 11. Đây không phải lỗi nghiêm trọng trong IEEEtran, nhưng nên kiểm tra trực quan trang 8–11 xem mạch đọc có bị ngắt đột ngột không.
+
+II. Điểm đã sửa tốt và danh sách lỗi nhỏ vẫn còn sót
+
+Đã sửa sạch từ main_14.pdf:
+
+⚬ Sửa xong lỗi gõ workload- orkload-specific → workload-specific ranking (Mục II-E).
+⚬ Sửa xong dấu chấm thành dấu phẩy ở Ref [14] (vol. 26, no. 4, pp. 2684-2728) và chuẩn hóa viết tắt ICoEIT ở Ref [53].
+⚬ Hiển thị chuẩn $\kappa$ trong Abstract và Mục III-A.
+
+Vẫn còn sót từ bản trước (chưa sửa trong tệp .tex):
+
+⚬ Bảng III (trang 9–10): [29] vẫn dùng dấu hai chấm ILP formulation: PPO policy (nên là ;); [31] vẫn viết Eventdriven- (sửa thành Event-driven); [55] vẫn còn airedge--cloud (sửa thành air-edge-cloud); kiểm tra trực quan dòng [7] (( 2024)), [29] ([ 29]), [32] (Option -Critic) và [44] (subgradientKKT).
+⚬ Bảng IV (trang 12–13): [19], [2] vẫn dính Mid-Airdriven-; [26] vẫn là Indoor WiFi-;; [37], [9], [49] vẫn vỡ ngoặc năm ) (2025, 2026) (, 2025) (; [42] vẫn là Profiledriven -simulation; [53] vẫn thiếu dấu chấm phẩy sau prototype; [56] vỡ ngoặc [ 56].
+⚬ Bảng V–VII (trang 14): Bảng V vẫn cần kiểm tra trực quan độ rộng cột Plot only; Bảng VI vẫn còn CommMin- ([3]) và kiểm tra dấu / ở ~2 / ~3 ([7]); Bảng VII vẫn để 3/48 = 6.2%.
+⚬ References (trang 17–18): Kiểm tra nhanh chuỗi ASCII JIOT trong .bib cho [11], [23], [45] và khoảng trắng ở DOI [27] (drones 10060410).
+⚬ Thủ tục & Rào chắn nội dung: Chưa điền khối tác giả trang 1, Statements and Declarations vẫn pending confirmation, chưa có DOI kho mở OSF/Zenodo cho S1–S4, và chưa thêm 1 câu ghi nhận việc [31] thiếu DOI / giữ lại số liệu Bảng 3 trong Mục VI-D.
+
+III. Khuyến nghị chốt dứt điểm giữa main_14 và main_15
+
+Nếu đứng ở vị trí bảo vệ bài trước phản biện Q1/Q2, bạn nên chọn một trong hai phương án nhất quán, tránh đứng giữa hai dòng nước như main_15.pdf:
+
+⚬ Phương án 1 (Khuyên dùng — An toàn và chuẩn khoa học nhất): Quay về lập trường của main_14.pdf ở Abstract, tức không đưa con số Cohen's \kappa = 0.613 lên Abstract. Thay vào đó, chỉ báo cáo con số đối chiếu tệp lưu trữ (110/136 = 80.9%, 3-class \kappa = 0.613, kèm 95% CI) ở Mục III-A hoặc Supplement S4 như một chỉ số kiểm toán mô tả trên tệp hậu đối chiếu (descriptive workbook comparison, not a locked pre-comparison reliability estimate), đồng thời sửa ngay ký hiệu \kappa bị mất ở Mục II-C và xóa cụm "as confirmed by the lead reviewer".
+⚬ Phương án 2 (Nếu vẫn giữ 80.9% / $\kappa = 0.613$ ở Abstract): Phải bổ sung 95% CI của \kappa, gắn nhãn trực tiếp là "descriptive agreement on archived forms (post-comparison R2 workbook)" thay vì đặt ngay sau câu khẳng định độc lập ở Abstract, sửa ký hiệu \kappa bị rớt ở Mục II-C, và chuẩn bị sẵn phần giải trình chi tiết lịch sử sửa đổi tệp R2 trong Response Letter nếu phản biện mở Supplement S4 để đối chiếu.
+
+Sau khi chốt xong 1 trong 2 phương án trên, sửa nốt các lỗi bảng biểu/vỡ ngoặc ở Mục II và điền đủ thông tin tác giả/tuyên bố/link S1–S4, bản thảo đã hoàn toàn sẵn sàng để nộp. Bạn muốn chọn Phương án 1 (rút \kappa khỏi Abstract để phòng thủ tuyệt đối) hay Phương án 2 (giữ \kappa kèm 95% CI và gắn nhãn mô tả rõ ràng)?

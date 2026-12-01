@@ -1,7 +1,7 @@
 # HK261 — Hồ sơ phản biện và lịch sử xử lý
 
 Quay về [Sổ nhận xét](REVIEW_REGRESSION_REGISTER.md) để tra theo mã, từ khóa
-hoặc tài liệu gốc F01–F21. Hồ sơ này ghi **đánh giá nội bộ dựa trên bằng
+hoặc tài liệu gốc F01–F22. Hồ sơ này ghi **đánh giá nội bộ dựa trên bằng
 chứng**. Một đề xuất của Codex chỉ trở thành quyết định tác giả khi có xác
 nhận truy được. Các đánh giá được hồi cứu từ bản góp ý và Git; các ngày dưới
 đây là ngày của mốc có chứng cứ. Với nguồn thiếu ngày nhận hoặc chưa xác định
@@ -22,6 +22,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 13:45–13:51 | `826043c` → `b90dda6` | Làm rõ R0113; giữ R0090-Q05 ngoài tổng RQ5. Số RQ5 đổi 99 → 98, vẫn 36 bài đóng góp; PRISMA vẫn 48/88/0. [HK-Q02](#hk-q02). |
 | 2026-12-01 từ 13:57 | `732baf3` và lần bổ sung hồ sơ này | Đưa nguồn F21 và các vòng cũ vào sổ; đối chiếu F21 với `b90dda6`; ghi rõ phần đồng ý, phần cần phản biện và phần còn thiếu. [Chỉ mục F21](#chỉ-mục-f21), [HK-P01](#hk-p01), [HK-R03](#hk-r03). |
 | 2026-12-01 14:12 | Bản sửa trên nền `97e77b8` | Sửa Hình 1, mô tả 47 hồ sơ, Bảng VIII và trang của [57]. Kiểm hai bản IEEE và ZIP. [Đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21). |
+| 2026-12-01 14:54 | Bản sửa trên nền `891449b` | Đưa số đối chiếu hai phiếu vào S4, giữ mô tả đánh giá độc lập của R1/R2. [F22](#đối-chiếu-sau-sửa-f22). |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -449,3 +450,32 @@ Liên quan PRISMA 2, 8, 16a, 23c và 27.
 | Nhận xét | Đánh giá và hướng xử lý | Kết quả đối chiếu |
 | --- | --- | --- |
 | Có thể tính mức đồng thuận từ hai phiếu R1/R2 do tác giả chỉ định. | Đồng ý tính trên phiếu R1 gốc và phiếu R2 ngày 30/11 do tác giả xác nhận. Giới hạn diễn giải vì phiếu R2 mang nhãn sau đối chiếu và có hai thay đổi trạng thái giữa các phiên bản. Ghi riêng xác nhận của tác giả rằng R2 trực tiếp đưa ra cả 136 quyết định. | **PASS**. Hai phép đọc cục bộ ghép đủ 136 mã, trùng 110, khác 26 và κ = 1403/2287. [S4](../manuscript/ieee_journal/supplement_s4.md#agreement-between-the-archived-screening-forms) có bảng chéo, nguồn và giới hạn. Hai PDF và checklist khớp. S2 và PRISMA 48/88/0 đối chiếu nguyên byte. Tính chất khóa trước đối chiếu của đúng phiên bản dùng tính κ vẫn chưa được chứng minh từ hồ sơ. |
+
+## Đối chiếu sau sửa F22
+
+Nguồn [F22](history/reviewer_feedback/main15-editorial-review.txt) dùng tên main_15.pdf.
+Codex đối chiếu bản IEEE ở mốc nền `891449b` và kiểm tra bản sửa lúc
+`2026-12-01T14:54:08+07:00`. Tác giả duyệt hướng sửa trong cuộc trao đổi về F22.
+Mục PRISMA chịu ảnh hưởng gồm 2, 8, 13 (chỉ vị trí trang), 16a, 23c và 27.
+
+| Mã | Đánh giá và hướng xử lý | Việc đã làm và đối chiếu |
+| --- | --- | --- |
+| F22.01 · HK-R02 | Đồng ý giới hạn phép tính ở hai phiếu lưu trữ. Tác giả xác nhận hai người đọc và quyết định độc lập. Tên phiên bản và hai thay đổi trạng thái chưa đủ để xác minh cặp phiếu khóa trước đối chiếu. | **PASS**. Tr. 1 hai PDF giữ vai trò hai người duyệt, 136 toàn văn và số cuối 48/88. §III-A chuyển phép đối chiếu sang S4. §VI-D nêu nhãn của tệp, hai lần đổi trạng thái và giới hạn diễn giải. |
+| F22.02 · HK-R02 | Đồng ý trình bày phân bố ba trạng thái. Giữ phép tính mô tả đúng hai phiếu quan sát, vì vậy dùng bảng chéo và mẫu số trực tiếp. | **PASS**. [S4](../manuscript/ieee_journal/supplement_s4.md#agreement-between-the-archived-screening-forms) giữ 16 mục chờ của R1 như một trạng thái riêng và ghi công thức tái tính. Ghép đúng 136 mã, trùng 110, khác 26, κ = 1403/2287. Không thêm CI hay quy đổi nhị phân. |
+| F22.03 · HK-R01/HK-R02 | Đồng ý viết trực tiếp vai trò R2 ở §II-C. Nhận xét mất ký hiệu κ không có căn cứ ở bản nền, nơi LaTeX dùng lệnh toán học và PDF hiển thị ký hiệu. | **PASS**. §II-C hai bản ghi R2 tự đưa ra toàn bộ 136 quyết định trên phiếu R2 và không tra S2 khi sàng lọc. S4 giữ xác nhận của tác giả và toàn bộ phép tính κ. |
+| F22.04 · HK-V10 | Đồng ý kiểm bố cục ở ảnh trang. Giữ phương án dùng hai trang cho Bảng III theo bố cục IEEE hiện tại. | Đã kiểm hai PDF. Bản Anh chuyển đoạn “No qualifying continuity evidence” từ đầu tr. 11 về tr. 8. Phần cuối §V-B tiếp tục ở tr. 11 sau Bảng III tr. 9–10. Bản Việt có Bảng III tr. 8–9 và §V-B ở tr. 10–11. Chỉ mục trang đã được sửa trong S4. |
+| F22.05 · HK-V02/HK-V09 | Đồng ý kiểm lại hiển thị và mã nguồn. Nhận xét về từ vỡ, ngoặc và DOI không cho thấy lỗi dữ liệu tại các vị trí kiểm. 3/48 = 6,25%, được hiển thị 6,2% theo quy tắc làm tròn về chữ số chẵn khi đúng nửa. | Đã kiểm Bảng III–VII và đối chiếu mã LaTeX/BibTeX. Giữ các bảng, trích dẫn và cách làm tròn hiện có. |
+| F22.06 · HK-Q02/HK-P07 | Đồng ý giữ điều kiện đưa vào RQ5 và ghi rõ tình trạng metadata. §V-C và S4 đã có hai thông tin này. | **PASS** cho nội dung hiện có. R0113 tiếp tục được đưa vào tập nghiên cứu. Năm mục số liệu của R0113 ở ngoài tổng RQ5. DOI cấp bài và hồ sơ phản biện riêng chưa có bằng chứng xác minh. |
+| F22.07 · HK-X01 | Đồng ý rằng hồ sơ nộp còn thiếu phần cần tác giả xác nhận. Yêu cầu định danh kho mở phụ thuộc chính sách tạp chí và quyền công bố dữ liệu. | **Chờ tác giả** về tên, thứ tự, cơ quan và người liên hệ, khai báo đóng góp, tài trợ, xung đột lợi ích và phương án công bố phụ lục. |
+
+Cả 36 trang khớp nội dung, ảnh và liên kết ngoài khi dựng lại từ ZIP. Đủ
+111 mã băm. Checklist có đủ 27 mục PRISMA và 12 mục Abstract. Bảy kiểm thử
+PRISMA đạt. S2 và dữ liệu luồng giữ nguyên ở 48/88/0.
+
+SHA-256 của đầu ra trong [thư mục IEEE](../manuscript/ieee_journal/).
+
+```text
+c6d8be4b9d4a6db1fccc9ebad5a1ed9c668d570dd049a6baaa7ca4ef65987b07  main.pdf
+4fea0ae903e8b71bbbbebe736d5329cbed4eb7d38da85b01988a15994bce3e6d  main_vi.pdf
+bb2dfd584a97be9ff4b57735f9291871364bf32b38dd6a634acf6177861d0279  HK261_IEEE_S1-S4.zip
+```

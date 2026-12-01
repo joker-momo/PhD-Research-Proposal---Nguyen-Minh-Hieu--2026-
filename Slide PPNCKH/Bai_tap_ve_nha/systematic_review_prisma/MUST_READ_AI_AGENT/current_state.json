@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:44:05+07:00",
+  "updated_at": "2026-12-01T14:54:08+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_r2_agreement_pending_local_approval",
-    "summary": "The bilingual IEEE revision reports the lead reviewer’s confirmation of R2 ownership and the comparison of two specified archived forms. S2 and PRISMA remain 48 included, 88 excluded and zero awaiting. The revision awaits local integration approval."
+    "status": "ieee_s4_agreement_pending_local_approval",
+    "summary": "The bilingual IEEE revision on merged baseline 891449b confines the descriptive archived-form comparison to S4. Both editions report independent full-text eligibility assessment and the final PRISMA counts of 48 included, 88 excluded and zero awaiting. The verified revision awaits local integration approval."
   },
   "task": {
-    "task_id": "hk261-ieee-r2-archived-agreement",
+    "task_id": "hk261-ieee-s4-descriptive-agreement",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T14:40:14+07:00",
-    "completed_at": "2026-12-01T14:44:05+07:00",
-    "updated_at": "2026-12-01T14:44:05+07:00",
-    "decision_id": "hk261-ieee-r2-archived-agreement-v1",
+    "started_at": "2026-12-01T14:51:15+07:00",
+    "completed_at": "2026-12-01T14:54:08+07:00",
+    "updated_at": "2026-12-01T14:54:08+07:00",
+    "decision_id": "hk261-ieee-s4-descriptive-agreement-v1",
     "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-r2-archived-agreement-closeout",
+    "task_id": "hk261-ieee-s4-descriptive-agreement-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await user approval of the exact IEEE R2 agreement revision before merging it locally.",
+    "action": "Await user approval of the exact bilingual IEEE revision that confines archived-form statistics to S4 before merging locally.",
     "acceptance": "Merge the approved commit locally, verify both PDFs and the supplement archive, and clean the task branch and worktree."
   },
   "project": {

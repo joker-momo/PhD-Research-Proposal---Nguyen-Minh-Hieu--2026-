@@ -6,9 +6,10 @@ Sổ duy nhất để tra các nhận xét về bản thảo, bộ dữ liệu v
 
 - [Dòng thời gian có căn cứ](REVIEW_CASE_HISTORY.md#dòng-thời-gian-có-căn-cứ)
 - [Hồ sơ theo mã](REVIEW_CASE_HISTORY.md#hồ-sơ-theo-mã)
-- [Nguồn góp ý F01–F21](#nguồn-nhận-xét)
+- [Nguồn góp ý F01–F22](#nguồn-nhận-xét)
 - [Từng ý trong nhận xét F21, bản main_13](REVIEW_CASE_HISTORY.md#chỉ-mục-f21)
 - [Đối chiếu sau sửa F21](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f21)
+- [Đối chiếu sau sửa F22, bản main_15](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22)
 - [Nhật ký chạy kiểm](#nhật-ký-chạy-kiểm)
 
 Bấm mã ở cột đầu để mở phần phản biện, cách xử lý, kết quả và điều kiện đóng.
@@ -115,6 +116,7 @@ hồi được nguồn cũ khác, bổ sung vào đây và gắn với mã đang
 | F19 | [Biên tập IEEE về R1/R2 và mã hóa](history/reviewer_feedback/ieee-editorial-review-r1-r2.txt) | HK-R01–R02/R05, HK-Q01–Q04, HK-C02–C04, HK-X01, HK-V03–V10 |
 | F20 | [Tường thuật R1/R2, main_12](history/reviewer_feedback/main12-r1-r2.txt) | HK-P02, HK-R01–R04, HK-X01 |
 | F21 | [Biên tập main_13](history/reviewer_feedback/main13-editorial-review.txt) | HK-P01–P02/P06–P07, HK-R01–R04, HK-Q01–Q02/Q04–Q05, HK-C04, HK-S02–S03, HK-X01, HK-V01–V10 |
+| F22 | [Biên tập main_15](history/reviewer_feedback/main15-editorial-review.txt) | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 |
 
 ### Hồ sơ đối chiếu trong repo
 
@@ -134,3 +136,4 @@ Các lần kiểm trong bảng này tra theo mã. Mở [hồ sơ phản biện](
 | 2026-12-01 | `b90dda6` | Codex | HK-P02, HK-Q01, HK-V10 | **PASS** cho số và gói tại mốc này theo [nhật ký xác minh](../automation/decision_log.jsonl), quyết định `hk261-r1-r2-authoritative-v1` và `hk261-ieee-r0090-q05-outside-rq5-v1`. PASS số lượng không bao trùm cặp nhãn–số của HK-P01. |
 | 2026-12-01 14:12 (+07) | Nền `97e77b8`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f21) | Codex | HK-P01, HK-R03–R04, HK-V08, HK-V10 | **PASS** cho các sửa đổi F21 được giao. Hai PDF tr. 2–5, 16 và 18. Checklist mục 8, 16, S4 và 111/111 mã băm trong ZIP khớp. Hai bản dựng lại từ ZIP khớp đủ trang. S2 giữ nguyên, PRISMA 48/88/0. |
 | 2026-12-01 14:19 (+07) | Nền `bfbc462`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#xác-minh-bổ-sung-f21) | Codex | HK-P07, HK-R02, HK-V10 | **PASS** cho xác minh bản xuất bản R0113, bổ sung giới hạn tính κ ở tr. 1 hai bản và tái dựng từ ZIP. DOI cấp bài và hồ sơ phản biện riêng còn thiếu bằng chứng công khai. S2, PRISMA 48/88/0 và RQ5 giữ nguyên. |
+| 2026-12-01 14:54 (+07) | Nền `891449b`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22) | Codex | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 | **PASS** cho sửa cách trình bày, đối chiếu bảng chéo, bản dựng, checklist và gói. Chờ tác giả về hồ sơ nộp. |
