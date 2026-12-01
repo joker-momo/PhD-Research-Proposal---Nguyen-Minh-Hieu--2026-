@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:25:12+07:00",
+  "updated_at": "2026-12-01T14:44:05+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_f21_merged_local",
-    "summary": "The F21 revisions were merged into local main at 3ed3cdd. The official S2 register, both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
+    "status": "ieee_r2_agreement_pending_local_approval",
+    "summary": "The bilingual IEEE revision reports the lead reviewer’s confirmation of R2 ownership and the comparison of two specified archived forms. S2 and PRISMA remain 48 included, 88 excluded and zero awaiting. The revision awaits local integration approval."
   },
   "task": {
-    "task_id": "hk261-f21-prisma-state-sync",
+    "task_id": "hk261-ieee-r2-archived-agreement",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T14:24:47+07:00",
-    "completed_at": "2026-12-01T14:25:12+07:00",
-    "updated_at": "2026-12-01T14:25:12+07:00",
-    "decision_id": "hk261-f21-prisma-state-sync-v1",
-    "checkpoint_path": "MUST_READ_AI_AGENT/current_state.json"
+    "started_at": "2026-12-01T14:40:14+07:00",
+    "completed_at": "2026-12-01T14:44:05+07:00",
+    "updated_at": "2026-12-01T14:44:05+07:00",
+    "decision_id": "hk261-ieee-r2-archived-agreement-v1",
+    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
-    "task_id": "hk261-f21-prisma-state-sync-closeout",
+    "task_id": "hk261-ieee-r2-archived-agreement-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await user approval of the state-sync commit before merging it locally.",
-    "acceptance": "The user approves the exact state-sync commit, then local merge and cleanup pass."
+    "action": "Await user approval of the exact IEEE R2 agreement revision before merging it locally.",
+    "acceptance": "Merge the approved commit locally, verify both PDFs and the supplement archive, and clean the task branch and worktree."
   },
   "project": {
     "target_venue": "SN Computer Science",

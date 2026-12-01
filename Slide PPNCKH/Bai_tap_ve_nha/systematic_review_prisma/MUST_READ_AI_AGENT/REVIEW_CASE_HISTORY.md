@@ -440,3 +440,12 @@ SHA-256 của đầu ra trong [thư mục IEEE](../manuscript/ieee_journal/).
 818c403685b42dc622ce990b9ce1bd501c3e37363bf0c51c62336248ba8d3b50  main_vi.pdf
 7e320554086422cc0f6b27f83182a0a069967d01ea00f1c7c1543d9dd44cbfa2  HK261_IEEE_S1-S4.zip
 ```
+
+## Rà lại F21.09 và HK-R02 sau xác nhận về R2
+
+Mốc đối chiếu `482f726`. Hoàn tất kiểm tra lúc `2026-12-01T14:44:05+07:00`.
+Liên quan PRISMA 2, 8, 16a, 23c và 27.
+
+| Nhận xét | Đánh giá và hướng xử lý | Kết quả đối chiếu |
+| --- | --- | --- |
+| Có thể tính mức đồng thuận từ hai phiếu R1/R2 do tác giả chỉ định. | Đồng ý tính trên phiếu R1 gốc và phiếu R2 ngày 30/11 do tác giả xác nhận. Giới hạn diễn giải vì phiếu R2 mang nhãn sau đối chiếu và có hai thay đổi trạng thái giữa các phiên bản. Ghi riêng xác nhận của tác giả rằng R2 trực tiếp đưa ra cả 136 quyết định. | **PASS**. Hai phép đọc cục bộ ghép đủ 136 mã, trùng 110, khác 26 và κ = 1403/2287. [S4](../manuscript/ieee_journal/supplement_s4.md#agreement-between-the-archived-screening-forms) có bảng chéo, nguồn và giới hạn. Hai PDF và checklist khớp. S2 và PRISMA 48/88/0 đối chiếu nguyên byte. Tính chất khóa trước đối chiếu của đúng phiên bản dùng tính κ vẫn chưa được chứng minh từ hồ sơ. |
