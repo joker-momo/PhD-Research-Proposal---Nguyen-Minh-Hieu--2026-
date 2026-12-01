@@ -1,0 +1,391 @@
+# HK261 — Hồ sơ phản biện và lịch sử xử lý
+
+Quay về [Sổ nhận xét](REVIEW_REGRESSION_REGISTER.md) để tra theo mã, từ khóa
+hoặc tài liệu gốc F01–F21. Hồ sơ này ghi **đánh giá nội bộ dựa trên bằng
+chứng**. Một đề xuất của Codex chỉ trở thành quyết định tác giả khi có xác
+nhận truy được. Các đánh giá được hồi cứu từ bản góp ý và Git; các ngày dưới
+đây là ngày của mốc có chứng cứ. Với nguồn thiếu ngày nhận hoặc chưa xác định
+được commit của PDF mà người phản biện xem, giữ thông tin đó là chưa rõ.
+
+## Dòng thời gian có căn cứ
+
+| Ngày (UTC+07) | Mốc | Sự kiện và mã tra cứu |
+|---|---|---|
+| Trước bản IEEE | F01–F13; thứ tự bản PDF xem ở tên nguồn, ngày từng góp ý chưa xác lập | Hình thành các nhận xét về nguồn tìm kiếm, full text, phạm vi, thẩm định, tổng hợp và trình bày. [Hồ sơ đối chiếu Springer](../restart_2026_11_26/synthesis/final_46/editorial_response.md) liên kết cách xử lý từng góp ý ở mốc cũ. |
+| 2026-11-28 01:15–01:54 | `8105b06` → `485ac4a` → `b62e51c` | Chỉnh căn cứ continuity, chuyển sang IEEE và ghi rõ hai vòng sàng lọc có AI hỗ trợ. [HK-R01](#hk-r01), [HK-C01](#hk-c01), [HK-S02](#hk-s02). |
+| 2026-11-28 01:58–02:39 | `ed946b1`, `ec7af1b`, `514b14e`, `6c9999e` | Chuẩn hóa WCNC, phương trình, giọng văn, font, hình và chú thích. [HK-V01](#hk-v01), [HK-V04](#hk-v04), [HK-V08](#hk-v08), [HK-V09](#hk-v09). |
+| 2026-11-28 11:19–13:46 | `ad3c4dc`, `0ccb8a9`, `5e6831e` | Vòng phản biện F16–F17, sửa kết quả mô tả/độ bất định và lưu phiên bản phiếu sàng lọc lúc đó. [HK-R02](#hk-r02), [HK-Q01](#hk-q01), [HK-Q04](#hk-q04). |
+| 2026-11-30 18:12–22:06 | `41b9c19`, `f6a5e01`, `7798cef`, `76a0506` | Sửa nguồn R0019/R0118, chốt mã bộ giải, lưu phiếu R2 chuẩn và đối chiếu lý do loại với S2 ở giai đoạn cũ. [HK-C01](#hk-c01), [HK-C03](#hk-c03), [HK-R02](#hk-r02), [HK-S03](#hk-s03). |
+| 2026-11-30 22:21–23:43 | `a5b35bc`, `5bce52b`, `9d0e6a4`, `eb86a27` | Đồng bộ quy trình R1/R2, các chỉnh sửa bảng đã duyệt, hai bản IEEE và phản hồi có căn cứ. [HK-R01](#hk-r01), [HK-R05](#hk-r05), [HK-S03](#hk-s03). |
+| 2026-12-01 00:24–12:56 | `f900957`, `41548a1`, `278a95f`, `ce1ad97`, `893869d` | Lưu phạm vi kiểm PDF gốc, tiêu chí mã hóa, phiếu thẩm định đã điền, biên bản đồng thuận và chín ca trong Bảng VIII. [HK-R03](#hk-r03), [HK-R04](#hk-r04), [HK-R05](#hk-r05), [HK-C02](#hk-c02). |
+| 2026-12-01 13:35 | `34290ac` | Đưa đồng thuận và kiểm nguồn vào S2, hai bản IEEE và phụ lục. Mốc 48/88/0; kho RQ5 khi đó có 99 mục được tổng hợp. [HK-P02](#hk-p02), [HK-P07](#hk-p07), [HK-Q01](#hk-q01). |
+| 2026-12-01 13:45–13:51 | `826043c` → `b90dda6` | Làm rõ R0113; giữ R0090-Q05 ngoài tổng RQ5. Số RQ5 đổi 99 → 98, vẫn 36 bài đóng góp; PRISMA vẫn 48/88/0. [HK-Q02](#hk-q02). |
+| 2026-12-01 từ 13:57 | `732baf3` và lần bổ sung hồ sơ này | Đưa nguồn F21 và các vòng cũ vào sổ; đối chiếu F21 với `b90dda6`; ghi rõ phần đồng ý, phần cần phản biện và phần còn thiếu. [Chỉ mục F21](#chỉ-mục-f21), [HK-P01](#hk-p01), [HK-R03](#hk-r03). |
+
+Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
+hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
+Ghi ngày và múi giờ khi biết, người ghi/kiểm, phiên bản PDF hoặc commit, và
+trang/vị trí. Không dùng ngày ghi hồi cứu làm ngày của lần xử lý cũ. Dùng
+`git show <commit>` để xem từng lần thay đổi được nêu ở trên hoặc bên dưới.
+
+## Đọc và kết luận một hồ sơ
+
+- **Đánh giá** ghi Đồng ý toàn bộ / Đồng ý một phần / Không đồng ý / Chưa đủ
+  bằng chứng, kèm lý do và nguồn. Một nhận xét nhiều ý dùng mã con, kể cả
+  khi có phần được đồng ý và phần bị bác bỏ trong cùng một câu. Nếu còn chờ
+  tác giả, ghi riêng và dẫn nguồn khi tác giả chốt.
+- **Hướng xử lý** ghi việc dự định, phạm vi và tiêu chí đạt. **Việc đã xử lý**
+  ghi việc thực tế và commit hoặc bằng chứng. Nếu chưa làm hoặc chưa tìm lại
+  được chứng cứ lịch sử, ghi rõ.
+- **Đối chiếu sau xử lý** lưu trước → sau, kết quả quan sát so với kỳ vọng,
+  phiên bản, trang/tệp và người kiểm. PASS chỉ áp dụng điều đã kiểm. Ghi
+  FAIL, N/A kèm lý do hoặc Chưa kiểm cho từng ý tương ứng. Khi chỉ kiểm mốc
+  trước sửa, nêu rõ đó là kiểm hiện trạng.
+- **Kết luận bao phủ** ghi Đạt đủ / Đạt một phần / Chưa đạt / Chưa xác minh,
+  hoặc **Đã giải trình** cho đề xuất không nhận khi đã có căn cứ cụ thể.
+  Đóng toàn bộ mã chỉ khi đã xử lý hoặc giải trình tất cả ý ban đầu và đã
+  kiểm lại các ý có sửa. Mỗi ý còn lại cần có hành động tiếp theo hoặc lý do
+  giữ giới hạn. Bổ sung vòng mới bên dưới thay vì thay lại kết luận cũ.
+
+## Hồ sơ theo mã
+
+Các mục được lập hồi cứu ngày 01/12/2026. Đối chiếu hiện trạng mặc định ở
+`b90dda6` trừ khi ghi mốc khác. Mỗi tiêu đề là một liên kết ổn định dùng từ
+sổ chính.
+
+### HK-P01
+
+- **Đánh giá.** Đồng ý toàn bộ. S2 và JSON PRISMA có E6=1 và E4=0; hai Hình 1 hiển thị lý do E4.
+- **Hướng xử lý.** Đồng bộ theo cặp mã–nhãn–số đếm từ sổ, rồi so §III-A, hai Hình 1, checklist và ZIP.
+- **Việc đã xử lý.** Chưa sửa bản thảo. Đã xác định hai nguồn TeX của Hình 1 và mục nguồn F21 II.1.
+- **Đối chiếu và đánh giá lại.** Kiểm hiện trạng FAIL: `b90dda6`, hai PDF tr. 4 E6=1 và tr. 5 nhãn E4=1; đối chiếu S2 và JSON.
+- **Kết luận bao phủ.** Chưa đạt. Chờ lần sửa Hình 1 và kiểm lại hai bản.
+
+### HK-P02
+
+- **Đánh giá.** Đồng ý toàn bộ với nguy cơ dùng hai tập song song. S4 là lịch sử rà soát; S2 hiện hành quyết định tập tổng hợp.
+- **Hướng xử lý.** Đưa kết quả được tác giả chốt vào S2, dựng lại đầu ra và gắn nhãn mốc cũ.
+- **Việc đã xử lý.** `34290ac` đồng bộ tập 48, §III-A và S1–S4. Trước đó `893869d` ghi chín ca trong Bảng VIII.
+- **Đối chiếu và đánh giá lại.** PASS về mẫu số ở `b90dda6`: 136=48+88+0, §III-A hai PDF và S2. HK-P01 theo dõi riêng các lý do loại.
+- **Kết luận bao phủ.** Đạt đủ cho lệch tập dữ liệu. Giữ phép kiểm số và nhãn khi cập nhật.
+
+### HK-P03
+
+- **Đánh giá.** Đồng ý một phần. Khác phạm vi và trường có thể ảnh hưởng độ phủ. Tỷ lệ ACM/IEEE và số kỷ yếu tự chúng chưa chứng minh truy vấn sai hay nền tảng nào gây nhiễu.
+- **Hướng xử lý.** Lưu lệnh, nguồn, ngày, trường và kết quả. Báo rõ nếu chạy đối chứng khác cấu hình.
+- **Việc đã xử lý.** Bản khóa 26/11, S1 và manifest ghi đúng quy trình; §VI-D nêu thu ACM thủ công và giới hạn nguồn.
+- **Đối chiếu và đánh giá lại.** Đối chiếu số khóa 63+110+404+116=693. Bằng chứng hiện có chưa định lượng được phần chênh do trường hoặc số kỷ yếu cho một đối chứng phân lập.
+- **Kết luận bao phủ.** Đạt một phần về tái hiện. Câu hỏi nguyên nhân còn mở; khi có đối chứng đủ điều kiện lưu thành mốc riêng.
+
+### HK-P04
+
+- **Đánh giá.** Đồng ý một phần. Bài mốc năm 2021 ngoài bản khóa cho thấy hạn chế truy xuất; thêm thẳng vào tập sẽ bỏ qua quy trình xét đủ điều kiện.
+- **Hướng xử lý.** Ghi giới hạn. Nếu mở rộng, lập quy tắc lần trích dẫn/nguồn bổ sung trước, chạy, sàng lọc rồi đối chiếu luồng PRISMA.
+- **Việc đã xử lý.** §VI-D nêu thiếu WoS và tìm có mục tiêu DistInference; giữ ngoài tập đã khóa.
+- **Đối chiếu và đánh giá lại.** Bản 48 vẫn có 0 bài năm 2021 trong tập. Chưa có kết quả phép đo recall, gold set hay chaining đầy đủ.
+- **Kết luận bao phủ.** Đạt một phần về minh bạch, phần mở rộng là việc riêng.
+
+### HK-P05
+
+- **Đánh giá.** Đồng ý một phần. Cần đúng thứ tự tìm kiếm, protocol và sửa đổi; đăng ký muộn chỉ có giá trị công khai từ thời điểm đăng ký.
+- **Hướng xử lý.** Ghi thời điểm thực và liên kết protocol, S1, checklist. Chỉ ghi registry khi có.
+- **Việc đã xử lý.** §II-A, S1 và checklist 24a–c mô tả các thay đổi và tình trạng đăng ký.
+- **Đối chiếu và đánh giá lại.** Đối chiếu mốc `b90dda6` bằng §II-A/checklist. Cổng phát hành vẫn yêu cầu xác nhận trên gói cuối; chưa có bằng chứng đăng ký triển vọng.
+- **Kết luận bao phủ.** Đạt một phần. Giới hạn về thời điểm đã nêu.
+
+### HK-P06
+
+- **Đánh giá.** Đồng ý một phần. Trường hợp ranh giới và nhầm phiên bản là vấn đề thực. Phân loại lại cần áp dụng tiêu chí đã khóa trên PDF thích hợp.
+- **Hướng xử lý.** Kiểm từng mã và phiên bản; xét riêng phạm vi, bằng chứng thực nghiệm, dạng xuất bản và quan hệ giữa báo cáo.
+- **Việc đã xử lý.** `34290ac` ghi các chốt R0028/E3, R0081/E7, R0271/R0308/R0238 E3; [S4](../manuscript/ieee_journal/supplement_s4.md) dẫn trang.
+- **Đối chiếu và đánh giá lại.** PASS cho ca đã chốt dựa vào S2/S4 và lý do. Chưa có kiểm bao phủ lại toàn bộ nhóm biên/SwarmChain trong lần này.
+- **Kết luận bao phủ.** Đạt một phần cho cả nhóm; khi thay scope, kiểm từng ca đang giữ hoặc loại.
+
+### HK-P07
+
+- **Đánh giá.** Đồng ý một phần. Thiếu DOI trong BibTeX và thiếu điều kiện đo từng kết quả đều có cơ sở. Chỉ mục/uy tín và đề xuất loại chưa có đủ căn cứ; đó là câu hỏi khác với hai quyết định về eligibility và RQ5.
+- **Hướng xử lý.** Giữ quyết định chọn của hai người; kiểm publisher/DOI riêng; giữ ngoài tổng RQ5 dòng thiếu điều kiện.
+- **Việc đã xử lý.** `34290ac` đưa R0113 vào; `826043c` chỉnh lời giải thích về giới hạn. [Phiếu kiểm theo dòng](../restart_2026_11_26/extraction/rq5_uniform/r0113_r0090_review_2026-12-01.md) truy được.
+- **Đối chiếu và đánh giá lại.** PASS ở S2 và §V-C cho quyết định chọn và năm dòng ngoài tổng. Chưa kiểm nhà xuất bản/chỉ mục.
+- **Kết luận bao phủ.** Đạt một phần; metadata mở. Không mở lại quyết định chọn chỉ dựa trên nhận xét về DOI.
+
+### HK-R01
+
+- **Đánh giá.** Đồng ý toàn bộ về báo cáo nhất quán, gồm quyền quyết định của người, vai trò hai công cụ và tách các vòng.
+- **Hướng xử lý.** Đối chiếu §II-C, Abstract, §VI-D, Bảng VIII, khai báo và ledger theo từng đợt.
+- **Việc đã xử lý.** `b62e51c`, `9d0e6a4`, `34290ac` phân biệt sơ bộ AI, sàng lọc R1/R2 và kết quả sau thảo luận.
+- **Đối chiếu và đánh giá lại.** PASS cho các vai trò chính ở §II-C và S4 của `b90dda6`; các số 10/126 được giữ như lịch sử. Độ rõ của Abstract theo HK-R02.
+- **Kết luận bao phủ.** Đạt đủ mục phân vai ở mốc kiểm, giữ phép kiểm khi sửa prose.
+
+### HK-R02
+
+- **Đánh giá.** Đồng ý một phần. Cần minh bạch về thiếu phiếu khóa; việc hai người đọc độc lập theo xác nhận và việc có hồ sơ đủ để tính kappa là hai mệnh đề khác nhau.
+- **Hướng xử lý.** Chỉ tính đồng thuận trước thảo luận nếu có cặp gốc truy xuất; kiểm Abstract và giới hạn cùng lúc.
+- **Việc đã xử lý.** `a5b35bc`, `41548a1` chỉnh vai trò; §VI-D và S4 ở `b90dda6` nêu chưa reconstruct được cặp quyết định.
+- **Đối chiếu và đánh giá lại.** PASS cho giới hạn ở §VI-D/S4; chưa đạt độ tự giải thích được đề xuất cho Abstract khi đọc riêng. Chưa có cơ sở dùng 45/47 hoặc 33,1% làm đồng thuận gốc.
+- **Kết luận bao phủ.** Đạt một phần. Còn câu báo hiệu giới hạn trong Abstract nếu chọn xử lý theo F21.
+
+### HK-R03
+
+- **Đánh giá.** Đồng ý toàn bộ về độ tự giải thích của §II-C. S4 đã có năm nhóm với tổng 47, vì vậy không thiếu căn cứ gốc.
+- **Hướng xử lý.** Bổ sung xuất xứ của 47 tại lần nêu đầu; phân biệt hai hồ sơ xác minh sau.
+- **Việc đã xử lý.** `34290ac` đã lưu 6+4+16+9+12 trong S4. Chưa sửa bổ sung trong §II-C.
+- **Đối chiếu và đánh giá lại.** Kiểm hiện trạng ở hai bản: S4 PASS về căn cứ; §II-C FAIL về xuất xứ; đối chiếu 19/26/2 khi thảo luận, 19/28/0 sau.
+- **Kết luận bao phủ.** Đạt một phần. Chờ cập nhật và đọc độc lập §II-C ở cả hai bản.
+
+### HK-R04
+
+- **Đánh giá.** Đồng ý một phần. Đếm 4 và 3 khớp khi tách R0238 ngoài bảng; người đọc vẫn cần chỉ dẫn để tự đối chiếu.
+- **Hướng xử lý.** Chỉ rõ 3+1, hai ca xác minh và liên kết thư mục cho hai ca thêm. Không làm bảng trông như toàn bộ 47.
+- **Việc đã xử lý.** `893869d` ghi chín ca. `34290ac` đưa quyết định vào S2, S4 ghi E2→E3 cho R0238; §III-A dẫn S4.
+- **Đối chiếu và đánh giá lại.** PASS về sổ 9/47 và 3+1. Hướng dẫn, trích dẫn và ghi chú hai ca trong chính bảng chưa đạt đủ yêu cầu F21.
+- **Kết luận bao phủ.** Đạt một phần. Mở riêng HK-R04 khi cập nhật bảng và §III-A.
+
+### HK-R05
+
+- **Đánh giá.** Đồng ý một phần. Tuyên bố con người kiểm PDF phải theo đúng phạm vi và mốc; 12/887 là số lịch sử, còn dấu vết các đợt sau có phạm vi khác.
+- **Hướng xử lý.** Đối chiếu từng nhóm phiếu và attestation chuyển mốc. Tách kiểm nguồn, trích xuất kép và đối soát AI.
+- **Việc đã xử lý.** `f900957`, `278a95f`, `34290ac` ghi xác nhận 244 dòng, phiếu 460 phán định và hai bài bổ sung, tổng 480 phán định.
+- **Đối chiếu và đánh giá lại.** S4 phân biệt các đợt và các tuyên bố. Phạm vi trích xuất kép độc lập còn thiếu chứng cứ; không tính 244+460 thành một mẫu số đồng nhất.
+- **Kết luận bao phủ.** Đạt một phần theo phạm vi có hồ sơ. Giữ giới hạn với các thủ tục chưa được chứng minh.
+
+### HK-R06
+
+- **Đánh giá.** Đồng ý một phần. Ô trống, mã không ghép được và tài liệu xác nhận nhóm có thể làm sai thống kê. F04 phản ánh công cụ/phiên bản được góp ý.
+- **Hướng xử lý.** Kiểm ô trống, trùng khóa, mẫu số và phiên bản S2 bằng ca kiểm riêng khi sửa công cụ đó.
+- **Việc đã xử lý.** Đã lưu đề xuất và các test mô tả trong F04; chưa ghi nhận triển khai script này trong lần lập hồ sơ.
+- **Đối chiếu và đánh giá lại.** Chưa kiểm bản triển khai theo từng ca F04; kết quả bộ kiểm tra PRISMA hiện hành không thay cho đối chứng này.
+- **Kết luận bao phủ.** Chưa xác minh. Mở lại khi dùng công cụ để công bố số đối chiếu.
+
+### HK-Q01
+
+- **Đánh giá.** Đồng ý toàn bộ. Cần tách độ phủ nghiên cứu, số dòng định lượng, plot-only và unresolved.
+- **Hướng xử lý.** Tái tính từ ledger và kiểm từ Abstract tới Bảng V, S3/S4.
+- **Việc đã xử lý.** `34290ac` cập nhật 99 = 52+47. `b90dda6` chuyển một dòng ra ngoài tổng.
+- **Đối chiếu và đánh giá lại.** PASS ở `b90dda6`: 98=52+46, 36/48 đóng góp, 11 plot-only, 1 unresolved; [JSON kết quả](../restart_2026_11_26/synthesis/final_46/recomputed_counts.json).
+- **Kết luận bao phủ.** Đạt đủ cho nhất quán số; đây là mốc so sánh của lần kiểm sau.
+
+### HK-Q02
+
+- **Đánh giá.** Đồng ý toàn bộ về việc thiếu quy thuộc theo từng giá trị. Một bài mô tả nhiều thiết lập không đủ để gán riêng mọi giá trị.
+- **Hướng xử lý.** Dùng cùng tiêu chí RQ5 với R0113 và R0090; giữ dữ liệu nguồn của dòng bị loại khỏi tổng.
+- **Việc đã xử lý.** `826043c`, `b90dda6` ghi quyết định từng dòng và giữ ngoài tổng R0090-Q05.
+- **Đối chiếu và đánh giá lại.** PASS đối chiếu [hồ sơ 10 dòng](../restart_2026_11_26/extraction/rq5_uniform/r0113_r0090_review_2026-12-01.md): giữ bốn R0090, giữ ngoài tổng năm R0113 và một R0090.
+- **Kết luận bao phủ.** Đạt đủ cho quy tắc và các dòng được nêu; điều kiện đo không được tài liệu gốc cung cấp vẫn là giới hạn.
+
+### HK-Q03
+
+- **Đánh giá.** Đồng ý một phần. Quy tắc số đầu tiên giới hạn tính đại diện, nhưng đổi hậu nghiệm hoặc đọc ước lượng đồ thị có thể dẫn tới thiên lệch mới.
+- **Hướng xử lý.** Báo đúng quy tắc và ảnh hưởng; thiết kế/ghi trước quy trình mới nếu tái trích xuất.
+- **Việc đã xử lý.** §II-D và luật RQ5 ghi quy tắc thống nhất, điều kiện giữ và loại.
+- **Đối chiếu và đánh giá lại.** Đối chiếu quy tắc và giới hạn ở bản IEEE. Chưa làm số hóa đồ thị, xếp bậc outcome hay liên hệ tác giả trong phạm vi này.
+- **Kết luận bao phủ.** Đạt một phần về giải trình; quy trình mở rộng là thay đổi phương pháp riêng.
+
+### HK-Q04
+
+- **Đánh giá.** Đồng ý một phần. CI, SD, baseline và workload phải đúng; kết quả thắng hoặc trade-off mạnh hơn cần chứng cứ thống kê tương ứng.
+- **Hướng xử lý.** Kiểm chín đối sánh trên PDF gốc và các nguồn, rồi so Bảng VI và lời diễn giải.
+- **Việc đã xử lý.** `ad3c4dc`, `0ccb8a9` làm rõ CI giao nhau và thống kê mô tả; `41b9c19` áp dụng vị trí nguồn được chốt cho R0118.
+- **Đối chiếu và đánh giá lại.** Có đối chiếu lịch sử trong S4 và [chín đối sánh](../restart_2026_11_26/synthesis/final_46/contrast_evidence.csv); chưa tái kiểm đủ chín nguồn trong lần lập sổ.
+- **Kết luận bao phủ.** Đạt một phần. Kiểm lại từng đối sánh trước khi thay lời kết luận.
+
+### HK-Q05
+
+- **Đánh giá.** Đồng ý một phần. Độ nhạy theo loại nghiên cứu có ích. Cùng nhóm tác giả chưa đủ bằng chứng về dùng lại thí nghiệm hay tính không độc lập.
+- **Hướng xử lý.** Giữ kịch bản planning; đánh giá riêng bộ thiết kế cho họ bài/nhóm tác giả nếu có chứng cứ.
+- **Việc đã xử lý.** `34290ac`, `b90dda6` tính lại theo bộ 48 và cập nhật RQ5.
+- **Đối chiếu và đánh giá lại.** [Độ nhạy hiện hành](../restart_2026_11_26/synthesis/final_46/scope_sensitivity.json) truy được cho hai planning. Chưa chạy các kịch bản họ nghiên cứu khác.
+- **Kết luận bao phủ.** Đạt một phần; giữ phạm vi phân tích hiện có.
+
+### HK-C01
+
+- **Đánh giá.** Đồng ý một phần. Hai bộ mã có thể gây lệch thật; thay taxonomy để chi tiết hơn là đề xuất khác với lỗi nhất quán.
+- **Hướng xử lý.** So từng hàng tới bảng/hình; giữ ghi chú cho thiết kế đa nhãn và liên kết R0019/R0082.
+- **Việc đã xử lý.** `8105b06`, `41b9c19`, `34290ac` thống nhất mã và cập nhật R0019 theo xác nhận.
+- **Đối chiếu và đánh giá lại.** PASS về số tổng hợp và mã tại mốc; mức dùng chung thí nghiệm giữa R0019/R0082 chưa xác lập, xem [đối chiếu nguồn](../restart_2026_11_26/synthesis/final_46/r0082_review.md).
+- **Kết luận bao phủ.** Đạt cho lỗi hai bộ mã; phần mở rộng taxonomy và họ bài còn riêng.
+
+### HK-C02
+
+- **Đánh giá.** Đồng ý một phần. Cần quy tắc bench dễ áp dụng, nhưng modality cấp study và từng số đo không nhất thiết trùng.
+- **Hướng xử lý.** Dùng điều kiện chạy thực của thành phần/hệ thống và điều kiện của từng số đo; thử bốn ca ranh giới.
+- **Việc đã xử lý.** `41548a1` làm rõ tiêu chí; S4 có các ca thử; `b90dda6` dùng điều kiện cấp kết quả cho RQ5.
+- **Đối chiếu và đánh giá lại.** §II-E/Bảng IV/Hình 2(d) mô tả cấp nghiên cứu; §V-C và ledger ghi điều kiện chưa rõ của từng kết quả.
+- **Kết luận bao phủ.** Đạt cho phân biệt hai cấp. Tiếp tục kiểm bốn ca khi sửa mã.
+
+### HK-C03
+
+- **Đánh giá.** Đồng ý một phần. Có heuristic hỗ trợ không tự động làm bộ giải thành Hybrid; cần xét nó có tham gia quyết định phân bổ suy luận không.
+- **Hướng xử lý.** Ghi tiêu chí quyết định chính, tái kiểm NetMoE và ca PPO phối hợp heuristic.
+- **Việc đã xử lý.** `f6a5e01` chốt R0068/R0044/R0118; `41548a1` làm rõ cách diễn giải.
+- **Đối chiếu và đánh giá lại.** PASS mã ở sổ coding và tiêu chí §II-E/S4: RL, Hybrid, RL tương ứng.
+- **Kết luận bao phủ.** Đạt đủ về tính nhất quán theo tiêu chí đã duyệt.
+
+### HK-C04
+
+- **Đánh giá.** Đồng ý một phần về giới hạn của công cụ tự xây. Tỷ lệ ở trần/sàn không tự chứng minh coding sai; cỡ báo cáo và N/A cần căn cứ từng miền.
+- **Hướng xử lý.** Ghi định nghĩa và bằng chứng từng miền; phân biệt engineering appraisal với RoB và certainty.
+- **Việc đã xử lý.** `278a95f` lưu phiếu 460; `34290ac` nâng lên 480 khi thêm hai bài.
+- **Đối chiếu và đánh giá lại.** PASS đếm mỗi miền 48 và D09 41 not reported trong JSON kết quả. Chưa có đánh giá phân tầng theo độ dài/dạng báo cáo.
+- **Kết luận bao phủ.** Đạt một phần; giữ giới hạn của công cụ.
+
+### HK-S01
+
+- **Đánh giá.** Đồng ý một phần. Bảng khảo sát cần thể hiện khác biệt có bằng chứng; ký hiệu đọc thiếu do parser cần kiểm trực quan trước khi kết luận.
+- **Hướng xử lý.** Giữ độ phủ corpus và ma trận đối chiếu; khi mở rộng khảo sát, ghi cách thu và tiêu chí chọn.
+- **Việc đã xử lý.** Bản IEEE phục hồi các bảng kỹ thuật; Bảng I có chú giải ký hiệu. §VI-D tự giới hạn là một mẫu khảo sát.
+- **Đối chiếu và đánh giá lại.** Đã có vị trí đối chiếu và phạm vi tại mốc; chưa xây lại bảng từ toàn bộ nhóm secondary trong lần này.
+- **Kết luận bao phủ.** Đạt một phần; còn đề xuất mở rộng khảo sát và phép kiểm dễ đọc.
+
+### HK-S02
+
+- **Đánh giá.** Đồng ý một phần. Yêu cầu benchmark phải rõ và liên hệ được với điểm đo; thí điểm mới là công việc riêng với bằng chứng riêng.
+- **Hướng xử lý.** Dùng đơn vị, đầu mốc sự kiện và đầu ra hợp lệ; ghi quy trình/kiểm định nếu có chạy.
+- **Việc đã xử lý.** `8105b06`, `0ccb8a9` chỉnh continuity và ký hiệu. §VI đề xuất cách đánh giá.
+- **Đối chiếu và đánh giá lại.** Bản kiểm phân biệt đề xuất và thí nghiệm; chưa có thí điểm. Công thức (3) còn phép kiểm trình bày ở HK-V07.
+- **Kết luận bao phủ.** Đạt một phần. Giữ kết luận trong phạm vi bằng chứng hiện có.
+
+### HK-S03
+
+- **Đánh giá.** Đồng ý toàn bộ. Khi sửa locator hoặc diễn giải, các đầu ra dùng chung khóa phải nhất quán.
+- **Hướng xử lý.** Đối chiếu ID trực tiếp và vị trí PDF; truy Bảng III–IV, Hình 2/4, claim matrix và S4.
+- **Việc đã xử lý.** `475c66d`, `41b9c19`, `5bce52b`, `34290ac` ghi các cải chính R0223, R0019, R0118 và những dòng liên quan.
+- **Đối chiếu và đánh giá lại.** PASS cho ca đã xử lý theo log và đối chiếu mốc. Chưa có rà lại toàn bộ bảng và mọi claim trong lần mở rộng sổ.
+- **Kết luận bao phủ.** Đạt một phần cho nhóm rộng; kiểm lại các khóa bị tác động khi sửa tiếp.
+
+### HK-X01
+
+- **Đánh giá.** Đồng ý một phần. Trường tác giả/declarations còn chờ là thiếu sót thực tế. DOI kho công khai và lựa chọn nền tảng phụ thuộc kế hoạch chia sẻ, quyền tài liệu và quy định nơi nộp.
+- **Hướng xử lý.** Xác nhận metadata và declarations với tác giả; đối chiếu yêu cầu dữ liệu của nơi nộp khi xác định đích.
+- **Việc đã xử lý.** Đã có mục khai báo AI và S1–S4; các trường còn chờ được ghi trong bản thảo và hồ sơ công việc.
+- **Đối chiếu và đánh giá lại.** Kiểm hiện trạng FAIL về độ đầy đủ metadata trong cả hai bản. Chưa ghi tên/email đồng nghiệp hoặc DOI kho dựa trên suy đoán.
+- **Kết luận bao phủ.** Chưa đạt cho bộ nộp. Chờ xác nhận tác giả.
+
+### HK-V01
+
+- **Đánh giá.** Đồng ý toàn bộ về khả năng đọc và tính đồng bộ.
+- **Hướng xử lý.** Kiểm Hình 1–5 đã render bằng hai ngôn ngữ; dùng đúng số liệu hiện hành.
+- **Việc đã xử lý.** `119423e`, `99bf41b`, `6c9999e` sửa thiết kế, Hình 3(b/c), mốc cắt và font.
+- **Đối chiếu và đánh giá lại.** Có kiểm dựng ở các mốc đó; thay mẫu số đến 48 được ghi ở `34290ac`. Hình 1 có lỗi nhãn riêng HK-P01.
+- **Kết luận bao phủ.** Đạt cho các thay đổi hình đã kiểm, giữ lại phép kiểm nội dung và dàn trang.
+
+### HK-V02
+
+- **Đánh giá.** Chưa đủ bằng chứng về chữ lặp trên bản render. Nguồn `main.tex` §II-E có một cụm “workload-specific ranking” đúng.
+- **Hướng xử lý.** Mở vùng ảnh đúng cột và xem ký tự trước khi đổi nguồn; tách lỗi công thức (1) khỏi lỗi chữ lặp.
+- **Việc đã xử lý.** Chưa có chỉnh sửa cho nhận xét F21.
+- **Đối chiếu và đánh giá lại.** Đối chiếu nguồn đã thực hiện; chưa coi báo cáo trích chữ là lỗi đã xác nhận trên mọi phiên bản PDF.
+- **Kết luận bao phủ.** Chưa xác minh ở render; kiểm riêng từng hiện tượng.
+
+### HK-V03
+
+- **Đánh giá.** Chưa đủ bằng chứng cho từng lỗi dàn trang. Đề xuất chuẩn hóa dấu và gạch nối có thể xét riêng với lỗi hình ảnh.
+- **Hướng xử lý.** Định vị theo khóa trích dẫn, đối chiếu năm/dấu gạch và thẳng hàng Solver trong PDF render.
+- **Việc đã xử lý.** Chưa có sửa theo F21; các sửa bảng cũ tra theo hồ sơ Springer và Git.
+- **Đối chiếu và đánh giá lại.** Chưa mở lại ca kiểm trực quan cho từng dòng F21.
+- **Kết luận bao phủ.** Chưa xác minh. Dùng chỉ mục F21 tr. 8–9.
+
+### HK-V04
+
+- **Đánh giá.** Đồng ý một phần. Cần kiểm phạm vi trích dẫn và dấu; §V-D của nguồn IEEE hiện có dấu phẩy sau 42/48 và chấm sau 45/48.
+- **Hướng xử lý.** So render/citation output với nguồn, nhất là phạm vi [27]–[32].
+- **Việc đã xử lý.** `ec7af1b` sửa dấu cuối công thức (1). Chưa sửa theo F21.
+- **Đối chiếu và đánh giá lại.** Đối chiếu nguồn §V-D ở `b90dda6` đạt hai dấu đã nêu; phạm vi trích dẫn và hiện tượng render còn cần kiểm.
+- **Kết luận bao phủ.** Đạt một phần. Không sửa lặp dấu đã đúng.
+
+### HK-V05
+
+- **Đánh giá.** Chưa đủ bằng chứng cho các lỗi đọc hàng, dấu gạch và ngoặc từ trích chữ.
+- **Hướng xử lý.** Kiểm render hai trang, nguồn các hàng và citation key; tách chuẩn hóa cách viết với dữ liệu modality.
+- **Việc đã xử lý.** Chưa sửa theo F21.
+- **Đối chiếu và đánh giá lại.** Chưa kiểm trực quan tất cả các hàng tr. 12–13.
+- **Kết luận bao phủ.** Chưa xác minh; dùng từng mã con F21.
+
+### HK-V06
+
+- **Đánh giá.** Đồng ý một phần về nguy cơ đọc nhầm cột và ký hiệu. Kết quả trích chữ ghép 62201 không tự xác nhận bảng hiển thị dính.
+- **Hướng xử lý.** Kiểm tọa độ và ảnh Bảng V/VI, đơn vị và mẫu số hiện hành.
+- **Việc đã xử lý.** Đã cập nhật dữ liệu Bảng V ở `b90dda6`. Chưa sửa trình bày theo F21.
+- **Đối chiếu và đánh giá lại.** Có số đúng trong ledger. Chưa có kết quả kiểm khoảng cách cột/dấu gạch chéo cho bản được góp ý.
+- **Kết luận bao phủ.** Đạt về số tổng hợp; phần trình bày chưa xác minh.
+
+### HK-V07
+
+- **Đánh giá.** Đồng ý một phần. 3/48 là 6,25%; 6,2% phù hợp làm tròn nửa về số chẵn. Đề xuất 6,3% phù hợp quy ước nửa lên, cần chọn một quy ước thống nhất.
+- **Hướng xử lý.** Ghi quy ước và áp dụng song ngữ; kiểm hiển thị chỉ số công thức (3).
+- **Việc đã xử lý.** Chưa đổi làm tròn hoặc công thức theo F21.
+- **Đối chiếu và đánh giá lại.** Hai nguồn Bảng VII chứa 6,2; kiểm công thức (3) từ render còn riêng.
+- **Kết luận bao phủ.** Đã giải trình sự khác biệt 6,2/6,3; các yêu cầu trình bày chưa xác minh đủ.
+
+### HK-V08
+
+- **Đánh giá.** Đồng ý một phần. Nguồn BibTeX là nơi kiểm ký tự DOI; metadata nhà xuất bản và dấu câu xuất PDF cần phép kiểm riêng.
+- **Hướng xử lý.** Đối chiếu khóa BibTeX hiện hành, PDF render và metadata nhà xuất bản khi có.
+- **Việc đã xử lý.** `ed946b1`, `ec7af1b` đã chuẩn WCNC. Chưa áp dụng đề xuất xuất bản mới của F21.
+- **Đối chiếu và đánh giá lại.** R0113 thiếu trường DOI trong BibTeX; việc DOI có tồn tại và trang/mã bài R0157 của nhà xuất bản còn chưa xác minh.
+- **Kết luận bao phủ.** Đạt một phần; kiểm F21 cho từng reference trước khi chỉnh.
+
+### HK-V09
+
+- **Đánh giá.** Đồng ý toàn bộ về giữ mức kết luận và đồng bộ Anh–Việt; mỗi lỗi văn phong/dàn trang cần kiểm đúng phiên bản.
+- **Hướng xử lý.** Đọc Abstract, Results, Discussion và Conclusion cùng dữ liệu; kiểm bản dịch sau mỗi sửa.
+- **Việc đã xử lý.** `1e95c59`, `514b14e`, `9d0e6a4` chỉnh giọng và nội dung hai bản.
+- **Đối chiếu và đánh giá lại.** Có kết quả dựng và rà ở từng mốc. Các mục render mới thường có mã HK-V02–V08; chưa đọc lại toàn bộ như bản nộp.
+- **Kết luận bao phủ.** Đạt cho lần sửa đã ghi; kiểm theo bản dự định nộp.
+
+### HK-V10
+
+- **Đánh giá.** Đồng ý toàn bộ. Gói phân phối phải tái tạo đúng hai bản và trỏ đúng chứng cứ.
+- **Hướng xử lý.** So danh mục, mã băm, checklist và bản dựng từ thư mục sạch.
+- **Việc đã xử lý.** `34290ac`, `b90dda6` đồng bộ ZIP S1–S4 với hai bản và bổ sung thay đổi RQ5.
+- **Đối chiếu và đánh giá lại.** PASS ở `b90dda6` theo nhật ký: 111 payload checksum và 36 trang render khớp. Vấn đề nhãn Hình 1 theo HK-P01 dù các tệp khớp nhau.
+- **Kết luận bao phủ.** Đạt đủ cho đồng bộ phiên bản. Chạy lại khi sửa gói.
+
+## Chỉ mục F21
+
+Nguồn [F21, nhận xét về main_13.pdf](history/reviewer_feedback/main13-editorial-review.txt).
+Ngày của báo cáo và commit của bản reviewer xem chưa xác lập. Ngày đối chiếu
+là 01/12/2026; người kiểm là Codex; mốc kiểm là `b90dda6`. Cột việc đã làm
+chỉ ghi phần có bằng chứng ở mốc đó. Trang bên dưới là trang vật lý bản Anh
+nếu thiếu ghi chú về ngôn ngữ. Các kiểm bằng trích chữ chỉ kết luận về chuỗi
+đọc được, còn bố cục cần ảnh render.
+
+| Mã con | Ý gốc và hồ sơ chính | Mức đồng ý và lý do | Hướng xử lý / Đã làm | Đánh giá lại và phần còn lại |
+|---|---|---|---|---|
+| <a id="f21-01"></a>F21.01 | II.1, E4/E6 ở Hình 1, [HK-P01](#hk-p01) | Toàn bộ. Sai cặp nhãn–số ở hai PDF tr. 5, S2 và §III-A ghi E6. | Đồng bộ nguồn hình với lý do loại; đã kiểm và định vị, chưa sửa. | FAIL, chưa đạt. Điều kiện đóng là hai hình, §III-A, S2 và ZIP khớp từng cặp. |
+| <a id="f21-02"></a>F21.02 | II.2, R0113 thiếu DOI và nghi ngờ nguồn, [HK-P07](#hk-p07) | Một phần. BibTeX thiếu DOI; chưa có bằng chứng ở đây rằng bài không có DOI, rằng nguồn không được lập chỉ mục hoặc không bình duyệt. | Kiểm phiên bản nhà xuất bản và tình trạng xuất bản. Đã kiểm trường BibTeX; chưa kiểm bên ngoài. | Đạt một phần về xác định metadata đang thiếu. Phần DOI/chỉ mục/bình duyệt cần bằng chứng riêng. |
+| <a id="f21-03"></a>F21.03 | II.2, R0113 tạo 1 unresolved và số đo không rõ Sim/HIL, [HK-Q02](#hk-q02) | Một phần. Đúng một nghiên cứu unresolved; cách hiểu rằng các số được đưa vào tổng là sai với ledger hiện hành. | Giải thích thiếu quy thuộc từng giá trị; `826043c` nói rõ và giữ năm dòng ngoài tổng. | PASS theo S2, Bảng V/§V-C và phiếu nhóm 10 dòng. Đạt về báo cáo; điều kiện gốc vẫn chưa rõ. |
+| <a id="f21-04"></a>F21.04 | II.2, cân nhắc loại R0113 hoặc thêm lời giải thích tại §VI-D, [HK-P07](#hk-p07) | Một phần. Đồng ý trình bày giới hạn. Không đồng ý loại chỉ vì DOI/indexing chưa xác minh; S2 và phiếu hai người là căn cứ hiện hành. | Giữ R0113; cân nhắc dẫn về §V-C từ §VI-D nếu có lợi cho truy xuất. Đã làm rõ ở §V-C. | Đã giải trình việc giữ; đề xuất vị trí §VI-D và metadata chưa đóng. |
+| <a id="f21-05"></a>F21.05 | II.3, tiêu chí chọn 47, [HK-R03](#hk-r03) | Toàn bộ về thiếu tự giải thích ở §II-C. S4 đã có năm nhóm 6+4+16+9+12. | Rút gọn căn cứ chọn ở lần nêu đầu. Hiện mới ghi trong S4. | FAIL về độ tự giải thích ở §II-C trong hai bản, PASS S4. Đạt một phần. |
+| <a id="f21-06"></a>F21.06 | II.3, 4 đổi mã so với 3 trong Bảng VIII, [HK-R04](#hk-r04) | Một phần. Không đồng ý đây là mâu thuẫn số học; R0238 là ca thứ tư ngoài bảng. Đồng ý làm rõ cách đối chiếu. | Ghi 3+1 và E2 → E3 cạnh mô tả. §III-A đã nêu R0238 ngoài bảng, S4 có mã cũ/mới. | PASS đếm; đạt một phần về chỉ dẫn người đọc trong thân bài. |
+| <a id="f21-07"></a>F21.07 | II.3, gắn trích dẫn hai ca thêm vào Bảng VIII, [HK-R04](#hk-r04) | Toàn bộ về tiện tra. Bảng hiện có mã và trang; cần nối tới trích dẫn. | Thêm bằng khóa BibTeX R0157/R0113. Chưa sửa bảng. | Chưa đạt đề xuất; kiểm cả hai bảng sau biên dịch. |
+| <a id="f21-08"></a>F21.08 | II.3, nhận diện hai ca xác minh sau trong Bảng VIII, [HK-R04](#hk-r04) | Toàn bộ. R0028/R0081 có trong S4; người đọc bảng không tự phân biệt được hai ca. | Thêm dấu/ghi chú nhận diện. Chưa sửa bảng. | Đạt một phần. Có căn cứ S4, còn ghi chú trong bảng. |
+| <a id="f21-09"></a>F21.09 | II.3, Abstract và giới hạn phiếu khóa, [HK-R02](#hk-r02) | Một phần. Không có mâu thuẫn giữa tự báo cáo độc lập và không còn cặp phiếu gốc; có thiếu ngữ cảnh khi đọc riêng Abstract. | Cân nhắc câu giới hạn ngắn. §VI-D/S4 đã nêu thiếu cặp gốc có thể đối chiếu; giữ ranh giới này. | Đạt một phần; chưa có kiểm lại Abstract sau sửa. |
+| <a id="f21-10"></a>F21.10 | II.3, thông tin tác giả và declarations, [HK-X01](#hk-x01) | Toàn bộ về trường còn pending; nguồn hiện hành ghi chờ xác nhận. | Thu thông tin từ tác giả và đồng bộ hai bản; chưa điền. | FAIL cho nộp bài; chờ dữ liệu tác giả. |
+| <a id="f21-11"></a>F21.11 | III, tr. 3, chữ workload bị lặp, [HK-V02](#hk-v02) | Không đồng ý rằng lỗi tái hiện ở mốc kiểm. TeX và trích chữ p. 3 đều có một cụm đúng. | Chỉ sửa nếu thấy lỗi trong ảnh bản tương ứng. Đã kiểm TeX và trích chữ. | Chuỗi PASS; chưa có ảnh của đúng bản reviewer xem. |
+| <a id="f21-12"></a>F21.12 | III, Bảng III [7] ngoặc năm, [HK-V03](#hk-v03) | Chưa đủ bằng chứng. Trích chữ dễ đảo ngoặc khi sang dòng. | Kiểm hàng theo khóa và render tr. 8; chưa sửa. | Chưa xác minh trực quan. |
+| <a id="f21-13"></a>F21.13 | III, Bảng III [29] dấu ILP/PPO, [HK-V03](#hk-v03) | Không đồng ý là lỗi hiện hành. Trích chữ tr. 8 có “ILP formulation;”. | Giữ và xác nhận theo đúng hàng trên render; đã kiểm chuỗi. | Chuỗi PASS; dàn hàng chưa kiểm. |
+| <a id="f21-14"></a>F21.14 | III, Bảng III [31] chữ Event-driven, [HK-V03](#hk-v03) | Không đồng ý là lỗi hiện hành. Trích chữ tr. 8 có “Event-driven”. | Giữ cách viết. Đã kiểm chuỗi; chưa sửa. | Chuỗi PASS, không xác định hình dạng ở bản reviewer xem. |
+| <a id="f21-15"></a>F21.15 | III, Bảng III [55] chữ air-edge-cloud, [HK-V03](#hk-v03) | Chưa đủ bằng chứng. Chuỗi có thể tách ở ranh giới dòng. | Kiểm đúng hàng tr. 9 khi render; chưa sửa. | Chưa xác minh. |
+| <a id="f21-16"></a>F21.16 | III, Bảng III cột Solver [26], [32], [8], [9], [HK-V03](#hk-v03) | Toàn bộ về việc cần đối chiếu; chưa xác lập lỗi thực tế. | Kiểm bốn hàng với nguồn sinh bảng và ảnh tr. 8–9; chưa sửa. | Chưa kiểm căn hàng. |
+| <a id="f21-17"></a>F21.17 | III, §V-A [27]–[32], [HK-V04](#hk-v04) | Không đồng ý là mất gạch ở bản hiện hành. Tr. 10 trích được [27]– ở cuối dòng và [32] ở dòng sau. | Giữ ký hiệu, xem render nếu câu reflow. Đã kiểm chuỗi. | PASS về dấu phạm vi, không cần thêm gạch vào nguồn. |
+| <a id="f21-18"></a>F21.18 | III, §V-D dấu sau 42/48 và 45/48, [HK-V04](#hk-v04) | Không đồng ý là lỗi hiện hành. TeX và trích chữ tr. 11 có cả dấu phẩy và dấu chấm. | Giữ dấu và kiểm khi viết lại. Đã kiểm hai vị trí. | PASS cả hai dấu ở mốc kiểm. |
+| <a id="f21-19"></a>F21.19 | III, Bảng IV ngoặc [37], [9], [49], [HK-V05](#hk-v05) | Chưa đủ bằng chứng cho ba lỗi ngoặc từ thứ tự trích chữ. | Xem ba hàng trên ảnh tr. 12–13; chưa sửa. | Chưa xác minh. |
+| <a id="f21-20"></a>F21.20 | III, Bảng IV [56] ngắt số trích dẫn, [HK-V05](#hk-v05) | Chưa đủ bằng chứng về ảnh hưởng hiển thị. | Kiểm theo đúng ô tr. 13; chưa sửa. | Chưa kiểm trên ảnh. |
+| <a id="f21-21"></a>F21.21 | III, Bảng IV [26] Wi-Fi, [HK-V05](#hk-v05) | Một phần. Tr. 12 có “Wi-Fi transfer; logged”; chuỗi lỗi “WiFi” không xuất hiện trong trích chữ. | So đúng cụm trong hàng, giữ chính tả Wi-Fi. Đã kiểm chuỗi. | PASS về chuỗi tìm được; vị trí đúng hàng còn kiểm nếu cần. |
+| <a id="f21-22"></a>F21.22 | III, Bảng IV [19], [2], [42] dấu nối, [HK-V05](#hk-v05) | Một phần. Trích chữ có “Mid-Air-driven” và “Profile-driven simulation”; chưa kiểm cả ba hàng riêng. | Rà đúng ba hàng khi render, chỉ sửa nếu lỗi tái hiện. | Đạt một phần về chuỗi; vị trí ba hàng chưa xác minh. |
+| <a id="f21-23"></a>F21.23 | III, Bảng IV [53] dấu sau prototype, [HK-V05](#hk-v05) | Không đồng ý là lỗi hiện hành. Tr. 13 trích được “prototype; Fig. 5 test”. | Giữ dấu. Đã kiểm chuỗi. | PASS về dấu. |
+| <a id="f21-24"></a>F21.24 | III, Bảng V Plot only, [HK-V06](#hk-v06) | Đồng ý kiểm, chưa đủ bằng chứng rằng cột thật bị dính. Số của bảng đã được tính từ ledger. | So căn cột, nhãn, dòng dữ liệu từ ảnh tr. 14. Chưa đổi bố cục. | PASS về số tổng hợp. Khoảng cách cột chưa xác minh. |
+| <a id="f21-25"></a>F21.25 | III, Bảng VI Comm-Min và dấu /, [HK-V06](#hk-v06) | Một phần. Tr. 14 có “Comm-Min”; dấu / và vị trí hàng [7] cần nhìn riêng. | Giữ chính tả, kiểm cả giá trị và ký hiệu khi xem render. | PASS chuỗi Comm-Min; phần dấu / chưa xác minh. |
+| <a id="f21-26"></a>F21.26 | III, Bảng VII làm tròn 6,2%, [HK-V07](#hk-v07) | Một phần. 3/48 = 6,25%; quy ước nửa về số chẵn cho 6,2% và nửa lên cho 6,3%. Không có cơ sở gọi 6,2% sai chỉ vì khác quy ước. | Giữ quy ước nhất quán hoặc khai báo cách làm tròn trước khi đổi. Đã kiểm giá trị nêu. | Đã giải trình. Rà quy ước của bản phát hành nếu chỉnh hiển thị. |
+| <a id="f21-27"></a>F21.27 | III, công thức (3) tr. 14, [HK-V07](#hk-v07) | Toàn bộ về yêu cầu nhìn trực tiếp, chưa xác nhận có lỗi. | Xem chỉ số, dấu trừ và ranh giới dòng trên ảnh. Chưa sửa. | Chưa kiểm trên ảnh. |
+| <a id="f21-28"></a>F21.28 | III, [14] dấu giữa no. 4 và pp., [HK-V08](#hk-v08) | Chưa đủ bằng chứng về dấu ngăn cách. BibTeX có các trường số/trang riêng. | Xem dạng xuất IEEE và render tr. 17. Chưa sửa. | Chưa xác minh dấu ngay chỗ xuống dòng. |
+| <a id="f21-29"></a>F21.29 | III, DOI JIOT [11], [23], [45], [HK-V08](#hk-v08) | Không đồng ý rằng [11] thiếu J ở bản kiểm. BibTeX chứa `10.1109/JIOT.2022.3176400` và tr. 16 trích đúng. | Tra hai khóa còn lại theo mục xuất và kiểm glyph nếu cần. Đã kiểm [11] tại hai vị trí. | PASS [11]; [23]/[45] còn kiểm theo đúng khóa và trang. |
+| <a id="f21-30"></a>F21.30 | III, [57] trang hoặc mã bài, [HK-V08](#hk-v08) | Đồng ý kiểm, chưa đủ bằng chứng rằng trường này đã được cấp. Bản hiện hành có DOI. | Đối chiếu metadata nhà xuất bản trước khi thêm. Chưa tra bên ngoài. | Chưa xác minh; không tự điền trang. |
+
+**Kết luận vòng F21.** Các nhận xét có căn cứ đã được phân luồng theo mã.
+Lỗi E4/E6 còn nguyên ở bản hiện hành. Phần mô tả 47 hồ sơ và chỉ dẫn Bảng VIII
+mới đạt một phần. Các khẳng định về tác giả, metadata ngoài repo và bố cục
+chưa được kiểm vẫn có việc tiếp theo ở từng dòng. Các ưu điểm về số tập và
+độ phủ được giữ ở [mốc đối chứng](REVIEW_REGRESSION_REGISTER.md#số-đối-chứng-tại-mốc-khởi-tạo);
+số 99 trong F21 gắn với mốc `34290ac`, sau đó giảm còn 98 ở `b90dda6`.

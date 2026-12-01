@@ -89,9 +89,14 @@ For every material change:
 Use the [HK261 review register](REVIEW_REGRESSION_REGISTER.md) as the entry
 point for reviewer comments and previously observed defects. Before a
 manuscript, data, or supplement revision, record the baseline and identify the
-affected issue IDs and PRISMA items. Add new findings with their source. Reuse
-the existing ID when a finding recurs. After revision, run its checks on the
-affected deliverables and record the tested revision, verdict, and locator.
+affected issue IDs and PRISMA items. Add each finding with its source and
+reuse the existing ID when it recurs. Before acting, record the degree of
+agreement, evidence, proposed handling and acceptance criteria for each
+concern. Split distinct concerns into linked subitems. After revision, record
+what changed, its commit, the expected and observed results, the tested
+revision and evidence locator, and which original concerns still remain.
+Append these records in chronological order. Close an issue only after each
+original concern has been checked or resolved with an evidence-based rationale.
 Reopen failed issues. Before calling a package final or ready to submit, run
 all applicable checks, including checks for closed issues, alongside the PRISMA
 release gate. Resolve applicable failures or document a justified scope decision

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:57:17+07:00",
+  "updated_at": "2026-12-01T14:03:13+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "ieee_eligibility_revision_verified",
@@ -11,16 +11,16 @@
     "owner": "CODEX_WRITING",
     "status": "completed",
     "started_at": "2026-12-01T13:52:52+07:00",
-    "completed_at": "2026-12-01T13:57:17+07:00",
-    "updated_at": "2026-12-01T13:57:17+07:00",
-    "decision_id": "hk261-ieee-review-regression-register-v1",
-    "checkpoint_path": "MUST_READ_AI_AGENT/REVIEW_REGRESSION_REGISTER.md"
+    "completed_at": "2026-12-01T14:03:13+07:00",
+    "updated_at": "2026-12-01T14:03:13+07:00",
+    "decision_id": "hk261-ieee-review-regression-register-v2",
+    "checkpoint_path": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md"
   },
   "next_task": {
     "task_id": "hk261-ieee-review-regression-register-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await exact approval for the local HK261 IEEE revision and its review register before integration.",
+    "action": "Await exact approval for the local HK261 IEEE revision and the expanded feedback and rebuttal record.",
     "acceptance": "The user approves the verified commit, then local merge and cleanup pass."
   },
   "project": {
