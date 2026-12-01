@@ -957,3 +957,22 @@ LOCKED: all other sources and content, funding, author contributions, AI declara
 - Scientific Writing giữ đúng hai xác nhận của tác giả và điều khoản truy cập nguồn. Humanizer giữ nguyên câu mục 26 theo mẫu và dùng một câu trực tiếp cho cách gửi yêu cầu ở mục 27.
 - Kiểm sau sửa: mục 26 và 27 khớp giữa PDF Anh tr. 16, PDF Việt tr. 17, checklist và S4. Hai bản dựng từ ZIP khớp đủ 38 trang về lớp chữ và ảnh. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2 và Hình 1 cùng sổ đếm PRISMA giữ nguyên 48/88/0. Bảy kiểm thử đối chiếu đạt.
 - Kiểm độc lập ghi lúc `2026-12-01T22:03:41+07:00`. Lượt đầu `prisma26_27_scope` dừng vì chưa có kết quả. Lượt thay thế `declaration_verify` kiểm SHA-256 diff `d5384d86d530201dd05e5b7b40fdbe196a53d21668378a7824721c30e8086645`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Bản Anh chỉ đổi lớp chữ tr. 16. Bản Việt dàn lại phần cuối tr. 17–19 và giữ đủ 57 tham khảo. Sau lượt kiểm chỉ bổ sung kết quả vào nhật ký.
+
+
+### Xác nhận không có tài trợ và kiểm tên tác giả
+
+- Tiếp tục lúc `2026-12-02T06:28:31+07:00`. Tác giả xác nhận không có tài trợ và yêu cầu kiểm cách ghi tên hiển thị. HK-X01. Lời cảm ơn ghi hỗ trợ của trường, nhưng hình thức và vai trò của hỗ trợ phi tài chính vẫn chưa được xác nhận.
+
+```text
+BASELINE: 37f2c82d15594a67372a898776eb37ad64b6922b. HK-X01, PRISMA 25 and Abstract 11, author confirms no funding and asks to check name order.
+ALLOWED_EDITS:
+- F25-EN/VI | IEEE sections/en/declarations.tex and sections/vi/declarations.tex | Funding/Tài trợ | state that this review received no funding in English and Vietnamese.
+- FA-EN/VI | IEEE sections/en/abstract.tex and sections/vi/abstract.tex | archived-form caveat and final protocol sentence only | shorten the caveat without changing its meaning, add the lack of funding alongside the registration statement, and keep English below 250 words.
+- FC | IEEE prisma_2020_checklist.md | items 2 and 25 and Abstract item 11 | record no funding, retain explicit uncertainty on the university support, update only truly displaced English PDF locators if needed.
+ALLOWED_SYNC: two IEEE PDFs, same-inventory S1–S4 ZIP and SHA256SUMS, only truly displaced English PDF locators in S4 if needed, review history and automation decision log.
+LOCKED: author names/order, byline and PDF metadata, acknowledgment wording, all other declarations and manuscript claims, S1–S3 including S2, and PRISMA 48/88/0.
+```
+
+- Scientific Writing tách xác nhận về tài trợ khỏi lời cảm ơn dành cho hỗ trợ của trường. Humanizer rút gọn hai câu được phép trong Abstract và giữ nguyên giới hạn phiên bản phiếu, phủ định tài trợ và tình trạng đăng ký. Đối chiếu IEEE Editorial Style Manual và trường tên ORCID. Giữ Nguyen Minh Hieu theo tên tác giả đã cung cấp. Với hồ sơ có trường riêng, Family name = Nguyen và Given names = Minh Hieu.
+- Kiểm tra lúc `2026-12-02T06:31:09+07:00`: `funding_scope` **PASS đủ yêu cầu**, **PASS đúng phạm vi**, SHA-256 diff `904be3c147295fc6acfc3cd7e8cc407eccb2c9f8e4c08077b08fbe623a82dd2e`. Bản Anh tr. 1 và 16, bản Việt tr. 1 và 17. Abstract Anh 249 từ. Tên hiển thị, metadata tên, lời cảm ơn, Hình 1, S2, S4 và PRISMA 48/88/0 giữ nguyên. Hai bản dựng từ ZIP khớp lớp chữ và ảnh trên 38 trang. Kiểm 135 checksum và 7 kiểm thử PRISMA đạt. Mục 25 còn thiếu chi tiết về hỗ trợ của trường. Sau kiểm độc lập chỉ bổ sung nhật ký.
+- Căn cứ tên: [IEEE Editorial Style Manual, Byline and Membership Citation](https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Editorial-Style-Manual.pdf#page=4) và [trường tên và tên công bố của ORCID](https://support.orcid.org/hc/en-us/articles/360006973853-Add-and-edit-your-name-on-your-ORCID-record).
