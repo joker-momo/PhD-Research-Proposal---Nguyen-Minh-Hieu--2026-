@@ -48,21 +48,31 @@ and integration into the local `main` branch.
    creating another task branch.
 2. **B2 — Isolate the task.** Create a new, descriptively named branch and a
    separate worktree from the current committed main branch.
-3. **B3 — Make and commit the change.** Edit only the agreed scope, stage
-   explicit paths, audit the diff for leftovers and secrets, and run relevant
-   checks. Use descriptive commit subjects that state the action and affected
-   area. Add a commit body when needed to explain the reason or provenance.
-   For Gemini.app phases, keep setup and batch checkpoints on the phase branch.
-4. **B4 — Request approval.** Show the user the branch, commit ID, change
-   summary, and verification results. Wait for explicit approval of that
-   revision before merging into main.
+3. **B3 — Complete and verify the request before committing.** Edit only the
+   agreed scope. Check every user requirement against the actual deliverables,
+   locked constraints, and relevant validation results. Mark each requirement
+   PASS, FAIL, or BLOCKED and record the supporting evidence. If any required
+   item fails or remains unverified, continue all authorized work that can
+   resolve it and recheck. If work remains blocked, state what is missing, why,
+   and the concrete next steps. Ask only for a specific dependency that needs
+   the user. Keep incomplete task changes uncommitted on the same worktree
+   and withhold closeout approval requests. Once every requirement passes,
+   audit the diff for leftovers and secrets, stage only the intended paths,
+   and create a descriptive local commit. For Gemini.app, a required setup or
+   batch checkpoint may be committed on the phase branch only after its own
+   established gate passes. It does not trigger phase approval.
+4. **B4 — Request approval of the verified revision.** Show the user the branch,
+   exact commit ID, what was completed, and the evidence that each requirement
+   passed. Ask for closeout approval only at this point and wait for explicit
+   approval of that exact revision before merging into local main.
 5. **B5 — Revise when requested.** Return to B3 on the same branch and worktree.
-   Commit the revisions with a descriptive message, then repeat B4. Approval
-   applies to the revision shown to the user.
+   Recheck the complete request and all affected deliverables before committing
+   a new revision. Repeat B4 for the new commit. Approval applies only to the
+   revision shown to the user.
 6. **B6 — Audit, integrate, and clean up after approval.** Review every changed
-   file and check both worktrees. Remove only confirmed task leftovers. Commit
-   cleanup and rerun affected checks. If cleanup or integration preparation
-   changes the approved deliverables, repeat B4. Use a fast-forward-only
+   file and check both worktrees. Remove only confirmed task leftovers. Rerun
+   affected checks before committing any cleanup. If cleanup or integration
+   preparation changes the approved deliverables, repeat B4. Use a fast-forward-only
    merge when possible. If main has diverged, preserve both histories and
    resolve integration safely on the task branch. Verify the integrated
    result and confirm the approved commits are reachable from main before
@@ -78,11 +88,11 @@ Advance an HK261 phase only after its acceptance gate and B4 approval pass.
 
 ### Task closeout reminders
 
-When a task's changes are committed and verified, end the handoff by asking the
-user to approve the exact commit for closeout. Include the branch and the
-verification results. While a completed task still awaits a decision, repeat
-the reminder at the next check-in and before starting an unrelated repository
-task. List any other completed tasks still awaiting a decision by commit.
+A task is ready for closeout approval only after every requirement passes B3
+and the verified revision is committed. If it is incomplete, give a progress
+or blocker update with the next steps to completion. While a verified task
+still awaits a decision, repeat the reminder at the next check-in and before
+starting an unrelated repository task. List any other completed tasks still awaiting a decision by commit.
 Pause new changes until the user explicitly approves, requests revision,
 declines or defers those tasks.
 

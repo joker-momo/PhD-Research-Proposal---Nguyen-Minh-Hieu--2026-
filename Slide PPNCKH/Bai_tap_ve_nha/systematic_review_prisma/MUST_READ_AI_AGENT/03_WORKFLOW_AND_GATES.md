@@ -68,18 +68,21 @@ For every material change:
 
 1. Work on a dedicated branch/worktree per phase or standalone change.
 2. Change only owned paths. Use one branch/worktree throughout a Gemini.app phase.
-3. Run relevant validation/build/audit.
-4. Inspect diff for dead files, debug output, placeholders, secrets, unsupported
-   claims, and unrelated edits.
-5. Commit each checkpoint atomically with an intent-revealing message. Validate
-   canonical state and the automation registry when their records change.
-6. At phase completion, show the user the committed revision and verification
-   results. Apply B4–B6 and the task closeout rules in root `AGENTS.md`. After
-   approval, verify the integrated commit and the final branch/worktree
-   inventory before closing the task. Record the commit and reason for any
-   deferred work retained in the inventory.
-   If Gemini.app can only see an input from the canonical checkout, keep the
-   checkpoint isolated until the user approves integration.
+3. Run relevant validation, builds, and audits. Mark each user requirement
+   PASS, FAIL, or BLOCKED against evidence from the actual deliverables.
+4. Inspect the diff for dead files, debug output, placeholders, secrets,
+   unsupported claims, and unrelated edits. Resolve failures within scope and
+   recheck. If blocked, report the remaining requirement, the blocker, and the
+   concrete next steps without requesting closeout approval.
+5. Commit the task revision only when all requirements pass. Validate canonical
+   state and the automation registry when their records change. Required
+   Gemini.app checkpoints are governed by their own gates below.
+6. Show the user the exact commit and verification evidence. Apply B4–B6 and
+   the task closeout rules in root `AGENTS.md`. After approval, verify the
+   integrated commit and the final branch/worktree inventory before closing the
+   task. Record the commit and reason for any deferred work. If Gemini.app
+   can only see an input from the canonical checkout, keep the checkpoint
+   isolated until the user approves integration.
 
 ## Status language
 
@@ -95,7 +98,9 @@ Use only evidence-bounded labels:
 
 Apply the repository-root `AGENTS.md` pre-task, code-first and Git contract.
 Apply this workflow from the next phase after integration. Preserve the approved
-scientific sequence and any batches already in flight.
+scientific sequence and any batches already in flight. Each checkpoint can
+be committed only when it satisfies its own gate. A checkpoint records part
+of the phase and does not trigger a phase closeout request.
 
 1. **Setup commit.** Store the phase manifest, predictable briefs and stable
    message IDs together. Authorize only the first batch in canonical state.
