@@ -28,6 +28,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 15:15 | Nền `dc31d25` | F23 đã vào main local. [Kiểm sau khi tách nguồn IEEE](#tách-nguồn-latex-ieee-anhviệt). |
 | 2026-12-01 15:28 | `35a2d33` | [Dàn trang IEEE tiếng Anh](#dàn-trang-ieee-tiếng-anh-sau-35a2d33). |
 | 2026-12-01 từ 15:47 | `3b85359`, bản thử `47d0723` | [Sáu chỉnh sửa Humanizer được tác giả chọn](#chỉnh-văn-phong-ieee-tiếng-anh-với-humanizer). |
+| 2026-12-01 16:13 | `6cdc8da` | [Rà PRISMA IEEE tiếng Anh](#rà-prisma-ieee-tiếng-anh-sau-6cdc8da), tái lập κ bằng 136 cặp nhãn. |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -645,3 +646,26 @@ Hồ sơ đối chiếu trước khi áp dụng gồm [phạm vi thử](history/
 | 2 · `2026-12-01T15:52:03+07:00` | `humanizer_adoption_scope` | **PASS** | **PASS**, 0 thay đổi ngoài phạm vi | Diff SHA-256 `c3c4d4919c4e0eea8d52b614d6fb0eca530b993521f130662124b75c00b25649`. Đúng 6/6 chỉnh sửa, giữ 7/7 chỗ còn lại. PDF Anh 18 trang, ảnh trang, văn bản và liên kết khớp bản thử đã duyệt. PDF Việt khớp bản đối chứng. ZIP đạt 133/133 mã băm. S2, PRISMA 48/88/0, vai trò R1/R2 và khai báo AI giữ nguyên. Ba tệp skill khớp upstream và hai vị trí quy tắc đều đạt. |
 
 Hai mã băm diff tính trên phần staged ở nhánh từ bản thử `47d0723`, trừ sổ lịch sử để ghi kết quả. Bản dựng IEEE từ ZIP giải nén có 18/18 trang khớp ảnh render và văn bản với PDF trên nhánh. Đã áp dụng đúng các câu sau lượt rà Humanizer, giữ các giới hạn, thuật ngữ và điều kiện được báo cáo.
+
+## Rà PRISMA IEEE tiếng Anh sau 6cdc8da
+
+Phạm vi lập lúc `2026-12-01T16:05:42+07:00`. Tác giả yêu cầu sửa các mục có đủ bằng chứng và tái lập κ trước khi duyệt merge.
+
+```text
+BASELINE: 6cdc8dae44396a20b2fcafd1119c05db07dcc965, rà PRISMA bản Anh trên main. Mục 2, 6–10, 12–15, 19–24 và 27.
+ALLOWED_EDITS:
+- EN sections/en/abstract.tex, đoạn duy nhất: nêu loại offloading chung/inference đơn lẻ, làm rõ hai người độc lập với nhau, thêm minh họa deadline R0092 từ Bảng VI kèm bối cảnh và SD.
+- EN sections/en/methodology.tex, §II-A đoạn protocol, §II-B đoạn search, §II-C đoạn Source verification, §II-D đoạn extraction: đối chiếu lệch protocol, tìm thủ công từ R0068, tách trích xuất do AI hỗ trợ/kiểm trực tiếp, làm rõ đơn vị/so sánh/độ bất định và giới hạn hồ sơ.
+- EN sections/en/discussion.tex, §VI-D đoạn Initial AI: nêu hệ quả của thiếu đánh giá thiên lệch do thiếu kết quả.
+- EN sections/en/declarations.tex, Data Availability: liệt kê vật liệu đi kèm/nội bộ, giữ tuyên bố đang chờ và ngoại lệ R0308.
+ALLOWED_SYNC: IEEE README, checklist (Abstract, 6–10, 12–13, 19–21, 24c, 27 và trang thực tế), S4 (lịch sử protocol, κ, kiểm nguồn và mốc trang/chú giải), CSV HKF+hai nhãn 136 dòng, main.pdf và ZIP S1–S4. ZIP chỉ đồng bộ các tệp này và README, PROJECT_ONLY_LINKS, SHA256SUMS nội bộ. Ghi phạm vi, kết quả và trạng thái ở REVIEW_CASE_HISTORY.md, current_state.json, events.jsonl, automation/decision_log.jsonl.
+LOCKED: Bản Việt, S1–S3, workbook gốc, CSV lịch sử, dữ liệu và mã hóa, thư mục bằng chứng, bảng/hình, bibliography, AI acknowledgment, thông tin tác giả/tài trợ/COI đang chờ, S2 và PRISMA 48/88/0.
+```
+
+- **Đã xử lý.** Abstract nêu tiêu chí loại chính và đối sánh R0092 (PDF gốc tr. 13, Bảng V). §II-A–D và S4 ghi lịch sử protocol, lần theo tham chiếu của R0068 (PDF gốc tr. 14), vai trò trích xuất và kiểm nguồn. §VI-D ghi hệ quả của việc chưa đánh giá thiên lệch do thiếu kết quả. Checklist, S4 và ZIP cùng dẫn đến CSV mới. Các đoạn đã sửa qua lượt rà Humanizer, đối chiếu thuật ngữ, số, điều kiện và độ mạnh phát biểu.
+- **Phạm vi câu H02.** Trong lượt tự kiểm, thấy câu rút gọn về controlled-disconnection có thể làm mờ vai trò của mã phân loại. Đã trả về nguyên văn của bản nền, dựng lại PDF và chuyển đúng ứng viên mới cho lượt kiểm cuối.
+- **Kiểm độc lập lúc `2026-12-01T16:13:43+07:00`.** `hk261_prisma_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Ghép lại hai workbook theo ô và phiên bản, đối chiếu R0092 tr. 13, kiểm đủ 134 mã băm, 18/18 trang và toàn bộ các mốc trang bị ảnh hưởng. Xác nhận 0 thay đổi ngoài phạm vi.
+- **Kiểm sau sửa.** 136 mã HKF tái lập 110 đồng thuận, 26 bất đồng, κ = 1403/2287. Hai bản dựng Anh từ repo và ZIP khớp văn bản, ảnh và liên kết 18/18 trang. Kiểm 134 SHA-256 và bảy kiểm thử PRISMA đạt. S2, PRISMA 48/88/0, bảng/hình nguồn, khai báo AI và bản Việt không đổi.
+- **Còn chờ tác giả.** Tạp chí đích, thông tin và vai trò tác giả, tài trợ/hỗ trợ, xung đột lợi ích và đầu mối/quyền cung cấp hồ sơ hạn chế. Việc tiếp xúc tác giả nghiên cứu gốc và số người trích xuất mỗi bài chỉ được bổ sung nếu có xác nhận hoặc hồ sơ.
+
+SHA-256 ứng viên: PDF `d5cecf0615cff0d2a00cc30a0190cb5a36dcaf6acb31874b85bf8c2cf1ef7ca2`, ZIP `031c493695b5ecaaa1a27e3166ce779a9b16ea4c6934e7be2ebf5e5a7a4c547d`, CSV `c36cfdb2e660456e173de8064da0e761c84fa3ad2102baa289057c126d9e5288`.
