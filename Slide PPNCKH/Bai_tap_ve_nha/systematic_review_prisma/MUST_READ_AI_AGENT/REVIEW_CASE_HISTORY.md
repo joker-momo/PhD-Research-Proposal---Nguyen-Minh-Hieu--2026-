@@ -25,6 +25,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 14:54 | Bản sửa trên nền `891449b` | Đưa số đối chiếu hai phiếu vào S4, giữ mô tả đánh giá độc lập của R1/R2. [F22](#đối-chiếu-sau-sửa-f22). |
 | 2026-12-01 15:00 | Kiểm độc lập bản sửa F22 sau `d26b12e` | [Đối chiếu phạm vi](#kiểm-độc-lập-phạm-vi-f22). Sửa thiếu trang 5 ở checklist mục 13 và kiểm lại. |
 | 2026-12-01 15:09 | F23 trên nền `bbcd4c1` | [Kiểm đủ yêu cầu và đúng phạm vi](#đối-chiếu-sau-sửa-f23). S4, ngoại lệ R0308 và hai bản dựng đã qua kiểm độc lập. |
+| 2026-12-01 15:15 | Nền `dc31d25` | F23 đã vào main local. [Kiểm sau khi tách nguồn IEEE](#tách-nguồn-latex-ieee-anhviệt). |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -565,3 +566,34 @@ cùng mã băm diff IEEE.
 - `main.pdf` SHA-256 `72834fd57b2597ed450b657b4f9f613111a6ea1fe5e916142dda0ec68c97e56b`.
 - `main_vi.pdf` SHA-256 `e428dd64756d300de1ec11937d50cf1abda1d5624fabb0b0ab39447233c7006f`.
 - `HK261_IEEE_S1-S4.zip` SHA-256 `c33832751c31f4dfe7d8a634bb865465c4613165e442a05e49663636b195f887`.
+
+## Tách nguồn LaTeX IEEE Anh–Việt
+
+Phạm vi ghi lúc `2026-12-01T15:11:52+07:00` theo yêu cầu tác giả. F23 đã merge local tại `dc31d25` và đã dọn worktree F23.
+
+```text
+BASELINE: dc31d25d214da1823374556229d152ee3eed8f28; yêu cầu tách nguồn IEEE và chuẩn Git; kiểm mục PRISMA 1 và 27.
+ALLOWED_EDITS:
+- main.tex và main_vi.tex: giữ preamble, title, maketitle và bibliography. Chuyển nguyên văn abstract/keywords, bảy mục I–VII theo nhãn sec:*, Statements and Declarations/Tuyên bố, Acknowledgment/Lời cảm ơn, Supplementary material/Tài liệu bổ sung vào 11 file cùng tên trong sections/en và sections/vi. Kiểm bung input khôi phục chính xác nguồn cũ.
+- supplement_s4.md: cập nhật đúng 5 liên kết LaTeX cũ tới tab:related, tab:outcomes, eq:objective, eq:link và eq:recovery. Kiểm đích thực tế theo nhãn.
+- README IEEE, bản tương ứng trong ZIP và README gốc ZIP: ghi sơ đồ thư mục, hai điểm vào, hướng dẫn sửa hai ngôn ngữ và build; giữ ngoại lệ R0308.
+- AGENTS.md ở gốc repo: chuẩn Conventional Commits cho commit mới, định dạng, loại/scope, ví dụ, cách kiểm trước commit; áp dụng cho hai commit của task.
+ALLOWED_SYNC: ZIP thêm 22 file section, đồng bộ 2 điểm vào, S4, 2 README, manifest. Dựng cả hai PDF ở thư mục tạm từ repo và từ ZIP giải nén. Kiểm toàn bộ trang, số trang, liên kết PDF và cảnh báo build; giữ PDF đã duyệt nếu các bản dựng tương đương. Ghi phiếu phạm vi, đóng F23, kết quả kiểm và trạng thái task trong sổ hiện có.
+LOCKED: Văn bản và thứ tự nội dung Anh–Việt, toàn bộ dữ liệu, S1–S3, checklist, danh mục, hình, bảng, hai khai báo AI, PDF R0308, S2 và PRISMA 48/88/0. Lịch sử Git cũ giữ nguyên.
+```
+
+| Lần kiểm | Người kiểm | Đủ yêu cầu | Đúng phạm vi | Minh chứng và xử lý |
+| --- | --- | --- | --- | --- |
+| 1 | `hk261_modular_scope` | **BLOCKED** | **BLOCKED** | Mã băm ghi trong bản giao ban đầu thuộc `AGENTS.md` trong thư mục HK261. Subagent báo sai định danh. Codex báo tác giả, xác minh file gốc và gửi lại đúng mã băm. Không sửa ứng viên trong lượt kiểm lại. |
+| 2 · `2026-12-01T15:15:08+07:00` | `hk261_modular_scope` | **PASS** | **PASS**, 0 thay đổi ngoài phạm vi | 2/2 bản ghép lại trùng từng byte với nền. S4 5/5 liên kết đúng nhãn. Bốn lượt dựng đều khớp PDF đã duyệt về văn bản, ảnh trang và liên kết. ZIP đủ 133/133 mã băm. Mục PRISMA 1 dẫn trang 1 và mục 27 dẫn trang 16. |
+| 3 | Codex | **FAIL** khi kiểm trước commit | Đúng phạm vi | Git báo dòng trống cuối tệp ở các phần mới. Codex báo tác giả, chuyển các dòng phân cách về ngay sau lệnh `\input` trong hai điểm vào và chạy lại bốn lượt dựng. |
+| 4 · `2026-12-01T15:16:37+07:00` | `hk261_modular_scope` | **PASS** | **PASS**, 0 thay đổi ngoài phạm vi | Sạch lỗi khoảng trắng. Hai nguồn bung lại khớp từng byte, đủ 5 đích S4, 72/72 phép so trang PDF và 133/133 mã SHA-256. |
+
+Mã băm SHA-256 đã đối chiếu gồm ZIP `3664d4072ed5cee0e2a5af98796596ac248d70e45eec6c1b6e2b85da502c522f`, `AGENTS.md`
+ở gốc repo `64345620d0551f0fe9339a72465bb87082880cacfc30535ab644102e138aef7c` và 22 tệp section
+`b968aa03042ae93d79f06167dfa25b0d1e5d6ce88918b615c075478471b4e40e` (đường dẫn project, byte NUL, nội dung, theo thứ tự tên tệp).
+Giữ nguyên hai PDF lưu trong repo vì hai bản dựng từ repo và hai bản dựng từ
+ZIP khớp đủ 36 trang cho mỗi bộ. Cảnh báo font của bản Việt giống mốc nền.
+Bảy bài kiểm đối soát PRISMA đạt. S1–S3, S2, checklist và 48/88/0 giữ nguyên.
+
+Mốc cuối sau lượt 4 dùng ZIP SHA-256 `fa9886a1a28c9314c919f203dfa1a0ddb950fde4904a9f705e9b44a4168ba2d3` và bộ 22 section SHA-256 `e0614b824a35b6e2931319fec61cb7adac5caadc7dc6aa8e3e90c631499d98df`. SHA-256 của `AGENTS.md` gốc giữ nguyên mốc kiểm trước.

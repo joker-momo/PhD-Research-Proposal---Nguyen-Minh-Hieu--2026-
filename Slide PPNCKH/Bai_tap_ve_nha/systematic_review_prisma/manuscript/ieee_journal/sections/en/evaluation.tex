@@ -1,0 +1,94 @@
+\section{Evaluation, Resilience, and Evidence Appraisal}\label{sec:evaluation}
+\subsection{Evaluation modalities, wireless assumptions, and mobility}
+\textbf{Analytical configurations (\groupcite{evaluation}{analytical}).}
+The reference-tensor analysis derives serialization and intact-delivery estimates from fragmentation and frame-loss assumptions~\cite{R0121}. The outputs are analytical estimates for a specified payload and delivery rule.
+
+\textbf{Software simulation (\groupcite{evaluation}{sim}).}
+The simulations include examples of modeled computation and communication under fixed-rate or distance-dependent links~\cite{R0015,R0022}. Such results are conditional on the implemented assumptions. A transmitter-rate equation alone specifies service rate. Competition for that service requires a separately specified sharing or queueing rule.
+
+\textbf{Trace- or profile-backed simulation (\groupcite{evaluation}{trace}).}
+Three studies use Mid-Air trajectories to specify simulated UAV geometry or motion~\cite{R0003,R0010,R0059}. CIDER uses Jetson TX2 device profiles and modeled communication~\cite{R0075}. A replayed trajectory supplies positions, and a device profile supplies compute measurements under its stated conditions. An airborne throughput claim would require throughput observations from the relevant deployment.
+
+\textbf{Bench, emulation, or hardware-in-the-loop evaluations (\groupcite{evaluation}{bench}).}
+The container recovery study exercises deployed software on a stationary testbed~\cite{R0038}. The frame-tiling study implements HTTP transfer and measures workstation throughput~\cite{R0125}. The tracker study reports a hardware-in-the-loop evaluation of handoff and tracking~\cite{R0292}. Each supports behavior under its stated evaluation conditions.
+
+\textbf{Outdoor multi-UAV inference evaluation (\groupcite{evaluation}{flight}).}
+ASAP combines a layer pipeline across clusters with spatial partitioning within each cluster, its primary partition code in this review. The outdoor five-UAV evaluation and the separate head-disconnection test document distinct conditions~\cite{R0014}.
+
+Network assumptions include constant rate, distance-dependent loss, probabilistic line of sight, 802.11s packet drops, and frame fragmentation~\cite{R0015,R0022,R0073,R0083,R0121}. The extraction records these at their respective levels of modeling. Mobility can enter as static geometry, simulated or replayed trajectories, or actual flight~\cite{R0003,R0014,R0074}. Table~\ref{tab:evaluation} records the deployment and network or mobility conditions documented for each study.
+
+NetMoE compares expert and layer-wise configurations with the same centralized planner in its simulation~\cite{R0118}. The workstation comparison increases the total nominal worker thread allocation when it adds workers~\cite{R0125}. Outcomes describe the tested configurations. An isolated effect would require holding other relevant workload and resource conditions fixed. For RQ3, software and trace-backed evaluations account for 38 of 48 studies (Fig.~\ref{fig:macro}). Hardware and flight claims therefore depend on the setup of each reported experiment.
+
+\subsection{Continuity and fault-recovery evidence}
+\textbf{Modeled reliability or stress (\groupcite{resilience}{analytic}).}
+The frame-delivery study provides an analytical result without simulation or empirical validation. The attribution of its probability input remains unresolved~\cite{R0121}. Orion varies bandwidth in simulation~\cite{R0074}. Dhuheir et al. vary the active set from three to four and then two UAVs in simulation. The learning reward reconverges after changes in membership in their Fig.~19. This supports modeled policy adaptation under membership changes. Transfer of an in-progress request or state, and time to first correct resumed inference output, are unreported for that experiment~\cite{R0019}.
+
+\textbf{Planned reassignment (\groupcite{resilience}{proactive}).}
+Meng et al. model service migration triggered by load or energy thresholds~\cite{R0045}. Transformer tracking evaluates planned state handoff in hardware-in-the-loop~\cite{R0292}. A planned handoff with access to outgoing state describes a separate condition from abrupt worker disappearance.
+
+\textbf{Link disruption or tier fallback (\groupcite{resilience}{link}).}
+The auction study describes retries, buffering, and local execution under short contacts~\cite{R0058}. DDCI evaluates resource-aware choices among candidate peers and local execution under dynamic links~\cite{R0092}. A collaboration model sends an incomplete task to a base station for reprocessing after return-data failure~\cite{R0044}. These evaluations report the modeled response or connectivity sensitivity without phase-level fallback timing. In NetMoE, the trajectory routine directs a disconnected UAV toward its last connected position. The expert-routing routine is separate. Recovery phases and durations are unreported~\cite{R0118}.
+
+\textbf{Controlled disconnection (\groupcite{resilience}{bench}).}
+In the Docker Swarm prototype, input continued while a dependent stage waited, and computation resumed from an intermediate result in Redis~\cite{R0038}. A separate test disabled a device's communication program and reassigned work. ASAP reports rescheduling latency after deliberate head disconnection~\cite{R0062,R0014}. Rescheduling time and time to the first correct resumed output are separate measures.
+
+\textbf{Node unavailability with recovery or completion evidence (\groupcite{resilience}{node}).}
+Predictive migration includes modeled random UAV failures, and other studies vary available nodes or model selectively activated replicas~\cite{R0002,R0073,R0106,R0110}. The observed quantities are specific to the stress and available outputs. Phase-resolved recovery and validation during flight require separate evidence.
+
+\textbf{No qualifying continuity evidence (\groupcite{resilience}{none}).}
+These studies inform architecture, optimization or evaluation, with no qualifying disruption-and-response evidence in the accepted extraction. Variable channels, normal queue dynamics, and a backup described without evaluation should not be read as measured fault recovery. Table~\ref{tab:evaluation} preserves relevant partial descriptions even where the aggregate class records no recovery evidence. Fig.~\ref{fig:taxonomy} shows the distribution across evidence categories. The counts use all 48 studies, with one primary category per study. For RQ4, claims about continuing inference depend on which event was evaluated and which response was measured. A recovery-time claim needs a defined start event and a measured endpoint, such as the first correct resumed output.
+\input{technical_evaluation}
+
+\subsection{Condition-specific quantitative comparisons}
+We retained 98 numerical entries from 36 of the 48 studies. Of these, 52 were matched comparisons from 24 studies and 46 were descriptive. Eleven studies contributed plot-only evidence, including LLHR, which reports latency and transmit power as curves~\cite{R0082}. For the remaining study, numerical results were printed, but their evaluation conditions were unresolved. Table~\ref{tab:coverage} shows coverage by mechanism. Among the 17 studies coded primarily as sequential layer or stage partitioning, 15 used simulation or trace-backed evaluation, two used bench evaluation, and none met the outdoor multi-UAV criterion (Table~\ref{tab:settings}). The nine within-study comparisons in Table~\ref{tab:outcomes} retain the original workloads, units, and measurement boundaries. Selecting the first eligible result per domain makes the extraction reproducible. The sampled result may differ from the study's primary outcome.
+
+With ResNet-18 at the edge and ResNet-101 in the cloud at 100 Mb/s, the edge--cloud policy had higher mean top-1 accuracy and longer mean latency than GSUP. The reported 95\% Student-$t$ intervals across three seeds overlap for both metrics. These are descriptive comparisons of the observed means~\cite{R0080}.\par In the two-UAV VGG-16 simulation, DDCI had higher mean deadline satisfaction than Comm-Min. The total energy for computing and communication was $1.477\pm0.054$ Wh for DDCI and $1.502\pm0.048$ Wh for Comm-Min (mean $\pm$ SD, 30 common-seed episodes)~\cite{R0092}.
+
+Timing comparisons depend on what is timed and which runs contribute. In Orion's parameterized Llama-2 7B simulation with 64 input tokens, distributed prefill took less time than cloud-assisted prefill and more time than single-device prefill where the model fit~\cite{R0074}. For Llama-2 70B, per-token time was averaged over completed missions. Of 30 seeded missions per method, RDI-LLM completed 30 and averaged approximately 0.8~s per token, while Orion-DP completed 22 and averaged approximately 0.3~s per token~\cite{R0110}. These averages cover different sets of completed missions. CIDER compares computation and communication for its routing decision using compute profiles and modeled links~\cite{R0075}.
+
+Across the indoor task sequence, ASAP reports 2.32 s/task with four devices and 1.32 s/task with 20, a ratio of about 1.76$\times$ in task rate~\cite{R0014}. The workstation study reports 12.8 FPS with two workers at four threads each versus 6.9 FPS with one four-thread worker (1.85$\times$ as reported)~\cite{R0125}. A controlled prototype continued at a lower frame rate after one device became unavailable~\cite{R0062}.\par SAC$^2$ reports 22\% greater accumulated surveillance coverage than Random-to-upload at 20 Mb/s~\cite{R0036}. We held the AeroAgriNet scalability result in Figure 5 because its test setting was unclear. Xiao et al. list token-timing figures as reference values. Supplement~S4 lists those evidence gaps and the ambiguity in the separate 100 MHz accuracy sweep~\cite{R0090,R0145,R0080}. E2AR reports component measurements on GAP8 and demonstrates coordinated inference in an indoor two-UAV setup. The component measurements do not establish end-to-end performance for that setup~\cite{R0157}. We held the numerical results in~\cite{R0113}. Table~3 gives navigation latency by swarm size without specifying simulation or hardware-in-the-loop. For RQ5, the retained measurements support comparisons within the stated setups. Differences in workloads, compute budgets, and what each metric includes limit comparisons across studies.
+\input{editorial_outcome_coverage}
+\begin{table*}[!tp]
+\caption{Illustrative within-study contrasts. Values are proposed/configuration A versus comparator/configuration B. Each row identifies the uncertainty measure where reported. CI denotes a 95\% Student-$t$ interval half-width and SD denotes standard deviation. The approximation mark is retained.}\label{tab:outcomes}
+\centering
+\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}Y{0.0602\linewidth}Y{0.1485\linewidth}Y{0.0968\linewidth}Y{0.0968\linewidth}Y{0.0884\linewidth}Y{0.1147\linewidth}Y{0.2529\linewidth}@{}}
+\toprule
+Study & Workload / setup & Method A & Baseline B & Metric & Values A / B & Conditions and locator \\
+\midrule
+\cite{R0080} & CIFAR-10, edge and cloud & Proposed policy & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (edge), ResNet-101 (cloud), 100 Mb/s, three seeds, \mbox{mean $\pm$ CI}, p. 5, Table I \\
+\cite{R0080} & Same model and data pair & Proposed policy & GSUP & Latency (ms) & $120\pm3$ / $117\pm3$ & Same condition and uncertainty; edge, transfer and cloud, p. 5, Table I \\
+\cite{R0092} & VGG-16, two UAVs in simulation & DDCI & Comm-Min & Deadline success (\%) & $71.6\pm3.4$ / $64.4\pm4.3$ & \mbox{Mean $\pm$ SD} over 30 common-seed episodes; all arrivals, p. 13, Table V \\
+\cite{R0075} & CIFAR-10, profiled and modeled links & CIDER & Full Final Exit & Compute + radio (ms) & 26.85 / 38.81 & Routing boundary only; frozen test router, p. 10, Table III \\
+\cite{R0074} & Llama-2 7B FP16, 64 tokens & Orion & Cloud-Edge-Opt & Prefill (ms) & 8,864 / 46,522 & Simulated four-node case, 1,000 Mb/s inter-UAV, 200 Mb/s air--ground, p. 16, Sect. 4.2 and Fig. 4 \\
+\cite{R0074} & Same parameterized simulation & Orion & Edge-Solo & Prefill (ms) & 8,864 / 8,047 & Same workload; single-device fit in this setting, p. 16, Sect. 4.2 and Fig. 4 \\
+\cite{R0014} & ResNet-152, 720 by 1280 video & ASAP, 20 devices & ASAP, four devices & Task sequence (s/task) & 1.32 / 2.32 & Indoor devices; span of 100 tasks divided by 100, p. 12, Table III \\
+\cite{R0062} & Faster R-CNN stream, embedded prototype & Three participating UAVs & Four participating UAVs & Rate (fps) & $\sim$2 / $\sim$3 & Stages reallocated after disabling device communication, p. 6, UAV unavailability test \\
+\cite{R0125} & YOLO11m frame detection & Four workers & One worker & Rate (fps) & 22.4 / 6.9 & Four threads per worker; total worker thread allocations are 16 and 4, p. 3, Table I and Sect. IV.B \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Ten-domain appraisal and reproducibility}
+Table~\ref{tab:appraisal} and Fig.~\ref{fig:appraisalbar} record 47/48 affirmative ratings for question and system-model clarity. Ratings were partial for configuration reproducibility in 44/48, baseline comparability in 42/48, and network and mobility realism in 45/48. D06 received 43 partial ratings. Li et al. vary request and UAV counts~\cite{R0003}, and Xiao et al. compare 20 generated scenarios~\cite{R0145}. Both studies leave independent repeats and within-setting dispersion unreported. Artifact availability was undocumented in 41/48 assessed reports, including access to study-specific code or test video within the workstation study PDF~\cite{R0125}.
+
+The appraisal suggests concrete reporting checks. Specify data versions, splits, seeds, and configuration for reproduction. For comparisons, record resolution, precision, batch size, and thread budget where applicable. For wireless modeling, state whether spatial geometry, queueing, interfering traffic, and retransmissions are represented. Archive the configuration and orchestration needed to repeat execution.
+
+\begin{table}[!t]
+\caption{Ten-domain engineering appraisal. Each row has 48 judgments. No included report received N/A in these domains.}\label{tab:appraisal}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}Y{.41\linewidth}rrrrr@{}}
+\toprule
+Domain & Yes & Partial & Not reported & No & Yes (\%) \\
+\midrule
+\technicalappraisalrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[!tp]
+\centering
+\input{technical_appraisal_figure}
+\caption{Engineering appraisal across the ten domains. A bar shows the proportion among 48 studies. The table gives exact counts and percentages.}\label{fig:appraisalbar}
+\end{figure*}

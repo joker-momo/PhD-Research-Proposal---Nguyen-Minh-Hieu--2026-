@@ -1,0 +1,24 @@
+\section{Lựa chọn và tổng quan tập nghiên cứu}\label{sec:selection}
+\subsection{Lựa chọn theo PRISMA}
+Lượt tìm kiếm thu được 693 bản ghi từ bốn nguồn. IEEE Xplore trả về 63, Scopus 110, ACM Digital Library 404 và OpenAlex 116. Sau khi loại 228 bản ghi trùng, R1 sàng lọc 465 tiêu đề và tóm tắt, rồi loại 328 bản ghi. Trong 137 báo cáo cần tìm, lượt truy xuất đầu thu được 44 toàn văn. Lượt bổ sung thu được 92 trong 93 báo cáo còn thiếu. Chúng tôi đánh giá 136 báo cáo toàn văn. Kho lưu trữ của ứng viên còn lại chỉ có mã nguồn. Phụ lục~S4 trình bày kết quả đối chiếu hai phiếu sàng lọc lưu trữ.
+
+Trong 136 báo cáo được đánh giá toàn văn, chúng tôi đưa vào 48 nghiên cứu riêng biệt và loại 88 báo cáo. Tất cả hồ sơ đã được phân loại. Số báo cáo theo mã loại chính là E1 (12), E2 (29), E3 (38), E6 (một) và E7 (tám). Hình~\ref{fig:flow} trình bày luồng lựa chọn. Phụ lục~S2 ghi quyết định, lý do và vị trí minh chứng cho từng báo cáo. Lượt rà soát chung thống nhất đưa vào 19 báo cáo và loại 26, còn hai báo cáo cần xác minh. Sau khi kiểm tra, R1 chốt loại cả hai. Bảng~\ref{tab:adjudication_audit} ghi quyết định cuối cùng cho chín trường hợp được nêu trong lượt thảo luận. So với sổ trước, hai báo cáo được đưa vào và bốn mã loại chính thay đổi. Ba ca đổi mã có trong Bảng~\ref{tab:adjudication_audit}. Ca thứ tư là R0238 (E2 sang E3), được ghi trong Phụ lục~S4. Phụ lục~S2 và S4 lưu lượt kiểm tra ban đầu có AI hỗ trợ.
+
+\begin{figure*}[!tp]
+\centering
+\input{vi/prisma_flow}
+\caption{Luồng lựa chọn theo PRISMA 2020. Số đếm phân biệt bản ghi, báo cáo và nghiên cứu.}\label{fig:flow}
+\end{figure*}
+
+\subsection{Thành phần tập nghiên cứu}
+Hình~\ref{fig:macro} tóm tắt năm và loại ấn phẩm, tải nơ-ron, phương pháp tối ưu và môi trường đánh giá. Năm xuất bản lấy theo mục thư mục và có thể khác ngày công bố trực tuyến dùng khi xét đủ điều kiện. Cột 2026 dừng ở mốc tháng 11, nên không thể xác lập xu hướng của cả năm. Tập gồm 29 nghiên cứu tạp chí và 19 nghiên cứu hội nghị, không có nghiên cứu mang năm 2021. Một lượt lần ngược trích dẫn có mục tiêu tìm thấy báo cáo DistInference năm 2021 được Dhuheir và cộng sự dẫn~\cite{R0068,dhuheir_iwcmc2021}. Báo cáo này vắng mặt trong các bản xuất đã khóa và sẽ được xét đủ điều kiện trong một bản cập nhật sau. Phụ lục~S4 ghi số bản ghi thu được theo từng nguồn. Độ thu hồi của chiến lược tìm kiếm chưa được kiểm chứng độc lập.
+
+Mã hóa tải công việc bao gồm bộ phân loại và bộ phát hiện. ASAP phân tán các phần của tải phát hiện. Orion mô hình hóa suy luận mô hình ngôn ngữ dày đặc theo phân vùng~\cite{R0014,R0074}. Cấu hình điều phối chuyên gia đại diện ở Mục VI.B của NetMoE dùng phân loại ảnh CIFAR-100~\cite{R0118}. Các dòng hỗn hợp biểu thị nhiều họ mô hình được đánh giá hoặc các thành phần học khác loại. LLHR đánh giá LeNet và AlexNet bằng mô phỏng, còn nghiên cứu bàn giao theo dõi dùng bộ theo dõi transformer~\cite{R0082,R0292}. Nhóm tổng quát giữ các mô hình đại diện hoặc tải tham chiếu khi môi trường đánh giá thiếu họ mô hình cụ thể.
+
+Biểu đồ tách mô phỏng thông thường khỏi đánh giá phần mềm có dữ liệu vết hoặc số đo thiết bị, đồng thời phân biệt các nghiên cứu phần mềm với đánh giá trên bệ thử và ngoài trời. Bảng~\ref{tab:evaluation} ghi môi trường từng nghiên cứu. Trong đánh giá kết hợp, thực thi trên thiết bị và hiệu năng vô tuyến mô hình hóa có thể mô tả các phần khác nhau của cùng hệ thống.
+\input{vi/editorial_mechanism_setting}
+\begin{figure*}[!tp]
+\centering
+\input{vi/technical_overview_figure}
+\caption{Tổng quan tập nghiên cứu. Mỗi ô biểu đồ đếm 48 nghiên cứu. Mỗi nghiên cứu thuộc một nhóm chính trong mỗi ô. Mốc chốt tìm kiếm là 26 tháng 11 năm 2026. Quy ước năm và mã hóa được trình bày ở Mục~\ref{sec:methods} và~\ref{sec:selection}.}\label{fig:macro}
+\end{figure*}

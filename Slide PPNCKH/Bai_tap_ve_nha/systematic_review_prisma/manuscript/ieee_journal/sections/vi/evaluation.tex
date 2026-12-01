@@ -1,0 +1,94 @@
+\section{Đánh giá, khả năng chống chịu và thẩm định bằng chứng}\label{sec:evaluation}
+\subsection{Môi trường đánh giá, giả định vô tuyến và di động}
+\textbf{Cấu hình giải tích (\groupcite{evaluation}{analytical}).}
+Phân tích tensor tham chiếu suy ra thời gian tuần tự hóa và xác suất giao nguyên vẹn từ giả định phân mảnh và mất khung~\cite{R0121}. Các kết quả là ước lượng giải tích cho tải truyền và quy tắc giao đã xác định.
+
+\textbf{Mô phỏng phần mềm (\groupcite{evaluation}{sim}).}
+Các mô phỏng gồm ví dụ về tính toán và truyền thông được mô hình hóa với tốc độ cố định hoặc liên kết phụ thuộc khoảng cách~\cite{R0015,R0022}. Kết quả phụ thuộc vào giả định được triển khai. Phương trình tốc độ phát chỉ xác định tốc độ phục vụ. Cạnh tranh sử dụng tài nguyên cần thêm quy tắc chia sẻ hoặc hàng chờ.
+
+\textbf{Mô phỏng dựa trên dữ liệu vết hoặc hồ sơ đo (\groupcite{evaluation}{trace}).}
+Ba nghiên cứu dùng quỹ đạo Mid-Air để thiết lập hình học hoặc chuyển động UAV mô phỏng~\cite{R0003,R0010,R0059}. CIDER dùng hồ sơ đo thiết bị Jetson TX2 và mô hình truyền thông~\cite{R0075}. Quỹ đạo phát lại cung cấp vị trí. Hồ sơ thiết bị cung cấp số đo tính toán trong điều kiện đã nêu. Kết luận về thông lượng khi bay cần số đo từ triển khai tương ứng.
+
+\textbf{Bệ thử, giả lập hoặc phần cứng trong vòng lặp (\groupcite{evaluation}{bench}).}
+Nghiên cứu phục hồi container chạy phần mềm triển khai trên bệ thử tĩnh~\cite{R0038}. Nghiên cứu chia ô khung hình triển khai truyền HTTP và đo thông lượng máy trạm~\cite{R0125}. Nghiên cứu bộ theo dõi đánh giá bàn giao và theo dõi bằng phần cứng trong vòng lặp~\cite{R0292}. Mỗi công trình cung cấp bằng chứng về hành vi trong điều kiện tương ứng.
+
+\textbf{Đánh giá suy luận đa UAV ngoài trời (\groupcite{evaluation}{flight}).}
+ASAP kết hợp đường ống theo lớp giữa các cụm với phân chia không gian trong từng cụm. Tổng quan dùng phân chia không gian làm mã chính. Phép đánh giá với năm UAV ngoài trời và phép thử ngắt UAV đầu đàn có điều kiện riêng~\cite{R0014}.
+
+Các giả định mạng gồm tốc độ không đổi, suy hao theo khoảng cách, xác suất có đường nhìn thẳng, mất gói 802.11s và phân mảnh khung~\cite{R0015,R0022,R0073,R0083,R0121}. Chúng tôi ghi lại ở đúng mức mô hình hóa. Tính di động có thể là hình học tĩnh, quỹ đạo mô phỏng hay phát lại, hoặc chuyến bay thực~\cite{R0003,R0014,R0074}. Bảng~\ref{tab:evaluation} ghi điều kiện triển khai, mạng và di động được từng nghiên cứu mô tả.
+
+NetMoE dùng cùng bộ lập kế hoạch tập trung khi đối chiếu cấu hình chuyên gia với cấu hình theo lớp trong mô phỏng~\cite{R0118}. Đối sánh trên máy trạm tăng tổng số luồng danh định khi thêm nút thực thi~\cite{R0125}. Các kết quả mô tả cấu hình đã thử. Muốn tách riêng một hiệu ứng, cần giữ cố định các điều kiện tải và tài nguyên liên quan. Với RQ3, đánh giá phần mềm và dựa trên dữ liệu vết chiếm 38 trong 48 nghiên cứu (Hình~\ref{fig:macro}). Kết luận về phần cứng và chuyến bay do đó phụ thuộc thiết lập từng thực nghiệm.
+
+\subsection{Bằng chứng về tính liên tục và phục hồi sau lỗi}
+\textbf{Độ tin cậy hoặc điều kiện gây áp lực trong mô hình (\groupcite{resilience}{analytic}).}
+Nghiên cứu giao khung cung cấp kết quả giải tích, chưa có kiểm chứng mô phỏng hoặc thực nghiệm. Nguồn của tham số xác suất vẫn chưa được giải quyết~\cite{R0121}. Orion thay đổi băng thông trong mô phỏng~\cite{R0074}. Dhuheir và cộng sự thay tập hoạt động từ ba lên bốn rồi xuống hai UAV trong mô phỏng. Phần thưởng học hội tụ trở lại sau khi đổi thành phần trong Hình~19 của bài gốc. Kết quả hỗ trợ khả năng thích nghi của chính sách trong mô hình. Thực nghiệm đó không báo cáo chuyển yêu cầu đang xử lý, chuyển trạng thái hay thời gian đến đầu ra suy luận đúng đầu tiên sau khi tiếp tục~\cite{R0019}.
+
+\textbf{Phân công lại theo kế hoạch (\groupcite{resilience}{proactive}).}
+Meng và cộng sự mô hình hóa di chuyển dịch vụ khi tải hoặc năng lượng chạm ngưỡng~\cite{R0045}. Nghiên cứu theo dõi bằng transformer đánh giá bàn giao trạng thái theo kế hoạch bằng phần cứng trong vòng lặp~\cite{R0292}. Bàn giao theo kế hoạch với trạng thái nguồn còn truy cập được và mất nút đột ngột là các điều kiện thử riêng.
+
+\textbf{Gián đoạn liên kết hoặc chuyển tầng dự phòng (\groupcite{resilience}{link}).}
+Nghiên cứu đấu giá mô tả thử lại, dùng bộ đệm và thực thi tại chỗ khi thời gian kết nối ngắn~\cite{R0058}. DDCI đánh giá lựa chọn giữa các nút ngang hàng ứng viên và thực thi tại chỗ có xét tài nguyên trong liên kết động~\cite{R0092}. Một mô hình phối hợp gửi tác vụ chưa hoàn tất tới trạm gốc để xử lý lại khi trả dữ liệu thất bại~\cite{R0044}. Các đánh giá báo cáo ứng phó trong mô hình hoặc độ nhạy với kết nối, chưa đo thời gian từng pha chuyển dự phòng. Trong NetMoE, thuật toán quỹ đạo hướng UAV mất liên kết về vị trí cuối còn kết nối. Thuật toán định tuyến chuyên gia hoạt động riêng. Các pha và thời gian khôi phục chưa được báo cáo~\cite{R0118}.
+
+\textbf{Ngắt kết nối có kiểm soát (\groupcite{resilience}{bench}).}
+Trong nguyên mẫu Docker Swarm, đầu vào vẫn tiếp tục khi một giai đoạn phụ thuộc chờ, rồi tính toán tiếp tục từ kết quả trung gian ở Redis~\cite{R0038}. Thử nghiệm riêng tắt chương trình truyền thông của một thiết bị rồi phân công lại công việc. ASAP báo cáo độ trễ lập lịch lại sau khi chủ động ngắt UAV đầu đàn~\cite{R0062,R0014}. Thời gian lập lịch lại và thời gian đến đầu ra đúng đầu tiên sau khi tiếp tục là hai phép đo riêng.
+
+\textbf{Nút không sẵn có, có bằng chứng phục hồi hoặc hoàn thành (\groupcite{resilience}{node}).}
+Di chuyển dự báo gồm lỗi UAV ngẫu nhiên trong mô hình. Các nghiên cứu khác thay đổi tập nút sẵn có hoặc mô hình hóa việc kích hoạt chọn lọc các bản sao~\cite{R0002,R0073,R0106,R0110}. Đại lượng quan sát phụ thuộc điều kiện gây áp lực và đầu ra sẵn có. Đo phục hồi theo từng giai đoạn và kiểm chứng khi bay cần bằng chứng riêng.
+
+\textbf{Thiếu bằng chứng đủ điều kiện về tính liên tục (\groupcite{resilience}{none}).}
+Các nghiên cứu này cung cấp thông tin về kiến trúc, tối ưu hoặc đánh giá. Trích xuất đã chấp nhận không có bằng chứng đủ điều kiện về cả gián đoạn lẫn ứng phó. Kênh biến động, diễn biến hàng chờ bình thường và bản dự phòng chỉ được mô tả chưa xác lập phép đo phục hồi sau lỗi. Bảng~\ref{tab:evaluation} giữ các mô tả một phần liên quan ngay cả khi nhóm tổng hợp không ghi bằng chứng phục hồi. Hình~\ref{fig:taxonomy} trình bày phân bố các loại bằng chứng. Số đếm dùng cả 48 nghiên cứu, mỗi nghiên cứu có một nhóm chính. Với RQ4, kết luận về tiếp tục suy luận phụ thuộc sự kiện được thử và phản ứng được đo. Kết luận về thời gian phục hồi cần định nghĩa điểm bắt đầu và đo điểm kết thúc, chẳng hạn đầu ra đúng đầu tiên sau khi tiếp tục.
+\input{vi/technical_evaluation}
+
+\subsection{So sánh định lượng theo điều kiện thử}
+Chúng tôi giữ lại 98 mục số liệu từ 36 trong số 48 nghiên cứu. Trong đó, 52 mục đối sánh đến từ 24 nghiên cứu và 46 mục có tính mô tả. Kết quả của 11 nghiên cứu chỉ có trên đồ thị, trong đó LLHR biểu diễn độ trễ và công suất phát bằng đường cong~\cite{R0082}. Nghiên cứu còn lại công bố số liệu, nhưng chưa xác định được điều kiện đánh giá tương ứng. Bảng~\ref{tab:coverage} trình bày độ bao phủ theo cơ chế. Trong 17 nghiên cứu có mã phân chia chính theo lớp hoặc giai đoạn tuần tự, 15 dùng mô phỏng hoặc vết đo, hai thử trên bệ và không nghiên cứu nào đạt tiêu chí đánh giá nhiều UAV ngoài trời (Bảng~\ref{tab:settings}). Chín so sánh nội bộ nghiên cứu ở Bảng~\ref{tab:outcomes} giữ nguyên tải công việc, đơn vị và phạm vi đo. Quy tắc chọn kết quả đủ điều kiện đầu tiên trong mỗi miền cho phép tái lập việc trích xuất. Kết quả được chọn có thể khác chỉ tiêu chính của nghiên cứu.
+
+Với ResNet-18 ở biên và ResNet-101 trên đám mây ở 100 Mb/s, chính sách biên--đám mây có độ chính xác top-1 trung bình cao hơn và độ trễ trung bình dài hơn GSUP. Các khoảng Student-$t$ 95\% được báo cáo từ ba hạt giống ngẫu nhiên giao nhau ở cả hai chỉ số. Đây là so sánh mô tả các giá trị trung bình quan sát được~\cite{R0080}.\par Trong mô phỏng VGG-16 với hai UAV, DDCI có tỷ lệ đáp ứng hạn chót trung bình cao hơn Comm-Min. Tổng năng lượng tính toán và liên lạc là $1.477\pm0.054$ Wh với DDCI và $1.502\pm0.048$ Wh với Comm-Min (trung bình $\pm$ SD, 30 lượt với cùng bộ hạt giống)~\cite{R0092}.
+
+So sánh thời gian phụ thuộc vào phần được đo và các lượt chạy được tính. Trong mô phỏng tham số hóa Llama-2 7B của Orion với 64 token đầu vào, bước nạp trước phân tán mất ít thời gian hơn phương án có đám mây hỗ trợ và lâu hơn phương án một thiết bị khi mô hình vừa bộ nhớ~\cite{R0074}. Với Llama-2 70B, thời gian mỗi token được lấy trung bình trên các nhiệm vụ đã hoàn thành. Trong 30 nhiệm vụ có hạt giống cho mỗi phương pháp, RDI-LLM hoàn thành 30 với trung bình khoảng 0.8~s/token, còn Orion-DP hoàn thành 22 với trung bình khoảng 0.3~s/token~\cite{R0110}. Hai số trung bình dựa trên các tập nhiệm vụ hoàn thành khác nhau. CIDER so sánh chi phí tính toán và liên lạc khi chọn đường xử lý, dựa trên hồ sơ tính toán và mô hình liên kết~\cite{R0075}.
+
+Với chuỗi tác vụ trong nhà, ASAP báo cáo 2.32 s/tác vụ khi dùng bốn thiết bị và 1.32 s/tác vụ khi dùng 20 thiết bị, tương ứng tốc độ xử lý tác vụ khoảng 1.76$\times$~\cite{R0014}. Nghiên cứu trên máy trạm báo cáo 12.8 FPS với hai nút xử lý, mỗi nút bốn luồng, so với 6.9 FPS với một nút bốn luồng (1.85$\times$ theo báo cáo)~\cite{R0125}. Một nguyên mẫu thử trong điều kiện kiểm soát tiếp tục chạy với tốc độ khung hình thấp hơn sau khi một thiết bị mất khả dụng~\cite{R0062}.\par SAC$^2$ báo cáo độ phủ giám sát tích lũy cao hơn 22\% so với Random-to-upload ở 20 Mb/s~\cite{R0036}. Chúng tôi giữ kết quả về khả năng mở rộng ở Hình 5 của AeroAgriNet ngoài RQ5 vì thiết lập thử chưa rõ. Xiao và cộng sự liệt kê các giá trị thời gian mỗi token để tham khảo. Phụ lục~S4 ghi các khoảng trống bằng chứng này và điểm chưa rõ trong phép khảo sát độ chính xác riêng ở 100 MHz~\cite{R0090,R0145,R0080}. E2AR đo từng cấu phần trên GAP8 và trình diễn suy luận phối hợp trong nhà với hai UAV. Các phép đo cấu phần chưa xác lập hiệu năng đầu cuối của cấu hình hai UAV~\cite{R0157}. Bảng~3 trong~\cite{R0113} ghi độ trễ điều hướng theo quy mô đàn UAV mà không nêu số liệu đến từ mô phỏng hay thử nghiệm có phần cứng trong vòng lặp. Các số liệu của nghiên cứu nằm ngoài tổng hợp RQ5. Với RQ5, các phép đo được giữ hỗ trợ so sánh trong từng cấu hình đã nêu. Khác biệt về tải công việc, ngân sách tính toán và phạm vi chỉ số hạn chế so sánh giữa các nghiên cứu.
+\input{vi/editorial_outcome_coverage}
+\begin{table*}[!tp]
+\caption{Các ví dụ so sánh trong cùng nghiên cứu. Các giá trị trình bày phương pháp đề xuất hoặc cấu hình A so với phương án đối chứng hoặc cấu hình B. Mỗi dòng ghi thước đo bất định nếu nguồn có báo cáo. CI là nửa độ rộng khoảng Student-$t$ 95\% và SD là độ lệch chuẩn. Ký hiệu xấp xỉ được giữ nguyên.}\label{tab:outcomes}
+\centering
+\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}Y{0.0602\linewidth}Y{0.1485\linewidth}Y{0.0968\linewidth}Y{0.0968\linewidth}Y{0.0884\linewidth}Y{0.1147\linewidth}Y{0.2529\linewidth}@{}}
+\toprule
+Nghiên cứu & Tải / thiết lập & Phương pháp A & Đối chứng B & Chỉ số & Giá trị A / B & Điều kiện và vị trí nguồn \\
+\midrule
+\cite{R0080} & CIFAR-10, biên và đám mây & Chính sách đề xuất & GSUP & Top-1 (\%) & \mbox{$90.4\pm0.5$ /}\newline\mbox{$89.5\pm0.5$} & ResNet-18 (biên), ResNet-101 (đám mây), 100 Mb/s, ba hạt giống, \mbox{trung bình $\pm$ CI}, tr. 5, Bảng I \\
+\cite{R0080} & Cùng cặp mô hình và dữ liệu & Chính sách đề xuất & GSUP & Độ trễ (ms) & $120\pm3$ / $117\pm3$ & Cùng điều kiện và thước đo bất định, gồm xử lý ở biên, truyền và xử lý trên đám mây, tr. 5, Bảng I \\
+\cite{R0092} & VGG-16, hai UAV mô phỏng & DDCI & Comm-Min & Đạt hạn chót (\%) & $71.6\pm3.4$ / $64.4\pm4.3$ & \mbox{Trung bình $\pm$ SD} trên 30 lượt dùng cùng bộ hạt giống, tính mọi yêu cầu đến, tr. 13, Bảng V \\
+\cite{R0075} & CIFAR-10, liên kết được đo đặc trưng và mô hình hóa & CIDER & Full Final Exit & Tính toán + vô tuyến (ms) & 26.85 / 38.81 & Chỉ trong phạm vi định tuyến, bộ định tuyến cố định khi thử, tr. 10, Bảng III \\
+\cite{R0074} & Llama-2 7B FP16, 64 token & Orion & Cloud-Edge-Opt & Nạp trước (ms) & 8,864 / 46,522 & Mô phỏng bốn nút, 1,000 Mb/s giữa UAV, 200 Mb/s không--đất, tr. 16, Mục 4.2 và Hình 4 \\
+\cite{R0074} & Cùng mô phỏng tham số hóa & Orion & Edge-Solo & Nạp trước (ms) & 8,864 / 8,047 & Cùng tải, mô hình vừa một thiết bị trong cấu hình này, tr. 16, Mục 4.2 và Hình 4 \\
+\cite{R0014} & ResNet-152, video 720 × 1280 & ASAP, 20 thiết bị & ASAP, bốn thiết bị & Chuỗi tác vụ (s/tác vụ) & 1.32 / 2.32 & Các thiết bị trong nhà, tổng thời gian của 100 tác vụ chia 100, tr. 12, Bảng III \\
+\cite{R0062} & Luồng Faster R-CNN, nguyên mẫu nhúng & Ba UAV tham gia & Bốn UAV tham gia & Tốc độ (fps) & $\sim$2 / $\sim$3 & Phân bổ lại các giai đoạn sau khi tắt liên lạc của thiết bị, tr. 6, phép thử mất khả dụng UAV \\
+\cite{R0125} & Phát hiện trên khung hình với YOLO11m & Bốn nút xử lý & Một nút xử lý & Tốc độ (fps) & 22.4 / 6.9 & Bốn luồng mỗi nút, tổng số luồng lần lượt 16 và 4, tr. 3, Bảng I và Mục IV.B \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Đánh giá mười miền và khả năng tái lập}
+Bảng~\ref{tab:appraisal} và Hình~\ref{fig:appraisalbar} ghi 47/48 đánh giá đạt về độ rõ của câu hỏi và mô hình hệ thống. Mức đạt một phần xuất hiện ở 44/48 về khả năng tái lập cấu hình, 42/48 về khả năng so sánh đối chứng và 45/48 về tính thực tế của mô hình mạng và di chuyển. D06 có 43 đánh giá đạt một phần. Li và cộng sự thay đổi số yêu cầu và số UAV~\cite{R0003}, còn Xiao và cộng sự so sánh 20 kịch bản sinh ra~\cite{R0145}. Cả hai nghiên cứu đều chưa báo cáo các lượt lặp độc lập và độ phân tán trong cùng cấu hình. Tình trạng sẵn có của hiện vật nghiên cứu chưa được ghi trong 41/48 báo cáo, gồm cả thông tin truy cập mã hoặc video thử nghiệm trong PDF nghiên cứu trên máy trạm~\cite{R0125}.
+
+Kết quả đánh giá gợi ý các nội dung cần báo cáo. Để tái lập, hãy ghi phiên bản dữ liệu, cách chia tập, hạt giống ngẫu nhiên và cấu hình. Để đối chiếu, hãy ghi độ phân giải, độ chính xác số, kích thước lô và ngân sách luồng khi phù hợp. Với mô hình vô tuyến, hãy nêu cách biểu diễn hình học không gian, hàng đợi, lưu lượng nhiễu và truyền lại. Lưu cấu hình và cách điều phối cần thiết để chạy lại.
+
+\begin{table}[!t]
+\caption{Đánh giá kỹ thuật theo mười miền. Mỗi dòng có 48 đánh giá. Không có báo cáo nào trong tập đưa vào được xếp N/A ở các miền này.}\label{tab:appraisal}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}Y{.36\linewidth}rrrrr@{}}
+\toprule
+Miền & Đạt & Một phần & Chưa báo cáo & Không & Đạt (\%) \\
+\midrule
+\technicalappraisalrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[!tp]
+\centering
+\input{vi/technical_appraisal_figure}
+\caption{Đánh giá kỹ thuật theo mười miền. Mỗi thanh thể hiện tỷ lệ trên 48 nghiên cứu. Bảng ghi số đếm và tỷ lệ chính xác.}\label{fig:appraisalbar}
+\end{figure*}

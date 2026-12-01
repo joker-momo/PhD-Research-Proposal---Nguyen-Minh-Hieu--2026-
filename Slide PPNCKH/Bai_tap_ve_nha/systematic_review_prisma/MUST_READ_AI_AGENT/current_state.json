@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T15:09:54+07:00",
+  "updated_at": "2026-12-01T15:16:37+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_s4_traceability_pending_local_approval",
-    "summary": "F22 is integrated in local main at bbcd4c1. F23 aligns nine S4 citations and four page locators, discloses the R0308 publisher-PDF exception and passes independent scope review. The checked F23 revision awaits local approval. PRISMA remains 48/88/0."
+    "status": "ieee_modular_sources_pending_local_approval",
+    "summary": "F23 is integrated locally at dc31d25 and its branch and worktree were removed. The modular bilingual IEEE sources, portable archive, and Conventional Commits rule await local approval after independent verification. PRISMA remains 48/88/0."
   },
   "task": {
-    "task_id": "hk261-ieee-s4-traceability-r0308",
+    "task_id": "hk261-ieee-modular-sources",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T15:05:22+07:00",
-    "completed_at": "2026-12-01T15:09:54+07:00",
-    "updated_at": "2026-12-01T15:09:54+07:00",
-    "decision_id": "hk261-ieee-s4-traceability-r0308-v1",
-    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
+    "started_at": "2026-12-01T15:11:52+07:00",
+    "completed_at": "2026-12-01T15:16:37+07:00",
+    "updated_at": "2026-12-01T15:16:37+07:00",
+    "decision_id": "hk261-ieee-modular-sources-v1",
+    "checkpoint_path": "manuscript/ieee_journal/README.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-s4-traceability-r0308-closeout",
+    "task_id": "hk261-ieee-modular-sources-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact local F23 commit.",
-    "acceptance": "Merge the approved commit locally, verify both IEEE PDFs and S1–S4, and clean the merged branch and worktree. Preserve S2 and PRISMA 48/88/0."
+    "action": "Await author approval of the exact local branch tip and its two task commits.",
+    "acceptance": "Merge locally, verify equivalent bilingual PDFs and the portable archive, and remove the merged branch and worktree. Preserve S2 and PRISMA 48/88/0."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2007,6 +2007,32 @@
         "result": "PASS",
         "unauthorized_changes": 0,
         "ieee_diff_sha256": "ee94d830f45b604d3de8e2310ab78ffaccef05ee1298f076fe0106113783f1b7"
+      },
+      "status": "merged_local",
+      "merged_commit": "dc31d25d214da1823374556229d152ee3eed8f28",
+      "merged_into": "main"
+    },
+    "ieee_modular_sources": {
+      "baseline_commit": "dc31d25d214da1823374556229d152ee3eed8f28",
+      "sections_per_language": 11,
+      "s4_links_updated": 5,
+      "archive_payload_hashes_verified": 133,
+      "pdf_comparisons_performed": 72,
+      "retained_pdfs_unchanged": true,
+      "S2_unchanged": true,
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "archive_sha256": "fa9886a1a28c9314c919f203dfa1a0ddb950fde4904a9f705e9b44a4168ba2d3",
+      "root_agents_sha256": "64345620d0551f0fe9339a72465bb87082880cacfc30535ab644102e138aef7c",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "scope_audit": {
+        "reviewer": "hk261_modular_scope",
+        "coverage": "PASS",
+        "scope": "PASS",
+        "unauthorized_changes": 0
       }
     }
   },

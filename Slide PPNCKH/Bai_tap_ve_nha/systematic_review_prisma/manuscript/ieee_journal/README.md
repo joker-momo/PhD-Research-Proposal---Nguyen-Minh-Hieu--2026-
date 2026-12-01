@@ -9,6 +9,25 @@ Hai bản dùng chung danh mục tài liệu, mã nghiên cứu và số liệu 
 | Tiếng Anh | [main.tex](main.tex) | [main.pdf](main.pdf) |
 | Tiếng Việt | [main_vi.tex](main_vi.tex) | [main_vi.pdf](main_vi.pdf) |
 
+### Cấu trúc nguồn
+
+```text
+main.tex          Điểm vào bản tiếng Anh
+main_vi.tex       Điểm vào bản tiếng Việt
+sections/en/      Nội dung tiếng Anh theo từng mục
+sections/vi/      Nội dung tiếng Việt, tên tệp tương ứng
+references.bib    Danh mục chung
+vi/               Nguồn bảng và hình tiếng Việt
+```
+
+Hai điểm vào giữ cấu hình, tiêu đề, thứ tự các mục và lệnh tạo danh mục.
+Sửa nội dung tại tệp tương ứng trong `sections/en/` và `sections/vi/`, chẳng
+hạn `methodology.tex` cho phương pháp, `discussion.tex` cho thảo luận và
+`declarations.tex` cho khai báo. Nhãn LaTeX và thứ tự hình, bảng được dùng
+trong cả hai bản. S4 liên kết trực tiếp đến các tệp chứa vị trí minh chứng.
+
+### Biên dịch
+
 Biên dịch trong thư mục này với latexmk và BibTeX. Bản Anh dùng pdfLaTeX. Bản Việt dùng XeLaTeX với Times New Roman, Arial và Courier New được cài trên máy. Các nhãn và bảng dịch trong thư mục `vi/` dùng lại mã nghiên cứu, số đếm và vị trí đã kiểm tra. Khi cập nhật một bản, đối chiếu những thay đổi tương ứng trong bản còn lại.
 
 ```sh

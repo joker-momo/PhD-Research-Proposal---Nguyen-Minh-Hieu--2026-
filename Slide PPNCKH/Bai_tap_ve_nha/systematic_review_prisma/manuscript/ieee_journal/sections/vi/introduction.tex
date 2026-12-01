@@ -1,0 +1,48 @@
+\section{Giới thiệu}\label{sec:intro}
+\subsection{Động cơ và mối liên hệ kỹ thuật}
+Trong hệ thống suy luận nhiều UAV, vị trí cắt mô hình xác định các phép toán giữ lại trên thiết bị nguồn và dữ liệu trung gian cần truyền. Với cùng độ chính xác số và cách mã hóa, tensor kích hoạt nhỏ hơn cần truyền ít byte hơn. Mức giảm độ trễ phụ thuộc vào phần tính toán được chuyển khỏi thiết bị nguồn và tốc độ truyền tải dữ liệu qua liên kết~\cite{R0001,R0010,R0092,R0121}.
+
+Khi một nút thực thi rời nhóm, một giai đoạn có thể bị gián đoạn, trạng thái trung gian có thể mất truy cập hoặc mô-đun chuyên gia cần thiết có thể ngừng phục vụ nếu không truy cập được bản sao. Một cách bố trí vừa bộ nhớ vẫn có thể trễ hạn nếu việc di chuyển hay tính lại làm chậm kết quả. Phân công lại theo kế hoạch, chuyển sang đường truyền dự phòng và mất nút đột ngột vì vậy cần các phép thử riêng~\cite{R0002,R0038,R0062,R0110,R0118,R0292}.
+
+Kiểm tra hạ tầng dân dụng và nông nghiệp chính xác là hai ví dụ về ứng dụng AI biên trên UAV~\cite{survey_uav_edge_ai}. Chỉ số ở tầng ứng dụng tùy thuộc tải công việc. Với một lô phân loại, có thể đo thông lượng và tỷ lệ yêu cầu hoàn thành đúng hạn. Với theo dõi, cần biết chuỗi đầu ra còn dùng được qua thời điểm gián đoạn hay không.
+
+\subsection{Vị trí so với các tổng quan đã công bố}
+Bảng~\ref{tab:related} đối chiếu bảy nguồn thứ cấp liên quan. McEnroe và cộng sự xem xét sự kết hợp giữa điện toán biên và AI trong các chức năng và ứng dụng UAV~\cite{survey_uav_edge_ai}. Xia và cộng sự tập trung vào quản lý tài nguyên tính toán và truyền thông. Ning và cộng sự hệ thống hóa các công trình về điện toán biên di động và học máy trong Internet của UAV~\cite{survey_uav_resource,survey_iouav_mec_ml}. Cao và cộng sự khảo sát kết nối mạng và phối hợp ở quy mô đàn~\cite{survey_uav_swarm_ci}. Các công trình này cung cấp bối cảnh về tài nguyên, lựa chọn cấu trúc kết nối và ràng buộc vận hành của nền tảng di động.
+
+Ren và cộng sự tổng quan suy luận DNN phối hợp tại biên. Wang và cộng sự khảo sát sự phối hợp giữa thiết bị đầu cuối, hạ tầng biên và đám mây trong vòng đời học sâu~\cite{survey_collab_dnn,survey_end_edge_cloud}. Hao và cộng sự phân loại các chiến lược phân chia DNN và khảo sát công cụ mô hình hóa và thực nghiệm~\cite{survey_hao2026}. Trong bảy tổng quan ở Bảng~\ref{tab:related}, việc đề cập trực tiếp đến phân chia hoặc phục hồi suy luận chưa xác lập phạm vi bao quát đồng thời hệ thống đa UAV, quyết định phân chia và bằng chứng phục hồi. Tổng quan này hệ thống hóa các nghiên cứu theo đối tượng được phân chia hoặc điều phối, các quyết định được tối ưu và bằng chứng về khả năng tiếp tục suy luận sau gián đoạn.
+
+\begin{table}[!t]
+\caption{Phạm vi được ghi nhận của các tổng quan liên quan theo bảy chiều.}\label{tab:related}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Tổng quan & S & U & P & J & L & F & A \\
+\midrule
+McEnroe và cộng sự~\cite{survey_uav_edge_ai} & ? & \surveyadj & ? & ? & ? & ? & ? \\
+Ren và cộng sự~\cite{survey_collab_dnn} & ? & ? & \surveycheck & ? & ? & \surveycheck & ? \\
+Xia và cộng sự~\cite{survey_uav_resource} & ? & \surveyadj & ? & \surveyadj & ? & ? & ? \\
+Ning và cộng sự~\cite{survey_iouav_mec_ml} & ? & \surveyadj & ? & \surveyadj & ? & ? & ? \\
+Cao và cộng sự~\cite{survey_uav_swarm_ci} & ? & \surveycheck & ? & \surveyadj & ? & ? & ? \\
+Wang và cộng sự~\cite{survey_end_edge_cloud} & ? & ? & \surveycheck & ? & ? & ? & ? \\
+Hao và cộng sự~\cite{survey_hao2026} & ? & ? & \surveycheck & ? & ? & ? & ? \\
+Bài này & \surveycheck & \surveycheck & \surveycheck & \surveyadj & \surveyadj & \surveycheck & \surveycheck \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright S: phương pháp tổng quan hệ thống. U: đa UAV hoặc đàn UAV. P: phân chia suy luận nơ-ron. J: quyết định chung về quỹ đạo và vô tuyến. L: mô hình ngôn ngữ hoặc hỗn hợp chuyên gia. F: phục hồi suy luận. A: thẩm định kỹ thuật. Dấu kiểm chỉ phạm vi trực tiếp, tam giác chỉ nội dung liên quan hoặc giới hạn, và dấu hỏi chỉ phạm vi chưa xác lập từ tài liệu đã xem.\end{table}
+
+\subsection{Câu hỏi nghiên cứu và đóng góp}
+Tổng quan trả lời các câu hỏi sau.
+\begin{enumerate}
+\item[\textbf{RQ1}] Những kiến trúc, tác vụ suy luận, họ mạng nơ-ron, cấu trúc phối hợp và mức hạt phân chia nào đã được đánh giá?
+\item[\textbf{RQ2}] Những biến phân chia, phân công, bố trí, tính toán, vô tuyến hoặc quỹ đạo nào được tối ưu, theo mục tiêu, ràng buộc và phương pháp nào?
+\item[\textbf{RQ3}] Những tải công việc, nền tảng, mô hình mạng, phương án đối sánh và chỉ số nào được dùng trong đánh giá?
+\item[\textbf{RQ4}] Các nghiên cứu biểu diễn và đánh giá tính di động, gián đoạn liên kết, lỗi nút và phục hồi như thế nào?
+\item[\textbf{RQ5}] Các chỉ số trong từng nghiên cứu hỗ trợ kết luận nào về độ trễ, năng lượng, truyền thông, độ chính xác, độ tin cậy và khả năng mở rộng? Giới hạn diễn giải là gì?
+\end{enumerate}
+Mục~\ref{sec:methods} và~\ref{sec:selection} trình bày quy trình và tập nghiên cứu. Mục~\ref{sec:architecture} và~\ref{sec:evaluation} trả lời năm câu hỏi. Mục~\ref{sec:discussion} đề xuất thiết kế bộ chuẩn đánh giá. Tổng quan có bốn đóng góp.
+\begin{enumerate}
+\item Hồ sơ chọn nghiên cứu theo PRISMA 2020 (Hình~\ref{fig:flow} và Phụ lục~S2).
+\item Hệ phân loại và mô hình hóa việc bố trí, mức hạt phân chia, di động và cấp phát tài nguyên (Hình~\ref{fig:taxonomy}, Bảng~\ref{tab:architecture} và Mục~\ref{sec:architecture}).
+\item Phân loại các sự kiện gián đoạn và biện pháp ứng phó đã được đánh giá hoặc mô tả (Hình~\ref{fig:taxonomy} và Bảng~\ref{tab:evaluation}).
+\item Thẩm định theo mười miền kỹ thuật và đối sánh theo điều kiện cụ thể để nhận diện giới hạn tái lập và áp dụng sang bối cảnh khác (Bảng~\ref{tab:outcomes} và~\ref{tab:appraisal}).
+\end{enumerate}

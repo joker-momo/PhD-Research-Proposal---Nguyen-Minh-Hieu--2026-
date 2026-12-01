@@ -1,0 +1,82 @@
+\section{Architectures, Partitioning, and Optimization}\label{sec:architecture}
+\subsection{Execution topologies and architectural patterns}
+\textbf{Intra-swarm peers (\groupcite{topology}{peer}).}
+In peer systems, the primary inference path stays within the aerial group. A UAV can assign a task to a neighbor or send an activation to a later stage~\cite{R0010,R0092}. Each stage requires adequate compute and a path that can carry the incoming payload. The reference-tensor study models the traffic such a payload generates on the underlying link~\cite{R0121}.
+
+\textbf{Cluster or head--worker execution (\groupcite{topology}{cluster}).}
+A coordinating role groups nodes or allocates work. In ASAP, pipeline stages span clusters and spatial subtasks are distributed inside a cluster~\cite{R0014}. Expert dispatch and redundant transformer execution track the availability of hosted experts or replicas~\cite{R0110,R0118}. These designs raise separate questions about updating the allocation after a membership change and reassigning the coordinator itself. ASAP reports rescheduling after deliberate head disconnection~\cite{R0014}.
+
+\textbf{Air--edge or air--edge--cloud execution (\groupcite{topology}{tier}).}
+These studies use an infrastructure tier or coordinate aerial edge servers with other endpoints. In one design two cuts divide a model among the vehicle, selected edge server, and optional cloud server~\cite{R0001}. Another sends a compact representation and can send additional data under a confidence rule~\cite{R0080}. If the path uses an additional tier, the transfer to that tier adds a link term. The category groups systems by functional roles, including ground clients served by aerial edge nodes and sensing UAVs using terrestrial edge nodes.
+
+\begin{figure*}[!tp]
+\centering
+\input{technical_architecture_figure}
+\caption{Illustrative execution topologies. Solid arrows show data flow, including tasks sent to workers and results returned to the head. Dashed arrows denote coordination or recovery signaling. In panel (b), one UAV head dispatches tasks and merges results returned by the workers. Panel (c) illustrates a route that uses the cloud.}\label{fig:topologies}
+\end{figure*}
+
+\subsection{Partition and dispatch granularity}
+\textbf{Sequential layers or stages (\groupcite{unit}{layer}).}
+At a sequential cut the source executes a prefix and sends its activation to the next assigned device~\cite{R0010,R0092}. A multi-cut path repeats the transition. Under an ideal pipeline with independent stages and a steady backlog, first-result latency follows the full path and the steady inter-result interval is bounded below by its slowest stage. Stage profiles and link accounting are needed to evaluate an actual pipeline.
+
+\textbf{Sub-layer, spatial, and tensor-level boundaries (\groupcite{unit}{spatial}).}
+ASAP partitions spatial work across devices, and a workstation detector distributes image tiles and merges detections~\cite{R0014,R0125}. Convolutional tiles require halo data where receptive fields cross a tile boundary. Processing an overlap on two workers duplicates computation in that region. Language-model shards use different payloads and synchronization patterns~\cite{R0074}. Table~\ref{tab:architecture} labels the reference-tensor workload as transport analysis~\cite{R0121}.
+
+\textbf{DAG and early-exit execution (\groupcite{unit}{branch}).}
+A directed acyclic graph expresses which operations must finish before a dependent operation can start. An early exit omits later operations for requests meeting its exit rule~\cite{R0075}. Concurrent branches can shorten the critical path when workers and communication are available. An additional live replica consumes memory. Reliability inferred from a replica model and continuity observed after a fault require different evidence~\cite{R0110,R0121}.
+
+\textbf{Adaptive model choice and representation changes (\groupcite{unit}{adaptive}).}
+Adaptive designs vary a model, precision, or transmitted representation along with placement. An edge--cloud policy can send more data based on prediction confidence~\cite{R0080}. The reported comparison pairs accuracy with latency at specified conditions. The two sample means describe the accuracy and latency observed in that setting.
+
+\textbf{Expert, whole-request, and state dispatch (\groupcite{unit}{request}).}
+A dispatcher can allocate an inference request or expert, or transfer tracker state~\cite{R0058,R0118,R0292}. For whole-request dispatch the collaboration is in orchestration across nodes. For expert dispatch the chosen destination must host the expert or provide access to it. For tracker handoff the transferred state and tracking performance define the continuity boundary. Both planning studies satisfy the request-level rule through evaluated assignments of identifiable inference work. Wang and Deng describe server-side language-model planning and on-device vision-language feedback, and compare orchestration configurations using response time and task success at the planning-system level (their Table~2)~\cite{R0223}. Xiao et al. assign planning requests across a small edge model and a large cloud model and compare model-use policies~\cite{R0145}. Omitting both in the sensitivity analysis gives 9 dispatch studies among 46, compared with 11 among 48 in the full corpus. Studies with retained numerical entries fall from 36 to 35, while all 52 matched entries remain (Supplement~S3).
+
+\begin{figure*}[!tp]
+\centering
+\input{technical_taxonomy_figure}
+\caption{Distribution of the primary labels used in the technical taxonomy. Each panel counts 48 studies. Supplement~S4 cross-tabulates topology and partition or dispatch unit.}\label{fig:taxonomy}
+\end{figure*}
+
+\subsection{A common optimization formulation}
+A given inference request induces a directed graph $G=(V,E)$ whose operations or stages lie in $V$ and whose data dependencies lie in $E$. Denote a partition, exit, representation or dispatch choice by $\mathbf{x}$ and a stage-to-device or migration assignment by $\mathbf{y}$. Let $\mathbf{q}$ be UAV positions or trajectories and $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ denote compute rates, transmit powers, and bandwidth shares. A schematic family of objectives is
+\begin{equation}
+\begin{aligned}
+\min_{\mathbf{x},\mathbf{y},\mathbf{q},\mathbf{r}}\quad
+ &\mathbb{E}_{\omega}\bigl[\alpha_T T_{\mathrm{e2e}} + \alpha_E E_{\mathrm{tot}} \\
+ &\qquad - \alpha_A A_{\mathrm{inf}} + \alpha_R C_{\mathrm{rec}}\bigr],
+\end{aligned}\label{eq:objective}
+\end{equation}
+where $\omega$ contains workload arrivals, channel variation, and node availability. The terms are end-to-end latency, system energy, task-specific inference quality $A_{\mathrm{inf}}$, and recovery cost. Scale each weight to put its term on a common objective scale, and report the metric units and any reference values used for normalization. A recovery penalty can represent lost work or interruption cost. If recovery delay is already included in $T_{\mathrm{e2e}}$, its separate penalty must account for a distinct cost or state the intentional weighting.
+
+A crossed dependency $e=(u,v)$ with payload $s_e(\mathbf{x})$ contributes communication delay. A first-order decomposition on the link from $i$ to $j$ is
+\begin{equation}
+ T_{e,ij}\approx T^{\mathrm{queue}}_{ij}
+     +\frac{s_e(\mathbf{x})}{R_{ij}(\mathbf{q},\mathbf{r},\omega)}
+     +T^{\mathrm{protocol}}_{ij}.
+\label{eq:link}
+\end{equation}
+The effective rate and additive terms use a common accounting boundary. Queue and protocol terms exclude costs already folded into the rate. Serial delays add along a path. Parallel completion waits for the last required input or for a specified quorum. Early exits change which vertices execute, and autoregressive inference can repeat stage dependencies across decode steps. Provisioning a live replica adds its resource requirements at the host.
+
+Assignment constraints connect the graph to device roles. Typical bounds concern peak working memory, energy, deadline, link feasibility, and vehicle separation. Memory includes weights and live intermediate state, with replicas counted at their actual locations. Mobility feasibility limits where nodes can move. The expectation in~\eqref{eq:objective} averages cost across scenarios. A separate reliability constraint can specify a minimum probability of meeting a deadline or the disruptions a system must tolerate. Constraints need only apply to the study setting. A stationary test can set $\mathbf{q}$ exogenously. A request auction can fix the model graph and choose $\mathbf{y}$, while layer-and-hover co-design varies both placement and geometry~\cite{R0006,R0058}. In a threshold-driven transfer policy, $\mathbf{x}$ changes the payload and accuracy boundary~\cite{R0080}. Equation~\ref{eq:objective} provides a vocabulary for comparing these subproblems. It does not imply that every study measured every term.
+
+\subsection{Optimization scopes and solution methods}
+\textbf{Mathematical optimization (\groupcite{optimizer}{math}).}
+Graph and resource models define the subproblem for mathematical optimization. The hover-position subproblem in the hybrid layer-cut and hover design and the language-model placement problem use different variables and feasibility constraints~\cite{R0006,R0074}. Reported solver guarantees and costs apply to their corresponding subproblem and test conditions.
+
+\textbf{Heuristic or auction allocation (\groupcite{optimizer}{heuristic}).}
+An auction can match requests and resources through bids, and a heuristic can exchange partial information about reachable workers~\cite{R0058,R0077}. An online-cost measurement should include bids, required state exchange, and schedule recomputation when they precede execution.
+
+\textbf{Learning-led allocation (\groupcite{optimizer}{rl}).}
+Learning-led examples include PPO cell/layer allocation and DQN neighbor selection~\cite{R0019,R0092}. Centralized training with decentralized execution changes which information the policy uses at dispatch~\cite{R0106}. If observation assembly and feasibility checks precede dispatch, the full online latency includes their time as well as policy evaluation.
+
+\textbf{Hybrid search and control (\groupcite{optimizer}{hybrid}).}
+Hybrid methods combine distinct solution steps. A tiered allocation design pairs PPO with continuous resource allocation~\cite{R0001}. Any resource solve or cache update on the decision path contributes to its online latency.
+
+\textbf{System rules or descriptive models (\groupcite{optimizer}{rule}).}
+Explicit deployment rules and analytical protocol models can provide evidence independently of an optimization algorithm. The container test measures prototype behavior, and the frame-delivery analysis estimates a transport boundary~\cite{R0038,R0121}. An optimality or scaling claim would require evidence for that separate question.
+
+For RQ1 and RQ2, Tables~\ref{tab:architecture} and \ref{tab:evaluation} record what each design distributes, which variables it controls, and the conditions under which the design was tested.
+
+For online placement, we recommend reporting the number of workers, candidate stages, communication rounds, and the timing boundary.
+
+\input{technical_architecture}

@@ -1,0 +1,82 @@
+\section{Kiến trúc, phân chia và tối ưu}\label{sec:architecture}
+\subsection{Cấu trúc thực thi và mẫu kiến trúc}
+\textbf{Nút ngang hàng trong đàn (\groupcite{topology}{peer}).}
+Trong hệ ngang hàng, đường suy luận chính nằm trong nhóm UAV. Một UAV có thể giao tác vụ cho nút lân cận hoặc gửi tensor kích hoạt tới giai đoạn tiếp theo~\cite{R0010,R0092}. Mỗi giai đoạn cần đủ tài nguyên tính toán và một tuyến có thể truyền dữ liệu đến. Nghiên cứu tensor tham chiếu mô hình hóa lưu lượng mà dữ liệu đó tạo ra trên liên kết~\cite{R0121}.
+
+\textbf{Thực thi theo cụm hoặc UAV đầu đàn--nút thực thi (\groupcite{topology}{cluster}).}
+Vai trò điều phối nhóm các nút hoặc phân công công việc. Trong ASAP, các giai đoạn đường ống trải qua nhiều cụm và tác vụ con theo không gian được chia trong từng cụm~\cite{R0014}. Điều phối chuyên gia và thực thi transformer có dự phòng theo dõi tình trạng sẵn có của chuyên gia hoặc bản sao~\cite{R0110,R0118}. Các thiết kế này đặt ra hai câu hỏi riêng về cập nhật phân công khi thành phần thay đổi và thay thế chính nút điều phối. ASAP báo cáo lập lịch lại sau khi chủ động ngắt UAV đầu đàn~\cite{R0014}.
+
+\textbf{Thực thi không--biên hoặc không--biên--đám mây (\groupcite{topology}{tier}).}
+Các nghiên cứu này dùng một tầng hạ tầng hoặc phối hợp máy chủ biên trên không với các đầu cuối khác. Một thiết kế dùng hai điểm cắt chia mô hình giữa phương tiện, máy chủ biên được chọn và máy chủ đám mây tùy chọn~\cite{R0001}. Thiết kế khác gửi biểu diễn gọn và có thể gửi thêm dữ liệu theo quy tắc độ tin cậy của dự đoán~\cite{R0080}. Khi tuyến có thêm một tầng, truyền đến tầng đó làm tăng một thành phần độ trễ liên kết. Nhóm này phân loại theo vai trò chức năng, gồm máy khách mặt đất dùng nút biên trên không và UAV cảm biến dùng nút biên mặt đất.
+
+\begin{figure*}[!tp]
+\centering
+\input{vi/technical_architecture_figure}
+\caption{Minh họa các cấu trúc thực thi. Mũi tên liền chỉ luồng dữ liệu, gồm tác vụ gửi đến các nút thực thi và kết quả trả về UAV đầu đàn. Mũi tên đứt chỉ tín hiệu điều phối hoặc phục hồi. Trong ô (b), một UAV trưởng giao tác vụ và hợp nhất kết quả trả về. Ô (c) minh họa tuyến dùng đám mây.}\label{fig:topologies}
+\end{figure*}
+
+\subsection{Mức hạt phân chia và điều phối}
+\textbf{Lớp hoặc giai đoạn tuần tự (\groupcite{unit}{layer}).}
+Tại điểm cắt tuần tự, nguồn thực thi phần đầu và gửi tensor kích hoạt đến thiết bị tiếp theo được giao~\cite{R0010,R0092}. Tuyến nhiều điểm cắt lặp lại bước chuyển này. Với đường ống lý tưởng có các giai đoạn độc lập và hàng chờ luôn có việc, độ trễ kết quả đầu tiên phụ thuộc vào cả tuyến. Khoảng cách ổn định giữa hai kết quả có cận dưới là thời gian của giai đoạn chậm nhất. Cần hồ sơ đo theo giai đoạn và hạch toán liên kết để đánh giá đường ống thực tế.
+
+\textbf{Ranh giới nội lớp, không gian và tensor (\groupcite{unit}{spatial}).}
+ASAP chia công việc theo không gian giữa các thiết bị. Bộ phát hiện trên máy trạm phân tán các ô ảnh rồi hợp nhất kết quả~\cite{R0014,R0125}. Các ô tích chập cần thêm vùng biên khi trường tiếp nhận vượt qua ranh giới ô. Xử lý vùng chồng lấn ở hai nút làm lặp tính toán trong vùng đó. Các mảnh mô hình ngôn ngữ dùng tải truyền và cách đồng bộ khác~\cite{R0074}. Bảng~\ref{tab:architecture} xếp tải tensor tham chiếu vào phân tích truyền tải~\cite{R0121}.
+
+\textbf{Đồ thị có hướng không chu trình và thoát sớm (\groupcite{unit}{branch}).}
+Đồ thị có hướng không chu trình biểu diễn các phép toán phải hoàn tất trước khi phép toán phụ thuộc có thể bắt đầu. Thoát sớm bỏ qua các phép toán sau đối với yêu cầu đạt quy tắc thoát~\cite{R0075}. Các nhánh đồng thời có thể rút ngắn đường tới hạn khi có nút và tài nguyên truyền thông. Bản sao chạy sẵn cần thêm bộ nhớ. Suy ra độ tin cậy từ mô hình bản sao và quan sát tính liên tục sau lỗi cần hai loại bằng chứng khác nhau~\cite{R0110,R0121}.
+
+\textbf{Chọn mô hình thích nghi và thay đổi biểu diễn (\groupcite{unit}{adaptive}).}
+Thiết kế thích nghi thay đổi mô hình, độ chính xác số hoặc biểu diễn được truyền cùng với bố trí. Chính sách biên--đám mây có thể gửi thêm dữ liệu dựa trên độ tin cậy dự đoán~\cite{R0080}. Đối sánh báo cáo độ chính xác cùng độ trễ ở các điều kiện nêu rõ. Hai trung bình mẫu mô tả kết quả quan sát tại thiết lập đó.
+
+\textbf{Điều phối chuyên gia, toàn yêu cầu và trạng thái (\groupcite{unit}{request}).}
+Bộ điều phối có thể gán yêu cầu suy luận hoặc chuyên gia, hoặc chuyển trạng thái của bộ theo dõi~\cite{R0058,R0118,R0292}. Khi chuyển cả yêu cầu, sự phối hợp nằm ở việc điều phối giữa các nút. Với điều phối chuyên gia, đích được chọn phải chứa hoặc truy cập được chuyên gia. Với bàn giao theo dõi, trạng thái được chuyển và hiệu năng theo dõi xác định ranh giới tính liên tục. Hai nghiên cứu lập kế hoạch đáp ứng quy tắc cấp yêu cầu vì đánh giá việc phân công tải suy luận xác định được. Wang và Deng mô tả lập kế hoạch bằng mô hình ngôn ngữ phía máy chủ và phản hồi thị giác--ngôn ngữ trên thiết bị. Họ đối chiếu cấu hình điều phối qua thời gian phản hồi và mức hoàn thành tác vụ ở cấp hệ thống lập kế hoạch (Bảng~2 của bài gốc)~\cite{R0223}. Xiao và cộng sự phân công yêu cầu lập kế hoạch giữa mô hình nhỏ ở biên và mô hình lớn trên đám mây rồi so sánh các chính sách sử dụng~\cite{R0145}. Khi bỏ cả hai trong phân tích độ nhạy, còn 9 nghiên cứu điều phối trong 46, so với 11 trong 48 ở tập đầy đủ. Số nghiên cứu có mục định lượng giảm từ 36 xuống 35, còn cả 52 mục đối sánh được giữ (Phụ lục~S3).
+
+\begin{figure*}[!tp]
+\centering
+\input{vi/technical_taxonomy_figure}
+\caption{Phân bố nhãn chính trong hệ phân loại kỹ thuật. Mỗi ô đếm 48 nghiên cứu. Phụ lục~S4 lập bảng chéo giữa cấu trúc kết nối và đơn vị phân chia hoặc điều phối.}\label{fig:taxonomy}
+\end{figure*}
+
+\subsection{Một dạng bài toán tối ưu chung}
+Một yêu cầu suy luận xác định đồ thị có hướng $G=(V,E)$ với phép toán hoặc giai đoạn trong $V$ và quan hệ phụ thuộc dữ liệu trong $E$. Gọi $\mathbf{x}$ là lựa chọn phân chia, thoát, biểu diễn hoặc điều phối, và $\mathbf{y}$ là phép gán giai đoạn cho thiết bị hoặc gán đích di chuyển. Đặt $\mathbf{q}$ là vị trí hoặc quỹ đạo UAV, và $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ biểu thị tốc độ tính toán, công suất phát và phần băng thông. Một họ hàm mục tiêu minh họa có dạng
+\begin{equation}
+\begin{aligned}
+\min_{\mathbf{x},\mathbf{y},\mathbf{q},\mathbf{r}}\quad
+ &\mathbb{E}_{\omega}\bigl[\alpha_T T_{\mathrm{e2e}} + \alpha_E E_{\mathrm{tot}} \\
+ &\qquad - \alpha_A A_{\mathrm{inf}} + \alpha_R C_{\mathrm{rec}}\bigr],
+\end{aligned}\label{eq:objective}
+\end{equation}
+trong đó $\omega$ gồm lượt tải đến, biến động kênh và tình trạng sẵn có của nút. Các hạng tử lần lượt là độ trễ đầu cuối, năng lượng hệ thống, chất lượng suy luận theo tác vụ $A_{\mathrm{inf}}$ và chi phí phục hồi. Chọn thang trọng số để đưa các hạng tử về cùng thang mục tiêu, đồng thời báo cáo đơn vị và giá trị tham chiếu dùng để chuẩn hóa. Khoản phạt phục hồi có thể biểu thị phần việc mất hoặc chi phí gián đoạn. Nếu độ trễ phục hồi đã nằm trong $T_{\mathrm{e2e}}$, khoản phạt riêng cần phản ánh chi phí khác hoặc nói rõ chủ ý đặt trọng số.
+
+Một cạnh phụ thuộc đi qua ranh giới $e=(u,v)$ có tải $s_e(\mathbf{x})$ làm tăng độ trễ truyền thông. Phân rã bậc nhất trên liên kết từ $i$ đến $j$ là
+\begin{equation}
+ T_{e,ij}\approx T^{\mathrm{queue}}_{ij}
+     +\frac{s_e(\mathbf{x})}{R_{ij}(\mathbf{q},\mathbf{r},\omega)}
+     +T^{\mathrm{protocol}}_{ij}.
+\label{eq:link}
+\end{equation}
+Tốc độ hữu hiệu và các hạng cộng dùng cùng phạm vi hạch toán. Chi phí đã tính vào tốc độ sẽ không được tính lại ở hàng chờ hoặc giao thức. Độ trễ nối tiếp cộng dọc tuyến. Hoàn tất song song phải chờ đầu vào bắt buộc cuối cùng hoặc đủ số lượng tối thiểu quy định. Thoát sớm thay đổi tập đỉnh được thực thi. Suy luận tự hồi quy có thể lặp quan hệ phụ thuộc qua các bước giải mã. Cấp phát một bản sao chạy sẵn làm tăng nhu cầu tài nguyên ở máy chủ của nó.
+
+Các ràng buộc phân công nối đồ thị với vai trò thiết bị. Các giới hạn điển hình gồm bộ nhớ làm việc cực đại, năng lượng, hạn chót, tính khả thi liên kết và khoảng cách giữa phương tiện. Bộ nhớ gồm trọng số và trạng thái trung gian đang hoạt động, với bản sao được tính tại vị trí thực. Tính khả thi về di động giới hạn nơi nút có thể đến. Kỳ vọng trong~\eqref{eq:objective} lấy trung bình chi phí qua các kịch bản. Ràng buộc độ tin cậy riêng có thể đặt xác suất tối thiểu đáp ứng hạn hoặc quy định loại gián đoạn phải chịu được. Ràng buộc cần phù hợp với bối cảnh nghiên cứu. Thử nghiệm tĩnh có thể ấn định $\mathbf{q}$ từ bên ngoài. Đấu giá yêu cầu có thể giữ cố định đồ thị mô hình và chọn $\mathbf{y}$, còn đồng thiết kế điểm cắt và vị trí bay treo thay đổi cả bố trí lẫn hình học~\cite{R0006,R0058}. Với chính sách truyền theo ngưỡng, $\mathbf{x}$ thay đổi tải truyền và phạm vi độ chính xác~\cite{R0080}. Công thức~\ref{eq:objective} diễn đạt chung các bài toán con. Phạm vi chỉ số đo thay đổi theo từng nghiên cứu.
+
+\subsection{Phạm vi tối ưu và phương pháp giải}
+\textbf{Tối ưu toán học (\groupcite{optimizer}{math}).}
+Mô hình đồ thị và tài nguyên xác định bài toán con cho tối ưu toán học. Bài toán vị trí bay treo trong thiết kế lai điểm cắt--bay treo và bài toán bố trí mô hình ngôn ngữ dùng biến và ràng buộc khả thi khác nhau~\cite{R0006,R0074}. Bảo đảm và chi phí của bộ giải áp dụng cho bài toán con và điều kiện thử tương ứng.
+
+\textbf{Cấp phát theo heuristic hoặc đấu giá (\groupcite{optimizer}{heuristic}).}
+Đấu giá có thể ghép yêu cầu với tài nguyên qua giá chào. Heuristic có thể trao đổi một phần thông tin về các nút truy cập được~\cite{R0058,R0077}. Đo chi phí trực tuyến cần tính cả giá chào, trao đổi trạng thái bắt buộc và lập lịch lại nếu chúng diễn ra trước thực thi.
+
+\textbf{Cấp phát dựa trên học (\groupcite{optimizer}{rl}).}
+Ví dụ gồm cấp phát ô và lớp bằng PPO và chọn nút lân cận bằng DQN~\cite{R0019,R0092}. Huấn luyện tập trung và thực thi phi tập trung thay đổi thông tin mà chính sách dùng lúc điều phối~\cite{R0106}. Nếu tổng hợp quan sát và kiểm tra khả thi xảy ra trước điều phối, độ trễ trực tuyến gồm cả thời gian của hai bước đó và thời gian chạy chính sách.
+
+\textbf{Tìm kiếm và điều khiển lai (\groupcite{optimizer}{hybrid}).}
+Phương pháp lai kết hợp các bước giải khác nhau. Một thiết kế phân tầng ghép PPO với cấp phát tài nguyên liên tục~\cite{R0001}. Bước giải tài nguyên hay cập nhật bộ nhớ đệm trên đường quyết định đều góp vào độ trễ trực tuyến.
+
+\textbf{Quy tắc hệ thống hoặc mô hình mô tả (\groupcite{optimizer}{rule}).}
+Quy tắc triển khai rõ ràng và mô hình giao thức giải tích có thể cung cấp bằng chứng độc lập với thuật toán tối ưu. Thử nghiệm container đo hành vi nguyên mẫu, còn phân tích giao khung ước lượng ở phạm vi truyền tải~\cite{R0038,R0121}. Kết luận về tối ưu hay khả năng mở rộng cần bằng chứng riêng.
+
+Đối với RQ1 và RQ2, Bảng~\ref{tab:architecture} và~\ref{tab:evaluation} ghi đối tượng được phân tán, các biến được điều khiển và điều kiện thử của từng thiết kế.
+
+Với bố trí trực tuyến, chúng tôi đề nghị báo cáo số nút thực thi, số giai đoạn ứng viên, số vòng truyền thông và phạm vi tính thời gian.
+
+\input{vi/technical_architecture}
