@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T00:24:01+07:00",
+  "updated_at": "2026-12-01T10:15:54+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows and reviewer checks for all 460 appraisal judgments. Both IEEE editions and Supplements S1–S4 were verified. Item-level appraisal verifier metadata and submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-r1-r2-clarity",
+    "task_id": "hk261-appraisal-review-workbook",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T00:21:52+07:00",
-    "updated_at": "2026-12-01T00:24:01+07:00",
-    "completed_at": "2026-12-01T00:24:01+07:00",
-    "decision_id": "hk261-ieee-r1-r2-clarity-v5",
-    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
+    "started_at": "2026-12-01T10:13:55+07:00",
+    "updated_at": "2026-12-01T10:15:54+07:00",
+    "completed_at": "2026-12-01T10:15:54+07:00",
+    "decision_id": "hk261-appraisal-review-workbook-v1",
+    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-identity",
@@ -1709,6 +1709,16 @@
       },
       "archive_payload_hashes_verified": 102,
       "rendered_pdf_pages_verified": 35
+    },
+    "appraisal_reviewer_date_workbook": {
+      "path": "restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx",
+      "base_commit": "f900957",
+      "sha256": "fb586c78418d9e744c8e3162461ce4cba8f0f9d56ab762e9216004450be45b26",
+      "judgments": 460,
+      "reports": 46,
+      "domains": 10,
+      "relative_pdf_links_verified": 460,
+      "reviewer_date_pairs_blank": 460
     }
   },
   "blockers": [],

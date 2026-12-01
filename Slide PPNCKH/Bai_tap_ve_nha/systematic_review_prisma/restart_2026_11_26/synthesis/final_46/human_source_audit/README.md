@@ -2,6 +2,12 @@
 
 Bản được rà là IEEE Anh–Việt tại `48414c2`. Đây là lượt đối soát của Codex trên PDF cục bộ bằng PyMuPDF 1.26.7. Các ô xác nhận của người đọc trong hai phiếu gốc vẫn để nguyên. Bản thảo hiện ghi 12 mục ưu tiên đã được người duyệt đối chiếu trực tiếp. Lượt này không tạo thêm xác nhận của người đọc, cũng không gửi PDF qua dịch vụ ngoài.
 
+## Phiếu kiểm tra 460 phán định D01–D10
+
+[Excel để điền người và ngày kiểm tra](HK261_Phieu_kiem_tra_D01-D10_460.xlsx) được xuất ngày 01/12/2026 từ sổ phán định của bản HK261 tại `f900957`. Mỗi dòng ứng với một cặp mã bài và miền thẩm định. Nhãn lấy từ [bảng phán định](../appraisal_table.csv). Trang vật lý, vị trí và PDF lấy từ [sổ lý do thẩm định](../appraisal_rationale.csv). Phiếu có 460 dòng của 46 nghiên cứu, 10 miền mỗi nghiên cứu.
+
+Điền hai cột xanh bằng tên hoặc mã người thực sự kiểm tra và ngày thực tế. Giữ Excel trong thư mục này khi sao chép repo để liên kết tương đối mở được PDF. Các link R0082 trỏ tới arXiv v1 đã lưu trong repo. [Hồ sơ đối chiếu bản kỷ yếu IEEE](../r0082_publisher_crosscheck.json) ghi các vị trí trùng giữa hai phiên bản. Phiếu để trống người và ngày theo từng phán định để người duyệt bổ sung.
+
 ## 1. RQ5 và Bảng VI
 
 - Đã mở đủ **46 PDF gốc**, khớp SHA-256 với sổ nguồn. Có **97/97 mã RQ5** và trang vật lý hợp lệ. Trong 97 dòng, 88 có trích đoạn lưu sẵn khớp với lớp chữ PDF, một dòng tìm thấy chữ số đã ghi và tám dòng cần đọc bản hiển thị. [Sổ đối chiếu 97 mục](rq5_97_source_checks.csv)
