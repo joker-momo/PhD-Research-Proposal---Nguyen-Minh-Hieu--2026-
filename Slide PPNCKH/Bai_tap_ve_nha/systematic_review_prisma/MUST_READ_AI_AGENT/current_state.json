@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:22:52+07:00",
+  "updated_at": "2026-12-01T12:41:51+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows. The completed appraisal workbook records verifier and date for all 460 judgments. The author confirmed the outcome of the joint R1/R2 review of 47 reports. The current S2 and PRISMA counts remain unchanged. Submission declarations remain pending. The approved IEEE screening and coding revision and the later joint-review evidence are stored together. The approved PDF and supplement release represents the earlier screening record."
+    "summary": "Both IEEE editions report the 47-report R1/R2 joint re-review separately from the archived synthesis set. The completed D01–D10 workbook documents R1 and date for 460 engineering appraisal judgments. S2 and PRISMA remain 46 included, 90 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-r1-r2-consensus-evidence",
+    "task_id": "hk261-ieee-consensus-appraisal",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T12:18:42+07:00",
-    "updated_at": "2026-12-01T12:22:52+07:00",
-    "completed_at": "2026-12-01T12:22:52+07:00",
-    "decision_id": "hk261-r1-r2-consensus-evidence-v1",
-    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/Phan_quyet_doc_lap_HK261_R1_R2_2026-12-01.md"
+    "started_at": "2026-12-01T12:31:23+07:00",
+    "updated_at": "2026-12-01T12:41:51+07:00",
+    "completed_at": "2026-12-01T12:41:51+07:00",
+    "decision_id": "hk261-ieee-consensus-appraisal-v1",
+    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-identity",
@@ -1778,6 +1778,53 @@
           "sha256": "fc461758d2507c3bcea06365105f21092540428a73f4cab803219f92041dcefb"
         }
       }
+    },
+    "ieee_joint_review_and_appraisal_revision": {
+      "base_commit": "7ea80de",
+      "prisma_items_affected": [
+        2,
+        8,
+        9,
+        16,
+        18,
+        27
+      ],
+      "s2_unchanged": true,
+      "protected_prisma": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "joint_review_reports": 47,
+      "joint_review_dispositions": {
+        "include": 19,
+        "exclude": 26,
+        "awaiting": 2
+      },
+      "differences_from_s2": 9,
+      "joint_review_applied_to_s2": false,
+      "independent_agreement_reported": false,
+      "appraisal_verifier": "R1",
+      "appraisal_review_date": "2026-11-30",
+      "appraisal_judgments_with_metadata": 460,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "sha256": "c51ce46251bacf81270b220e2ca6f9b3357237b2085d4676c88ef7007d4243e6",
+          "pages": 17
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "sha256": "790f98da5747311f08b2f710efc224f7c5cc1dd9228879d084c1c9574305d09f",
+          "pages": 18
+        }
+      },
+      "package": {
+        "path": "manuscript/ieee_journal/HK261_IEEE_S1-S4.zip",
+        "sha256": "1f36bdae9dc720dca751546fbcaa813aec18b9556074111623fd350904300b85",
+        "payload_hashes_verified": 104
+      },
+      "rendered_pdf_pages_verified": 35
     }
   },
   "blockers": [],
