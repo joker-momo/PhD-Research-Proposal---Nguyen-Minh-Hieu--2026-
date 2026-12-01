@@ -62,6 +62,24 @@ section order in the final manuscript:
 Iterate Methods -> Results -> Discussion -> Introduction until all claims and
 measurements agree. Never repair a scientific mismatch only by rewriting prose.
 
+## Manuscript copyedit with Humanizer
+
+After drafting or revising HK261 prose in either language, read and apply the
+repository's `.agents/skills/humanizer/SKILL.md` before finalizing the text.
+Review the surrounding section for context and edit only the prose authorized
+in the task brief. Keep the existing wording wherever it is clearer, more
+idiomatic for the publication language, or more precise.
+
+Check each proposed edit against the draft and the evidence. Preserve domain
+terms, definitions, labels and acronyms, measured values and units, denominators,
+conditions, uncertainty, the scope and strength of claims, citations and
+locators. Keep reviewer roles and AI disclosures accurate. Treat terminology
+and LaTeX syntax as protected when a change is stylistic. Resolve any conflict
+in favor of the PRISMA 2020 project rule and the source evidence.
+
+Record the pass and retained changes in the task review. The usual independent
+scope check still applies to the final diff.
+
 ## Change and review gate
 
 For every material change:

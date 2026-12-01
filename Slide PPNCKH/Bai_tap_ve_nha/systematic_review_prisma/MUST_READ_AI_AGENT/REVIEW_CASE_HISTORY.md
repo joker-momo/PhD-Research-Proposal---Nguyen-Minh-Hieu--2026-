@@ -27,6 +27,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 15:09 | F23 trên nền `bbcd4c1` | [Kiểm đủ yêu cầu và đúng phạm vi](#đối-chiếu-sau-sửa-f23). S4, ngoại lệ R0308 và hai bản dựng đã qua kiểm độc lập. |
 | 2026-12-01 15:15 | Nền `dc31d25` | F23 đã vào main local. [Kiểm sau khi tách nguồn IEEE](#tách-nguồn-latex-ieee-anhviệt). |
 | 2026-12-01 15:28 | `35a2d33` | [Dàn trang IEEE tiếng Anh](#dàn-trang-ieee-tiếng-anh-sau-35a2d33). |
+| 2026-12-01 từ 15:47 | `3b85359`, bản thử `47d0723` | [Sáu chỉnh sửa Humanizer được tác giả chọn](#chỉnh-văn-phong-ieee-tiếng-anh-với-humanizer). |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -616,3 +617,31 @@ LOCKED: Toàn bộ nguồn và PDF bản Việt, nội dung khoa học, các s�
 
 - Lượt 1 · `2026-12-01T15:30:39+07:00` · `hk261_en_layout_scope`: cảnh báo hàng chỉ mục nằm ngoài bảng thời gian. Đã đưa hàng vào cuối bảng, giữ nguyên ứng viên IEEE (diff SHA-256 `9db682062ee65b5538cf6a9ef295fc18afcdd08a8ed087500a92d408263fcb80`).
 - Lượt 2 · `2026-12-01T15:31:13+07:00` · `hk261_en_layout_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Bảng I chỉ ngắt đoạn. Hình 5 phân biệt No ở thanh và chú giải khi xem xám. Bảng IV giữ đủ 48 dòng, khoảng đứng giữa [9] và [40] giảm từ 70,5 xuống 60,6 pt. Bản Anh giữ 18 trang, 57 mục tham khảo, hai cột cuối lệch khoảng 17 pt. Các mốc trang checklist/S4 khớp. ZIP khớp 133/133 mã băm, bản dựng từ ZIP chỉ khác định danh nội bộ PDF. Bản Việt, S2, PRISMA 48/88/0 và khai báo AI giữ nguyên.
+
+## Chỉnh văn phong IEEE tiếng Anh với Humanizer
+
+Bản giao việc ghi lúc `2026-12-01T15:47:45+07:00`, người thực hiện CODEX_WRITING. Tác giả chốt cả sáu câu đã qua đối chiếu và yêu cầu lưu skill tại dự án.
+
+```text
+BASELINE: 3b85359dd8cb7edfc2e4a4fc26e592ce36aa5599 (main); 47d07235f99847db3a26a2420e2431824cbbf8d5 (hồ sơ thử). Các mục PRISMA liên quan: 2, 13d, 16a, 23 và 27.
+ALLOWED_EDITS: dùng nguyên văn sáu đoạn trong humanizer_candidate.patch đã duyệt.
+- H01 | EN abstract.tex:2 | Nêu lý do tổng hợp mô tả trước, giữ ba lý do và mười miền thẩm định.
+- H05 | EN methodology.tex:29 | Báo cáo số nghiên cứu với mẫu số trong tổng hợp tường thuật có cấu trúc.
+- H06 | EN study-selection.tex:14 | Làm rõ mốc cắt tháng 11 và giới hạn diễn giải năm 2026.
+- H07 | EN study-selection.tex:14 | Nêu cụ thể báo cáo DistInference và ghi nhóm tác giả hoãn đánh giá.
+- H08 | EN architectures.tex:10 | Rút gọn diễn đạt hạng tử liên kết khi tuyến đi qua tầng bổ sung.
+- H13 | EN conclusion.tex:2 | Tách phạm vi của chín đối sánh và các thiếu sót về báo cáo.
+- AGENTS.md gốc và 03_WORKFLOW_AND_GATES.md: bắt buộc rà Humanizer trước khi chốt văn bản mới hoặc sửa, giữ thuật ngữ, ngữ cảnh và bằng chứng.
+- .agents/skills/humanizer/: lưu SKILL.md, LICENSE, agents/openai.yaml từ commit upstream đã thử. README.md ghi xuất xứ và cách gọi.
+ALLOWED_SYNC: biên dịch main.pdf tiếng Anh. Trong ZIP S1–S4, chỉ thay năm nguồn section Anh, bản main.pdf và sáu mã băm tương ứng trong SHA256SUMS. Ghi phạm vi, kết quả độc lập và diễn tiến trong hồ sơ.
+LOCKED: bảy đề xuất còn lại, nguồn/PDF tiếng Việt, checklist, S1–S4 về nội dung, S2, PRISMA 48/88/0, số liệu, đơn vị, trích dẫn, mô tả R1/R2, khai báo AI, bảng, hình và các vị trí khác của bản thảo.
+```
+
+Hồ sơ đối chiếu trước khi áp dụng gồm [phạm vi thử](history/HK261_humanizer_3b85359/PHAM_VI.md), [báo cáo độc lập](history/HK261_humanizer_3b85359/BAO_CAO_DOI_CHIEU.md) và [patch đã duyệt](history/HK261_humanizer_3b85359/humanizer_candidate.patch).
+
+| Lần kiểm | Người kiểm | Đủ yêu cầu | Đúng phạm vi | Minh chứng và xử lý |
+| --- | --- | --- | --- | --- |
+| 1 | `humanizer_adoption_scope` | **FAIL** | **PASS** | Diff SHA-256 `7cb49eca05e9760116e1527506acaa760674b6ab8484d3fb3ee20d1a471daebc`. README chưa ghi rõ do HK261 duy trì và chưa chỉ cách mở skill từ gốc repo. Đã báo tác giả và bổ sung đúng hai ý trong README. |
+| 2 · `2026-12-01T15:52:03+07:00` | `humanizer_adoption_scope` | **PASS** | **PASS**, 0 thay đổi ngoài phạm vi | Diff SHA-256 `c3c4d4919c4e0eea8d52b614d6fb0eca530b993521f130662124b75c00b25649`. Đúng 6/6 chỉnh sửa, giữ 7/7 chỗ còn lại. PDF Anh 18 trang, ảnh trang, văn bản và liên kết khớp bản thử đã duyệt. PDF Việt khớp bản đối chứng. ZIP đạt 133/133 mã băm. S2, PRISMA 48/88/0, vai trò R1/R2 và khai báo AI giữ nguyên. Ba tệp skill khớp upstream và hai vị trí quy tắc đều đạt. |
+
+Hai mã băm diff tính trên phần staged ở nhánh từ bản thử `47d0723`, trừ sổ lịch sử để ghi kết quả. Bản dựng IEEE từ ZIP giải nén có 18/18 trang khớp ảnh render và văn bản với PDF trên nhánh. Đã áp dụng đúng các câu sau lượt rà Humanizer, giữ các giới hạn, thuật ngữ và điều kiện được báo cáo.

@@ -19,6 +19,12 @@ finalize HK261 in either language. Every substantive statement must reflect its
 supporting evidence and the verification actually performed, including in
 abstracts, titles, headings, tables, figures, captions and supplements.
 
+Before finalizing any new or revised HK261 manuscript prose, apply the
+[project-local Blader Humanizer](.agents/skills/humanizer/SKILL.md) to the
+authorized text. Follow the [manuscript copyedit workflow](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md#manuscript-copyedit-with-humanizer)
+to preserve domain terminology, technical context and the force of every claim.
+The PRISMA 2020 and evidence rules above govern every edit.
+
 Before each new task, publish exactly:
 
 ```text
