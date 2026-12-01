@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T17:25:26+07:00",
+  "updated_at": "2026-12-01T17:34:44+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_vi_sync_pending_local_approval",
-    "summary": "Vietnamese reading copy synchronized to the approved IEEE English manuscript at 19c52cb. English source, S2 and PRISMA 48/88/0 are unchanged."
+    "status": "ieee_bilingual_abstract_pending_local_approval",
+    "summary": "English Abstract revised on 19c52cb. Vietnamese translation chain includes 6093f88. Both PDFs, PRISMA checklist and S1-S4 package verified. S2 and PRISMA 48/88/0 preserved."
   },
   "task": {
-    "task_id": "hk261-ieee-vi-sync",
+    "task_id": "hk261-ieee-bilingual-abstract",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T17:17:31+07:00",
-    "completed_at": "2026-12-01T17:25:26+07:00",
-    "updated_at": "2026-12-01T17:25:26+07:00",
-    "decision_id": "hk261-ieee-vi-sync-v1",
-    "checkpoint_path": "manuscript/ieee_journal/main_vi.pdf"
+    "started_at": "2026-12-01T17:30:29+07:00",
+    "completed_at": "2026-12-01T17:34:44+07:00",
+    "updated_at": "2026-12-01T17:34:44+07:00",
+    "decision_id": "hk261-ieee-bilingual-abstract-v1",
+    "checkpoint_path": "manuscript/ieee_journal/main.pdf"
   },
   "next_task": {
-    "task_id": "hk261-ieee-vi-sync-closeout",
+    "task_id": "hk261-ieee-bilingual-abstract-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact local Vietnamese translation commit based on 19c52cb.",
-    "acceptance": "Merge locally; verify both PDFs and the S1-S4 package; preserve English, S2 and PRISMA 48/88/0; clean merged branch and worktree. No push."
+    "action": "Await author approval of the exact branch tip for the full Vietnamese sync and bilingual Abstract revision.",
+    "acceptance": "Merge locally; verify both PDFs, checklist and S1-S4 package; preserve S2 and PRISMA 48/88/0; remove merged task branch and worktree. No push."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2144,6 +2144,36 @@
         "PASS: approved English PDF and sources, shared bibliography, S2 and PRISMA 48/88/0 preserved.",
         "PASS: 18 portable PDF pages match repository rendering, text and links; all 135 ZIP hashes verify.",
         "PASS: 7 PRISMA and 15 scope-reconciliation tests; 57 bibliography entries with preserved citation ordering."
+      ]
+    },
+    "ieee_bilingual_abstract": {
+      "english_baseline": "19c52cb8174cec3445510d3fe7961a8511914ac2",
+      "preceding_translation_commit": "6093f882932c030dcef19342df15ac5c76eef3b1",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "english_word_count": 269,
+      "S2_unchanged": true,
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "ieee_outputs_sha256": {
+        "main.pdf": "1b03f6930abce332784dff72eae657921a47a1304ad6f95b0f6ed0f0aa0f0e92",
+        "main_vi.pdf": "440a3f914cbec139c7aa1ec9cd0b9ed8ef058589febf0a0eff027921c7e98115",
+        "HK261_IEEE_S1-S4.zip": "10f4e6cc3aad02465c99184b2fa453ac7648819cc5648709e2c06e1c5cf4ed10"
+      },
+      "scope_audit": {
+        "reviewer": "abstract_scope",
+        "coverage": "PASS",
+        "scope": "PASS",
+        "unauthorized_changes": 0
+      },
+      "checks": [
+        "PASS: English abstract from 19c52cb revised and translated into Vietnamese, with 465 deduplicated records and Table VII appraisal counts 44/48, 45/48 and 41/48.",
+        "PASS: preserved R1/R2 caveat, 48/88/0, S1/S2/S3, 98 RQ5 entries and 52/46 breakdown, citations, keywords and AI disclosure.",
+        "PASS: independent read-only review confirmed requirement coverage and scope compliance with zero unauthorized changes.",
+        "PASS: both portable builds matched all 18 pages in text, rendered pixels and links; 135 ZIP manifest hashes matched.",
+        "PASS: 7 PRISMA and 15 scope reconciliation tests; checklist and S4 anchors checked against both PDFs."
       ]
     }
   },

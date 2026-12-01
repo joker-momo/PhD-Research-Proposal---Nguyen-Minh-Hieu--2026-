@@ -783,3 +783,23 @@ LOCKED: English IEEE sources, PDF, bibliography, tables/figures, checklist, all 
 - **Tái kiểm.** XeLaTeX dựng được 18 trang. Bản dựng từ ZIP khớp văn bản, hình render và liên kết ở 18/18 trang. Kiểm 57 mục tài liệu tham khảo, 56 URL ngoài khớp bản Anh, 135/135 mã băm, 7/7 kiểm thử PRISMA và 15/15 kiểm thử phạm vi. Bản Anh, checklist, S2 và PRISMA 48/88/0 khớp bản nền. XeLaTeX còn các cảnh báo vốn có về phông thay thế và trường tác giả của bản đọc.
 
 SHA-256: PDF Việt `21a396e1a41e3b41c9e41e23b2b717b1ede2fbe20e4a4b716a0b0ebf7c857d4f`, ZIP `e3689f3047b38e0df66e90fbd3574ccfe437177c128eebeed8d9fdfacc83b458`.
+
+
+## Chỉnh Abstract IEEE Anh–Việt theo góp ý về main_13.pdf
+
+```text
+BASELINE: English 19c52cb8174cec3445510d3fe7961a8511914ac2; bilingual working tree 6093f882932c030dcef19342df15ac5c76eef3b1. Review issues HK-R01/R02, HK-C04, HK-V09, and HK-P05. PRISMA Abstract 2–10 and 12, main 8/11/16a/18/23c. Funding item 11 remains pending.
+ALLOWED_EDITS:
+- A1 | sections/en/abstract.tex | sole paragraph within abstract environment | merge short sentences; add 465 deduplicated records for title/abstract screening with AI assistance; retain R1 attribution and cannot verify both forms locked before comparison; retain scope, database/date/eligibility, counts, synthesis, no formal RoB and registration; add Table VII D03 44/48 Partial, D07 45/48 Partial and D09 41/48 Not reported; preserve class assignment for controlled disconnection, 17/15/2/0 and 98/36/52/46; describe proposed benchmark endpoint per VI-B/Eq. 3 | PASS if counts, roles and claims match source, at least four content blocks and 150–300 English words.
+- A2 | sections/vi/abstract.tex | same abstract environment | translate the revised EN A1 only, preserve keywords and claims | PASS if same claims, terms and denominators.
+ALLOWED_SYNC: build both PDFs; PRISMA checklist abstract coverage lines for changed content and page locators only if displaced; S4 add a short abstract traceability note and update Vietnamese provenance sentence and displaced physical page locators only if necessary; IEEE README and ZIP README only translation provenance; same-member S1–S4 ZIP with refreshed allowed files and SHA256SUMS; this review record and canonical state/events/decision log. Derived PDF wrapping and pagination allowed.
+LOCKED: keywords, all other manuscript source, bibliography, study records, figures/tables, AI statement, funding status, S1, S2, S3, and PRISMA 48/88/0. Local commit only.
+```
+
+- **Nhận xét và phản hồi trước sửa.** Đối chiếu góp ý gửi trong chat với bản Anh `19c52cb`. Ví dụ DDCI đã bỏ, giới hạn phiếu khóa trước đối chiếu đã có và cần giữ. Đồng ý gộp câu, ghi 465 bản ghi với đơn vị đúng, và thêm phân bố thẩm định đã có ở Bảng VII. Mục Abstract 8 không cần hiệu ứng gộp khi không phân tích gộp. Không dùng nhận xét để suy ra giới hạn từ của nơi nộp hoặc hoàn tất mục Funding.
+
+- **Đã sửa.** Scientific Writing đối chiếu 465 bản ghi với §II-C và luồng PRISMA, 44/48, 45/48 và 41/48 với Bảng VII và sổ thẩm định, cùng định nghĩa thời gian phục hồi ở §VI-B, Công thức 3. Humanizer gộp các câu phương pháp có chung chủ thể và giảm từ 18 xuống 15 câu. Bản Anh có 269 từ, đủ bốn khối. Bản Việt dịch theo từng ý của bản Anh. Giữ ghi nhận của R1, giới hạn phiếu khóa, nhãn phân loại ngắt kết nối có kiểm soát và 98 = 52 + 46.
+- **Đối chiếu độc lập.** `abstract_scope` xác nhận **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Subagent tính lại ba phân bố từ sổ thẩm định và chỉ mục đối chiếu PDF gốc, kiểm cả 144 dòng về các miền D03, D07 và D09, và xem trang 1 của cả hai bản. Đã kiểm lại mục I-C tr. 2, V-A tr. 10, Bảng IV tr. 12, Công thức 3 tr. 15 và luồng PRISMA tr. 5.
+- **Tái kiểm.** Cả hai PDF đều 18 trang và khớp với bản dựng từ ZIP về văn bản, hình render và liên kết. Khớp 135/135 SHA-256, giữ 136 thành viên ZIP, đúng 9 thành viên đổi. Kiểm 7/7 kiểm thử PRISMA và 15/15 kiểm thử phạm vi. S2, khai báo AI, trích dẫn và PRISMA 48/88/0 giữ nguyên. Mục tài trợ tiếp tục chờ tác giả. Không còn góp ý về Abstract chưa xử lý trong phạm vi đã chốt.
+
+SHA-256: PDF Anh `1b03f6930abce332784dff72eae657921a47a1304ad6f95b0f6ed0f0aa0f0e92`, PDF Việt `440a3f914cbec139c7aa1ec9cd0b9ed8ef058589febf0a0eff027921c7e98115`, ZIP `10f4e6cc3aad02465c99184b2fa453ac7648819cc5648709e2c06e1c5cf4ed10`.
