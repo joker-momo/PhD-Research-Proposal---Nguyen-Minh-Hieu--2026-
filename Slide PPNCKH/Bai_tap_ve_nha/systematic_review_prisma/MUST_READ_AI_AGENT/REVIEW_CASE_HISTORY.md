@@ -803,3 +803,24 @@ LOCKED: keywords, all other manuscript source, bibliography, study records, figu
 - **Tái kiểm.** Cả hai PDF đều 18 trang và khớp với bản dựng từ ZIP về văn bản, hình render và liên kết. Khớp 135/135 SHA-256, giữ 136 thành viên ZIP, đúng 9 thành viên đổi. Kiểm 7/7 kiểm thử PRISMA và 15/15 kiểm thử phạm vi. S2, khai báo AI, trích dẫn và PRISMA 48/88/0 giữ nguyên. Mục tài trợ tiếp tục chờ tác giả. Không còn góp ý về Abstract chưa xử lý trong phạm vi đã chốt.
 
 SHA-256: PDF Anh `1b03f6930abce332784dff72eae657921a47a1304ad6f95b0f6ed0f0aa0f0e92`, PDF Việt `440a3f914cbec139c7aa1ec9cd0b9ed8ef058589febf0a0eff027921c7e98115`, ZIP `10f4e6cc3aad02465c99184b2fa453ac7648819cc5648709e2c06e1c5cf4ed10`.
+
+
+## Rút Abstract IEEE xuống dưới 250 từ
+
+Phạm vi tác giả giao và ghi lúc 2026-12-01T17:51:22+07:00.
+
+```text
+BASELINE: 91870fc4378cf59ddb52d885a057a1e2b3b5d68f. Author feedback: direct reviewer voice, fewer than 250 English words, explicit reference to screening forms and natural eligibility wording. PRISMA main items 2 and 8; Abstract items 2–10 and 12; funding item 11 remains pending.
+ALLOWED_EDITS:
+- A1 | sections/en/abstract.tex | sole paragraph in abstract environment | use direct authorial wording, say peer-reviewed studies evaluating the eligible inference arrangements, replace “both forms” with “both screening forms,” and consolidate results and appraisal; retain both independent full-text assessments and the unverified pre-comparison lock status, all numbers, exclusions, eligibility, descriptive synthesis, formal RoB limitation, benchmark endpoint and registration statement | English abstract <250 words and same scientific meaning.
+- A2 | sections/vi/abstract.tex | sole paragraph in abstract environment | translate final English A1 faithfully | same claims, limits, and numbers; keywords byte-identical.
+ALLOWED_SYNC: checklist main row 2 and affected Abstract rows; S4 Abstract evidence paragraph; PDF page locators only if pagination changes; regenerate both IEEE PDFs; same-member S1–S4 ZIP with only approved synchronized copies and SHA256SUMS updated; scope/review history, current state, events and decision log. PDF wrapping, layout, pagination, metadata and build-related link coordinates may change.
+LOCKED: other manuscript source, keywords, citations, bibliography, figures/tables and values, AI statement, funding status, S1/S2/S3, PRISMA 48/88/0. Commit locally, then wait for approval.
+```
+
+- **Nhận xét và đánh giá.** Đối chiếu ba góp ý tác giả gửi trong chat với `91870fc`, theo HK-R01, HK-R02, HK-C04, HK-V09 và HK-P05. Đồng ý dùng giọng tác giả trực tiếp, rút dưới 250 từ và nêu rõ hai phiếu sàng lọc. Lời xác nhận về đánh giá độc lập và giới hạn về thời điểm khóa phiếu vẫn là hai phát biểu riêng.
+- **Đã sửa.** Scientific Writing đối chiếu số đếm, phương pháp, phạm vi của thẩm định kỹ thuật và tiêu chí phục hồi với hồ sơ hiện có. Humanizer bỏ lối dẫn lời gián tiếp, rút từ 269 xuống 248 từ theo cách đếm tách bằng khoảng trắng và gộp phần kết quả thẩm định. Bản Việt dịch theo bản Anh. Checklist và S4 khớp Abstract; các mục trỏ đến §I-C đã cập nhật để bao gồm tiêu đề mục ở tr. 1. Mục tài trợ vẫn chờ tác giả.
+- **Kiểm độc lập lúc 2026-12-01T17:56:09+07:00.** Subagent `abstract_250_independent`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Đối chiếu hai Abstract trên PDF, số liệu, mẫu số, diễn giải R1/R2, từ khóa, checklist và S4. Văn bản ngoài Abstract giữ nguyên về nội dung sau khi loại ảnh hưởng của phân trang và xuống dòng.
+- **Tái kiểm.** Hai PDF đều 18 trang. Bản dựng từ ZIP khớp văn bản, pixel render và tọa độ đích của liên kết trên từng trang. Giữ 136 thành viên, 7 thành viên cập nhật hợp lệ và 135/135 checksum khớp. Kiểm thử PRISMA 7/7 và kiểm thử phạm vi 15/15. S2 giữ nguyên, PRISMA 48/88/0.
+
+SHA-256: PDF Anh `6423f943e5a47990b92c8fe7fec16db0b02272ca8f13fba72df60bbca0b173a4`, PDF Việt `c80c0144f04e8458fc8e6021789217e937655d949020f7afae4fe14d17148ddd`, ZIP `48a307ad20714aa9d8a6730f65f53c4d3bb5b21451eaf2cb3aaf9d617e0ece93`.
