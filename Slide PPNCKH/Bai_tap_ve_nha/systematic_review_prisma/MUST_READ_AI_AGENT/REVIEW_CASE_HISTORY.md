@@ -744,3 +744,24 @@ LOCKED: S2, PRISMA 48/88/0, S1, S3, Vietnamese sources and PDF, screening record
 - **Kiểm sau sửa.** Bản dựng từ thư mục giải nén khớp văn bản, ảnh và liên kết 18/18 trang. Mốc checklist vẫn đúng. Kiểm thử PRISMA 7/7, đối chiếu phạm vi 15/15, đối chiếu S2 xác nhận 48/88/0. Hồ sơ tác giả và truy cập ngoài dự án tiếp tục theo trạng thái hiện có.
 
 SHA-256 ứng viên: PDF `c1244aa9e6ae6db956597f10f2d584d0bc68273cc9e420f43b6a056b9c48af80`, ZIP `2abb7317bbf036ff35339e1c4786074b0e58fd259b7916ff4ecab1b5e0146dbc`.
+
+
+## Biên tập văn phong IEEE Anh trên 3c7bdd2
+
+```text
+BASELINE: 3c7bdd2e3582d03d6f32524511065be367626dfd. Author requested Scientific Writing then Humanizer. PRISMA Abstract and items 13, 19, 20, 23.
+ALLOWED_EDITS:
+- A | EN sections/en/abstract.tex | abstract paragraph, from “We mapped” through “without public registration” | improve readability and emphasis; preserve PRISMA abstract details, roles and archive qualification, all data and technical findings, registration status and proposal | PASS if content is equivalent and keywords are byte-identical.
+- D1 | EN sections/en/discussion.tex | opening paragraphs of From activation transfers to language-model state, Tool-agnostic evaluation benchmark and Cross-layer representation and wireless control | clarify progression and remove repetition; preserve all citations, referenced equation, named designs, test metrics and benchmark status | PASS if all citations and scientific details remain.
+- D2 | EN sections/en/discussion.tex | first two paragraphs under Threats to validity and review limitations | clarify source coverage and evaluation limitations without changing any screening role, uncertainty, attribution, date, methodological caveat or AI description | PASS if original qualifications and attribution survive. Keep every AI-specific sentence verbatim.
+- C | EN sections/en/conclusion.tex | sole paragraph | lead with the synthesis, then findings, limits and proposed benchmark | PASS if all counts, data qualifications, scope and conclusion strength remain.
+ALLOWED_SYNC: English main.pdf, same-member S1-S4 ZIP and SHA256SUMS. Checklist and S4 page locators only if actually displaced. Record scope, evidence, skill passes and independent verdict in REVIEW_CASE_HISTORY.md and required state/events/decision records.
+LOCKED: any unlisted manuscript content including both language sources outside the targeted English spans, Vietnamese PDF, all data/figures/tables/equations, all citation keys and order, all AI disclosure and authorship, S1-S3/S2, source and screening records, and PRISMA 48/88/0. No push.
+```
+
+- **Scientific Writing.** Giữ cấu trúc báo cáo PRISMA, số liệu, nguồn và mức độ chắc chắn. Abstract tách mục tiêu lập bản đồ và câu hỏi về duy trì dịch vụ. Discussion làm rõ lý do phải báo cáo điều kiện đánh giá và giới hạn do kết quả không được báo cáo. Conclusion giữ phạm vi của chín đối sánh và diễn đạt benchmark ở mức đề xuất.
+- **Humanizer.** Dùng tiếng Anh học thuật trực tiếp hơn, bỏ cách lặp từ ở §VI-C và tách những câu dài khi mạch ý rõ hơn. Giữ nguyên cách mô tả vai trò AI, khai báo AI, trích dẫn, công thức, thuật ngữ và điều kiện đo.
+- **Rà độc lập.** Lượt đầu phát hiện hai điểm đổi sắc thái trong §VI-A và §VI-C. Đã khôi phục yêu cầu với bố trí mới sau gián đoạn và dạng câu hỏi mở về việc có tác động hay không. Dựng lại PDF và ZIP. Lượt cuối lúc `2026-12-01T17:13:23+07:00`, `ieee_style_scope` xác nhận **PASS yêu cầu**, **PASS phạm vi**, 0 thay đổi ngoài phạm vi.
+- **Tái kiểm.** Văn bản PDF chỉ đổi ở tr. 1, 14–16. Đã xem bốn trang render; các mốc checklist và S4 giữ nguyên. Bản dựng từ ZIP khớp cả 18 trang về văn bản, ảnh và liên kết; 135/135 SHA-256 khớp. Kiểm thử PRISMA 7/7 và đối chiếu phạm vi 15/15 đạt. S2, PRISMA 48/88/0, khai báo AI, số liệu, thứ tự trích dẫn và bản Việt giữ nguyên.
+
+SHA-256 ứng viên: PDF `da7fde8286f1865742d531335902f0f7090155ce039ef209e8482c8a1bef42d3`, ZIP `86c111faa96170f08f6007b0dbfe3e6ee8edb46d18adf482ef2b79720ab7ba60`.
