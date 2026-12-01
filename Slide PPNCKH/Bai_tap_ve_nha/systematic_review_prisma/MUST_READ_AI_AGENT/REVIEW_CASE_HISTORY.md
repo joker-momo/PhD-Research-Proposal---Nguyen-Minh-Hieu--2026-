@@ -884,6 +884,99 @@ LOCKED: captions’ text, figure art, table captions, manuscript sections, citat
 - Cả hai bản dùng cùng cách căn giữa chú thích hình vừa một dòng. Hình 1 và Hình 5 đổi vị trí theo chiều ngang. So ảnh ở tỷ lệ 2× trên đủ 37 trang xác nhận chỉ hai vùng chú thích mỗi bản đổi. Lớp chữ, số trang và đích điều hướng khớp bản nền. ZIP giữ 136 thành viên và 135 dòng SHA-256. S2 khớp và PRISMA vẫn 48/88/0.
 - Kiểm độc lập lúc `2026-12-01T19:23:12+07:00`, `caption_scope`, SHA-256 diff `73d8dd5ce592f09d495348744b17edd2f175c7f723c368a734cdee7413e7349e`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hình 1 và 5 trong hai PDF lệch tâm dưới 0,05 pt. Hình 2–4, chữ và đích PDF giữ nguyên. 135 mã băm hợp lệ; S2 và PRISMA 48/88/0 giữ nguyên. Hai lượt dựng lại từ ZIP khớp ảnh và lớp chữ trên 37 trang.
 
+## Trình bày phần khai báo cuối bài theo mẫu
+
+- Mở tác vụ lúc `2026-12-01T21:08:16+07:00` theo ảnh mẫu tác giả gửi.
+
+```text
+BASELINE: abc60c2e0d7306d394f82bff67d54745ff00b953. Author requests the six end-matter labels in the supplied example. PRISMA 25–27; preserve items 8–9 reporting.
+ALLOWED_EDITS:
+- D1 | IEEE sections/en/declarations.tex | Statements and Declarations | separate Author Contributions, Funding, Data Availability Statement and Conflicts of Interest into four bold run-in labels, each appearing once. Retain the existing data-availability paragraph verbatim and mark unconfirmed items as pending.
+- D2 | IEEE sections/en/acknowledgment.tex | Acknowledgment | add an Acknowledgments line marked pending and rename the AI label to Use of Generative AI. Preserve the entire AI disclosure verbatim after the label.
+- D3 | IEEE sections/vi/declarations.tex | Tuyên bố | translate D1, preserve the current data-availability text verbatim.
+- D4 | IEEE sections/vi/acknowledgment.tex | Lời cảm ơn | translate D2, preserve the current AI disclosure text verbatim after the label.
+ALLOWED_SYNC: IEEE checklist items 25–27 only to match headings and verified locations; checklist and supplement_s4.md locators only if displaced; main.pdf and main_vi.pdf; same-member HK261_IEEE_S1-S4.zip and SHA256SUMS; review history and automation decision log.
+LOCKED: other LaTeX sources, tables, figures, references, claims, AI disclosure content, raw data, S1–S3 and PRISMA 48/88/0. No invented contributors, funding, sponsor roles, acknowledgments or conflict declarations.
+```
+
+- Dùng Scientific Writing để giữ mức xác nhận của từng khai báo, rồi dùng Humanizer để rút gọn câu chờ xác nhận. Bản Việt dịch theo bản Anh. Nội dung về dữ liệu và việc sử dụng AI giữ nguyên.
+- Checklist chỉ đổi tên vị trí ở mục 25–27. Cả sáu nhãn cùng nằm ở tr. 16 bản Anh và tr. 17 bản Việt. S4 vẫn dẫn đúng vị trí. Hai lượt dựng độc lập từ ZIP khớp 37 trang về lớp chữ, ảnh dựng và trang đích điều hướng. Bản Anh và bản Việt đều giữ 57 tham khảo và các liên kết ra ngoài.
+- Kiểm độc lập lúc `2026-12-01T21:13:02+07:00`, subagent `declaration_scope`, SHA-256 diff `8fbee5c22e68f40553a6c4c27ff40624ff98d4bdb153c4dca98e9fbee8524547`. **PASS đủ yêu cầu**, **PASS đúng phạm vi**. So bản dựng Poppler, kiểm đủ các tệp thay đổi và xác nhận bảy bản sao cập nhật trong ZIP. Gói giữ 136 thành viên và 135 SHA-256 hợp lệ. S2 và sổ PRISMA khớp từng byte với nền, 48/88/0. Bảy kiểm thử đối chiếu PRISMA đạt.
+
+### Thêm lời cảm ơn do tác giả xác nhận
+
+- Tiếp tục trên cùng nhánh lúc `2026-12-01T21:15:49+07:00`.
+
+```text
+BASELINE: 71554ab4c2a17612cdf4bfa218c5372dc10d195a. Author supplied institutional acknowledgment, PRISMA 25.
+ALLOWED_EDITS:
+- A1 | sections/en/acknowledgment.tex | Acknowledgments paragraph only | replace pending note with author's exact sentence, using normal LaTeX nonbreaking spacing for institutional abbreviations if needed.
+- A2 | sections/vi/acknowledgment.tex | Lời cảm ơn paragraph only | translate A1 without assigning a type of support or a sponsor role.
+ALLOWED_SYNC: checklist item 25 note and true displaced locators only; two PDFs; same-inventory S1–S4 ZIP and manifest; review history and automation decision log.
+LOCKED: AI disclosure, funding declaration, remaining sources and study data, S2, and PRISMA 48/88/0.
+```
+
+- Scientific Writing và Humanizer giữ nguyên câu tác giả cung cấp và mức xác nhận về hỗ trợ. Bản Việt chuyển ngữ từ câu đó. Checklist mục 25 ghi nhận lời cảm ơn, còn tài trợ và vai trò nhà tài trợ vẫn chờ xác nhận. Mục 24 và 27 trỏ sang trang thực tế sau khi dàn lại.
+- Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:17:38+07:00`, SHA-256 diff `c85c6bf824f33c5af66b3faf1288aa43cfd2375689c9bdbace678f9107626ab5`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Kiểm bản Anh trang 16, bản Việt trang 17, 136 thành viên ZIP, 135 mã SHA-256, AI và tài trợ giữ nguyên, S2 và PRISMA 48/88/0. Bảy kiểm thử PRISMA đạt.
+
+### Bổ sung thông tin tác giả IEEE
+
+- Tiếp tục lúc `2026-12-01T21:30:19+07:00` với tên và email theo thứ tự tác giả cung cấp.
+
+```text
+BASELINE: d78f164b71f541abc179939260277989774fe869. Author supplies three names and three emails in order. Local and official faculty records support affiliations. No PRISMA content changes.
+ALLOWED_EDITS:
+- A1 | main.tex | before \maketitle | IEEEtran author byline and footnote with three supplied names/emails in order, shared faculty and university affiliation, corresponding author proposed as the lead author; set PDF author metadata.
+- A2 | main_vi.tex | before \maketitle | Vietnamese equivalent of A1.
+- A3 | sections/en/declarations.tex | Author Contributions paragraph | name the documented lead reviewer's screening and direct source verification contributions; leave other roles and final approval pending.
+- A4 | sections/vi/declarations.tex | Đóng góp của tác giả paragraph | Vietnamese translation of A3.
+ALLOWED_SYNC: both PDFs, genuinely displaced English or Vietnamese locators in checklist/S4, same-inventory S1–S4 ZIP and SHA256SUMS, review history and automation decision log.
+LOCKED: all other prose, title, evidence and screening roles, acknowledgment wording, AI, funding and conflicts declarations, tables, figures, equations, citations, S2 and PRISMA 48/88/0.
+```
+
+- Nguồn đơn vị: trang bìa đề cương trong repo (`sections/frontmatter/titlepage.tex`) và các trang HCMUT của [Bộ môn Công nghệ phần mềm](https://cse.hcmut.edu.vn/bo-mon-cong-nghe-phan-mem) và [Bộ môn Kỹ thuật Máy tính](https://cse.hcmut.edu.vn/en/bo-mon-ky-thuat-may-tinh). Giữ cách ghi tên và email theo tác giả cung cấp. Dùng mẫu chú thích đơn vị của [IEEE Editorial Style Manual](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Editorial-Style-Manual-for-Authors.pdf). Hieu là tác giả liên hệ dự kiến. Scientific Writing và Humanizer giữ phần đóng góp giới hạn ở sàng lọc và đối chiếu nguồn đã có hồ sơ; các vai trò khác và duyệt bản cuối chờ xác nhận.
+- Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:33:36+07:00`, SHA-256 diff `0b3a3682691063e07e341c8dfe57c63f0429cd9c0fd9a33050abc5f05e029d25`. Lượt đầu phát hiện đầu checklist còn ghi 18 trang. Lượt cuối **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Cả hai PDF 19 trang, đủ tên, đơn vị và ba email có liên kết. Bản dựng lại từ ZIP khớp 38 trang về lớp chữ, ảnh và đích trang PDF. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2, sổ số lượng và PRISMA 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt.
+
+
+### Chốt xung đột lợi ích và cách yêu cầu dữ liệu
+
+- Tiếp tục lúc `2026-12-01T21:56:14+07:00` theo chỉ dẫn của tác giả sau lượt rà PRISMA. Đồng ý dùng câu khai báo ở ảnh cho mục 26 và tiếp nhận yêu cầu dữ liệu qua tác giả liên hệ cho mục 27. Mã theo dõi HK-X01.
+
+```text
+BASELINE: 2c6528fbbd92a5a6b468cca69ef42808b6c0ebcc. HK-X01, PRISMA 26 and 27, author instruction after the checklist audit.
+ALLOWED_EDITS:
+- D26-EN | IEEE sections/en/declarations.tex | Conflicts of Interest | use the exact sentence in the supplied image declaring no conflict of interest.
+- D27-EN | IEEE sections/en/declarations.tex | Data Availability Statement | add a request route through the corresponding author for project-held materials, subject to existing access terms.
+- D26-VI/D27-VI | IEEE sections/vi/declarations.tex | Xung đột lợi ích and Tuyên bố về dữ liệu sẵn có | translate the two English updates without broadening access.
+- C26/C27 | IEEE prisma_2020_checklist.md | items 26 and 27 | mark reported, record the declaration and access route with the existing restrictions.
+- S27 | IEEE supplement_s4.md | introductory publisher-PDF paragraph | record the matching request route and preserve report access terms.
+ALLOWED_SYNC: two IEEE PDFs, same-inventory S1–S4 ZIP and SHA256SUMS, this review history and automation decision log.
+LOCKED: all other sources and content, funding, author contributions, AI declaration, all underlying evidence and decisions, S1–S3 (including S2), and PRISMA 48/88/0.
+```
+
+- Scientific Writing giữ đúng hai xác nhận của tác giả và điều khoản truy cập nguồn. Humanizer giữ nguyên câu mục 26 theo mẫu và dùng một câu trực tiếp cho cách gửi yêu cầu ở mục 27.
+- Kiểm sau sửa: mục 26 và 27 khớp giữa PDF Anh tr. 16, PDF Việt tr. 17, checklist và S4. Hai bản dựng từ ZIP khớp đủ 38 trang về lớp chữ và ảnh. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2 và Hình 1 cùng sổ đếm PRISMA giữ nguyên 48/88/0. Bảy kiểm thử đối chiếu đạt.
+- Kiểm độc lập ghi lúc `2026-12-01T22:03:41+07:00`. Lượt đầu `prisma26_27_scope` dừng vì chưa có kết quả. Lượt thay thế `declaration_verify` kiểm SHA-256 diff `d5384d86d530201dd05e5b7b40fdbe196a53d21668378a7824721c30e8086645`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Bản Anh chỉ đổi lớp chữ tr. 16. Bản Việt dàn lại phần cuối tr. 17–19 và giữ đủ 57 tham khảo. Sau lượt kiểm chỉ bổ sung kết quả vào nhật ký.
+
+
+### Xác nhận không có tài trợ và kiểm tên tác giả
+
+- Tiếp tục lúc `2026-12-02T06:28:31+07:00`. Tác giả xác nhận không có tài trợ và yêu cầu kiểm cách ghi tên hiển thị. HK-X01. Lời cảm ơn ghi hỗ trợ của trường, nhưng hình thức và vai trò của hỗ trợ phi tài chính vẫn chưa được xác nhận.
+
+```text
+BASELINE: 37f2c82d15594a67372a898776eb37ad64b6922b. HK-X01, PRISMA 25 and Abstract 11, author confirms no funding and asks to check name order.
+ALLOWED_EDITS:
+- F25-EN/VI | IEEE sections/en/declarations.tex and sections/vi/declarations.tex | Funding/Tài trợ | state that this review received no funding in English and Vietnamese.
+- FA-EN/VI | IEEE sections/en/abstract.tex and sections/vi/abstract.tex | archived-form caveat and final protocol sentence only | shorten the caveat without changing its meaning, add the lack of funding alongside the registration statement, and keep English below 250 words.
+- FC | IEEE prisma_2020_checklist.md | items 2 and 25 and Abstract item 11 | record no funding, retain explicit uncertainty on the university support, update only truly displaced English PDF locators if needed.
+ALLOWED_SYNC: two IEEE PDFs, same-inventory S1–S4 ZIP and SHA256SUMS, only truly displaced English PDF locators in S4 if needed, review history and automation decision log.
+LOCKED: author names/order, byline and PDF metadata, acknowledgment wording, all other declarations and manuscript claims, S1–S3 including S2, and PRISMA 48/88/0.
+```
+
+- Scientific Writing tách xác nhận về tài trợ khỏi lời cảm ơn dành cho hỗ trợ của trường. Humanizer rút gọn hai câu được phép trong Abstract và giữ nguyên giới hạn phiên bản phiếu, phủ định tài trợ và tình trạng đăng ký. Đối chiếu IEEE Editorial Style Manual và trường tên ORCID. Giữ Nguyen Minh Hieu theo tên tác giả đã cung cấp. Với hồ sơ có trường riêng, Family name = Nguyen và Given names = Minh Hieu.
+- Kiểm tra lúc `2026-12-02T06:31:09+07:00`: `funding_scope` **PASS đủ yêu cầu**, **PASS đúng phạm vi**, SHA-256 diff `904be3c147295fc6acfc3cd7e8cc407eccb2c9f8e4c08077b08fbe623a82dd2e`. Bản Anh tr. 1 và 16, bản Việt tr. 1 và 17. Abstract Anh 249 từ. Tên hiển thị, metadata tên, lời cảm ơn, Hình 1, S2, S4 và PRISMA 48/88/0 giữ nguyên. Hai bản dựng từ ZIP khớp lớp chữ và ảnh trên 38 trang. Kiểm 135 checksum và 7 kiểm thử PRISMA đạt. Mục 25 còn thiếu chi tiết về hỗ trợ của trường. Sau kiểm độc lập chỉ bổ sung nhật ký.
+- Căn cứ tên: [IEEE Editorial Style Manual, Byline and Membership Citation](https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Editorial-Style-Manual.pdf#page=4) và [trường tên và tên công bố của ORCID](https://support.orcid.org/hc/en-us/articles/360006973853-Add-and-edit-your-name-on-your-ORCID-record).
+
 
 ### Đồng bộ cỡ chữ tiêu đề hình và đầu cột bảng IEEE Anh
 
@@ -902,3 +995,22 @@ LOCKED: all other typography and layout, scientific content and data, captions, 
 
 - Kiểm độc lập chỉ đọc `typography_takeover_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. SHA-256 diff ứng viên `3335aa441aaf4609de4065d4c304b531faf78b5aa42cc4643bd107034434ae9f` gồm bảy tệp nguồn và PDF Anh. So PyMuPDF ở 288 dpi trên 18 trang. Không có pixel thay đổi ngoài 11 tiêu đề Hình 2–4 và đầu cột Bảng II, V và VIII. Văn bản, kích thước trang và liên kết giữ nguyên. Cỡ đo được khoảng 11,58 pt đậm cho tiêu đề hình và 7,97 pt thường cho đầu cột. Lượt dựng LaTeX riêng khớp chữ và ảnh trên cả 18 trang.
 - Kiểm S2, sơ đồ và PRISMA 48/88/0, bản Việt và gói giữ nguyên trên nhánh này. Kết quả áp dụng cho ứng viên dựa trên `abc60c2`. Khi tích hợp cần dựng PDF trên nền `main` có phần khai báo đã duyệt.
+
+
+### Tích hợp bản trình bày trên nền có khai báo
+
+- Lúc `2026-12-02T06:37:01+07:00`, tác giả duyệt `ca8a3cf` để chuẩn bị bản xem xét mới từ `87d1942`. Giữ cả hai mốc trên nhánh trình bày và dựng lại PDF Anh từ nguồn đã kết hợp.
+
+```text
+BASELINE: 87d1942fbd3e9da6689a87669fdfe8bcd45b3868. Apply author-approved ca8a3cf84ec361bfba87028242572173ac43b841 as a typography-only revision. No PRISMA items change if locators agree.
+ALLOWED_EDITS:
+- F2/F3/F4 | IEEE technical_overview_figure.tex, technical_architecture_figure.tex, technical_taxonomy_figure.tex | 4/3/4 panel headings | match the 11.58 pt bold rendering verified in ca8a3cf.
+- T2/T5/T8 | IEEE editorial_mechanism_setting.tex, editorial_outcome_coverage.tex, adjudication_audit_table.tex | Table II, V, VIII header rows | reproduce regular type near 8 pt; keep all text, wrapping and anchors.
+- T-width | IEEE main.tex | near Y column definition | reuse only the approved format macro and preserve all of 87d1942 including the author block.
+ALLOWED_SYNC: rebuild English main.pdf, refresh its seven changed LaTeX inputs in the existing S1–S4 ZIP and refresh SHA256SUMS; IEEE checklist/S4 only if actual locators move; append review history and automation evidence, preserving both parent entries.
+LOCKED: all other typography/layout, contents, author byline and declarations, captions/citations, Vietnamese sources and PDF, S1–S3 (including S2), scientific inputs, and PRISMA 48/88/0. Retain ca8a3cf and 87d1942 in history. No merge into main or push before separate approval.
+```
+
+- Dùng PDF và Scientific Visualization để kiểm chữ, bố cục, cỡ chữ thực tế, vùng ảnh thay đổi và khả năng tái tạo. Không có thay đổi nội dung báo cáo PRISMA.
+- Kiểm độc lập lần đầu báo **FAIL phạm vi** trên diff SHA-256 `5bbd95f5e8f496dc75c99733d24f2e65d813baf189477de704fb4ada28bd12e9`. MuPDF ở 288 dpi phát hiện 6.720 pixel thay đổi ngoài tiêu đề Hình 4 trên tr. 8. Sửa lúc `2026-12-02T06:41:10+07:00`: phóng chữ trong hộp giữ kích thước gốc của nút TikZ, duy trì chữ đậm 11,58 pt. Đối chiếu lại tr. 8 ở 288 dpi thấy 0 pixel và 0 pt lệch vị trí chữ ngoài vùng tiêu đề. Dựng lại PDF và đóng gói lại để kiểm độc lập lần hai.
+- Kiểm lại lúc `2026-12-02T06:41:47+07:00` với `integrated_typography_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. SHA-256 diff ứng viên `0020db813a4fdc6c9f94b5c33ec2e1c1c65ae4a66dddbc357bd02277d92cf73a`. So 19 trang ở 288 dpi, 0 pixel và 0 pt lệch ngoài vùng được phép. Nội dung, trang PDF, các vị trí dẫn chiếu và khai báo khớp `87d1942`. 11 tiêu đề hình đậm 11,58 pt và 16 đầu cột chữ thường 7,97 pt. PDF từ ZIP khớp chữ, ảnh và đích liên kết trên 19 trang. Gói 136 thành viên, 135 checksum đạt. Bảy kiểm thử PRISMA đạt và S2/48/88/0, bản Việt giữ nguyên. Sau lượt kiểm chỉ thêm kết quả vào nhật ký.

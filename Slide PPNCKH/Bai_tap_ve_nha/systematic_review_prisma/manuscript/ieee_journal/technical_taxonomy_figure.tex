@@ -4,8 +4,9 @@
 \newcommand{\taxpanel}[4]{%
   \fill[taxheading] (#1,#2) rectangle (#1+8,#2-.52);
   \draw[black!46] (#1,#2) rectangle (#1+8,#2-#3);
-  % Compensate for resizebox scaling to match the topology panel headings.
-  \node[anchor=west,inner sep=0pt,font=\rmfamily\bfseries\fontsize{10.455}{12}\selectfont] at (#1+.21,#2-.26) {#4};
+  % Scale the visible title while keeping the original node dimensions.
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (#1+.21,#2-.26)
+    {\rlap{\smash{\scalebox{1.0455}{#4}}}\phantom{#4}};
   \node[anchor=east,inner sep=0pt,font=\bfseries] at (#1+7.79,#2-.26) {Studies};
 }
 \newcommand{\taxrow}[5]{%
