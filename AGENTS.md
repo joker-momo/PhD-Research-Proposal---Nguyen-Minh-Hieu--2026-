@@ -24,6 +24,41 @@ first, then [project-local Blader Humanizer](.agents/skills/humanizer/SKILL.md).
 Follow the [manuscript writing and copyedit workflow](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md#manuscript-writing-and-copyedit).
 PRISMA 2020 and the source evidence govern every edit.
 
+## K-Dense skill selection for HK261
+
+Use Academic Research Suite to coordinate the review and manuscript workflow.
+For each HK261 task below, open the corresponding K-Dense `SKILL.md` before
+work and apply the skills relevant to the requested outcome. Record the skills
+used and the evidence or deliverable produced in the existing task record.
+
+| Work | Skill | Required check or output |
+| --- | --- | --- |
+| Discover or verify bibliographic records | `paper-lookup` | Record the DOI, publication version, publisher or registry source, and unresolved metadata. |
+| Audit searches or plan an authorized review update | `literature-review` | Check S1 against the executed queries, fields, filters, dates, source counts, and exports. Keep any supplemental searches separate until an update is authorized. |
+| Reconcile references or prepare BibTeX | `citation-management` | Verify DOI and publication metadata against authoritative sources, check duplicate records, and reconcile citations with the bibliography. |
+| Check RQ5 measurements or normalize units | `uncertainty-and-units` | Record the original value, unit, denominator, measurement boundaries and conditions, and any conversion. Check comparability before comparing or combining values. |
+| Reproduce agreement metrics, counts, or sensitivity analyses | `statistical-analysis` | Keep the input, method, denominators and assumptions traceable. Use descriptive synthesis when workloads, comparators, or measurement boundaries prevent pooling. |
+| Make or audit figures and charts | `scientific-visualization` | Check values against source data, units and denominators, missing-data labels, legibility at IEEE print size, and grayscale contrast. |
+| Draft, revise, or audit manuscript and supplement prose | `scientific-writing` | Trace claims to evidence and check PRISMA reporting. When drafting or revising the English manuscript, use the Scientific Writing then Humanizer sequence above and the approved English source for any Vietnamese refresh. |
+| Turn review gaps into follow-up research questions | `hypothesis-generation` | Record testable hypotheses, plausible alternatives, measurement definitions, and criteria for rejecting each hypothesis. |
+
+For separately authorized benchmark work, use `hypothesis-generation` first,
+then `experimental-design` to set conditions, baselines, outcomes and
+replications. Use `simpy` for discrete-event simulation, `networkx` when
+topology analysis is needed, and `statistical-analysis` for results. Open
+these optional skills when the work calls for them and keep benchmark outputs
+separate from the HK261 review dataset.
+
+PRISMA 2020, the protocol, and verified source evidence govern every use.
+Record human verification of quantitative data and core classifications
+against the original PDFs. Use AI for initial extraction and cross-checking.
+Preserve S2 and the reconciled PRISMA counts unless the author approves a
+separate evidence-based change. Keep unpublished manuscripts, private
+reviewer files, and restricted PDFs local unless their external use is
+explicitly authorized and permitted by the applicable policies.
+
+## HK261 task brief
+
 Before each new task, publish exactly:
 
 ```text
