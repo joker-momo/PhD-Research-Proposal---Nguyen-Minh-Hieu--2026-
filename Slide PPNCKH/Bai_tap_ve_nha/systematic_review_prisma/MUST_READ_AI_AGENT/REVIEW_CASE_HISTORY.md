@@ -344,7 +344,7 @@ sổ chính.
 
 ## Chỉ mục F21
 
-[Xem kết quả đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21).
+[Xem kết quả đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21). [Xem đợt xác minh bổ sung](#xác-minh-bổ-sung-f21).
 
 Nguồn [F21, nhận xét về main_13.pdf](history/reviewer_feedback/main13-editorial-review.txt).
 Ngày của báo cáo và commit của bản reviewer xem chưa xác lập. Ngày đối chiếu
@@ -421,4 +421,22 @@ SHA-256 của các đầu ra đã kiểm, tương đối từ [thư mục IEEE](
 a95db182b8157dd00b38a57879ed5da8f41cee8450dc8339f8424d76cd0af57b  main.pdf
 022141881b6d80c9ee832ff6450a8f7ac3c7e85e4f06f80831b2718eef56c2ff  main_vi.pdf
 800bd498290f50d5d42314eabf574c1d82d35d242c11bbb2c43e459a689c9d8a  HK261_IEEE_S1-S4.zip
+```
+
+## Xác minh bổ sung F21
+
+Mốc kiểm 2026-12-01 14:19 (+07). Người kiểm Codex. Nền Git `bfbc462`.
+
+| Mục F21 | Hướng xử lý và bằng chứng | Đánh giá lại |
+| --- | --- | --- |
+| 02, 04 / HK-P07 | Kiểm bản xuất bản, DOI và minh chứng phản biện của R0113. [Trang bài](https://ajaccm.com/journal/index.php/ajaccm/article/view/771), PDF nhà xuất bản và kho lưu dự án khớp về nhận dạng. Hai bản PDF khớp từng byte. Mục R0113 trong [S4](../manuscript/ieee_journal/supplement_s4.md) lưu các nguồn tra DOI và thông tin về chính sách phản biện. | **PASS** về xác minh phiên bản và ghi lại giới hạn. Trường DOI chỉ có tiền tố. Chưa xác minh DOI cấp bài và chưa tìm thấy hồ sơ phản biện riêng công khai. Có thể xác minh thêm bằng thông tin cấp bài từ nhà xuất bản. S2 vẫn ghi đưa vào. Năm mục R0113 giữ trạng thái ngoài tổng RQ5. |
+| 09 / HK-R02 | Thêm câu vào Abstract Anh và Việt. Đồng bộ [checklist](../manuscript/ieee_journal/prisma_2020_checklist.md), mục 2 và checklist Abstract, với §VI-D và S4. | **PASS**. Tr. 1 hai PDF ghi thiếu cặp quyết định trước đối chiếu có thể xác minh để tính κ Cohen. Giữ nguyên báo cáo hai người đánh giá độc lập và phần §VI-D. |
+| HK-V10 | Tái đóng gói S1–S4, đối chiếu với tệp nguồn và biên dịch từ bản giải nén. | **PASS**. Khớp 111/111 SHA-256. Hai PDF dựng lại khớp đủ 18 trang mỗi bản về văn bản, ảnh render và liên kết. Trang 2–18 của mỗi bản giữ nguyên so với nền. S2 khớp từng byte, PRISMA 48/88/0 và RQ5 98. |
+
+SHA-256 của đầu ra trong [thư mục IEEE](../manuscript/ieee_journal/).
+
+```text
+0a6662569623c29a8d08841088435178d38b8026cd1e46a63d350a01a6e3d6c6  main.pdf
+818c403685b42dc622ce990b9ce1bd501c3e37363bf0c51c62336248ba8d3b50  main_vi.pdf
+7e320554086422cc0f6b27f83182a0a069967d01ea00f1c7c1543d9dd44cbfa2  HK261_IEEE_S1-S4.zip
 ```
