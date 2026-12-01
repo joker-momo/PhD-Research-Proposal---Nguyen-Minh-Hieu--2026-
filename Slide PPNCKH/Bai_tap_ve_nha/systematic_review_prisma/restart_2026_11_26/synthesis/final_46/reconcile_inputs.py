@@ -21,6 +21,7 @@ PAIR_EVIDENCE = HERE / "r0113_r0157_evidence.json"
 STATUSES = ("YES", "PARTIAL", "NOT_REPORTED", "NO", "NOT_APPLICABLE", "NOT_YET_ASSESSED")
 AUTHOR_LEDGER = RESTART / "integrity/source_review_887/r1_r2_reconciliation/author_decisions.csv"
 AUTHOR_RELEASE = HERE / "author_decision_application.json"
+RQ5_PAIR_REVIEW = RQ5 / "r0113_r0090_review_2026-12-01.md"
 
 
 def rows(path):
@@ -254,6 +255,16 @@ def render():
             apply_rows(outcomes, report_id, patch, outcome_id=f"{report_id}-{key}")
         for filename, updates in entry.get("report_fields", {}).items():
             apply_rows(tables[filename], report_id, updates)
+    # The later author decision preserves the printed result and supersedes its tally status.
+    scalability_outcome = next(row for row in outcomes if row["outcome_id"] == "R0090-Q05")
+    if (scalability_outcome["comparison_status"], scalability_outcome["reported_value"],
+            scalability_outcome["pdf_page"], scalability_outcome["modality"]) != (
+                "descriptive", "91", "5", "mixed_unspecified"):
+        raise ValueError("R0090-Q05 differs from the outcome reviewed for the superseding decision")
+    scalability_outcome["comparison_status"] = "held"
+    scalability_outcome["workload_conditions_and_denominator"] += (
+        " Held outside RQ5 because Figure 5 and the surrounding text do not identify its test setting."
+    )
     cross_references = {row["outcome_id"]: row for row in outcomes
                         if row["report_id"] == "R0125"}
     q01, q02 = (cross_references[f"R0125-{key}"] for key in ("Q01", "Q02"))
@@ -299,6 +310,13 @@ def render():
                        anchor=entry["applied"], accepted_artifact=relative(AUTHOR_LEDGER),
                        accepted_key=row["khoa"], judgment=entry["status"])
                   for row, entry in author_entries)
+    claims.append(dict(
+        claim_id="RQ5-R0090-Q05-DECISION", report_id="R0090", study_id=study_ids["R0090"],
+        source_path=scalability_outcome["source_pdf"], sha256=scalability_outcome["pdf_sha256"],
+        physical_page=scalability_outcome["pdf_page"], section=scalability_outcome["locator"],
+        anchor="Figure 5 reports 91% task completion at 20 UAVs. The result-level test setting is unspecified.",
+        accepted_artifact=relative(RQ5_PAIR_REVIEW), accepted_key="R0090-Q05", judgment="HELD",
+    ))
     result["claim_source_matrix.csv"] = serialize(fields, claims)
     sources = sorted_rows([dict(report_id=row["report_id"], study_id=row["study_id"],
                                 path=row["source_pdf"], sha256=row["pdf_sha256"]) for row in coverage])
@@ -320,7 +338,7 @@ def render():
                     modality=dict(Counter(coding[key]["evaluation"] for key in selected)))
     alternatives = ((), ("R0145",), ("R0223",), ("R0145", "R0223"))
     result["scope_sensitivity.json"] = json.dumps(
-        {"basis": "Descriptive recalculation after the 12 author decisions and the signed R1/R2 eligibility and evidence update.",
+        {"basis": "Descriptive recalculation after the signed R1/R2 update and the author-approved R0090-Q05 decision.",
          "scenarios": [dict(omitted=keys, **describe(keys)) for keys in alternatives]},
         indent=2, sort_keys=True) + "\n"
     cells = Counter((row["mechanism"], row["evaluation_setting"]) for row in mechanism)
@@ -336,10 +354,13 @@ def render():
     for row in rq5_claims:
         key = row["claim_id"]
         if key == "RQ5-U01":
-            row["source_file_or_outcome_key"] = "outcome_manifest.json; report_coverage.csv"
+            row.update(claim=f"{len(eligible)} reports / {len(eligible)} studies in the RQ5 audit",
+                       source_file_or_outcome_key="outcome_manifest.json; report_coverage.csv",
+                       derivation_or_locator="Count unique report and study IDs in the active corpus")
         if key == "RQ5-U02":
             row["claim"] = (f'{covered["VERIFIED_EXACT"]} verified numerical, {covered["PLOT_ONLY"]} plot-only, '
                             f'{covered["PRINTED_UNRESOLVED"]} printed unresolved')
+            row["derivation_or_locator"] = "Count by exact_outcome_status across the active corpus"
         if key == "RQ5-U03":
             row["claim"] = (f'{counts["matched"] + counts["descriptive"]} retained rows: '
                             f'{counts["matched"]} matched and {counts["descriptive"]} descriptive. '
@@ -364,6 +385,11 @@ def render():
                            source_file_or_outcome_key=f"{row['ma_bai']}-{row['khoa']}",
                            derivation_or_locator=f"PDF p. {row['trang_pdf']}, {row['muc']}. {entry['open']}".strip())
                       for row, entry in author_entries if row["loai"] == "outcome")
+    rq5_claims.append(dict(
+        claim_id="RQ5-U13", claim="R0090-Q05 is held outside the retained RQ5 total",
+        source_file_or_outcome_key=f"R0090-Q05; {relative(RQ5_PAIR_REVIEW)}",
+        derivation_or_locator="Original PDF p. 5, §V.H and Fig. 5. The test setting is not identified for the plotted result.",
+    ))
     result["rq5_claim_sources.csv"] = serialize(claim_fields, rq5_claims)
     result["recomputed_counts.json"] = json.dumps(metrics, indent=2, sort_keys=True) + "\n"
     return result

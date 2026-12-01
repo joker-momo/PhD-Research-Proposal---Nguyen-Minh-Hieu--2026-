@@ -26,7 +26,7 @@ The author resolved the 12 listed items after reviewing the AI-assisted comparis
 | 1. R0003 D06 · PARTIAL | The number of requests and UAVs was varied. The sensitivity evidence supports Partial. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0003.pdf), pp. 5–6, §V.B, Hình 2–3, Bảng 1. | Independent repetitions and within-setting dispersion are unreported. |
 | 2. R0036 Q01 · MATCHED | SAC² reports 22% higher accumulated surveillance coverage than Random-to-upload (RU) at 20 Mbps. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0036.pdf), pp. 12, §VI, Hình 8(a) và đoạn thảo luận. | — |
 | 3. R0080 Q03 · PARTIAL | At 20 UAVs and 100 MHz, the prose reports 0.9% above GSUP and 1.5% above Raw-Only. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0080.pdf), pp. 5–6, §IV.C, Hình 3; Bảng I để phân biệt thiết lập. | The relative-percent versus percentage-point calculation and GSUP in the prose versus GDUP in the figure legend remain unresolved. No plot-derived values enter the retained count. Table I is a separate 100 Mbps comparison. |
-| 4. R0090 Q05 · DESCRIPTIVE | Figure 5 labels 91% task completion for AeroAgriNet at 20 UAVs. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0090.pdf), pp. 5, Hình 5; Performance Parameters; mục H. Scalability under Load. | The prose describes throughput above 90%. The definitions table measures throughput as data processed per unit time, so the throughput percentage and modality attribution remain unresolved. |
+| 4. R0090 Q05 · originally descriptive, now held | Figure 5 labels 91% task completion for AeroAgriNet at 20 UAVs. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0090.pdf), pp. 5, Hình 5; Performance Parameters; mục H. Scalability under Load. | The prose describes throughput above 90%. The definitions table measures throughput as data processed per unit time, so the throughput percentage and modality attribution remain unresolved. The author approved holding this row outside the retained RQ5 count on 1 December 2026. |
 | 5. R0092 Q02 · MATCHED | VGG-16 system-total energy was 1.477 ± 0.054 Wh for DDCI and 1.502 ± 0.048 Wh for Comm-Min. [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0092.pdf), pp. 13, Bảng V, nhóm VGG-16, cột Energy (Wh) và đoạn Energy overhead. | — |
 | 6. R0118 t2_workload · BOUNDED | CIFAR-100 image classification is the representative instantiation in §VI.B, with MobileNetV3-Small expert models and a ResNet-50 comparator. The label is restricted to this configuration. [physical p. 9, §VI.B] [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0118.pdf), pp. 9, §VI.B Evaluation Results. | — |
 | 7. R0121 t3_network_event_response · ANALYTICAL | Analytical model and preliminary specification. No simulation or empirical validation is reported. [physical pp. 7–8, Fig. 3 and Table 4] [Original PDF](../../restart_2026_11_26/fulltext_retrieval/pdf/R0121.pdf), pp. 7–8, Hình 3 và đoạn thảo luận; Bảng 4, hàng Maturity level. | The attribution of the probability input remains unresolved. Modeled results do not establish observed recovery. |
@@ -64,9 +64,9 @@ The [generator](build_technical_survey.py) counts distinct report IDs by `resili
 
 | Scenario | Reports | Dispatch studies | Studies with retained entries | Retained entries | Matched entries |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Final corpus | 48 | 11 | 36 | 99 | 52 |
-| Omit R0145 | 47 | 10 | 36 | 99 | 52 |
-| Omit R0223 | 47 | 10 | 35 | 97 | 52 |
-| Omit both | 46 | 9 | 35 | 97 | 52 |
+| Final corpus | 48 | 11 | 36 | 98 | 52 |
+| Omit R0145 | 47 | 10 | 36 | 98 | 52 |
+| Omit R0223 | 47 | 10 | 35 | 96 | 52 |
+| Omit both | 46 | 9 | 35 | 96 | 52 |
 
 [Computed scenarios](../../restart_2026_11_26/synthesis/final_46/scope_sensitivity.json) reuse the updated extraction and frozen eligibility. Each omission removes one software-simulation dispatch study. Omitting R0145 removes zero retained study-outcome entries, and omitting R0223 removes two descriptive entries. The official corpus and PRISMA disposition remain as adjudicated. No pooled effect was calculated.

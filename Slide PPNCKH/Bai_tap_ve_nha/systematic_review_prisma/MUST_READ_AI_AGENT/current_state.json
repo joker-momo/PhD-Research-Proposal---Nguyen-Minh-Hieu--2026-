@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:44:42+07:00",
+  "updated_at": "2026-12-01T13:51:15+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "ieee_eligibility_revision_verified",
     "summary": "The official S2 register incorporates final R1/R2 decisions and subsequent author approvals. Both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-r0113-r0090-rq5-review",
+    "task_id": "hk261-ieee-r0090-q05-outside-rq5",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T13:41:42+07:00",
-    "updated_at": "2026-12-01T13:44:42+07:00",
-    "completed_at": "2026-12-01T13:44:42+07:00",
-    "decision_id": "hk261-ieee-r0113-r0090-rq5-review-v1",
+    "started_at": "2026-12-01T13:48:04+07:00",
+    "completed_at": "2026-12-01T13:51:15+07:00",
+    "updated_at": "2026-12-01T13:51:15+07:00",
+    "decision_id": "hk261-ieee-r0090-q05-outside-rq5-v1",
     "checkpoint_path": "restart_2026_11_26/extraction/rq5_uniform/r0113_r0090_review_2026-12-01.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-r0113-r0090-rq5-review-closeout",
+    "task_id": "hk261-ieee-r0090-q05-outside-rq5-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await approval of the exact local revision before local integration. The RQ5 disposition proposal is a separate author decision.",
-    "acceptance": "The user explicitly approves the revision commit, then local merge and cleanup pass."
+    "action": "Await approval of the exact local revision before local integration.",
+    "acceptance": "The user approves the verified commit, then local merge and cleanup pass."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -1943,6 +1943,33 @@
         "PASS: 10 RQ5 rows mapped to the original PDF with a proposal and rationale for each; tally and source ledger unchanged.",
         "PASS: byte-identical S2, PRISMA counts and flow figure; both PDFs report 48/88/0.",
         "PASS: all 110 archive SHA-256 checks; includes both revised PDFs, revised LaTeX, S4 and checklist."
+      ]
+    },
+    "ieee_r0090_q05_excluded_from_rq5_tally": {
+      "recorded_at": "2026-12-01T13:51:15+07:00",
+      "base_commit": "826043c",
+      "record": "restart_2026_11_26/extraction/rq5_uniform/r0113_r0090_review_2026-12-01.md",
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "prisma_items_reviewed": [
+        10,
+        13,
+        19,
+        20
+      ],
+      "retained_rq5": 98,
+      "matched": 52,
+      "descriptive": 46,
+      "contributing_studies": 36,
+      "archive_sha256": "6a3552d7eca82618e121738ddb5915cf086d85d23f0efb64ab41fe7d881043dd",
+      "checks": [
+        "PASS: Only R0090-Q05 changed in the outcome ledger. Its source value, locator and source hash are preserved. The current inventory holds 98 entries from the same 36 reports, with 52 matched and 46 descriptive.",
+        "PASS: The synthesis and editorial table generators reproduce the updated numbers. Seven PRISMA tests pass; S2, reconciliation counts and the flow are byte-identical.",
+        "PASS: Abstracts, Section V-C and Table V agree with the ledger in both 18-page PDFs. Seventeen changed pages were visually checked.",
+        "PASS: 111 archive payload checksums and 36 portable-build page rasters match the local PDFs."
       ]
     }
   },
