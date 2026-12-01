@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T16:28:10+07:00",
+  "updated_at": "2026-12-01T16:40:16+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_final_evidence_pending_local_approval",
-    "summary": "The scoped IEEE English revision links the active synthesis to human verification records, cites two borderline exclusions, and clarifies the abstract and DNN. S2 and PRISMA 48/88/0 are unchanged. The R0157 Table III wording discrepancy and author declarations remain open for submission."
+    "status": "ieee_f24_pending_local_approval",
+    "summary": "IEEE English F24 revision reconciles R0157 with original evidence, reports archived-form agreement separately from joint re-review, and extends descriptive sensitivity. S2 and PRISMA 48/88/0 are unchanged."
   },
   "task": {
-    "task_id": "hk261-ieee-final-evidence",
+    "task_id": "hk261-ieee-f24-review-revision",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T16:23:41+07:00",
-    "completed_at": "2026-12-01T16:28:10+07:00",
-    "updated_at": "2026-12-01T16:28:10+07:00",
-    "decision_id": "hk261-ieee-final-evidence-v1",
+    "started_at": "2026-12-01T16:34:19+07:00",
+    "completed_at": "2026-12-01T16:40:16+07:00",
+    "updated_at": "2026-12-01T16:40:16+07:00",
+    "decision_id": "hk261-ieee-f24-review-revision-v1",
     "checkpoint_path": "manuscript/ieee_journal/main.pdf"
   },
   "next_task": {
-    "task_id": "hk261-ieee-final-evidence-closeout",
+    "task_id": "hk261-ieee-f24-review-revision-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact local task commit.",
-    "acceptance": "Merge the approved commit locally and verify the English PDF, item-level evidence index, checklist and S1–S4 package. Preserve S2 and PRISMA 48/88/0. Clean up the merged task branch and worktree."
+    "action": "Await author approval of the exact local F24 task commit, which descends from d91ea61.",
+    "acceptance": "Merge the approved revision locally. Verify the English PDF, checklist and S1-S4 package, preserve S2 and PRISMA 48/88/0, and clean the merged task branch and worktree."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2034,10 +2034,39 @@
         "scope": "PASS",
         "unauthorized_changes": 0
       }
+    },
+    "ieee_f24_review_revision": {
+      "baseline_commit": "d91ea61687bb1dd5b5474d58b4562a008b7750d5",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "S2_unchanged": true,
+      "ieee_outputs_sha256": {
+        "main.pdf": "d942ea4b7347a76e896561b4a891d168d188d0133c1d572222ae70d34f47481f",
+        "HK261_IEEE_S1-S4.zip": "ca0d2aaafe326db1da89ecf8573ed24a216b41b1f7ee185a2345aac6dc74a90b",
+        "human_source_verification_index.csv": "f0116d1513a8fc66cc3b6485faf616e1a5621e2f2eb7ac8e0c3d4059ccde1a35"
+      },
+      "scope_audit": {
+        "reviewer": "ieee_f24_scope",
+        "coverage": "PASS",
+        "scope": "PASS",
+        "unauthorized_changes": 0
+      },
+      "checks": [
+        "PASS: independent F24 coverage and scope review; zero unauthorized changes.",
+        "PASS: 136 archived pairs reproduce 110 agreements, 26 differences and unweighted kappa = 1403/2287.",
+        "PASS: R0157 Table III matches the joint workbook and original PDF pp. 3-6; unchanged topology and optimizer codes.",
+        "PASS: late-pair and all-four omissions give 96 and 94 retained entries; all 17 sequential studies remain.",
+        "PASS: 18 portable PDF pages match repository rendering, text and links; all 135 ZIP hashes verify.",
+        "PASS: 7 PRISMA and 15 scope-reconciliation tests; unchanged S2 and PRISMA 48/88/0."
+      ]
     }
   },
   "blockers": [
-    "Submission evidence gate: the R0157 Table III workload must be reconciled with the verified YOLOv5 and ResNet evidence. The current scoped revision records the discrepancy in S4 and the verification index."
+    "Submission coverage review: apply the published eligibility criteria to DistInference once a citation-search scope is authorized. The report remains outside the assessed set."
   ],
   "user_confirmation_required": [
     "Verified author order, consent, HCMUT email, affiliations and identifiers.",

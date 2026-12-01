@@ -692,3 +692,34 @@ LOCKED: S2, PRISMA 48/88/0, Vietnamese sources and PDF, S1/S3, original workbook
 - **Còn mở trước khi nộp.** Bảng III của R0157 ghi YOLOv3-tiny và CNN image filtering. Phiếu R1/R2 và PDF gốc (trang vật lý 3–6, Hình 4, §4.2) ghi YOLOv5 để phát hiện người và ResNet để tránh va chạm và dự đoán hướng lái. Chỉ mục và S4 ghi chênh lệch, giữ nguyên Bảng III theo phạm vi duyệt. Các khai báo tác giả và điều kiện truy cập vẫn chờ xác nhận.
 
 SHA-256 ứng viên: PDF `e7ff935475aacc1f82e0deb62afa3de6ec9a4ca6a1440d4e62827f9f252d005f`, ZIP `1c6ba0c280e9464687d60f40f067195ff811be10a8d02d0fdd1ea133bf52fe9b`, chỉ mục `9fcc0c6b10f76c33b05652226fbc26fbe8098b415e321cf28f77645062cab922`.
+
+
+## F24 · R1/R2, mã hóa và độ nhạy của IEEE Anh d91ea61
+
+Tác giả chốt sửa C1, C2, phần mã hóa và độ nhạy của C4, M1 và M2 trên d91ea61. [Nhận xét gốc](history/reviewer_feedback/ieee-d91ea61-editorial-review.txt). Đối chiếu thực hiện trên bản tác giả chỉ định.
+
+- C1 đồng ý một phần. Phân biệt độc lập giữa hai người và chứng cứ của cặp phiếu đã khóa. Báo κ mô tả với ba nhãn đã lưu. Chưa có căn cứ để thay bằng κ nhị phân hoặc κ mã lý do.
+- C2 đồng ý. Tách hai hồ sơ cần xác minh khỏi hai hồ sơ được đưa vào sau rà soát chung.
+- C4 đồng ý sửa dữ kiện R0157 và chạy độ nhạy. Giữ quyết định đủ điều kiện và giới hạn xác minh R0113.
+- M1 và M2 đồng ý chuẩn hóa nhãn topology, làm rõ ranh giới bộ giải và tóm tắt bằng chứng trên toàn tập RQ5 trong Abstract.
+- C3, C5 và M3 xét riêng. DistInference cần sàng lọc theo cùng tiêu chí, R0170 cần đối chiếu đúng phiên bản, và kiểm mẫu 328 hồ sơ cần tổ chức ngoài lượt sửa này.
+
+```text
+BASELINE: d91ea61687bb1dd5b5474d58b4562a008b7750d5. Review C1, C2, scoped C4, M1 and M2. PRISMA 2, 8, 13a/f, 16a, 17, 20d, 23c and 27.
+ALLOWED_EDITS:
+- EN sections/en/abstract.tex, sole paragraph: attribute the independent full-text process to R1’s account and distinguish archived-form provenance; replace only the DDCI example with the evidence-wide matched/descriptive breakdown. Keep scope and existing headline counts.
+- EN sections/en/methodology.tex, §II-C paragraph Screening and eligibility: distinguish independent human decisions, joint discussion and R1’s two follow-up exclusions (R0028 E3, R0081 E7) from the two joint additions R0157/R0113. Preserve AI roles, 47-case breakdown and 45 joint decisions. §II-E optimization paragraph: distinguish policy coupling from a separate planner without code changes. §II-E last paragraph: document the additional two omission scenarios as post-hoc descriptive sensitivity.
+- EN sections/en/study-selection.tex, §III-A first paragraph: report 110/136 (80.9%), 26 different, unweighted Cohen’s κ = 0.613 from the three archived dispositions; mention 16 R1 deferrals and the locked-copy limitation; keep joint results and exclusions distinct.
+- EN sections/en/architectures.tex, §IV-B paragraph starting “A dispatcher can allocate”: retain the planning-only scenario and add late pair and all-four scenarios with dispatch and retained RQ5 denominators, unchanged sequential subgroup, and S4 pointer.
+- EN technical_architecture.tex, Table III R0157: correct workload and assignment/variables to reflect verified YOLOv5 server-side person detection and onboard ResNet collision and steering, with role-based execution and source-grounded wording. R0071: use canonical topology group label plus both tiers airborne. Preserve category codes and other rows.
+ALLOWED_SYNC: human_source_verification_index.csv only R0157 RQ1-B reconciliation note; supplement_s4.md corresponding source note, coding examples, archived-form results and new sensitivity table with inputs, pipeline distinction, and affected EN page anchors; prisma_2020_checklist.md corresponding rows and affected EN page anchors; English main.pdf; existing S1–S4 ZIP member set and SHA256SUMS. Record scope, implementation and independent verdict in review history, link new feedback in regression register, archive provided reviewer note, and update state/event/decision records.
+LOCKED: PRISMA and reconciled 48/88/0, S1–S3 including S2 files, archive screening pair CSV, original workbooks/PDFs, synthesis ledgers and classification codes, Vietnamese sources/PDF and bibliography, AI disclosure, Table VI DDCI evidence, remaining tables, figures and all unlisted substantive material. DistInference/R0170 eligibility, R0113 venue verification and first-stage audit are outside this task.
+```
+
+- **Đã xử lý.** Abstract nêu giới hạn hồ sơ cặp phiếu và tóm tắt 98 mục RQ5 (52 ghép cặp, 46 mô tả). §II-C tách hai quyết định loại sau xác minh và hai quyết định đưa vào của lượt rà chung. §III-A ghi 110/136, 26 khác và κ = 0,613 trên ba nhãn của hai phiếu lưu, tách riêng 45/47 trong thảo luận. Bảng III sửa R0157 và chuẩn hóa tên nhóm R0071. §II-E làm rõ ranh giới NetMoE và PPO-DMCP, giữ nguyên mã. §IV-B và S4 ghi phép thử 96 mục khi bỏ hai hồ sơ mới và 94 mục khi bỏ cả bốn; nhóm phân hoạch tuần tự vẫn 17.
+- **Humanizer và tái kiểm.** Rà các đoạn được phép để giữ vai trò người đánh giá, số đếm, thuật ngữ và mức độ kết luận. Sau phản hồi của subagent về R0157, phân biệt hai kịch bản thử với vai trò bổ sung trong trình diễn hai UAV. Biên dịch lại và đối chiếu lại tr. 9. Cập nhật locator §VI-D sang tr. 16 sau khi phân trang thay đổi.
+- **Kiểm độc lập lúc `2026-12-01T16:40:16+07:00`.** `ieee_f24_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Kiểm 136/136 cặp so với ô phiếu gốc, bốn dòng độ nhạy, các trang nguồn R0157, R0071, R0095, R0118, 57 tham khảo và liên kết DOI, Bảng III, 135 mã băm và 136 thành viên ZIP. Chỉ mục kiểm chứng chỉ đổi ghi chú R0157 RQ1-B. Không còn cảnh báo về phạm vi.
+- **Kiểm sau sửa.** 18/18 trang biên dịch lại từ ZIP khớp văn bản, ảnh và liên kết. Bảy kiểm thử PRISMA và 15 kiểm thử đối chiếu phạm vi đạt. S2, PRISMA 48/88/0, bộ mã, CSV ghép phiếu, khai báo AI và bản Việt giữ nguyên. Biên dịch không báo tham chiếu hay trích dẫn chưa định nghĩa; cảnh báo thiếu tác giả vẫn như bản nền.
+- **Còn mở trước khi nộp.** C3 (sàng lọc DistInference), phần xác minh phản biện cấp bài của R0113 trong C4, C5 (kiểm độc lập vòng tiêu đề/tóm tắt), M3 (các vị trí truy xuất và bản IEEE của R0170) và khai báo tác giả. Lượt này giữ nguyên tập nghiên cứu.
+
+SHA-256 ứng viên: PDF `d942ea4b7347a76e896561b4a891d168d188d0133c1d572222ae70d34f47481f`, ZIP `ca0d2aaafe326db1da89ecf8573ed24a216b41b1f7ee185a2345aac6dc74a90b`, chỉ mục `f0116d1513a8fc66cc3b6485faf616e1a5621e2f2eb7ac8e0c3d4059ccde1a35`.

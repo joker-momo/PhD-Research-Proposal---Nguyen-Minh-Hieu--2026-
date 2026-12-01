@@ -120,6 +120,7 @@ hồi được nguồn cũ khác, bổ sung vào đây và gắn với mã đang
 | F21 | [Biên tập main_13](history/reviewer_feedback/main13-editorial-review.txt) | HK-P01–P02/P06–P07, HK-R01–R04, HK-Q01–Q02/Q04–Q05, HK-C04, HK-S02–S03, HK-X01, HK-V01–V10 |
 | F22 | [Biên tập main_15](history/reviewer_feedback/main15-editorial-review.txt) | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 |
 | F23 | [Biên tập main_12, nguồn nhận sau F22](history/reviewer_feedback/main12-post-f22-editorial-review.txt) | HK-R02, HK-P07, HK-V02/V08–V10, HK-X01 |
+| F24 | [Phản biện IEEE Anh trên nền d91ea61](history/reviewer_feedback/ieee-d91ea61-editorial-review.txt) | HK-R01–R02, HK-C02–C04, HK-Q02, HK-S03, HK-V03/V09–V10 |
 
 ### Hồ sơ đối chiếu trong repo
 

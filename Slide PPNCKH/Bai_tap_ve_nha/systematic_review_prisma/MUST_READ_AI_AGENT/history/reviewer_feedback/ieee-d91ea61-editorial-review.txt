@@ -1,0 +1,59 @@
+Tôi đang đọc các mục phương pháp, Table VIII và giới hạn của bản mới nhất để đánh giá hai study mới thêm.
+
+Bản `dab096` tốt hơn bản `5c7ee1` tôi đánh giá lần trước ở nhiều điểm. Việc thêm hai study ở giai đoạn muộn, trong khi DistInference vẫn bị hoãn, là điểm yếu mới. Quyết định: **Major revision**.
+
+Tôi so sánh bản này với `5c7ee1` và với `233b22`, bản chưa được đánh giá. Bản `233b22` là bước trung gian, với corpus 48 study.
+
+## 1. Điểm đã cải thiện
+
+- **Các lưu ý trung thực được khôi phục.** Mục VI-D nay ghi lại các điều sau:
+  - workbook R2 ngày 30/11 mang nhãn "post-comparison";
+  - hai quyết định đã đổi giữa các phiên bản;
+  - cặp form khóa trước so sánh không xác minh được.
+
+  Khẳng định "R1 attested" ở bản `5c7ee1` đã được thay bằng mô tả cụ thể hơn: R1 tự kiểm 244 dòng, R1 và R2 kiểm hai study mới trong một workbook riêng.
+- **Các giới hạn mới được nêu.** Bài nói không biết bao nhiêu người trích xuất dữ liệu cho mỗi báo cáo, có liên hệ tác giả hay không, và không đánh giá sai lệch do kết quả bị thiếu.
+- **Cột "Unresolved" đã khớp với văn bản.** Nay có 36 study có số liệu, 11 study chỉ có đồ thị và 1 study có số nhưng điều kiện chưa rõ (36 + 11 + 1 = 48). Điều này giải quyết điểm tôi nêu trước đó.
+- **Có thêm quy tắc mã hóa.** Bài thêm quy tắc "với solver hỗn hợp, mã hóa quyết định phân bổ inference", và bảng Table VIII cho chín trường hợp được re-review.
+- **Số liệu nội bộ vẫn nhất quán.** Tôi đếm lại toàn bộ:
+  - Topology 16/14/18; phân loại partition 17/8/6/6/11; tối ưu 4/11/17/10/6; continuity 5/3/5/3/5/27; modality 28/10/8/1/1.
+  - Các lý do loại ở Fig. 1 cộng đúng 12 + 29 + 38 + 1 + 8 = 88.
+  - Table VII mỗi hàng cộng đúng 48 và các tỷ lệ phần trăm đúng.
+  - 52 + 46 = 98 entry.
+
+## 2. Vấn đề còn lại và vấn đề mới
+
+**C1. Abstract nói "independently of each other" không kèm điều kiện, trong khi thân bài thừa nhận không xác minh được.** Hai khẳng định này mâu thuẫn. Abstract cũng không nhắc buổi thảo luận chung ngày 1/12/2026 và việc R1 là người quyết định cuối. Ngoài ra, thân bài chỉ nêu "reviewers agreed on 45 decisions during discussion", tức đồng thuận sau thảo luận trên 47 trường hợp được gắn cờ, không phải đồng thuận độc lập trên 136 báo cáo. Số đồng thuận giữa hai form lưu trữ nằm trong S4. Hãy đưa vào bài chính: đồng thuận thô và kappa cho quyết định đưa vào/loại và cho mã lý do. Chỉ cần viết lại câu abstract thành "theo lời khai của hai người đánh giá; không thể xác minh các form khóa trước so sánh".
+
+**C2. Mâu thuẫn nội bộ về hai báo cáo cần xác minh.** Mục II-C viết "R1 resolved those checks and confirmed the two joint inclusions". Mục III-A viết "R1 subsequently excluded both reports". Table VIII đánh dấu hai báo cáo được xác minh sau thảo luận (R0028* và R0081*) và cả hai có quyết định cuối là loại (E3 và E7). Câu ở II-C cần sửa. Hai study được thêm vào (R0157 và R0113) cũng cần được mô tả riêng.
+
+**C3. Mở rộng corpus muộn trong khi DistInference vẫn bị hoãn.** Sau khi phần tổng hợp đã xong, một buổi re-review ngày 1/12 thêm hai study ([31] và [57]), và toàn bộ con số được cập nhật. Điều này chứng minh đăng ký tuyển chọn đã được mở lại. Vậy lý do "bộ export đã khóa" để hoãn DistInference (2021) không còn đứng vững. Nay bài nêu việc hoãn ở cả mục II-B và VI-D, trong khi đây là báo cáo trong cửa sổ thời gian, có chủ đề rõ ràng, và là lý do duy nhất khiến cột 2021 bằng 0. Việc sẵn sàng thêm hai study biên nhưng không đánh giá một báo cáo rõ ràng đủ điều kiện tạo ra sự bất đối xứng mà reviewer sẽ nêu.
+
+**C4. Hai study mới có độ phù hợp yếu.**
+- **[31]** là khung continual learning dùng mạng nơ-ron xung cho điều hướng UAV swarm. Lý do đưa vào ở Table VIII là có một ablation về suy luận qua đồ thị lân cận. Table IV ghi không có lỗi nào được quy cho nguyên nhân cụ thể, không có kết quả phục hồi cô lập, và phần cứng-trong-vòng-lặp chỉ được nhắc đến. Venue là American Journal of AI Cyber Computing Management. Tôi chỉ thấy trang quảng bá của chính tạp chí, ghi "Low Cost Journal-500rs Only" trong tiêu đề, và bản ghi ISSN 3069-0102, cập nhật gần nhất 20/8/2025. Chưa đủ để kết luận về chất lượng, nhưng tạp chí có vẻ rất mới và cần thẩm định. Bài thừa nhận không có audit chất lượng venue, nên đây là chỗ cụ thể cần làm.
+- **[57]** là khung thực tế tăng cường (AR) cho đa drone, bài báo SEC 2025 dài 7 trang. Lý do đưa vào là một "two-UAV demo". Hai báo cáo "demo abstract" bị loại ở E7, và ranh giới này (dài 1–2 trang so với 7 trang) cần giải thích.
+- Cả hai study rơi vào nhóm "request/state dispatch" và nhóm mô phỏng/bench. Vì vậy headline "17 study sequential: 15, 2, 0" không đổi. Hãy làm sensitivity analysis bỏ [31] và [57] cùng với [40] và [56].
+
+**C5. Quy trình sàng lọc vẫn một người.** Mục II-C ghi R1 một mình sàng lọc tất cả 465 tiêu đề/tóm tắt, với Gemini đề xuất và Codex kiểm tra. Buổi re-review chỉ bao phủ full text (47 trường hợp). Chưa có mẫu kiểm độc lập cho 328 bản ghi bị loại ở bước đầu.
+
+**M1. Phân loại.**
+- [50] vẫn dùng nhãn topology "Tiered air–edge (both tiers airborne)", ngoài ba nhóm của taxonomy.
+- Quy tắc mới nói PPO-DMCP "couples learned partitioning with a cache heuristic" và mã hóa theo quyết định phân bổ inference. Theo cách tôi đọc, điều đó suy ra Learning-led, nhưng nghiên cứu đó vẫn nằm ở nhóm Hybrid trong IV-D. Cần bảng quy tắc rõ.
+
+**M2. Abstract nêu một kết quả duy nhất của DDCI** (71,6 ± 3,4% so với 64,4 ± 4,3%). Đó là kết quả của một mô phỏng do chính tác giả gốc báo cáo. Một abstract của khảo sát hệ thống nên tóm tắt mô thức, không chọn một kết quả.
+
+**M3. Vấn đề nhỏ khác.** Mã nội bộ (R0238, R0308) xuất hiện trong bài chính mà không có ánh xạ sang tham khảo. R0170 bị loại E7 vì "assessed report is arXiv v1". Nếu có bản peer-review, loại theo cách này phụ thuộc vào khả năng truy cập chứ không phải tiêu chí.
+
+## 3. Vẫn chưa đổi
+
+DistInference chưa đánh giá; không có citation chaining; recall chưa kiểm chứng; IEEE 63 so với ACM 404 chưa giải thích; quy tắc "số đầu tiên" chỉ được diễn đạt lại; Table VI ([39], [35], [7]) không đổi; Table I vẫn chủ yếu là "?"; benchmark vẫn chưa có mô hình hay trace cụ thể; phân tích chồng lấn nhóm tác giả chưa có.
+
+## 4. Cần làm
+
+1. Đưa DistInference vào đánh giá ngay, qua nhánh "other methods" của PRISMA.
+2. Sửa câu abstract và mục II-C/III-A (C1, C2). Báo cáo đồng thuận thô và kappa trong bài chính.
+3. Thẩm định venue của [31]; sensitivity analysis loại [31], [57], [40], [56].
+4. Kiểm mẫu ngẫu nhiên (ví dụ 10%) trong 328 bản ghi bị loại ở tiêu đề/tóm tắt bằng hai người độc lập.
+5. Sửa nhãn [50] và làm rõ quy tắc Hybrid/Learning-led. Bỏ kết quả DDCI khỏi abstract.
+
+Tôi chưa xem S1–S4, nên các nhận định về supplement chỉ dựa vào mô tả trong bài.
