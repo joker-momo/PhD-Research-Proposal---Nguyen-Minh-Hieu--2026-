@@ -80,8 +80,9 @@ def render():
     source = {r["report_id"]: r for r in read_rows(SYNTHESIS / "study_characteristics.csv")}
     coding = read_rows(HERE / "technical_coding.psv", "|")
     ids = [r["id"] for r in coding]
-    if len(source) != 46 or len(ids) != len(set(ids)) or set(ids) != set(source):
-        raise ValueError("Expected the 46 distinct included report IDs in the reconciled corpus")
+    total = len(source)
+    if not total or len(ids) != len(set(ids)) or set(ids) != set(source):
+        raise ValueError("Expected distinct included report IDs in the reconciled corpus")
     bib = (HERE / "references.bib").read_text()
     kinds = {key: kind for kind, key in re.findall(r"^@(\w+)\{(R\d+),", bib, re.M)}
     if set(kinds) != set(ids) or set(kinds.values()) - {"article", "inproceedings"}:
@@ -98,7 +99,7 @@ def render():
         for key, members in groups[dimension].items():
             citation = r"\cite{" + ",".join(members) + "}" if members else ""
             macros.append(r"\expandafter\def\csname grp" + dimension + key + r"\endcsname{" +
-                          f"{len(members)}/46" + ("~" + citation if citation else "") + "}")
+                          f"{len(members)}/{total}" + ("~" + citation if citation else "") + "}")
             macros.append(r"\expandafter\def\csname num" + dimension + key + r"\endcsname{" +
                           str(len(members)) + "}")
 
@@ -108,7 +109,7 @@ def render():
     sorted_rows = sorted(coding, key=lambda r: (
         list(DIMENSIONS["topology"]).index(r["topology"]), source[r["id"]]["citation_year"], r["id"]))
     architecture = long_table(
-        "Architecture, workload, partitioning, and optimization across all 46 included studies. "
+        f"Architecture, workload, partitioning, and optimization across all {total} included studies. "
         "Rows follow primary topology and year. DP means dynamic programming.",
         "tab:architecture", [.075, .111, .169, .145, .151, .125, .139],
         ["Ref.", "Topology", "DNN / task", "Partition / dispatch", "Decisions",
@@ -133,7 +134,7 @@ def render():
                 "bench": "Bench or emulation", "flight": "Outdoor flight"}
     evaluation = long_table(
         "Evaluation modality, network and mobility, resilience, and artifact reporting for all "
-        "46 studies. Artifact status records the D09 judgment. NR denotes not reported in the accepted evidence.",
+        f"{total} studies. Artifact status records the D09 judgment. NR denotes not reported in the accepted evidence.",
         "tab:evaluation", [.075, .116, .170, .163, .156, .153, .077],
         ["Ref.", "Modality", "Hardware / simulator", "Network / mobility",
          "Disruption / failure", "Continuity action", "Code / data"],
@@ -149,10 +150,10 @@ def render():
     for index, name in enumerate(DOMAINS, 1):
         counts = {line["judgment"]: int(line["numerator"])
                   for line in summary if line["domain"] == f"D{index:02}"}
-        if sum(counts.get(status, 0) for status in statuses) != 46:
+        if sum(counts.get(status, 0) for status in statuses) != total:
             raise ValueError("Appraisal denominator or status differs for " + name)
         values = [counts.get(status, 0) for status in statuses]
-        appraisal.append(row(name, *(str(v) for v in values), f"{100 * values[0] / 46:.1f}"))
+        appraisal.append(row(name, *(str(v) for v in values), f"{100 * values[0] / total:.1f}"))
         bars.append(r"\appraisalbar{" + "}{".join([str(index), name, *(str(v) for v in values)]) + "}")
 
     venues = Counter((source[i]["citation_year"], kinds[i]) for i in ids)
@@ -170,7 +171,7 @@ def render():
         mentions.update(groups[dimension][key])
     for table in (architecture, evaluation):
         table_ids = re.findall(r"\\cite\{(R\d{4})\}", table)
-        if len(table_ids) != 46 or set(table_ids) != set(ids):
+        if len(table_ids) != total or set(table_ids) != set(ids):
             raise ValueError("A corpus table does not cite each study exactly once")
     if set(ids) - mentions:
         raise ValueError("Uncited in sections 4--5: " + str(sorted(set(ids) - mentions)))
@@ -194,7 +195,7 @@ def main():
                 parser.exit(1, "Stale generated input: " + name + "\n")
         else:
             path.write_text(content)
-    print("PASS: 46/46 studies in Tables 3 and 4 and sections 4--5. Ten appraisal domains.")
+    print("PASS: All included studies in Tables 3 and 4 and sections 4--5. Ten appraisal domains.")
 
 
 if __name__ == "__main__":

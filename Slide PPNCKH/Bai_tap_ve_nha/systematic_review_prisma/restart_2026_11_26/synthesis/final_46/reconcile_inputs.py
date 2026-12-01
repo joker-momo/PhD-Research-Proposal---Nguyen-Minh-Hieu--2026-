@@ -1,4 +1,4 @@
-"""Project the final HK261 corpus from locked source inputs and one evidence delta."""
+"""Project the final HK261 corpus from locked source inputs and signed evidence updates."""
 import argparse
 import csv
 import hashlib
@@ -15,7 +15,9 @@ PROJECT = RESTART.parent
 RQ5 = RESTART / "extraction/rq5_uniform"
 APPRAISAL = RESTART / "appraisal"
 ADDED = "R0082"
-REMOVED = "R0113"
+RESTORED = "R0113"
+NEW = "R0157"
+PAIR_EVIDENCE = HERE / "r0113_r0157_evidence.json"
 STATUSES = ("YES", "PARTIAL", "NOT_REPORTED", "NO", "NOT_APPLICABLE", "NOT_YET_ASSESSED")
 AUTHOR_LEDGER = RESTART / "integrity/source_review_887/r1_r2_reconciliation/author_decisions.csv"
 AUTHOR_RELEASE = HERE / "author_decision_application.json"
@@ -80,7 +82,7 @@ def render():
     source = identity["original_pdf"]
     digest = identity["original_pdf_sha256"]
     study_id = study_ids[ADDED]
-    if evidence["report_id"] != ADDED or REMOVED not in decided["EXCLUDE"]:
+    if evidence["report_id"] != ADDED or not {ADDED, RESTORED, NEW} <= eligible:
         raise ValueError("Unexpected corpus correction")
     with (PROJECT / source).open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
@@ -95,12 +97,92 @@ def render():
     result = {}
     author_entries = author_decisions()
 
+    pair = json.loads(PAIR_EVIDENCE.read_text())
+    pair_path = relative(PAIR_EVIDENCE)
+    workbook_path = pair["review_workbook"]
+    with (PROJECT / workbook_path).open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != pair["review_workbook_sha256"]:
+            raise ValueError("The signed R1/R2 workbook differs from the reviewed original")
+    reports = pair["reports"]
+    if ({row["report_id"] for row in reports} != {RESTORED, NEW} or len(reports) != 2 or
+            pair["raw_quantitative_evidence"][RESTORED]["reported_cells"] != 60):
+        raise ValueError("Expected the two signed report-level evidence records and the R0113 raw results")
+    pair_tables = {}
+    pair_outcomes = []
+    pair_claims = []
+    _, queue = rows(RESTART / "unique_record_queue.csv")
+    metadata = {item["screening_id"]: item for item in queue}
+    for report in reports:
+        report_id = report["report_id"]
+        identifiers = {key: report[key] for key in ("report_id", "study_id")}
+        if identifiers["study_id"] != study_ids[report_id]:
+            raise ValueError(f"{report_id}: signed evidence study ID differs from final PRISMA ledger")
+        pdf, pdf_sha = (report[key] for key in ("original_pdf", "original_pdf_sha256"))
+        with (PROJECT / pdf).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != pdf_sha:
+                raise ValueError(f"{report_id}: original PDF checksum differs from signed review")
+        fields = report["fields"]
+        outcome = report["coverage"]
+        appraisals = report["appraisal"]
+        if [item["domain"] for item in appraisals] != [f"D{i:02}" for i in range(1, 11)]:
+            raise ValueError(f"{report_id}: expected one ordered judgment per appraisal domain")
+        entry = metadata[report_id]
+
+        def field(key):
+            item = fields[key]
+            return f"{item['value']} [PDF {item['locator']}]"
+
+        tables = {
+            "synthesis_input_index.csv": [dict(
+                original_pdf=pdf, original_pdf_sha256=pdf_sha, extraction_source=pair_path,
+                quantitative_source=relative(HERE / "report_coverage.csv"), extraction_source_review=workbook_path,
+                appraisal_source=appraisal_path, appraisal_locator_source=rationale_path)],
+            "study_characteristics.csv": [dict(
+                title=entry["title"], doi=entry["doi"] or "DOI_NOT_FOUND", citation_year=entry["year"],
+                venue=entry["venue"], pdf_path=pdf, accepted_extraction_source=pair_path,
+                uav_architecture_role_and_topology=field("architecture"),
+                inference_model_task_and_dataset=field("workload"),
+                partition_and_assignment=field("partition_assignment"),
+                evaluation_platform_simulator_hardware_and_traces=field("evaluation"),
+                mobility_channel_intermittency_failure_and_recovery=field("mobility_continuity"))],
+            "appraisal_table.csv": [{item["domain"]: item["judgment"] for item in appraisals}],
+            "appraisal_rationale.csv": [
+                dict({key: value for key, value in item.items() if key != "worksheet_row"},
+                     pdf_path=pdf, pdf_sha256=pdf_sha, batch="R1_R2_2026-12-01", provider_uuid="")
+                for item in appraisals],
+            "report_coverage.csv": [dict(
+                source_pdf=pdf, pdf_sha256=pdf_sha, physical_pdf_pages=outcome["pages"],
+                outcome_pages_checked=outcome["page_range"], section_table_figure_index=outcome["blocks"],
+                outcome_blocks=outcome["summary"], source_format=outcome["source_format"], limits=outcome["limits"],
+                exact_outcome_status=outcome["status"], retained_numeric_rows="", unresolved_printed_rows="")],
+            "mechanisms.csv": [dict(
+                citation_year=entry["year"], mechanism="", decision_method=("learned_or_hybrid" if report_id == RESTORED else "heuristic_or_system_logic"),
+                evaluation_setting="", retained_outcome_rows="", outcome_inventory_status="",
+                synthesis_eligibility_note=outcome["limits"], source_pdf=pdf, accepted_extraction_source=pair_path,
+                mechanism_evidence=field("partition_assignment"), evaluation_evidence=field("evaluation"),
+                decision_method_evidence=field("optimization"), workload_evidence=field("workload"),
+                mobility_evidence=field("mobility_continuity"), accepted_outcome_description=outcome["description"],
+                model_family=outcome["model_family"], model_family_source_note=fields["workload"]["locator"])],
+        }
+        for filename, entries in tables.items():
+            pair_tables.setdefault(filename, []).extend(dict(item, **identifiers) for item in entries)
+        pair_outcomes.extend(dict(item, source_pdf=pdf, pdf_sha256=pdf_sha, **identifiers)
+                             for item in report["additional_outcomes"])
+        for rq, key in (("RQ1", "partition_assignment"), ("RQ2", "optimization"),
+                        ("RQ3", "evaluation"), ("RQ4", "mobility_continuity")):
+            item = fields[key]
+            pair_claims.append(dict(
+                claim_id=f"{rq}-{report_id}", source_path=pdf, sha256=pdf_sha, physical_page=item["page"],
+                section=item["locator"], anchor=item["value"], accepted_artifact=workbook_path,
+                accepted_key=f"{report_id}!row {item['worksheet_row']}", judgment=item["status"], **identifiers))
+
     def project_table(original, filename, extra, coding=None):
         fields, baseline = rows(original)
-        if {row["report_id"] for row in baseline} != (eligible - {ADDED}) | {REMOVED}:
+        if {row["report_id"] for row in baseline} != eligible - {ADDED, NEW}:
             raise ValueError(f"Unexpected starting corpus in {original.name}")
-        final = sorted_rows([row for row in baseline if row["report_id"] in eligible] +
-                            [dict(row, report_id=ADDED, study_id=study_id) for row in extra])
+        final = sorted_rows([row for row in baseline if row["report_id"] != RESTORED] +
+                            [dict(row, report_id=ADDED, study_id=study_id) for row in extra] +
+                            pair_tables[filename])
         if filename != "appraisal_rationale.csv" and len(final) != len(eligible):
             raise ValueError(f"Duplicate or missing report row in {filename}")
         if {row["report_id"]: row["study_id"] for row in final} != study_ids:
@@ -142,7 +224,9 @@ def render():
         dict(delta["mechanism"], source_pdf=source, accepted_extraction_source=evidence_path)
     ], coding=coding)
     fields, original_outcomes = rows(RQ5 / "outcomes.csv")
-    outcomes = [row for row in original_outcomes if row["report_id"] in eligible]
+    outcomes = sorted_rows([row for row in original_outcomes if row["report_id"] in eligible] + pair_outcomes)
+    if len({row["outcome_id"] for row in outcomes}) != len(outcomes):
+        raise ValueError("Duplicate RQ5 outcome ID")
     # Author-confirmed locator correction. See human_source_audit/r1_confirmed_corrections.md.
     planner_outcome = next(row for row in outcomes if row["outcome_id"] == "R0118-Q05")
     if (planner_outcome["pdf_page"], planner_outcome["locator"]) != ("16", "VI.G, Table XII"):
@@ -201,7 +285,7 @@ def render():
     fields, contrasts = rows(SYNTHESIS / "active_outcome_evidence.csv")
     result["contrast_evidence.csv"] = serialize(fields, [row for row in contrasts if row["report_id"] in eligible])
     fields, claims = rows(SYNTHESIS / "active_claim_source_matrix.csv")
-    claims = [row for row in claims if row["report_id"] in eligible]
+    claims = [row for row in claims if row["report_id"] in eligible] + pair_claims
     for claim, key in (("RQ1-R0082", "partition_assignment"), ("RQ2-R0082", "optimization"),
                        ("RQ3-R0082", "evaluation"), ("RQ4-R0082", "mobility_continuity")):
         field = evidence["fields"][key]
@@ -236,7 +320,7 @@ def render():
                     modality=dict(Counter(coding[key]["evaluation"] for key in selected)))
     alternatives = ((), ("R0145",), ("R0223",), ("R0145", "R0223"))
     result["scope_sensitivity.json"] = json.dumps(
-        {"basis": "Descriptive recalculation after the 12 author decisions, with frozen eligibility.",
+        {"basis": "Descriptive recalculation after the 12 author decisions and the signed R1/R2 eligibility and evidence update.",
          "scenarios": [dict(omitted=keys, **describe(keys)) for keys in alternatives]},
         indent=2, sort_keys=True) + "\n"
     cells = Counter((row["mechanism"], row["evaluation_setting"]) for row in mechanism)
@@ -268,6 +352,14 @@ def render():
     rq5_claims.append(dict(claim_id="RQ5-U10", claim="R0082 contributes plot-only outcomes",
                            source_file_or_outcome_key="R0082 in report_coverage.csv; r0082_evidence.json",
                            derivation_or_locator="IEEE WCNC and arXiv v1 physical pp. 5–6, §IV, Figs. 2–5; zero inferred values"))
+    rq5_claims.extend((
+        dict(claim_id="RQ5-U11", claim="R0113 printed outcomes are withheld from quantitative synthesis because result-level assessment conditions are unresolved",
+             source_file_or_outcome_key=f"R0113 in report_coverage.csv; {PAIR_EVIDENCE.name}",
+             derivation_or_locator="Original PDF pp. 9–13, Tables 1–4; 60 printed cells preserved on signed workbook tab RQ5 – R0113"),
+        dict(claim_id="RQ5-U12", claim="R0157 contributes two numerical component benchmarks",
+             source_file_or_outcome_key=f"R0157-Q01; R0157-Q02; {PAIR_EVIDENCE.name}",
+             derivation_or_locator="Original PDF p. 2, §2.1, Fig. 2, and pp. 5–6, §4.2, Fig. 6; indoor system demonstration is distinct"),
+    ))
     rq5_claims.extend(dict(claim_id=f"RQ5-AUTHOR-{row['thu_tu'].zfill(2)}", claim=entry["applied"],
                            source_file_or_outcome_key=f"{row['ma_bai']}-{row['khoa']}",
                            derivation_or_locator=f"PDF p. {row['trang_pdf']}, {row['muc']}. {entry['open']}".strip())

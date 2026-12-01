@@ -35,8 +35,8 @@ def outcome_tables(verify_pdfs=False):
     outcomes = keyed(read(RQ5 / "outcomes.csv"), "outcome_id")
     manifest = keyed(json.loads((RQ5 / "outcome_manifest.json").read_text())["inputs"], "report_id")
     study_rows = keyed(read(RQ5 / "synthesis_input_index.csv"), "report_id")
-    if not coding.keys() == coverage.keys() == manifest.keys() == study_rows.keys() or len(coding) != 46:
-        raise ValueError("Outcome data must match all 46 included reports")
+    if not coding.keys() == coverage.keys() == manifest.keys() == study_rows.keys() or not coding:
+        raise ValueError("Outcome data must match all included reports")
     retained = Counter()
     states = Counter()
     matched_reports = set()

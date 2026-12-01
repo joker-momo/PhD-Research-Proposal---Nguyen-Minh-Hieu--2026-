@@ -31,6 +31,13 @@ FIELD_GROUPS = {
     "t3_network_event_response": ("mobility_channel_intermittency_failure_and_recovery", "mobility_continuity", "compute_and_radio", "compute_radio"),
 }
 
+SOURCE_LOCATOR_NOTES = {
+    ("R0019", "t2_topology"): " [direct PDF check: p. 4, §III.A and Fig. 1, layer outputs passed among UAVs in the swarm]",
+    ("R0044", "t2_decisions_objective_solver"): " [primary solver: pp. 4–6, §III.B–C and Algorithm 1]",
+    ("R0068", "t2_decisions_objective_solver"): " [primary solver: pp. 7–10, §V and Algorithm 1]",
+    ("R0118", "t2_decisions_objective_solver"): " [primary solver: pp. 7–8, §V.C–D and Algorithms 1–2]",
+}
+
 
 def sha256(path):
     with path.open("rb") as stream:
@@ -164,11 +171,16 @@ def make_study_row_map(included):
         judgment = judgments[report_id]
         page = judgment["physical_page"]
         section = judgment["section"] or "section unspecified"
+        if section.startswith(("Tr. ", "tr. ")):
+            appraisal_locator = section
+        else:
+            appraisal_locator = f"p. {page}, {section}" if page else f"page unavailable, {section}"
         writer.writerow((
             report_id, row["study_id"], row["original_pdf"], row["original_pdf_sha256"],
-            row["extraction_source"], *(author_cells.get((report_id, column)) or field_locators(fields, keys)
+            row["extraction_source"], *((author_cells.get((report_id, column)) or field_locators(fields, keys))
+                                        + SOURCE_LOCATOR_NOTES.get((report_id, column), "")
                                         for column, keys in FIELD_GROUPS.items()),
-            judgment["judgment"], f"p. {page}, {section}" if page else f"page unavailable, {section}",
+            judgment["judgment"], appraisal_locator,
             judgment["rationale"],
         ))
     return output.getvalue(), sources
@@ -177,11 +189,11 @@ def make_study_row_map(included):
 def check_originals():
     included = rows(FINAL / "synthesis_input_index.csv")
     ids = {row["report_id"] for row in included}
-    require(len(ids) == len(included) == 46, "Expected 46 distinct included reports")
+    require(len(ids) == len(included), "Expected one source row per included report")
     sources = [(row["report_id"], row["original_pdf"], row["original_pdf_sha256"]) for row in included]
     ledger = json.loads((RESTART / "prisma/prisma_counts.json").read_text())
     require(ids == set(ledger["report_ids_by_fulltext_decision"]["INCLUDE"]), "Study rows differ from the PRISMA inclusion set")
-    s2_priority_originals = {"R0081", "R0113", "R0132"}
+    s2_priority_originals = {"R0028", "R0081", "R0132"}
     retrieval = RESTART / "fulltext_retrieval"
     pending_paths = {
         row["screening_id"]: (retrieval.relative_to(PROJECT) / row["local_path"], row["sha256"])
@@ -203,8 +215,19 @@ def check_originals():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record a snapshot after reviewing evidence changes")
+    parser.add_argument("--study-row-map-only", action="store_true",
+                        help="Validate the original PDF identities and the shared study-row map")
     args = parser.parse_args()
     try:
+        if args.study_row_map_only:
+            original_count, included = check_originals()
+            row_map, _ = make_study_row_map(included)
+            if args.record:
+                STUDY_ROW_MAP.write_text(row_map)
+            else:
+                require(STUDY_ROW_MAP.read_text() == row_map, "Study row map differs from accepted source locators")
+            print(f"PASS: {len(included)} shared study rows and {original_count} original PDF checksums.")
+            return
         paths, label_count = check_index()
         original_count, included = check_originals()
         contrast_count = check_outcome_rows()

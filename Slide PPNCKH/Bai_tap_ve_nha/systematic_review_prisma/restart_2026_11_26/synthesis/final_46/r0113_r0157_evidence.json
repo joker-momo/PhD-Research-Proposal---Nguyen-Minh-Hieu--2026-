@@ -1,0 +1,401 @@
+{
+  "review_workbook": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/HK261_Phieu_kiem_chung_R0157_R0113_da_dien.xlsx",
+  "review_workbook_sha256": "4127bc1246a07ec41071559e1ba087e8ca2db08a0104232b749be94662892220",
+  "reviewers": "R1 and R2",
+  "review_date": "2026-12-01",
+  "reports": [
+    {
+      "report_id": "R0113",
+      "study_id": "S040",
+      "original_pdf": "restart_2026_11_26/fulltext_retrieval/pdf/R0113.pdf",
+      "original_pdf_sha256": "04198fa0e118af3a31153686228ea266b96b08b3af4e1382563c0dec498c7132",
+      "fields": {
+        "architecture": {
+          "status": "OBSERVED",
+          "page": 7,
+          "locator": "Tr. 6–8, Methodology, công thức và lưu đồ",
+          "original_locator": "Tr. 6–8, Methodology, công thức và lưu đồ",
+          "value": "Each peer UAV runs event-based spiking inference locally; neighbors exchange compact navigation embeddings and aggregate them for navigation.",
+          "worksheet_row": 6
+        },
+        "workload": {
+          "status": "OBSERVED",
+          "page": 6,
+          "locator": "Tr. 6–9, Methodology; Implementation and Results",
+          "original_locator": "Tr. 6–9, Methodology; Implementation and Results",
+          "value": "Event camera inputs for spiking inference, graph coordination and continual learning for navigation, obstacle avoidance and swarm coordination; no public evaluated dataset or split is specified.",
+          "worksheet_row": 7
+        },
+        "partition_assignment": {
+          "status": "OBSERVED",
+          "page": 7,
+          "locator": "Tr. 7–8, công thức và lưu đồ; tr. 12–13, Bảng 4",
+          "original_locator": "Tr. 7–8, công thức và lưu đồ; tr. 12–13, Bảng 4",
+          "value": "Compact navigation embeddings are exchanged and aggregated over a dynamic neighbor graph for local decisions; no neural layer split is reported.",
+          "worksheet_row": 8
+        },
+        "optimization": {
+          "status": "PARTIAL",
+          "page": 7,
+          "locator": "Tr. 6–9, Methodology; Implementation and Results",
+          "original_locator": "Tr. 6–9, Methodology; Implementation and Results",
+          "value": "Decentralized deep reinforcement learning uses mission completion, collision avoidance, energy and communication objectives; continual learning combines EWC, replay and synapse-importance estimation. Full settings are unreported.",
+          "worksheet_row": 9
+        },
+        "evaluation": {
+          "status": "PARTIAL",
+          "page": 9,
+          "locator": "Tr. 9–13, Implementation and Results, Bảng 1–4",
+          "original_locator": "Tr. 9–13, Implementation and Results, Bảng 1–4",
+          "value": "Simulation and hardware in the loop are reported. The principal setup names 40 simulated UAVs, and Table 3 reports four swarm sizes. The results in Tables 1–4 are not assigned to modes at outcome level.",
+          "worksheet_row": 10
+        },
+        "mobility_continuity": {
+          "status": "PARTIAL",
+          "page": 9,
+          "locator": "Tr. 9, thiết lập; tr. 10–13, Bảng 1–4",
+          "original_locator": "Tr. 9, thiết lập; tr. 10–13, Bảng 1–4",
+          "value": "Dynamic adjacency and communication disruption are described. Packet loss, interruption duration, failure cases and separate service or recovery outcomes are not specified.",
+          "worksheet_row": 11
+        }
+      },
+      "appraisal": [
+        {
+          "domain": "D01",
+          "judgment": "YES",
+          "rationale": "The objectives and system model cover onboard navigation, graph exchange, feature fusion and decisions.",
+          "physical_page": 3,
+          "section": "Tr. 3, Objective; tr. 6–8, Methodology",
+          "quote": "",
+          "worksheet_row": 17
+        },
+        {
+          "domain": "D02",
+          "judgment": "PARTIAL",
+          "rationale": "Energy, memory and communication limits are discussed with fusion and reward terms. Per-test thresholds and coefficients are incomplete.",
+          "physical_page": 4,
+          "section": "Tr. 4, Scope; tr. 6–9",
+          "quote": "",
+          "worksheet_row": 18
+        },
+        {
+          "domain": "D03",
+          "judgment": "PARTIAL",
+          "rationale": "Tools, simulated swarm size and overall scenarios and tasks are reported. Specific HIL settings, hyperparameters, seeds and per-test allocation are incomplete.",
+          "physical_page": 9,
+          "section": "Tr. 9–13, Implementation and Results",
+          "quote": "",
+          "worksheet_row": 19
+        },
+        {
+          "domain": "D04",
+          "judgment": "PARTIAL",
+          "rationale": "Tables 1, 2 and 4 contain comparisons or ablations. Training budget, splits and equivalent comparator settings are incompletely reported.",
+          "physical_page": 9,
+          "section": "Tr. 9–13, Bảng 1, 2, 4",
+          "quote": "",
+          "worksheet_row": 20
+        },
+        {
+          "domain": "D05",
+          "judgment": "PARTIAL",
+          "rationale": "The metrics cover navigation, retention, latency and coordination. Calculation, denominator and per-metric measurement details are incomplete.",
+          "physical_page": 9,
+          "section": "Tr. 9–13, Bảng 1–4",
+          "quote": "",
+          "worksheet_row": 21
+        },
+        {
+          "domain": "D06",
+          "judgment": "PARTIAL",
+          "rationale": "Swarm scale and configurations vary across results. Run counts, dispersion, errors and convergence are unreported.",
+          "physical_page": 11,
+          "section": "Tr. 11–13, Bảng 2–4",
+          "quote": "",
+          "worksheet_row": 22
+        },
+        {
+          "domain": "D07",
+          "judgment": "PARTIAL",
+          "rationale": "Dynamic neighbors and disrupted communications are described. Channel and mobility parameters and isolated disruption metrics are missing.",
+          "physical_page": 7,
+          "section": "Tr. 7, 9, 12, Bảng 3",
+          "quote": "",
+          "worksheet_row": 23
+        },
+        {
+          "domain": "D08",
+          "judgment": "PARTIAL",
+          "rationale": "The evidence is bounded by the reported simulation and HIL; the original does not show deployment flights to validate broader claims.",
+          "physical_page": 9,
+          "section": "Tr. 9–13, Bảng 1–4; tr. 14–16, Conclusion",
+          "quote": "",
+          "worksheet_row": 24
+        },
+        {
+          "domain": "D09",
+          "judgment": "NOT_REPORTED",
+          "rationale": "The paper names software tools. No reproducible authors' code, data or configuration package was identified.",
+          "physical_page": 9,
+          "section": "Tr. 9, Implementation; tr. 14–17, Conclusion/References",
+          "quote": "",
+          "worksheet_row": 25
+        },
+        {
+          "domain": "D10",
+          "judgment": "PARTIAL",
+          "rationale": "Scope, constraints and future work are discussed. Separate funding/conflict declarations and a systematic assessment of experimental limits were not identified.",
+          "physical_page": 1,
+          "section": "Tr. 1, 4, 14–17",
+          "quote": "",
+          "worksheet_row": 26
+        }
+      ],
+      "coverage": {
+        "pages": 17,
+        "page_range": "9–13",
+        "blocks": "Tables 1–4",
+        "summary": "Navigation comparisons, continual retention, scale/latency/communication and component ablation; signed workbook tab 'RQ5 – R0113' records 60 individual reported cells.",
+        "source_format": "AMBIGUOUS",
+        "limits": "No result-level attribution to simulation vs HIL. Per-result conditions or metric denominators remain incomplete. Numerical comparisons are held.",
+        "status": "PRINTED_UNRESOLVED",
+        "description": "Printed RQ5 values remain in the source workbook and are excluded from the comparative inventory because the reported modality and measurement conditions cannot be assigned at result level.",
+        "model_family": "snn"
+      },
+      "additional_outcomes": [
+        {
+          "outcome_id": "R0113-Q04",
+          "domain": "latency",
+          "pdf_page": 12,
+          "locator": "Table 3 (printed p. 459)",
+          "metric": "average swarm navigation latency at 10 / 25 / 50 / 100 UAVs",
+          "reported_value": "8.42 / 9.68 / 10.95 / 12.28",
+          "unit": "ms",
+          "method": "NSNN-CL",
+          "comparator": "Different swarm sizes within NSNN-CL; no algorithm comparator",
+          "workload_conditions_and_denominator": "Scalability series at four swarm sizes. Result-level modality, workload allocation and trial count unclear.",
+          "modality": "mixed_unspecified",
+          "comparison_status": "held",
+          "source_excerpt_or_transcription": "Table 3: 10 8.42; 25 9.68; 50 10.95; 100 12.28",
+          "verification_method": "R1/R2 signed workbook, R0113 row 14 and RQ5 – R0113; original PDF Table 3"
+        },
+        {
+          "outcome_id": "R0113-Q05",
+          "domain": "communication",
+          "pdf_page": 12,
+          "locator": "Table 3 (printed p. 459)",
+          "metric": "reported communication efficiency at 10 / 25 / 50 / 100 UAVs",
+          "reported_value": "98.55 / 98.72 / 99.05 / 99.18",
+          "unit": "%",
+          "method": "NSNN-CL",
+          "comparator": "Different swarm sizes within NSNN-CL; no algorithm comparator",
+          "workload_conditions_and_denominator": "The paper does not identify the result-level modality or communication efficiency denominator.",
+          "modality": "mixed_unspecified",
+          "comparison_status": "held",
+          "source_excerpt_or_transcription": "Table 3: 10 98.55; 25 98.72; 50 99.05; 100 99.18",
+          "verification_method": "R1/R2 signed workbook, RQ5 – R0113; original PDF Table 3"
+        }
+      ]
+    },
+    {
+      "report_id": "R0157",
+      "study_id": "S048",
+      "original_pdf": "restart_2026_11_26/fulltext_retrieval/pdf/R0157.pdf",
+      "original_pdf_sha256": "5b9926b5f7954becdc3b5889aea01ff5c7a266d3108a75e2b80a283b12e4b037",
+      "fields": {
+        "architecture": {
+          "status": "OBSERVED",
+          "page": 4,
+          "locator": "Tr. 4, Hình 4; tr. 6, Hình 7–8",
+          "original_locator": "Tr. 4, Hình 4; tr. 6, Hình 7–8",
+          "value": "Two Crazyflies play distinct inference roles. A server receives images from one UAV for person detection; the other UAV uses an onboard trigger before streaming. HoloLens 2 displays alerts.",
+          "worksheet_row": 6
+        },
+        "workload": {
+          "status": "OBSERVED",
+          "page": 3,
+          "locator": "Tr. 3, §2.2; tr. 5–6, §4.2",
+          "original_locator": "Tr. 3, §2.2; tr. 5–6, §4.2",
+          "value": "YOLOv5 is used for person detection; onboard ResNet models detect collision risk and predict steering. The paper describes available and newly collected images.",
+          "worksheet_row": 7
+        },
+        "partition_assignment": {
+          "status": "OBSERVED",
+          "page": 4,
+          "locator": "Tr. 4, §3.2, Hình 4; tr. 6, Hình 7–8",
+          "original_locator": "Tr. 4, §3.2, Hình 4; tr. 6, Hình 7–8",
+          "value": "Task and stream dispatch uses server-side inference for one role and onboard detection to trigger streaming for another. There is no contiguous layer split.",
+          "worksheet_row": 8
+        },
+        "optimization": {
+          "status": "OBSERVED",
+          "page": 4,
+          "locator": "Tr. 3–4, §§3.1–3.2, PT (3); tr. 5–6",
+          "original_locator": "Tr. 3–4, §§3.1–3.2, PT (3); tr. 5–6",
+          "value": "Image/model sizing, INT8 quantization and memory-aware placement on the GAP8 are combined with a selective transmission rule and scenario-specific UAV roles.",
+          "worksheet_row": 9
+        },
+        "evaluation": {
+          "status": "OBSERVED",
+          "page": 6,
+          "locator": "Tr. 5–6, §§4.1–4.2, Hình 5–8",
+          "original_locator": "Tr. 5–6, §§4.1–4.2, Hình 5–8",
+          "value": "Component benchmarks on GAP8/AI-deck and a two-Crazyflie demonstration in an indoor hallway and rooms with a server and HoloLens 2.",
+          "worksheet_row": 10
+        },
+        "mobility_continuity": {
+          "status": "PARTIAL",
+          "page": 6,
+          "locator": "Tr. 4–6, §§3.2, 4.1–4.2",
+          "original_locator": "Tr. 4–6, §§3.2, 4.1–4.2",
+          "value": "Mobile indoor Wi-Fi operation and selective streaming are demonstrated. No dedicated network interruption, fault handoff or recovery timing is reported.",
+          "worksheet_row": 11
+        }
+      },
+      "appraisal": [
+        {
+          "domain": "D01",
+          "judgment": "YES",
+          "rationale": "The paper defines resource-constrained UAV–AR collaboration and maps processing across UAVs, server and HoloLens.",
+          "physical_page": 2,
+          "section": "Tr. 2–4, §§1, 3, Hình 3–4",
+          "quote": "",
+          "worksheet_row": 17
+        },
+        {
+          "domain": "D02",
+          "judgment": "PARTIAL",
+          "rationale": "The paper reports memory and image constraints and power equations. Per-case tuning values and parameter selection are incomplete.",
+          "physical_page": 2,
+          "section": "Tr. 2–5, PT (1)–(3), §4.2",
+          "quote": "",
+          "worksheet_row": 18
+        },
+        {
+          "domain": "D03",
+          "judgment": "PARTIAL",
+          "rationale": "Hardware, model conversion, image sizes, Wi-Fi and power measurement tools are identified. Splits, network settings and trial counts are incomplete.",
+          "physical_page": 3,
+          "section": "Tr. 3–6, §§2.2, 3.2, 4.1–4.2",
+          "quote": "",
+          "worksheet_row": 19
+        },
+        {
+          "domain": "D04",
+          "judgment": "PARTIAL",
+          "rationale": "Continuous streaming is a component benchmark baseline. The two-drone trial has no separate quantitative baseline or paired-run details.",
+          "physical_page": 5,
+          "section": "Tr. 5–6, §4.2, Hình 6, 8",
+          "quote": "",
+          "worksheet_row": 20
+        },
+        {
+          "domain": "D05",
+          "judgment": "PARTIAL",
+          "rationale": "Energy and throughput match device goals. The integrated trial summarizes behavior and approximate operating time without quantified end-to-end performance.",
+          "physical_page": 5,
+          "section": "Tr. 5–6, §4.2, Hình 6–8",
+          "quote": "",
+          "worksheet_row": 21
+        },
+        {
+          "domain": "D06",
+          "judgment": "PARTIAL",
+          "rationale": "Figure 6 varies image size and transmission ratio. Replication counts, variance, confidence intervals and uncertainty are not reported.",
+          "physical_page": 5,
+          "section": "Tr. 5–6, §4.2, Hình 6",
+          "quote": "",
+          "worksheet_row": 22
+        },
+        {
+          "domain": "D07",
+          "judgment": "PARTIAL",
+          "rationale": "Wi-Fi and indoor flight are real. No link-quality distribution, congestion, loss or disconnect test is reported.",
+          "physical_page": 4,
+          "section": "Tr. 4–6, §§3.2, 4.1–4.2",
+          "quote": "",
+          "worksheet_row": 23
+        },
+        {
+          "domain": "D08",
+          "judgment": "PARTIAL",
+          "rationale": "The deployment is bounded to two indoor nano-UAVs. Broader transfer and scalability were not tested at greater scale.",
+          "physical_page": 5,
+          "section": "Tr. 5–6, §§4.1–4.2, 6",
+          "quote": "",
+          "worksheet_row": 24
+        },
+        {
+          "domain": "D09",
+          "judgment": "PARTIAL",
+          "rationale": "The paper points to a demonstration video and describes component data and models. No complete E2AR code, configuration or experiment data package was identified.",
+          "physical_page": 1,
+          "section": "Tr. 1, tóm tắt; tr. 3, §2.2; tr. 6–7",
+          "quote": "",
+          "worksheet_row": 25
+        },
+        {
+          "domain": "D10",
+          "judgment": "PARTIAL",
+          "rationale": "The paper reports flight duration, power and device limitations. Separate funding and competing interest statements were not identified within the original PDF.",
+          "physical_page": 2,
+          "section": "Tr. 2, §§1–2; tr. 5–7, §§4.1–4.2, 6",
+          "quote": "",
+          "worksheet_row": 26
+        }
+      ],
+      "coverage": {
+        "pages": 7,
+        "page_range": "2, 5–6",
+        "blocks": "§2.1, Fig. 2; §§4.1–4.2, Figs. 5–8",
+        "summary": "Energy overhead with Wi-Fi (2.3×), selective-streaming energy saving (up to 56%), throughput (nearly 6×) and descriptive indoor mission duration (approximately three minutes).",
+        "source_format": "PRINTED_TEXT",
+        "limits": "Count the first energy and throughput anchors only. The later 56% energy reduction is a second result in that domain. The brief battery-limited demonstration duration is not a measured failure or reliability result. No integrated comparative metrics.",
+        "status": "VERIFIED_EXACT",
+        "description": "Two numerical component-benchmark anchors. The indoor two-UAV demonstration gives operational context without a separate integrated comparison.",
+        "model_family": "mixed"
+      },
+      "additional_outcomes": [
+        {
+          "outcome_id": "R0157-Q01",
+          "domain": "energy",
+          "pdf_page": 2,
+          "locator": "§2.1, Fig. 2",
+          "metric": "relative energy consumption with Wi-Fi streaming",
+          "reported_value": "up to 2.3",
+          "unit": "×",
+          "method": "One-block ResNet executing on GAP8 with Wi-Fi streaming",
+          "comparator": "Same condition and model with no Wi-Fi streaming",
+          "workload_conditions_and_denominator": "GAP8 component measurement; same one-block ResNet; trial count unreported. Numerator is streaming energy and denominator is energy without streaming.",
+          "modality": "component_bench",
+          "comparison_status": "matched",
+          "source_excerpt_or_transcription": "streaming video through Wi-Fi leads to up to 2.3× more energy consumption compared to the same condition without streaming data",
+          "verification_method": "R1/R2 signed workbook, R0157 row 15; original PDF Fig. 2 and selectable text"
+        },
+        {
+          "outcome_id": "R0157-Q02",
+          "domain": "latency",
+          "pdf_page": 6,
+          "locator": "§4.2, Fig. 6 on p. 5",
+          "metric": "relative transmission throughput with reduced input image size",
+          "reported_value": "nearly 6",
+          "unit": "×",
+          "method": "ResNet on the GAP8/AI-deck with reduced input image sizes",
+          "comparator": "Larger image sizes in the same sizing sweep; ratio endpoints not specified in the prose",
+          "workload_conditions_and_denominator": "Component measurement across input image sizes; changed workload; endpoints, trial count and uncertainty for the reported ratio are unreported.",
+          "modality": "component_bench",
+          "comparison_status": "descriptive",
+          "source_excerpt_or_transcription": "also increased transmission throughput by nearly 6×",
+          "verification_method": "R1/R2 signed workbook, R0157 row 13; original PDF Fig. 6 and selectable text"
+        }
+      ]
+    }
+  ],
+  "raw_quantitative_evidence": {
+    "R0113": {
+      "sheet": "RQ5 – R0113",
+      "worksheet_rows": "4–63",
+      "reported_cells": 60
+    }
+  }
+}

@@ -6,9 +6,9 @@
 \definecolor{appNo}{HTML}{934B32}
 \newcommand{\appraisalbar}[6]{%
   \node[anchor=east,inner sep=2pt] at (-1,-#1) {#2};
-  \pgfmathsetmacro{\yesend}{#3*100/46}
-  \pgfmathsetmacro{\partialend}{(#3+#4)*100/46}
-  \pgfmathsetmacro{\nrend}{(#3+#4+#5)*100/46}
+  \pgfmathsetmacro{\yesend}{#3*100/48}
+  \pgfmathsetmacro{\partialend}{(#3+#4)*100/48}
+  \pgfmathsetmacro{\nrend}{(#3+#4+#5)*100/48}
   \fill[appYes] (0,-#1-.29) rectangle (\yesend,-#1+.29);
   \fill[appPartial] (\yesend,-#1-.29) rectangle (\partialend,-#1+.29);
   \ifnum#5>0\relax
@@ -17,7 +17,7 @@
       (\partialend,-#1-.29) rectangle (\nrend,-#1+.29);
   \fi
   \ifnum#1=9\relax
-    \node[fill=white,inner sep=1.4pt] at (55,-#1) {#5/46 chưa báo cáo};
+    \node[fill=white,inner sep=1.4pt] at (55,-#1) {#5/48 chưa báo cáo};
   \fi
   \ifnum#6>0\relax\fill[appNo] (\nrend,-#1-.29) rectangle (100,-#1+.29);\fi
 }

@@ -6,14 +6,14 @@
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
       "PARTIAL": 1,
-      "YES": 45
+      "YES": 47
     },
     "D02": {
       "NO": 0,
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 8,
+      "PARTIAL": 10,
       "YES": 38
     },
     "D03": {
@@ -21,7 +21,7 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 42,
+      "PARTIAL": 44,
       "YES": 4
     },
     "D04": {
@@ -29,7 +29,7 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 40,
+      "PARTIAL": 42,
       "YES": 6
     },
     "D05": {
@@ -37,7 +37,7 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 20,
+      "PARTIAL": 22,
       "YES": 26
     },
     "D06": {
@@ -45,7 +45,7 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 41,
+      "PARTIAL": 43,
       "YES": 5
     },
     "D07": {
@@ -53,7 +53,7 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 43,
+      "PARTIAL": 45,
       "YES": 3
     },
     "D08": {
@@ -61,15 +61,15 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 0,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 25,
+      "PARTIAL": 27,
       "YES": 20
     },
     "D09": {
       "NO": 1,
       "NOT_APPLICABLE": 0,
-      "NOT_REPORTED": 40,
+      "NOT_REPORTED": 41,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 3,
+      "PARTIAL": 4,
       "YES": 2
     },
     "D10": {
@@ -77,25 +77,26 @@
       "NOT_APPLICABLE": 0,
       "NOT_REPORTED": 3,
       "NOT_YET_ASSESSED": 0,
-      "PARTIAL": 38,
+      "PARTIAL": 40,
       "YES": 5
     }
   },
   "coverage": {
     "PLOT_ONLY": 11,
-    "VERIFIED_EXACT": 35
+    "PRINTED_UNRESOLVED": 1,
+    "VERIFIED_EXACT": 36
   },
   "layers_outdoor": 0,
   "layers_software": 15,
   "layers_total": 17,
-  "matched_reports": 23,
-  "outcome_ledger_rows": 105,
+  "matched_reports": 24,
+  "outcome_ledger_rows": 112,
   "outcome_rows": {
     "cross_reference": 3,
-    "descriptive": 46,
-    "held": 3,
-    "matched": 51,
+    "descriptive": 47,
+    "held": 8,
+    "matched": 52,
     "reference": 2
   },
-  "studies": 46
+  "studies": 48
 }

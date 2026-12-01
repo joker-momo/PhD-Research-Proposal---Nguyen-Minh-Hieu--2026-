@@ -12,15 +12,15 @@
 \node[anchor=west,font=\rmfamily\bfseries] at (0,-.42) {(c) Optimization approaches};
 \node[anchor=west,font=\rmfamily\bfseries] at (6.9,-.42) {(d) Evaluation modalities};
 \foreach \level in {0,5,10,15,20}{
-  \pgfmathsetmacro{\tickheight}{.7+.16*\level}
+  \pgfmathsetmacro{\tickheight}{.7+.14*\level}
   \draw[black!16] (.60,\tickheight)--(6.39,\tickheight);
   \node[anchor=east,inner sep=2pt] at (.57,\tickheight) {\level};
 }
 \foreach \yr [count=\xx] in {2021,...,2026}{
   \edef\jcount{\csname yearJournal\yr\endcsname}
   \edef\ccount{\csname yearConference\yr\endcsname}
-  \pgfmathsetmacro{\conferenceheight}{.16*\ccount}
-  \pgfmathsetmacro{\allheight}{.16*(\jcount+\ccount)}
+  \pgfmathsetmacro{\conferenceheight}{.14*\ccount}
+  \pgfmathsetmacro{\allheight}{.14*(\jcount+\ccount)}
   \fill[panelteal!55] (\xx-.26,.7) rectangle (\xx+.26,.7+\conferenceheight);
   \fill[panelblue] (\xx-.26,.7+\conferenceheight) rectangle (\xx+.26,.7+\allheight);
   \pgfmathtruncatemacro{\total}{\jcount+\ccount}

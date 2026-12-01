@@ -5,6 +5,14 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+
+
+JOINT_REVIEW = Path("restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison")
+JOINT_DECISIONS = JOINT_REVIEW / "R1_R2_consensus_s2_decisions.csv"
+JOINT_MINUTES = JOINT_REVIEW / "Phan_quyet_doc_lap_HK261_R1_R2_2026-12-01.md"
+JOINT_PUBLISHED_CHECK = JOINT_REVIEW / "published_source_verification/R0308_mobisys_2026.pdf"
+JOINT_PUBLISHED_SHA256 = "88558ca267bdfff4baa99344e84516589b1f6113cbe711f9572d5bc9e2997dad"
 
 
 def require(condition, message):
@@ -439,8 +447,100 @@ def audit_supplemental(project, baseline):
     }
 
 
+def read_joint_decisions(project):
+    with (project / JOINT_DECISIONS).open(newline="", encoding="utf-8-sig") as handle:
+        rows = index(csv.DictReader(handle), "report_id", "R1/R2 release decisions")
+    sources = {}
+    for number, line in enumerate((project / JOINT_MINUTES).read_text(encoding="utf-8").splitlines(), start=1):
+        match = re.match(r"^\| (R[0-9]{4}) \| ([^|]+) \| (.*) \|$", line)
+        if not match:
+            continue
+        key, decision, rationale = match.groups()
+        require(key not in sources, f"{key}: duplicate in joint review minutes")
+        sources[key] = number, decision, rationale
+    eq(rows.keys(), sources.keys(), "joint review minutes report coverage")
+    for key, row in rows.items():
+        number, decision, rationale = sources[key]
+        eq(int(row["minutes_line"]), number, f"{key}: joint review minutes locator")
+        require(bool(rationale), f"{key}: joint review minutes source rationale missing")
+        require(bool(row["final_eligibility_basis"]) == bool(row["final_eligibility_locator"]),
+                f"{key}: incomplete author closure evidence")
+        if row["author_closure_date"]:
+            eq(row["author_closure_date"], "2026-12-01", f"{key}: author closure date")
+        else:
+            expected = "Đưa vào" if row["final_disposition"] == "INCLUDE" else f'Loại {row["final_primary_code"]}'
+            require(expected in decision, f"{key}: final decision differs from the minutes")
+            require(not row["final_eligibility_basis"], f"{key}: author override requires a closure date")
+        row["minutes_rationale"] = rationale
+    return rows
+
+
+def audit_joint_review(project, previous):
+    rows = read_joint_decisions(project)
+    publication_hash = sha256((project / JOINT_PUBLISHED_CHECK).read_bytes()).hexdigest()
+    eq(publication_hash, JOINT_PUBLISHED_SHA256, "R0308 proceedings PDF identity")
+    groups = previous["report_ids_by_fulltext_decision"]
+    partition = {key: {"status": status} for status, keys in groups.items() for key in keys}
+    for reason, keys in previous["fulltext_exclusions_by_primary_reason"].items():
+        for key in keys:
+            partition[key]["reason"] = reason
+    study_groups = previous["study_ids_to_report_ids"].copy()
+    with (project / "restart_2026_11_26/unique_record_queue.csv").open(
+        newline="", encoding="utf-8-sig"
+    ) as handle:
+        metadata = index(csv.DictReader(handle), "screening_id", "deduplicated record queue")
+
+    eq(len(rows), 47, "documented full-text comparison row count")
+    for key, row in rows.items():
+        current = partition[key]
+        eq((current["status"], current.get("reason", "")),
+           (row["previous_disposition"], row["previous_primary_code"]), f"{key}: previous S2 decision")
+        status, reason = row["final_disposition"], row["final_primary_code"]
+        require((status == "INCLUDE" and not reason)
+                or (status == "EXCLUDE" and reason in {f"E{i}" for i in range(1, 8)}),
+                f"{key}: missing closed full-text decision")
+        study = row["study_id"]
+        if status == "INCLUDE" and current["status"] == "EXCLUDE":
+            require(study and study not in study_groups and row["author_closure_date"],
+                    f"{key}: new inclusion lacks unique study ID or closure date")
+            identity = metadata[key]
+            for report in (rid for ids in study_groups.values() for rid in ids):
+                other = metadata[report]
+                require(identity["title"].casefold() != other["title"].casefold()
+                        and (not identity["doi"] or identity["doi"].casefold() != other["doi"].casefold()),
+                        f"{key}: possible duplicate report {report}")
+            study_groups[study] = [key]
+        else:
+            require(not study, f"{key}: unexpected new study ID")
+        current.update(status=status, reason=reason)
+    groups = split(partition, "status", {"INCLUDE", "EXCLUDE", "AWAITING_CLASSIFICATION"})
+    pending = groups.setdefault("AWAITING_CLASSIFICATION", [])
+    eq({key for keys in study_groups.values() for key in keys}, set(groups["INCLUDE"]),
+       "final study linkage report coverage")
+    eq([len(groups["INCLUDE"]), len(groups["EXCLUDE"]), len(pending)], [48, 88, 0],
+       "final eligibility totals")
+    reasons = split({key: partition[key] for key in groups["EXCLUDE"]}, "reason")
+    counts = previous["counts"] | {
+        "reports_excluded": len(groups["EXCLUDE"]),
+        "reports_awaiting_classification": len(pending),
+        "included_reports": len(groups["INCLUDE"]),
+        "included_studies": len(study_groups),
+    }
+    eq(counts["reports_assessed"], sum(map(len, groups.values())), "final assessed reports")
+    return previous | {
+        "counts": counts,
+        "report_ids_by_fulltext_decision": groups,
+        "fulltext_exclusions_by_primary_reason": reasons,
+        "study_ids_to_report_ids": study_groups,
+        "joint_review_selection_input_sha256_relative_to_project": {
+            path.as_posix(): sha256((project / path).read_bytes()).hexdigest()
+            for path in (JOINT_DECISIONS, JOINT_MINUTES)
+        } | {JOINT_PUBLISHED_CHECK.as_posix(): publication_hash},
+    }
+
+
 def audit(project):
-    return audit_supplemental(project, audit_baseline(project))
+    return audit_joint_review(project, audit_supplemental(project, audit_baseline(project)))
 
 
 def supplemental_study_groups(rows, included_ids):

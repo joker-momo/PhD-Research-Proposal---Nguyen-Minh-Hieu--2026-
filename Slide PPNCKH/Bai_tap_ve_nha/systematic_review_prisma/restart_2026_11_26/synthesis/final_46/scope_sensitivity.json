@@ -1,18 +1,19 @@
 {
-  "basis": "Descriptive recalculation after the 12 author decisions, with frozen eligibility.",
+  "basis": "Descriptive recalculation after the 12 author decisions and the signed R1/R2 eligibility and evidence update.",
   "scenarios": [
     {
       "coverage": {
         "PLOT_ONLY": 11,
-        "VERIFIED_EXACT": 35
+        "PRINTED_UNRESOLVED": 1,
+        "VERIFIED_EXACT": 36
       },
-      "entries": 97,
-      "matched_entries": 51,
+      "entries": 99,
+      "matched_entries": 52,
       "modality": {
         "analytical": 1,
-        "bench": 7,
+        "bench": 8,
         "flight": 1,
-        "sim": 27,
+        "sim": 28,
         "trace": 10
       },
       "omitted": [],
@@ -20,24 +21,25 @@
         "adaptive": 6,
         "branch": 6,
         "layer": 17,
-        "request": 9,
+        "request": 11,
         "spatial": 8
       },
-      "studies": 46,
-      "studies_with_entries": 35
+      "studies": 48,
+      "studies_with_entries": 36
     },
     {
       "coverage": {
         "PLOT_ONLY": 10,
-        "VERIFIED_EXACT": 35
+        "PRINTED_UNRESOLVED": 1,
+        "VERIFIED_EXACT": 36
       },
-      "entries": 97,
-      "matched_entries": 51,
+      "entries": 99,
+      "matched_entries": 52,
       "modality": {
         "analytical": 1,
-        "bench": 7,
+        "bench": 8,
         "flight": 1,
-        "sim": 26,
+        "sim": 27,
         "trace": 10
       },
       "omitted": [
@@ -47,24 +49,25 @@
         "adaptive": 6,
         "branch": 6,
         "layer": 17,
-        "request": 8,
+        "request": 10,
         "spatial": 8
       },
-      "studies": 45,
-      "studies_with_entries": 35
+      "studies": 47,
+      "studies_with_entries": 36
     },
     {
       "coverage": {
         "PLOT_ONLY": 11,
-        "VERIFIED_EXACT": 34
+        "PRINTED_UNRESOLVED": 1,
+        "VERIFIED_EXACT": 35
       },
-      "entries": 95,
-      "matched_entries": 51,
+      "entries": 97,
+      "matched_entries": 52,
       "modality": {
         "analytical": 1,
-        "bench": 7,
+        "bench": 8,
         "flight": 1,
-        "sim": 26,
+        "sim": 27,
         "trace": 10
       },
       "omitted": [
@@ -74,24 +77,25 @@
         "adaptive": 6,
         "branch": 6,
         "layer": 17,
-        "request": 8,
+        "request": 10,
         "spatial": 8
       },
-      "studies": 45,
-      "studies_with_entries": 34
+      "studies": 47,
+      "studies_with_entries": 35
     },
     {
       "coverage": {
         "PLOT_ONLY": 10,
-        "VERIFIED_EXACT": 34
+        "PRINTED_UNRESOLVED": 1,
+        "VERIFIED_EXACT": 35
       },
-      "entries": 95,
-      "matched_entries": 51,
+      "entries": 97,
+      "matched_entries": 52,
       "modality": {
         "analytical": 1,
-        "bench": 7,
+        "bench": 8,
         "flight": 1,
-        "sim": 25,
+        "sim": 26,
         "trace": 10
       },
       "omitted": [
@@ -102,11 +106,11 @@
         "adaptive": 6,
         "branch": 6,
         "layer": 17,
-        "request": 7,
+        "request": 9,
         "spatial": 8
       },
-      "studies": 44,
-      "studies_with_entries": 34
+      "studies": 46,
+      "studies_with_entries": 35
     }
   ]
 }

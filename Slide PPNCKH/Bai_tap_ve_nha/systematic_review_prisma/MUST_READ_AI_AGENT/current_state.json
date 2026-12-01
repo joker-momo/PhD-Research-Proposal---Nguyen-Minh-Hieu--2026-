@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:55:56+07:00",
+  "updated_at": "2026-12-01T13:34:37+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "editorial_revision_verified_human_work_pending",
-    "summary": "Both IEEE editions document the nine differences from S2 in the 47-report R1/R2 joint re-review. Two entries await verification in that separate review. The completed D01–D10 workbook documents 460 judgments. S2 and PRISMA remain 46 included, 90 excluded and zero awaiting. Submission declarations remain pending."
+    "status": "ieee_eligibility_revision_verified",
+    "summary": "The official S2 register incorporates final R1/R2 decisions and subsequent author approvals. Both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-nine-rereview-cases",
+    "task_id": "hk261-r1-r2-authoritative",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T12:52:54+07:00",
-    "updated_at": "2026-12-01T12:55:56+07:00",
-    "completed_at": "2026-12-01T12:55:56+07:00",
-    "decision_id": "hk261-ieee-nine-rereview-cases-v1",
+    "started_at": "2026-12-01T13:23:26+07:00",
+    "updated_at": "2026-12-01T13:34:37+07:00",
+    "completed_at": "2026-12-01T13:34:37+07:00",
+    "decision_id": "hk261-r1-r2-authoritative-v1",
     "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
-    "task_id": "hk261-confirm-r2-identity",
+    "task_id": "hk261-r1-r2-authoritative-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await the name and email of R2 from the lead reviewer.",
-    "acceptance": "The lead reviewer confirms the reviewer identity and contact information."
+    "action": "Await approval of the exact local task commit before local integration.",
+    "acceptance": "The user explicitly approves the verified commit, then local merge and cleanup pass."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -1870,6 +1870,53 @@
         "awaiting": 0
       },
       "S2_unchanged": true
+    },
+    "ieee_final_r1_r2_eligibility_revision": {
+      "recorded_at": "2026-12-01T13:34:37+07:00",
+      "base_commit": "917f9c4",
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "reasons": {
+        "E1": 12,
+        "E2": 29,
+        "E3": 38,
+        "E6": 1,
+        "E7": 8
+      },
+      "edited_prisma_items": [
+        2,
+        5,
+        8,
+        9,
+        10,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        27
+      ],
+      "signed_workbook": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/HK261_Phieu_kiem_chung_R0157_R0113_da_dien.xlsx",
+      "source_check_record": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/published_source_verification/README.md",
+      "checklist": "manuscript/ieee_journal/prisma_2020_checklist.md",
+      "appraisal_judgments": 480,
+      "retained_rq5_results": 99,
+      "archive_sha256": "5514c4510969ba50b7455e0515eb662386b31c0c03b190d5a8a8b3ec121a5d9d",
+      "checks": {
+        "signed_workbook": "PASS: exact supplied bytes and both original PDF checksums verified. The two relative PDF links resolve in the project checkout.",
+        "eligibility": "PASS: 136 unique S2 rows; 48 included and 88 excluded. R0157 and R0113 included; R0028 E3 and R0081 E7. Three final E3 approvals are documented in the source check.",
+        "prisma": "PASS: seven focused tests, reconciler, S2 generator and both PDF flows agree. R0116 is the one report not retrieved.",
+        "technical_synthesis": "PASS: 48 shared study locators; 51 PDF checksums in the source map check, 99 retained RQ5 entries across 36 studies, 480 unique engineering judgments.",
+        "bilingual_pdfs": "PASS: 18 pages each, visually reviewed. A clean build from S1–S4 matched both PDFs on all 36 rendered pages.",
+        "supplements": "PASS: 110 ZIP payload checksums, 27 PRISMA items and 12 abstract items checked. Source links outside the archive are inventoried.",
+        "submission_declarations": "BLOCKED FOR SUBMISSION ONLY: author metadata, funding and competing interests remain pending."
+      }
     }
   },
   "blockers": [],

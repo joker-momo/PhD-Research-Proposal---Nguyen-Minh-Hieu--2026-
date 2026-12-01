@@ -85,22 +85,26 @@ class TestReconciliation(unittest.TestCase):
         counts = result["counts"]
         self.assertEqual(
             tuple(counts[key] for key in ("reports_assessed", "reports_excluded", "included_reports", "included_studies")),
-            (136, 90, 46, 46)
+            (136, 88, 48, 48)
         )
         decision_sets = [set(ids) for ids in result["report_ids_by_fulltext_decision"].values()]
         assessed = set(result["report_ids_by_retrieval_decision"]["RETRIEVED_PDF"])
         self.assertEqual(set.union(*decision_sets), assessed)
         self.assertEqual(sum(map(len, decision_sets)), len(assessed))
-        self.assertEqual(sum(map(len, result["fulltext_exclusions_by_primary_reason"].values())), 90)
+        reasons = result["fulltext_exclusions_by_primary_reason"]
+        self.assertEqual({code: len(ids) for code, ids in reasons.items()},
+                         {"E1": 12, "E2": 29, "E3": 38, "E6": 1, "E7": 8})
         included = set(result["report_ids_by_fulltext_decision"]["INCLUDE"])
         self.assertTrue({"R0001", "R0082", "R0145", "R0223", "R0292"} <= included)
-        self.assertNotIn("R0113", included)
+        self.assertEqual(result["study_ids_to_report_ids"]["S040"], ["R0113"])
+        self.assertEqual(result["study_ids_to_report_ids"]["S048"], ["R0157"])
         self.assertEqual(result["study_ids_to_report_ids"]["S047"], ["R0082"])
         self.assertEqual(result["study_ids_to_report_ids"]["S046"], ["R0292"])
         self.assertEqual(included, {report for group in result["study_ids_to_report_ids"].values() for report in group})
-        self.assertIn("R0081", result["fulltext_exclusions_by_primary_reason"]["E7"])
-        self.assertIn("R0113", result["fulltext_exclusions_by_primary_reason"]["E3"])
-        self.assertIn("R0132", result["fulltext_exclusions_by_primary_reason"]["E3"])
+        self.assertTrue({"R0007", "R0081", "R0170"} <= set(reasons["E7"]))
+        self.assertIn("R0023", reasons["E2"])
+        self.assertTrue({"R0028", "R0132", "R0238", "R0271", "R0308"} <= set(reasons["E3"]))
+        self.assertEqual(len(result["joint_review_selection_input_sha256_relative_to_project"]), 3)
 
 
 if __name__ == "__main__":

@@ -1,13 +1,18 @@
-# PRISMA 2020 checklist for the HK261 comparison manuscript
+# Historical PRISMA 2020 checklist for the 46-study HK261 comparison manuscript
 
-Page references are one-based physical pages of the [current 30-page comparison PDF](../../manuscript/sn_computer_science/main.pdf). The [reconciled counts](prisma_counts.json) and [flow diagram](prisma_flow.pdf) remain 46 included, 90 excluded and zero awaiting classification among 136 assessed full texts. R0116 is separately counted as the single unretrieved report.
+This checklist preserves the 46-study comparison PDF and earlier
+reporting coverage for the 27 numbered items. Page references
+are physical pages of the [30-page comparison PDF](../../manuscript/sn_computer_science/main.pdf).
+The comparison used 46 inclusions and 90 exclusions. The current 48-study
+revision is documented in the [IEEE PRISMA 2020 checklist](../../manuscript/ieee_journal/prisma_2020_checklist.md)
+and the [active PRISMA count reconciliation](active_reconciliation_review.md).
 
 The checklist maps reporting to the [PRISMA 2020 statement](https://doi.org/10.1136/bmj.n71) and [official 27-item checklist](https://www.prisma-statement.org/prisma-2020-checklist). Status describes what the review reports and identifies where methods or evidence are partial, unperformed or awaiting confirmation.
 
 | Item | Topic | Status | Manuscript section and evidence | Physical PDF page(s) | Coverage and limitation |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | Title | Reported | Title in the [LaTeX source](../../manuscript/sn_computer_science/main.tex) | 1 | The title identifies a systematic technical survey. |
-| 2 | Abstract | Partial | Abstract and [count ledger](prisma_counts.json) | 1 | Reports the objective, sources and dates, selection totals, synthesis, key results and limits in a single paragraph. Eligibility details, review support and full registration particulars remain partial or unavailable. |
+| 2 | Abstract | Partial | Abstract and archived manuscript counts | 1 | Reports the objective, sources and dates, selection totals, synthesis, key results and limits in a single paragraph. Eligibility details, review support and full registration particulars remain partial or unavailable. |
 | 3 | Rationale | Reported | §1.1–1.2 and [protocol P01](../protocol_restart.md#p01--objective-and-unit) | 1–2 | Connects distributed inference, communications and continuity to the need for the review. Table 1 positions the work against a sample of related surveys. |
 | 4 | Objectives | Reported | §1.3 and [protocol P02](../protocol_restart.md#p02--review-questions) | 3 | States five questions on topology, optimization, partition, evaluation and outcomes. |
 | 5 | Eligibility and synthesis groups | Reported | §2.1, §2.5 and [protocol eligibility and synthesis rules](../protocol_restart.md) | 3, 5–6 | Defines the 2021 to search-cutoff frame, peer-review requirement and admissible inference boundaries. Explains the descriptive grouping and selected comparisons. |
@@ -21,7 +26,7 @@ The checklist maps reporting to the [PRISMA 2020 statement](https://doi.org/10.1
 | 13 | Synthesis methods (a–f) | Partial | §2.4–2.5, §4.2, §5.2–5.3 and [S3 coding and sensitivity](../../manuscript/sn_computer_science/supplement_s3.md#unified-coding-and-scope-sensitivity) | 5–6, 9–10, 16–22 | 13a. One primary coding group per report per dimension. 13b. Checked and classified numerical and plot-only evidence. 13c. Defined displays and study-level counts. 13d. Narrative synthesis with no pooling. 13e. No formal heterogeneity exploration. 13f. Descriptive counts recomputed with each of two planning studies omitted and with both omitted. |
 | 14 | Missing-results bias methods | Not performed | §2.5 and §6.4 | 6, 24–25 | No formal assessment of bias due to missing results. The review records retrieval and outcome availability separately. |
 | 15 | Certainty methods | Not performed | §2.5 and §6.4 | 6, 25 | No formal outcome-level certainty grading. The appraisal reports engineering design and reporting. |
-| 16 | Study selection (a–b) | Reported | §3.1, Figure 1, [counts](prisma_counts.json) and [S2 final eligibility register](../../manuscript/sn_computer_science/supplement_s2_eligibility.csv) | 6–7, 25 | 16a. 693 records, 465 screened, 137 sought, 136 assessed, 46 included, 90 excluded and zero awaiting. 16b. The S2 register gives the primary reason and source locator for each assessed exclusion; R0116 was not retrieved. |
+| 16 | Study selection (a–b) | Reported | §3.1, Figure 1, archived manuscript counts and archived exclusion ledger | 6–7, 25 | 16a. 693 records, 465 screened, 137 sought, 136 assessed, 46 included, 90 excluded and zero awaiting. 16b. The S2 register gives the primary reason and source locator for each assessed exclusion; R0116 was not retrieved. |
 | 17 | Study characteristics | Reported | §3.2, §§4–5, Figures 2 and 4, Tables 2–4 and [primary technical coding](../../manuscript/sn_computer_science/technical_coding.psv) | 6–20 | The 46 reports are cited and mapped to workload, execution, optimization, evaluation and continuity evidence. |
 | 18 | Study risk-of-bias results | Not performed as a formal assessment | §5.4 and §6.4, Table 7, Figure 5, [appraisal](../synthesis/final_46/appraisal_table.csv) and [rationale](../synthesis/final_46/appraisal_rationale.csv) | 22–23, 25 | Gives 460 engineering judgments across 46 reports. Formal study-level risk-of-bias results are unavailable. |
 | 19 | Individual-study results | Partial | §5.3, Tables 5–6 and [outcome ledger](../synthesis/final_46/outcomes.csv) | 20–22 | Retains 97 entries from 35 studies, including 51 matched entries from 23 studies and 46 descriptive entries. Eleven studies contribute plot-only evidence under the extraction rule. Table 6 shows nine verified illustrative contrasts with conditions and uncertainty where available. |

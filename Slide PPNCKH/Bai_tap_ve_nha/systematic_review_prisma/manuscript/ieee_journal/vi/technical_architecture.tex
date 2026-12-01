@@ -1,7 +1,7 @@
 \begin{table*}[!tp]
-\caption{Kiến trúc, tải công việc, phân chia và tối ưu của cả 46 nghiên cứu. Các dòng xếp theo cấu trúc chính và năm. DP là quy hoạch động. NR là chưa báo cáo.}\label{tab:architecture}
+\caption{Kiến trúc, tải công việc, phân chia và tối ưu của cả 48 nghiên cứu. Các dòng xếp theo cấu trúc chính và năm. DP là quy hoạch động. NR là chưa báo cáo.}\label{tab:architecture}
 \centering
-\fontsize{8}{9}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.08}
+\fontsize{8}{9}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.00}
 \begin{tabular}{@{}Y{0.0705\linewidth}Y{0.1043\linewidth}Y{0.1589\linewidth}Y{0.1363\linewidth}Y{0.1419\linewidth}Y{0.1175\linewidth}Y{0.1307\linewidth}@{}}
 \toprule
 Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết định & Mục tiêu & Cách giải \\
@@ -20,6 +20,7 @@ Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết địn
 \cite{R0074}\newline\mbox{(2026)} & Ngang hàng trong đàn & Nhật ký đa cảm biến, Llama-2 & Chia lớp và chuỗi & Gán giai đoạn và chia token & Độ trễ nạp trước tại điểm nghẽn & DP nén trạng thái và min-max \\
 \cite{R0077}\newline\mbox{(2026)} & Ngang hàng trong đàn & Mô hình đồ thị suy luận phân lớp & Đồ thị phân tán có thoát sớm & Ngưỡng chuyển xử lý và điểm thoát & Tắc nghẽn và hoàn thành & Lan truyền năng lực và quy tắc ngưỡng \\
 \cite{R0092}\newline\mbox{(2026)} & Ngang hàng trong đàn & VGG và các mô hình thị giác khác & Đường ống lô nhỏ trên hai UAV & Chọn nút ngang hàng và điểm cắt & Đánh đổi giữa hạn chót và năng lượng & Tập ứng viên Pareto và DQN \\
+\cite{R0113}\newline\mbox{(2026)} & Ngang hàng trong đàn & Mạng nơ-ron xung cho điều hướng & Suy luận cục bộ và tổng hợp đặc trưng lân cận & Liên lạc theo sự kiện và chính sách di chuyển & Điều hướng và hiệu quả năng lượng & Chính sách theo phần thưởng trong khung học liên tục \\
 \cite{R0121}\newline\mbox{(2026)} & Ngang hàng trong đàn & Tensor kích hoạt tham chiếu dạng bộ phát hiện & Truyền và phân mảnh kích hoạt & Mã hóa và biểu diễn theo giao thức & Độ trễ và lưu lượng tính giải tích & Mô hình giải tích tầng liên kết \\
 \cite{R0029}\newline\mbox{(2022)} & Cụm hoặc đầu đàn--nút xử lý & AlexNet, VGG-19, GoogLeNet, ResNet-101 & Bản sao lớp của DAG & Gán bản sao lớp cho UAV & Năng lượng với ràng buộc hạn chót và độ tin cậy & DQN có phạt \\
 \cite{R0043}\newline\mbox{(2023)} & Cụm hoặc đầu đàn--nút xử lý & NiN, VGG-16, AlexNet, ResNet-18 & Ô không gian chồng lấn & Độ sâu hợp nhất và nhóm UAV & Tổng thời gian suy luận & Chia mịn và ghép nối di truyền \\
@@ -29,6 +30,7 @@ Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết địn
 \cite{R0106}\newline\mbox{(2025)} & Cụm hoặc đầu đàn--nút xử lý & Mô hình nhận biết mục tiêu phân lớp & Các phần suy luận tuần tự & Phân chia và phối hợp đa tác tử & Khả năng duy trì và chất lượng suy luận & DRL chia phần, thực thi phi tập trung \\
 \cite{R0223}\newline\mbox{(2025)} & Cụm hoặc đầu đàn--nút xử lý & Điều phối LLM và phản hồi đa phương thức & Gán theo đồ thị tác vụ & Thứ tự tác vụ và chính sách phối hợp & Phản hồi và hoàn thành & Quy tắc đồ thị tác vụ và biến thể PPO \\
 \cite{R0002}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & Phân loại với ResNet-18 & Hai khối phụ thuộc & Di chuyển giữa đàn và di trú dịch vụ & Thời gian di trú và năng lượng có trọng số & Heuristic di trú dự báo \\
+\cite{R0048}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & Phân tích video YOLOv3-tiny & DAG ở cấp bộ phân loại & Vị trí, chuyển xử lý, băng thông và phân chia DAG & Độ trễ suy luận và năng lượng UAV trung bình & GA/DP và phân bổ lồi (JDTSO), hoặc MAPPO (MAPDP). Cả hai dùng liệt kê \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -36,12 +38,11 @@ Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết địn
 \begin{table*}[!tp]
 \centering\footnotesize \MakeUppercase{\tablename}\ \ref{tab:architecture} (tiếp theo)\par\smallskip
 \centering
-\fontsize{8}{8.6}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.08}
+\fontsize{8}{8.6}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.00}
 \begin{tabular}{@{}Y{0.0705\linewidth}Y{0.1043\linewidth}Y{0.1589\linewidth}Y{0.1363\linewidth}Y{0.1419\linewidth}Y{0.1175\linewidth}Y{0.1307\linewidth}@{}}
 \toprule
 Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết định & Mục tiêu & Cách giải \\
 \midrule
-\cite{R0048}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & Phân tích video YOLOv3-tiny & DAG ở cấp bộ phân loại & Vị trí, chuyển xử lý, băng thông và phân chia DAG & Độ trễ suy luận và năng lượng UAV trung bình & GA/DP và phân bổ lồi (JDTSO), hoặc MAPPO (MAPDP). Cả hai dùng liệt kê \\
 \cite{R0075}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & Phân loại CNN thoát sớm & Trao đổi đặc trưng và gán nhánh & Chọn điểm thoát theo độ tin cậy và chi phí & Độ chính xác và chi phí suy luận & Bộ định tuyến LinUCB cố định khi thử \\
 \cite{R0095}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & ResNet-50, MobileNetV3 và BERT & Đường ống khối lớn và bộ đệm & Điểm cắt, dịch chuyển và chính sách bộ đệm & Độ trễ và hoàn thành & PPO và heuristic bộ đệm \\
 \cite{R0110}\newline\mbox{(2026)} & Cụm hoặc đầu đàn--nút xử lý & Suy luận transformer Llama-2 & Mảnh feed-forward có dư thừa & Đặt bản sao và kích hoạt có chọn lọc & Độ trễ và duy trì khi tài nguyên giới hạn & Bố trí ngoại tuyến, lập lịch trực tuyến \\
@@ -55,6 +56,7 @@ Nguồn & Cấu trúc & DNN / tác vụ & Chia / điều phối & Quyết địn
 \cite{R0080}\newline\mbox{(2025)} & Không--biên hoặc không--biên--đám mây & ResNet-18/34 (biên) và ResNet-101/152 (đám mây), CIFAR-10 & Gửi đặc trưng trước, có thể gửi đầu vào thô lượng tử hóa & Ngưỡng và lượng tử hóa đầu vào & Độ chính xác dưới băng thông chung & Tối ưu luân phiên \\
 \cite{R0090}\newline\mbox{(2025)} & Không--biên hoặc không--biên--đám mây & Suy luận CNN trong nông nghiệp & Gán tác vụ suy luận cục bộ & Phân bổ theo độ phủ và năng lượng & Độ phủ và duy trì tác vụ & Thiết kế dư thừa và đồng thuận \\
 \cite{R0145}\newline\mbox{(2025)} & Không--biên hoặc không--biên--đám mây & Yêu cầu lập kế hoạch công nghiệp với mô hình ngôn ngữ & Yêu cầu mô hình nhỏ ở biên và lớn trên đám mây & Vai trò mô hình và chạy lại có chọn lọc & Hoàn thành, thời gian chạy và chi phí & Quy tắc hệ thống và chọn mô hình \\
+\cite{R0157}\newline\mbox{(2025)} & Không--biên hoặc không--biên--đám mây & YOLOv3-tiny phát hiện vật thể và CNN lọc ảnh & Lọc ảnh và chọn độ phân giải trên UAV & Kích thước khung hình và quyết định gửi ảnh tới HoloLens & Năng lượng mỗi lần suy luận và thông lượng & Quy tắc truyền ảnh và cấu hình tải \\
 \cite{R0001}\newline\mbox{(2026)} & Không--biên hoặc không--biên--đám mây & DNN phân lớp đại diện & Hai điểm cắt qua ba tầng & Điểm cắt, chọn biên, tính toán và vô tuyến & Độ trễ có trọng số và năng lượng & PPO và phân bổ lồi \\
 \cite{R0009}\newline\mbox{(2026)} & Không--biên hoặc không--biên--đám mây & ResNet-34, VGG-16, AlexNet & Điểm cắt lớp từ mặt đất đến UAV & Cắt, ghép nối, di chuyển, vô tuyến và tính toán & Độ trễ và năng lượng & Tìm điểm cắt, ghép nối và DRL \\
 \cite{R0036}\newline\mbox{(2026)} & Không--biên hoặc không--biên--đám mây & Video người đi bộ, YOLOv5 & Luồng hoặc đoạn được cấu hình & Luồng, độ phân giải và tốc độ khung hình & Độ phủ có trọng số với ràng buộc chính xác và công suất & Đo đặc trưng và tìm kiếm cục bộ tham lam \\

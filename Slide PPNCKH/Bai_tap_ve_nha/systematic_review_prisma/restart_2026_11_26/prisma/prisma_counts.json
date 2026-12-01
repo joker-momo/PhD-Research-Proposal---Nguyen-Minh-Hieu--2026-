@@ -8,14 +8,14 @@
   "awaiting_classification_codes": {},
   "counts": {
     "duplicate_records_removed": 228,
-    "included_reports": 46,
-    "included_studies": 46,
+    "included_reports": 48,
+    "included_studies": 48,
     "raw_records": 693,
     "records_excluded": 328,
     "records_screened": 465,
     "reports_assessed": 136,
     "reports_awaiting_classification": 0,
-    "reports_excluded": 90,
+    "reports_excluded": 88,
     "reports_not_retrieved": 1,
     "reports_sought": 137
   },
@@ -1661,12 +1661,12 @@
       "R0281"
     ],
     "E2": [
+      "R0023",
       "R0139",
       "R0144",
       "R0231",
       "R0232",
       "R0233",
-      "R0238",
       "R0244",
       "R0245",
       "R0246",
@@ -1692,7 +1692,6 @@
       "R0453"
     ],
     "E3": [
-      "R0023",
       "R0024",
       "R0027",
       "R0028",
@@ -1706,19 +1705,17 @@
       "R0099",
       "R0105",
       "R0108",
-      "R0113",
       "R0122",
       "R0130",
       "R0132",
       "R0148",
-      "R0157",
-      "R0170",
       "R0220",
       "R0221",
       "R0228",
       "R0229",
       "R0230",
       "R0234",
+      "R0238",
       "R0239",
       "R0240",
       "R0248",
@@ -1734,15 +1731,14 @@
       "R0318",
       "R0438"
     ],
-    "E4": [
-      "R0007"
-    ],
     "E6": [
       "R0138"
     ],
     "E7": [
+      "R0007",
       "R0081",
       "R0111",
+      "R0170",
       "R0225",
       "R0294",
       "R0384",
@@ -1768,6 +1764,11 @@
     "study_linkage/unresolved_families.csv": "493bd011bef29fd62a0f085b00bf8e6cce9d8f8c4b04fc864c20fb3e3c944e44",
     "title_abstract_screening.csv": "eb3708f299ffa4d1c1fd6a7ea2dd44e707fc225d1221f86c962f175792f8f4e3",
     "unique_record_queue.csv": "b790ac15e0d15c2b37622cb57b1256a0441f21d43da10f3239371121bc6d81a0"
+  },
+  "joint_review_selection_input_sha256_relative_to_project": {
+    "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/Phan_quyet_doc_lap_HK261_R1_R2_2026-12-01.md": "08ca7c18efd8c734587b0a8bf848b52fd9ea62b940680eaf6fd5e0ec6a216013",
+    "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/R1_R2_consensus_s2_decisions.csv": "93b58ce92968e5deb9185c01da458032921319333ff1bfd536246e914fc5ccd3",
+    "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/published_source_verification/R0308_mobisys_2026.pdf": "88558ca267bdfff4baa99344e84516589b1f6113cbe711f9572d5bc9e2997dad"
   },
   "not_retrieved_by_reason": {
     "NO_VERIFIED_PDF_FROM_CHECKED_ROUTES": [
@@ -3942,7 +3943,6 @@
       "R0105",
       "R0108",
       "R0111",
-      "R0113",
       "R0115",
       "R0117",
       "R0122",
@@ -3955,7 +3955,6 @@
       "R0142",
       "R0144",
       "R0148",
-      "R0157",
       "R0170",
       "R0218",
       "R0220",
@@ -4056,11 +4055,13 @@
       "R0106",
       "R0107",
       "R0110",
+      "R0113",
       "R0118",
       "R0121",
       "R0125",
       "R0137",
       "R0145",
+      "R0157",
       "R0223",
       "R0292"
     ]
@@ -4808,6 +4809,9 @@
     "S039": [
       "R0110"
     ],
+    "S040": [
+      "R0113"
+    ],
     "S041": [
       "R0118"
     ],
@@ -4828,6 +4832,9 @@
     ],
     "S047": [
       "R0082"
+    ],
+    "S048": [
+      "R0157"
     ]
   },
   "supplemental_input_sha256_relative_to_project": {
