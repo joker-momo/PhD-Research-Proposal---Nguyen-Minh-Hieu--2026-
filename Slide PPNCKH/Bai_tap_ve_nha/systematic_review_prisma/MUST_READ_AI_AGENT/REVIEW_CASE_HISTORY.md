@@ -869,3 +869,17 @@ LOCKED: all other sources, S1–S3, S2 bytes and screening decisions, PRISMA 48/
 - ZIP giữ 136 thành viên và 135 mã SHA-256, đồng bộ tám tệp IEEE. S2 và sổ luồng PRISMA khớp từng byte với nền và với ZIP. Tính lại từ 136 quyết định cho 48/88/0.
 - Kiểm độc lập lượt 1 báo FAIL vì bản dịch chưa giữ đủ nhánh điều kiện ở §II-E và liên kết mục 13a chưa trỏ đúng ví dụ Hình 4 trong S4. Đã làm rõ bản dịch, sửa đích 13a, dựng lại bản Việt và cập nhật mốc trang bản dịch trong đoạn Vietnamese edition của S4. Việc đồng bộ đoạn này đi theo yêu cầu của tác giả về hai PDF và S1–S4.
 - Kiểm độc lập lượt 2 lúc `2026-12-01T19:18:44+07:00`, `display_provenance_scope`, SHA-256 diff `71ce0ecc62529e37e4fc604971e3711af09493132516df784be2814ef40bee13`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hai lỗi lượt 1 đã được xử lý. Xác nhận sáu nhóm continuity, 48 mã không đổi, phép toán không đổi, 57 tham khảo cùng thứ tự, 135 mã băm và các mốc S4. Hai bản dựng từ ZIP khớp toàn bộ 37 trang về văn bản, ảnh và đích liên kết. Bảy kiểm thử đối chiếu PRISMA đạt.
+
+## Căn giữa chú thích hình một dòng
+
+- Tác giả yêu cầu căn giữa chú thích Hình 1 và các chú thích tương tự. Mở lượt chỉnh `2026-12-01T19:20:41+07:00`.
+
+```text
+BASELINE: 8d3d357658bfeee64898d3d64e28f748a76b8293; author requests centered Fig. 1 caption and analogous figure captions. PRISMA: presentation only; verify item 16a figure anchor and other locators stay valid.
+ALLOWED_EDITS: IEEE main.tex and main_vi.tex preambles only; use the same narrowly scoped IEEEtran figure-caption alignment patch in both. Center one-line figure captions, retain line wrapping and alignment for multiline figure captions and preserve table captions.
+ALLOWED_SYNC: IEEE main.pdf, main_vi.pdf and same-member HK261_IEEE_S1-S4.zip (the four revised copies and SHA256SUMS); review history and automation decision log.
+LOCKED: captions’ text, figure art, table captions, manuscript sections, citations, equation math, checklist/S4 content and page locators unless an actual page shift requires sync, S1–S3 including S2, and PRISMA 48/88/0.
+```
+
+- Cả hai bản dùng cùng cách căn giữa chú thích hình vừa một dòng. Hình 1 và Hình 5 đổi vị trí theo chiều ngang. So ảnh ở tỷ lệ 2× trên đủ 37 trang xác nhận chỉ hai vùng chú thích mỗi bản đổi. Lớp chữ, số trang và đích điều hướng khớp bản nền. ZIP giữ 136 thành viên và 135 dòng SHA-256. S2 khớp và PRISMA vẫn 48/88/0.
+- Kiểm độc lập lúc `2026-12-01T19:23:12+07:00`, `caption_scope`, SHA-256 diff `73d8dd5ce592f09d495348744b17edd2f175c7f723c368a734cdee7413e7349e`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hình 1 và 5 trong hai PDF lệch tâm dưới 0,05 pt. Hình 2–4, chữ và đích PDF giữ nguyên. 135 mã băm hợp lệ; S2 và PRISMA 48/88/0 giữ nguyên. Hai lượt dựng lại từ ZIP khớp ảnh và lớp chữ trên 37 trang.

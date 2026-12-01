@@ -6,6 +6,14 @@
 \usepackage{cite}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,tikz}
 \usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+% Center single-line figure captions in journal mode.
+\makeatletter
+\patchcmd{\@makecaption}
+  {\else \hbox to\hsize{\normalfont\footnotesize\box\@tempboxa\hfil}}
+  {\else \hbox to\hsize{\normalfont\footnotesize\hfil\box\@tempboxa\hfil}}
+  {}{\PackageError{hk261-captions}{IEEEtran figure caption patch failed}{}}
+\makeatother
 \usetikzlibrary{arrows.meta,patterns,positioning}\newcommand{\surveycheck}{\tikz[x=.8ex,y=.8ex]{\draw[line width=.44pt] (0,.49)--(.35,.13)--(1.13,.99);}}\newcommand{\surveyadj}{\tikz[x=.8ex,y=.8ex]{\draw[line width=.44pt] (0,0)--(1.1,0)--(.55,.99)--cycle;}}
 \newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\groupcite}[2]{\csname grp#1#2\endcsname}
