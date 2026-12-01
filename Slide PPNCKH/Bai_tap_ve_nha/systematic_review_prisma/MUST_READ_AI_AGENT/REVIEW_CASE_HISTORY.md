@@ -21,6 +21,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 13:35 | `34290ac` | Đưa đồng thuận và kiểm nguồn vào S2, hai bản IEEE và phụ lục. Mốc 48/88/0; kho RQ5 khi đó có 99 mục được tổng hợp. [HK-P02](#hk-p02), [HK-P07](#hk-p07), [HK-Q01](#hk-q01). |
 | 2026-12-01 13:45–13:51 | `826043c` → `b90dda6` | Làm rõ R0113; giữ R0090-Q05 ngoài tổng RQ5. Số RQ5 đổi 99 → 98, vẫn 36 bài đóng góp; PRISMA vẫn 48/88/0. [HK-Q02](#hk-q02). |
 | 2026-12-01 từ 13:57 | `732baf3` và lần bổ sung hồ sơ này | Đưa nguồn F21 và các vòng cũ vào sổ; đối chiếu F21 với `b90dda6`; ghi rõ phần đồng ý, phần cần phản biện và phần còn thiếu. [Chỉ mục F21](#chỉ-mục-f21), [HK-P01](#hk-p01), [HK-R03](#hk-r03). |
+| 2026-12-01 14:12 | Bản sửa trên nền `97e77b8` | Sửa Hình 1, mô tả 47 hồ sơ, Bảng VIII và trang của [57]. Kiểm hai bản IEEE và ZIP. [Đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21). |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -343,6 +344,8 @@ sổ chính.
 
 ## Chỉ mục F21
 
+[Xem kết quả đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21).
+
 Nguồn [F21, nhận xét về main_13.pdf](history/reviewer_feedback/main13-editorial-review.txt).
 Ngày của báo cáo và commit của bản reviewer xem chưa xác lập. Ngày đối chiếu
 là 01/12/2026; người kiểm là Codex; mốc kiểm là `b90dda6`. Cột việc đã làm
@@ -389,3 +392,33 @@ mới đạt một phần. Các khẳng định về tác giả, metadata ngoài
 chưa được kiểm vẫn có việc tiếp theo ở từng dòng. Các ưu điểm về số tập và
 độ phủ được giữ ở [mốc đối chứng](REVIEW_REGRESSION_REGISTER.md#số-đối-chứng-tại-mốc-khởi-tạo);
 số 99 trong F21 gắn với mốc `34290ac`, sau đó giảm còn 98 ở `b90dda6`.
+
+## Đối chiếu sau sửa F21
+
+Ngày kiểm 01/12/2026 14:12 (UTC+7). Người kiểm Codex. Nền Git `97e77b8`.
+Nguồn cho quyết định phạm vi là yêu cầu sửa F21 của tác giả. Bảng tại [chỉ
+mục F21](#chỉ-mục-f21) giữ kết luận ở mốc trước sửa. Dưới đây là kết quả
+mới và phần còn mở.
+
+| Mục F21 | PRISMA | Việc đã xử lý và căn cứ | Kết quả đối chiếu |
+| --- | --- | --- | --- |
+| 01 / HK-P01 | 16a–b | Sửa hai nguồn Hình 1 và dựng lại hình tiếng Anh. Đồng bộ checklist mục 16 và S4 với S2. | **PASS**. Hình 1 ở tr. 5 của cả hai bản ghi E6 (ngôn ngữ) = 1, không in E4. Đủ năm cặp E1=12, E2=29, E3=38, E6=1, E7=8, khớp §III-A tr. 4 và S2. PRISMA 48/88/0. |
+| 05 / HK-R03 | 8, 16a | Bổ sung cách hình thành 47 hồ sơ từ năm nhóm trong S4. Đồng bộ checklist mục 8. | **PASS**. §II-C bản Anh tr. 2 và bản Việt tr. 3 đều ghi 6+4+16+9+12 và 45 quyết định thống nhất trong thảo luận. S4 vẫn phân biệt 19/26/2 khi thảo luận và 19/28/0 sau xác minh. |
+| 06–08 / HK-R04 | 8, 16b | Nêu ba ca trong bảng và R0238 E2 → E3 ngoài bảng. Nối R0157 và R0113 với thư mục, đánh dấu R0028 và R0081. | **PASS**. §III-A tr. 4 và Bảng VIII tr. 16 ở hai bản khớp S4. Bảng có chín hàng, hai dấu xác minh sau thảo luận và hai trích dẫn [57], [31]. |
+| 30 / HK-V08 | Không đổi mục báo cáo | Thêm pp. 1–7 cho [57], DOI `10.1145/3769102.3774247`. [Metadata do ACM gửi Crossref](https://api.crossref.org/works/10.1145/3769102.3774247) ghi 1–7. PDF nguồn có bảy trang. | **PASS**. Cả hai danh mục tr. 18 hiển thị pp. 1–7 cùng DOI cũ. Trích dẫn giữ số. |
+| 02–04 / HK-P07, HK-Q02 | 5, 10a, 16b, 19, 23b | Giữ quyết định đưa R0113 vào theo S2 và phiếu R1/R2. [Trang nhà xuất bản](https://ajaccm.com/journal/index.php/ajaccm/article/view/771) xác nhận bài, tập, số và trang, chỉ hiển thị tiền tố DOI. | **PASS** về phạm vi sửa. S2 giữ nguyên từng byte, cả năm mục R0113 vẫn ngoài số đếm RQ5. Chưa xác minh DOI cấp bài hoặc hồ sơ phản biện riêng. |
+| HK-V10 | 24, 27 | Cập nhật bản đóng gói của hai PDF, các nguồn đã đổi, checklist và S4. Giữ cấu trúc 112 tệp và tính lại SHA-256. | **PASS**. Khớp 111/111 mã băm, gồm S2 đúng từng byte. Hai bản dựng lại từ ZIP khớp bản đi kèm về văn bản, ảnh render và liên kết trên 18/18 trang mỗi bản. |
+
+Mục F21.09 vẫn được giải trình ở §VI-D và S4. Hồ sơ cho biết hai người
+đọc độc lập, còn thiếu các cặp quyết định trước đối chiếu có thể xác minh.
+Mục F21.10 chờ thông tin tác giả và tuyên bố. Kết luận từng lỗi dàn trang
+F21.11–29 ở [chỉ mục F21](#chỉ-mục-f21) giữ theo phạm vi kiểm đã ghi. Đợt
+này xử lý các mục được yêu cầu, chưa chốt bản để nộp.
+
+SHA-256 của các đầu ra đã kiểm, tương đối từ [thư mục IEEE](../manuscript/ieee_journal/):
+
+```text
+a95db182b8157dd00b38a57879ed5da8f41cee8450dc8339f8424d76cd0af57b  main.pdf
+022141881b6d80c9ee832ff6450a8f7ac3c7e85e4f06f80831b2718eef56c2ff  main_vi.pdf
+800bd498290f50d5d42314eabf574c1d82d35d242c11bbb2c43e459a689c9d8a  HK261_IEEE_S1-S4.zip
+```
