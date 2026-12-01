@@ -6,9 +6,11 @@ Scope applies to the HK261 systematic review in this project directory.
 
 The final HK261 manuscript must report a systematic review in accordance with
 [PRISMA 2020](https://www.prisma-statement.org/prisma-2020). This is the project's
-highest scientific reporting criterion. Apply it across journal templates and in
-both language editions. Fit formatting and editorial preferences around the
-required disclosures, using the supplement where appropriate.
+highest scientific reporting criterion. Apply it to the English manuscript
+across journal templates. A Vietnamese reading copy carries over the reporting
+and disclosures from the approved English manuscript. Fit formatting and
+editorial preferences around the required disclosures, using the supplement
+where appropriate.
 
 Before proposing, accepting, changing, deferring, or rejecting any substantive
 change or review comment, identify the affected PRISMA item or subitem and the
@@ -47,10 +49,12 @@ English and Vietnamese versions.
 
 ## PRISMA 2020 release gate
 
-Run this check before designating either manuscript edition as final or ready
-to submit. Save the audit with the versioned release evidence in the repository.
+Run this check before designating the English manuscript as final or ready to
+submit. Save the audit with the versioned release evidence in the repository.
 Include the [wording and evidence check](#wording-and-evidence-in-all-manuscript-content)
-in the audit of both editions and their supplements.
+in the audit of the English manuscript and its supplements. When producing a
+Vietnamese reading copy, check its fidelity against the approved English
+manuscript and its reported evidence.
 
 **Required human source verification.** A human reviewer must directly check
 all quantitative data and core classifications against the original PDFs.
@@ -64,18 +68,18 @@ until the records support a claim of complete human verification.
 
 1. Check all 27 main items and their subitems against the
    [official expanded checklist](https://www.prisma-statement.org/prisma-2020-checklist).
-   Verify each applicable statement against the compiled PDFs or the supplements
-   supplied with them. Record the item, status, and page, section or supplement
+   Verify each applicable statement against the compiled English PDF or the supplements
+   supplied with it. Record the item, status, and page, section or supplement
    locator. Give a reason and locator for each limitation, unperformed method or
    inapplicable item. Keep unresolved evidence distinct from inapplicability.
-2. Check the abstract in each language against all 12 items of the
+2. Check the English abstract against all 12 items of the
    [PRISMA 2020 abstract checklist](https://www.prisma-statement.org/abstracts).
-   Verify that the abstracts, main text and supplements agree on scope, methods,
+   Verify that the abstract, main text and supplements agree on scope, methods,
    counts, outcomes and limitations.
 3. Verify the [PRISMA flow diagram](https://www.prisma-statement.org/prisma-2020-flow-diagram)
    against the reconciled ledger and exclusion reasons. Check records, reports
-   and studies separately, and reconcile counts across the diagram, both
-   manuscripts and the released supplements. Verify that the exact executed
+   and studies separately, and reconcile counts across the diagram, the English
+   manuscript and the released supplements. Verify that the exact executed
    searches, their dates and filters, screening and extraction roles, and
    declared data or code access are traceable from the package.
 4. Record PASS or FAIL for each check. Fix applicable reporting omissions,

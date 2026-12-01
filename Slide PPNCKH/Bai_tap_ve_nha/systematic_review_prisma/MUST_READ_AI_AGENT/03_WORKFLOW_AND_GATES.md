@@ -36,7 +36,7 @@
 | Synthesis | Every RQ claim maps to accepted included-study evidence; heterogeneous outcomes are not pooled without compatibility/variance |
 | Manuscript | Methods-Results-Discussion-Introduction agree; Title/Abstract/Keywords updated after substantive changes |
 | Integrity/build | Zero placeholders/unverified citations/fabricated values; LaTeX builds; PDF pages inspected |
-| PRISMA 2020 release | Checklist, abstract and flow diagram verified against the exact final PDFs and supplements under the [release gate](PRISMA_2020_RULE.md#prisma-2020-release-gate) |
+| PRISMA 2020 release | Checklist, abstract and flow diagram verified against the final English PDF and supplements under the [release gate](PRISMA_2020_RULE.md#prisma-2020-release-gate) |
 | Author approval | Authors, order, affiliations, email, contributions, declarations, and final text approved |
 | Submission | Live route verified; submitted files/metadata match; manuscript ID and receipt archived |
 | Course evidence | Correct recipient, subject, name, student ID, manuscript ID, and receipt forwarded |
@@ -64,11 +64,16 @@ measurements agree. Never repair a scientific mismatch only by rewriting prose.
 
 ## Manuscript copyedit with Humanizer
 
-After drafting or revising HK261 prose in either language, read and apply the
-repository's `.agents/skills/humanizer/SKILL.md` before finalizing the text.
-Review the surrounding section for context and edit only the prose authorized
-in the task brief. Keep the existing wording wherever it is clearer, more
-idiomatic for the publication language, or more precise.
+Draft and revise HK261 in English. After drafting or revising English prose,
+read and apply the repository's `.agents/skills/humanizer/SKILL.md` before
+finalizing the text. Review the surrounding section for context and edit only
+the prose authorized in the task brief. Keep existing wording wherever it is
+clearer or more precise.
+
+When the author requests a refreshed Vietnamese reading copy, translate the
+approved English manuscript and check the translation for fidelity. Send any
+proposed scientific or editorial change through the English revision process
+first, then reflect the approved result in the translation.
 
 Check each proposed edit against the draft and the evidence. Preserve domain
 terms, definitions, labels and acronyms, measured values and units, denominators,
@@ -104,10 +109,12 @@ For every material change:
 
 ## Manuscript edit scope and independent check
 
-Apply this check to every HK261 paper revision in either language, including
-copyedits and changes introduced through shared LaTeX inputs, tables, figures,
-data, citations or supplements. The task owner records the scope brief with
-the [review history](REVIEW_CASE_HISTORY.md#phạm-vi-sửa-và-kiểm-tra-độc-lập)
+Apply this check to every HK261 English paper revision, including copyedits
+and changes introduced through shared LaTeX inputs, tables, figures, data,
+citations or supplements. For a requested Vietnamese translation refresh,
+apply the scope check to fidelity against the approved English.
+
+The task owner records the scope brief with the [review history](REVIEW_CASE_HISTORY.md#phạm-vi-sửa-và-kiểm-tra-độc-lập)
 and includes it in the implementer's assignment before editing. Give the
 independent subagent the same brief verbatim, with the baseline and candidate.
 

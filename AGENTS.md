@@ -19,7 +19,7 @@ finalize HK261 in either language. Every substantive statement must reflect its
 supporting evidence and the verification actually performed, including in
 abstracts, titles, headings, tables, figures, captions and supplements.
 
-Before finalizing any new or revised HK261 manuscript prose, apply the
+Before finalizing any new or revised HK261 English manuscript prose, apply the
 [project-local Blader Humanizer](.agents/skills/humanizer/SKILL.md) to the
 authorized text. Follow the [manuscript copyedit workflow](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md#manuscript-copyedit-with-humanizer)
 to preserve domain terminology, technical context and the force of every claim.
@@ -153,7 +153,15 @@ declines or defers those tasks.
 
 ## English and Vietnamese manuscript deliverables
 
-For every academic paper drafted or revised in this repository, deliver two
+For HK261, English is the sole source for manuscript drafting, scientific and
+editorial revisions, and submission. Make manuscript improvements in English.
+The Vietnamese PDF is a reading copy for the author, translated from the
+approved English version. Refresh it when the author requests an updated
+translation. Use the approved English as the source of any correction and
+check the translation for fidelity to its terminology, figures, citations,
+claims, and disclosures.
+
+For other academic papers drafted or revised in this repository, deliver two
 separate, complete versions, one in English and one in Vietnamese. Keep the
 English entry point as `main.tex` and `main.pdf`, and use `main_vi.tex` and
 `main_vi.pdf` for the Vietnamese version. Build and check both PDFs for each
