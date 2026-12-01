@@ -669,3 +669,26 @@ LOCKED: Bản Việt, S1–S3, workbook gốc, CSV lịch sử, dữ liệu và 
 - **Còn chờ tác giả.** Tạp chí đích, thông tin và vai trò tác giả, tài trợ/hỗ trợ, xung đột lợi ích và đầu mối/quyền cung cấp hồ sơ hạn chế. Việc tiếp xúc tác giả nghiên cứu gốc và số người trích xuất mỗi bài chỉ được bổ sung nếu có xác nhận hoặc hồ sơ.
 
 SHA-256 ứng viên: PDF `d5cecf0615cff0d2a00cc30a0190cb5a36dcaf6acb31874b85bf8c2cf1ef7ca2`, ZIP `031c493695b5ecaaa1a27e3166ce779a9b16ea4c6934e7be2ebf5e5a7a4c547d`, CSV `c36cfdb2e660456e173de8064da0e761c84fa3ad2102baa289057c126d9e5288`.
+
+## Kiểm chứng từng mục trước khi nộp bản IEEE Anh a35fc8d
+
+Tác giả yêu cầu làm ngay các mục có đủ căn cứ, rà độc lập rồi gửi commit duyệt.
+
+```text
+BASELINE: a35fc8db47577d0fcdf859a58ca4ea71dde9f70d. PRISMA items 2, 9–10, 16b, 17–19 and 27.
+ALLOWED_EDITS:
+- EN sections/en/abstract.tex, the R0092 deadline comparison only: show the percentage unit over both mean and SD, describe DDCI and Comm-Min, preserve both values, the two-UAV VGG-16 setting and all 30 common-seed episodes.
+- EN sections/en/introduction.tex, §I-B paragraph beginning “Ren et al.”: expand the first body use of DNN.
+- supplement_s4.md, joint re-review rows R0028 and R0081: add bibliographic citations to the excluded reports and preserve E3/E7. In Human verification coverage, link and explain the index and explicitly record a workbook-to-manuscript discrepancy if found.
+- human_source_verification_index.csv: link 98 retained RQ5 entries, 9 contrasts, coding checks on 48 studies and 480 D01–D10 judgments to workbook rows, recorded reviewer and date, PDF locator and verdict. Mark any identified discrepancy without silently changing locked material.
+- prisma_2020_checklist.md: sync 9, 16b and 27.
+ALLOWED_SYNC: compile main.pdf in English and refresh the ZIP with the five affected files plus the new CSV, ZIP entry-point README link and SHA256SUMS. Update REVIEW_CASE_HISTORY.md and required project state/event/decision records. Correct affected page anchors only if pagination changes.
+LOCKED: S2, PRISMA 48/88/0, Vietnamese sources and PDF, S1/S3, original workbooks, archived agreement CSV and κ, results and values, existing AI disclosure, tables, figures, shared BibTeX and all unlisted source content.
+```
+
+- **Đánh giá và xử lý.** Đồng ý làm rõ đối sánh R0092 trong Abstract, khai triển DNN ở §I-B và thêm hồ sơ thư mục R0028/R0081 ở S4 theo mục 16b. Giữ phạm vi, số liệu và quyết định đủ điều kiện. Chỉ mục mới gồm 737 dòng: 98 mục RQ5, 9 đối sánh, 54 lượt kiểm về kiến trúc, 96 lượt kiểm về đánh giá và 480 phán định D01–D10. Hai nhóm mã hóa cùng bao phủ 48 nghiên cứu.
+- **Kiểm độc lập lúc `2026-12-01T16:28:10+07:00`.** `ieee_final_evidence_scope` trả **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Subagent đối chiếu cả 737 dòng với các ô trong phiếu và kiểm 135 checksum trong ZIP, PDF Anh, hai trích dẫn 16b và các bất biến.
+- **Kiểm sau sửa.** Bản dựng từ checkout và ZIP có văn bản và ảnh render khớp cả 18 trang. Không có tham chiếu hoặc trích dẫn chưa định nghĩa ở lượt biên dịch cuối. Bảy kiểm thử PRISMA và 15 kiểm thử đối chiếu phạm vi đạt. S2, Hình 1, PRISMA 48/88/0, CSV κ và PDF Việt giữ nguyên.
+- **Còn mở trước khi nộp.** Bảng III của R0157 ghi YOLOv3-tiny và CNN image filtering. Phiếu R1/R2 và PDF gốc (trang vật lý 3–6, Hình 4, §4.2) ghi YOLOv5 để phát hiện người và ResNet để tránh va chạm và dự đoán hướng lái. Chỉ mục và S4 ghi chênh lệch, giữ nguyên Bảng III theo phạm vi duyệt. Các khai báo tác giả và điều kiện truy cập vẫn chờ xác nhận.
+
+SHA-256 ứng viên: PDF `e7ff935475aacc1f82e0deb62afa3de6ec9a4ca6a1440d4e62827f9f252d005f`, ZIP `1c6ba0c280e9464687d60f40f067195ff811be10a8d02d0fdd1ea133bf52fe9b`, chỉ mục `9fcc0c6b10f76c33b05652226fbc26fbe8098b415e321cf28f77645062cab922`.

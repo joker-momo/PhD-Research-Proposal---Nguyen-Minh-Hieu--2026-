@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T16:13:43+07:00",
+  "updated_at": "2026-12-01T16:28:10+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_prisma_readiness_pending_local_approval",
-    "summary": "The bounded English IEEE PRISMA reporting revision was verified. The archived-form agreement is reproducible from the portable CSV. S2 and PRISMA 48/88/0 are unchanged. Submission declarations and access decisions still require author confirmation."
+    "status": "ieee_final_evidence_pending_local_approval",
+    "summary": "The scoped IEEE English revision links the active synthesis to human verification records, cites two borderline exclusions, and clarifies the abstract and DNN. S2 and PRISMA 48/88/0 are unchanged. The R0157 Table III wording discrepancy and author declarations remain open for submission."
   },
   "task": {
-    "task_id": "hk261-ieee-prisma-readiness",
+    "task_id": "hk261-ieee-final-evidence",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T16:05:42+07:00",
-    "completed_at": "2026-12-01T16:13:43+07:00",
-    "updated_at": "2026-12-01T16:13:43+07:00",
-    "decision_id": "hk261-ieee-prisma-readiness-v1",
+    "started_at": "2026-12-01T16:23:41+07:00",
+    "completed_at": "2026-12-01T16:28:10+07:00",
+    "updated_at": "2026-12-01T16:28:10+07:00",
+    "decision_id": "hk261-ieee-final-evidence-v1",
     "checkpoint_path": "manuscript/ieee_journal/main.pdf"
   },
   "next_task": {
-    "task_id": "hk261-ieee-prisma-readiness-closeout",
+    "task_id": "hk261-ieee-final-evidence-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
     "action": "Await author approval of the exact local task commit.",
-    "acceptance": "Merge the approved commit locally, verify the English PDF, agreement CSV, checklist and package, then remove the merged worktree and branch. Preserve S2 and PRISMA 48/88/0."
+    "acceptance": "Merge the approved commit locally and verify the English PDF, item-level evidence index, checklist and S1–S4 package. Preserve S2 and PRISMA 48/88/0. Clean up the merged task branch and worktree."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2036,7 +2036,9 @@
       }
     }
   },
-  "blockers": [],
+  "blockers": [
+    "Submission evidence gate: the R0157 Table III workload must be reconciled with the verified YOLOv5 and ResNet evidence. The current scoped revision records the discrepancy in S4 and the verification index."
+  ],
   "user_confirmation_required": [
     "Verified author order, consent, HCMUT email, affiliations and identifiers.",
     "Contributions, funding, conflicts, data availability and AI disclosure.",
