@@ -902,3 +902,19 @@ LOCKED: other LaTeX sources, tables, figures, references, claims, AI disclosure 
 - Dùng Scientific Writing để giữ mức xác nhận của từng khai báo, rồi dùng Humanizer để rút gọn câu chờ xác nhận. Bản Việt dịch theo bản Anh. Nội dung về dữ liệu và việc sử dụng AI giữ nguyên.
 - Checklist chỉ đổi tên vị trí ở mục 25–27. Cả sáu nhãn cùng nằm ở tr. 16 bản Anh và tr. 17 bản Việt. S4 vẫn dẫn đúng vị trí. Hai lượt dựng độc lập từ ZIP khớp 37 trang về lớp chữ, ảnh dựng và trang đích điều hướng. Bản Anh và bản Việt đều giữ 57 tham khảo và các liên kết ra ngoài.
 - Kiểm độc lập lúc `2026-12-01T21:13:02+07:00`, subagent `declaration_scope`, SHA-256 diff `8fbee5c22e68f40553a6c4c27ff40624ff98d4bdb153c4dca98e9fbee8524547`. **PASS đủ yêu cầu**, **PASS đúng phạm vi**. So bản dựng Poppler, kiểm đủ các tệp thay đổi và xác nhận bảy bản sao cập nhật trong ZIP. Gói giữ 136 thành viên và 135 SHA-256 hợp lệ. S2 và sổ PRISMA khớp từng byte với nền, 48/88/0. Bảy kiểm thử đối chiếu PRISMA đạt.
+
+### Thêm lời cảm ơn do tác giả xác nhận
+
+- Tiếp tục trên cùng nhánh lúc `2026-12-01T21:15:49+07:00`.
+
+```text
+BASELINE: 71554ab4c2a17612cdf4bfa218c5372dc10d195a. Author supplied institutional acknowledgment, PRISMA 25.
+ALLOWED_EDITS:
+- A1 | sections/en/acknowledgment.tex | Acknowledgments paragraph only | replace pending note with author's exact sentence, using normal LaTeX nonbreaking spacing for institutional abbreviations if needed.
+- A2 | sections/vi/acknowledgment.tex | Lời cảm ơn paragraph only | translate A1 without assigning a type of support or a sponsor role.
+ALLOWED_SYNC: checklist item 25 note and true displaced locators only; two PDFs; same-inventory S1–S4 ZIP and manifest; review history and automation decision log.
+LOCKED: AI disclosure, funding declaration, remaining sources and study data, S2, and PRISMA 48/88/0.
+```
+
+- Scientific Writing và Humanizer giữ nguyên câu tác giả cung cấp và mức xác nhận về hỗ trợ. Bản Việt chuyển ngữ từ câu đó. Checklist mục 25 ghi nhận lời cảm ơn, còn tài trợ và vai trò nhà tài trợ vẫn chờ xác nhận. Mục 24 và 27 trỏ sang trang thực tế sau khi dàn lại.
+- Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:17:38+07:00`, SHA-256 diff `c85c6bf824f33c5af66b3faf1288aa43cfd2375689c9bdbace678f9107626ab5`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Kiểm bản Anh trang 16, bản Việt trang 17, 136 thành viên ZIP, 135 mã SHA-256, AI và tài trợ giữ nguyên, S2 và PRISMA 48/88/0. Bảy kiểm thử PRISMA đạt.
