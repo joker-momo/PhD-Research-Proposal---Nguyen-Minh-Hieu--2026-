@@ -936,3 +936,24 @@ LOCKED: all other prose, title, evidence and screening roles, acknowledgment wor
 
 - Nguồn đơn vị: trang bìa đề cương trong repo (`sections/frontmatter/titlepage.tex`) và các trang HCMUT của [Bộ môn Công nghệ phần mềm](https://cse.hcmut.edu.vn/bo-mon-cong-nghe-phan-mem) và [Bộ môn Kỹ thuật Máy tính](https://cse.hcmut.edu.vn/en/bo-mon-ky-thuat-may-tinh). Giữ cách ghi tên và email theo tác giả cung cấp. Dùng mẫu chú thích đơn vị của [IEEE Editorial Style Manual](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Editorial-Style-Manual-for-Authors.pdf). Hieu là tác giả liên hệ dự kiến. Scientific Writing và Humanizer giữ phần đóng góp giới hạn ở sàng lọc và đối chiếu nguồn đã có hồ sơ; các vai trò khác và duyệt bản cuối chờ xác nhận.
 - Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:33:36+07:00`, SHA-256 diff `0b3a3682691063e07e341c8dfe57c63f0429cd9c0fd9a33050abc5f05e029d25`. Lượt đầu phát hiện đầu checklist còn ghi 18 trang. Lượt cuối **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Cả hai PDF 19 trang, đủ tên, đơn vị và ba email có liên kết. Bản dựng lại từ ZIP khớp 38 trang về lớp chữ, ảnh và đích trang PDF. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2, sổ số lượng và PRISMA 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt.
+
+
+### Chốt xung đột lợi ích và cách yêu cầu dữ liệu
+
+- Tiếp tục lúc `2026-12-01T21:56:14+07:00` theo chỉ dẫn của tác giả sau lượt rà PRISMA. Đồng ý dùng câu khai báo ở ảnh cho mục 26 và tiếp nhận yêu cầu dữ liệu qua tác giả liên hệ cho mục 27. Mã theo dõi HK-X01.
+
+```text
+BASELINE: 2c6528fbbd92a5a6b468cca69ef42808b6c0ebcc. HK-X01, PRISMA 26 and 27, author instruction after the checklist audit.
+ALLOWED_EDITS:
+- D26-EN | IEEE sections/en/declarations.tex | Conflicts of Interest | use the exact sentence in the supplied image declaring no conflict of interest.
+- D27-EN | IEEE sections/en/declarations.tex | Data Availability Statement | add a request route through the corresponding author for project-held materials, subject to existing access terms.
+- D26-VI/D27-VI | IEEE sections/vi/declarations.tex | Xung đột lợi ích and Tuyên bố về dữ liệu sẵn có | translate the two English updates without broadening access.
+- C26/C27 | IEEE prisma_2020_checklist.md | items 26 and 27 | mark reported, record the declaration and access route with the existing restrictions.
+- S27 | IEEE supplement_s4.md | introductory publisher-PDF paragraph | record the matching request route and preserve report access terms.
+ALLOWED_SYNC: two IEEE PDFs, same-inventory S1–S4 ZIP and SHA256SUMS, this review history and automation decision log.
+LOCKED: all other sources and content, funding, author contributions, AI declaration, all underlying evidence and decisions, S1–S3 (including S2), and PRISMA 48/88/0.
+```
+
+- Scientific Writing giữ đúng hai xác nhận của tác giả và điều khoản truy cập nguồn. Humanizer giữ nguyên câu mục 26 theo mẫu và dùng một câu trực tiếp cho cách gửi yêu cầu ở mục 27.
+- Kiểm sau sửa: mục 26 và 27 khớp giữa PDF Anh tr. 16, PDF Việt tr. 17, checklist và S4. Hai bản dựng từ ZIP khớp đủ 38 trang về lớp chữ và ảnh. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2 và Hình 1 cùng sổ đếm PRISMA giữ nguyên 48/88/0. Bảy kiểm thử đối chiếu đạt.
+- Kiểm độc lập ghi lúc `2026-12-01T22:03:41+07:00`. Lượt đầu `prisma26_27_scope` dừng vì chưa có kết quả. Lượt thay thế `declaration_verify` kiểm SHA-256 diff `d5384d86d530201dd05e5b7b40fdbe196a53d21668378a7824721c30e8086645`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Bản Anh chỉ đổi lớp chữ tr. 16. Bản Việt dàn lại phần cuối tr. 17–19 và giữ đủ 57 tham khảo. Sau lượt kiểm chỉ bổ sung kết quả vào nhật ký.

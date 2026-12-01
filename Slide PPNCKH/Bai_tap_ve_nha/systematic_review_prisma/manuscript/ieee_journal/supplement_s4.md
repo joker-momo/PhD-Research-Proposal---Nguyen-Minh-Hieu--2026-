@@ -11,7 +11,7 @@ Unless specified otherwise, page references are one-based physical pages of the 
 
 The archive rebuilds both IEEE PDFs from the supplied LaTeX and provides the analysis ledgers for tracing results. The upstream Python commands in `build_technical_survey.py` and `build_editorial_evidence.py` require the full repository checkout and their historical Springer paths and inputs.
 
-Publisher PDFs are identified by report ID and physical locator. Access to the original reports is subject to their distribution terms. The package includes the CC BY 4.0 ACM MobiSys version of R0308 for the [eligibility check documented below](#joint-r1r2-re-review-on-1-december-2026).
+Publisher PDFs are identified by report ID and physical locator. Access to the original reports is subject to their distribution terms. Readers may request project-held materials from the corresponding author, subject to applicable access restrictions. The package includes the CC BY 4.0 ACM MobiSys version of R0308 for the [eligibility check documented below](#joint-r1r2-re-review-on-1-december-2026).
 
 ## Protocol changes and follow-up
 
