@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:15:54+07:00",
+  "updated_at": "2026-12-01T10:33:35+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
     "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows and reviewer checks for all 460 appraisal judgments. Both IEEE editions and Supplements S1–S4 were verified. Item-level appraisal verifier metadata and submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-appraisal-review-workbook",
+    "task_id": "hk261-ieee-screening-coding",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T10:13:55+07:00",
-    "updated_at": "2026-12-01T10:15:54+07:00",
-    "completed_at": "2026-12-01T10:15:54+07:00",
-    "decision_id": "hk261-appraisal-review-workbook-v1",
-    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx"
+    "started_at": "2026-12-01T10:29:34+07:00",
+    "updated_at": "2026-12-01T10:33:35+07:00",
+    "completed_at": "2026-12-01T10:33:35+07:00",
+    "decision_id": "hk261-ieee-screening-coding-v1",
+    "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-identity",
@@ -1719,6 +1719,37 @@
       "domains": 10,
       "relative_pdf_links_verified": 460,
       "reviewer_date_pairs_blank": 460
+    },
+    "ieee_screening_coding_clarification": {
+      "base_commit": "752dc5d",
+      "prisma_items_affected": [
+        2,
+        8,
+        13
+      ],
+      "record": "manuscript/ieee_journal/supplement_s4.md",
+      "post_comparison_eligibility_differences": 6,
+      "post_comparison_exclusion_code_differences": 9,
+      "independent_agreement_reported": false,
+      "protected_prisma": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "archive_payload_hashes_verified": 102,
+      "rendered_pdf_pages_verified": 35,
+      "pdfs": {
+        "en": {
+          "path": "manuscript/ieee_journal/main.pdf",
+          "pages": 17,
+          "sha256": "5f1f8e7a3afd55aadcd88149755866e74d955e555bc7fe5b535660da599e4b9c"
+        },
+        "vi": {
+          "path": "manuscript/ieee_journal/main_vi.pdf",
+          "pages": 18,
+          "sha256": "fc461758d2507c3bcea06365105f21092540428a73f4cab803219f92041dcefb"
+        }
+      }
     }
   },
   "blockers": [],

@@ -214,6 +214,19 @@ The indexes record evidence locations and AI-assisted checks. A completed workbo
 | §V-C, pp. 10, 13–14 (RQ5) | [RQ5 source map](../../restart_2026_11_26/synthesis/final_46/rq5_claim_sources.csv) and the contrast map above. The 97 entries, 51 matched entries and nine illustrative contrasts describe different selections. |
 | §II-C, §III-A and §VI-D, pp. 2–4 and 15 | See the screening workflow below and [S2 reviewer roles](../sn_computer_science/supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities). Table VIII summarizes documentation from the original eligibility audit. The [later form comparison](#post-reconciliation-screening-form-comparison) describes the two submitted forms separately. The two AI-assisted evidence forms record source checks for the included studies. Independent duplicate extraction remains undocumented. See the acknowledgment on p. 16 for the AI-use disclosure. |
 
+## Primary coding boundaries
+
+Section II-E defines the reporting unit for the primary codes used in Tables II–IV and Figs. 2 and 4. These examples explain the existing assignments. The primary codes and group counts were retained.
+
+| Boundary case | Primary code and evidence |
+| --- | --- |
+| R0075 [35], CIDER | Trace/profile. Original physical pp. 8–9 and Table I use Jetson TX2 compute profiles as simulation inputs with modeled radio links. |
+| R0063 [47] | Bench/emulation. Original physical pp. 11–12, §5.1, describe separate inference deployment on workstation and embedded hardware. The scenario and link tests use simulation. |
+| R0090 [52], AeroAgriNet | Bench/emulation at study level. Original physical pp. 4–6, §V, describe both prototype and simulation. Fig. 5 labels 91% task completion at 20 UAVs. Its test setting remains unclear. |
+| R0137 [54] | Bench/emulation. Original physical pp. 10–11, §V-A and Tables II–IV, report a three-UAV testbed and physical measurements used to parameterize simulation. The communication model uses probabilistic path loss. |
+| R0118 [9], NetMoE | Learning-led for expert routing. Original physical pp. 7–8 distinguish the per-step trajectory planner from the PPO router. Pp. 13–14, §VI-E and Table IX, compare routers under the same planner. |
+| R0095 [37], PPO-DMCP | Hybrid. Original physical pp. 5–8, §§3.4–4 and Algorithm 1, link the cache heuristic to PPO outputs and feed cache and delay observations back into the decision process. |
+
 ## Post-reconciliation screening-form comparison
 
 The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each reviewer directly opened and read all 136 original PDFs and recorded eligibility judgments. R1 confirmed that R2 did not consult S2 during screening. R1 finalized eligibility. R1 subsequently confirmed in the HK261 chat that the two reviewers read and decided independently, without viewing each other’s decisions or discussing reports before their individual judgments. The abstracts and Section II-C report that workflow. The confirmed R2 workbook remains post-comparison. These full-text screening forms are separate from the R1 and R2 extraction and source-verification forms for included studies.
@@ -224,9 +237,9 @@ The lead reviewer confirmed on 30 November 2026 that R2 was a colleague. Each re
 | Initial R2 full-text screening form | Form received on 28 November 2026 and preserved as originally submitted. The [historical 136-row comparison CSV](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/r1_r2_comparison.csv) uses this version. |
 | Author-confirmed R2 full-text screening form | Workbook dated 30 November 2026 and labeled post-comparison. It records 136 unique report IDs, 46 inclusions, 90 exclusions and zero deferrals, with reasons and PDF locators for all rows. Reviewer contact and locked paired pre-comparison decisions remain undocumented. R1 confirmed that neither reviewer saw the other reviewer’s decisions before deciding. Exposure to AI suggestions before comparison could not be reconstructed. |
 
-S2 and S3 retain their descriptions of the original audit and the earlier evidence state. The later R1 attestation above documents the full-text review process. The paired pre-comparison decisions are unavailable in the verified archive.
+S2 and S3 retain their descriptions of the original audit and the earlier evidence state. The later R1 attestation above documents the full-text review process. The verified archive does not establish paired pre-comparison decisions for an agreement estimate. Independence from the other reviewer’s decisions and exposure to AI suggestions are separate questions. The 126 reports in Table VIII lack a separate author entry in the initial AI-assisted audit. This count describes that audit’s documentation.
 
-The later audit of the confirmed R2 workbook against the earlier S2 register identified six disposition differences and nine primary-exclusion-code differences. The lead reviewer resolved all 15 using R1. The final S2 dispositions stayed the same. Three primary exclusion reasons changed, with sources in the [reason-update register](../sn_computer_science/s2_author_reason_updates.csv). PRISMA remains 46 included, 90 excluded and zero awaiting classification.
+The later audit of the confirmed R2 workbook against the earlier S2 register identified six disposition differences and nine primary-exclusion-code differences. The six disposition differences and the nine exclusion-code differences concern 15 distinct reports. R1 alone resolved these reports using the archived R1 decisions. The final S2 dispositions stayed the same. Three primary exclusion reasons changed, with sources in the [reason-update register](../sn_computer_science/s2_author_reason_updates.csv). PRISMA remains 46 included, 90 excluded and zero awaiting classification.
 
 The original forms and attestations are retained in the project under `restart_2026_11_26/synthesis/final_46/human_review_packet/`. The source notes are `R1/submitted/README.md`, `R2/submitted/R2_fulltext_review_provenance_2026-11-30.md`, and `submitted_pair_comparison/R2_vs_S2_pdf_audit_2026-11-30.md`.
 
