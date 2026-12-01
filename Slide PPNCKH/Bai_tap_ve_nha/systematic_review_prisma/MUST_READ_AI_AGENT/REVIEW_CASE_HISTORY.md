@@ -723,3 +723,24 @@ LOCKED: PRISMA and reconciled 48/88/0, S1–S3 including S2 files, archive scree
 - **Còn mở trước khi nộp.** C3 (sàng lọc DistInference), phần xác minh phản biện cấp bài của R0113 trong C4, C5 (kiểm độc lập vòng tiêu đề/tóm tắt), M3 (các vị trí truy xuất và bản IEEE của R0170) và khai báo tác giả. Lượt này giữ nguyên tập nghiên cứu.
 
 SHA-256 ứng viên: PDF `d942ea4b7347a76e896561b4a891d168d188d0133c1d572222ae70d34f47481f`, ZIP `ca0d2aaafe326db1da89ecf8573ed24a216b41b1f7ee185a2345aac6dc74a90b`, chỉ mục `f0116d1513a8fc66cc3b6485faf616e1a5621e2f2eb7ac8e0c3d4059ccde1a35`.
+
+
+## F25 · Khả năng truy cập dữ liệu và minh chứng R0113
+
+Tác giả duyệt tích hợp 7589151 vào main local, rồi giao sửa Data Availability và câu R0113 ở §V-C. [Nhận xét gốc](history/reviewer_feedback/ieee-post-f24-editorial-review.txt). Đồng ý diễn đạt lại nơi lưu hồ sơ và giải thích vì sao gói cung cấp R0308. Giữ giới hạn truy cập hiện hành. Đồng ý nêu lý do giữ năm mục R0113 ngoài tổng RQ5, dựa trên trang gốc và quy tắc RQ5 hiện hành.
+
+```text
+BASELINE: 7589151ee0ccb5ff136bb2343d2073f3b73ffb. F25, follow-up to the editorial comments and author-approved scope. PRISMA 19 and 27.
+ALLOWED_EDITS:
+- DA | EN sections/en/declarations.tex | Data Availability only, sentences after the existing supplement inventory | say authors retain raw exports, original screening workbooks and internal records; preserve access terms; explain that the supplied CC BY 4.0 R0308 accompanies the eligibility check documented in S4 | PASS if these facts are explicit and no access offer, public deposit or DOI is introduced.
+- R0113 | EN sections/en/evaluation.tex | Section V-C, paragraph ending with limitations on cross-study comparisons, two adjacent sentences beginning 'We held the numerical results' | consolidate as one sentence naming R0113, all five held ledger entries and the missing simulation/HIL assignment, with Table 3 latency as example | PASS if all five remain outside the 98 and wording matches the original PDF and ledger.
+ALLOWED_SYNC: supplement_s4.md only opening PDF availability note and R0113 paragraph under Numerical evidence from the two additions; checklist page locators only if pagination changes; main.pdf English build; current S1-S4 ZIP same members, refresh changed source/S4/PDF and SHA256SUMS, plus checklist only if a locator changed. Record brief, evidence, and independent verdict in REVIEW_CASE_HISTORY.md; index and archive original reviewer note if not already archived; update current_state.json, events.jsonl and automation/decision_log.jsonl. Derived pagination and wrapping allowed.
+LOCKED: S2, PRISMA 48/88/0, S1, S3, Vietnamese sources and PDF, screening records, study/coding/outcome ledgers, quantitative results, original PDF evidence, authorship declarations, AI disclosure, figures, tables, bibliography and all other manuscript prose. R0113 eligibility and DOI status stay as documented.
+```
+
+- **Tích hợp bản nền.** Tác giả duyệt `7589151`. Đã fast-forward main local, kiểm PDF, checklist và gói S1–S4, rồi xóa nhánh và worktree đã duyệt. Bản F25 đi trên nhánh riêng.
+- **Xử lý và đối chiếu.** Data Availability (PDF Anh tr. 16) ghi rõ tác giả giữ hồ sơ gốc và gói cung cấp bản CC BY 4.0 của R0308 để kiểm quyết định đủ điều kiện trong S4. Quyền truy cập hồ sơ gốc giữ theo điều khoản hiện có. §V-C (tr. 11) ghi rõ năm mục R0113 được giữ ngoài tổng RQ5, vì nguồn mô tả cả mô phỏng và HIL (tr. vật lý 9), nhưng Bảng 1 và 3 (tr. 10, 12) chưa gắn từng kết quả trong sổ với thiết lập cụ thể. Rà Humanizer trong hai đoạn được phép, giữ thuật ngữ và điều kiện đo.
+- **Kiểm độc lập lúc `2026-12-01T16:47:31+07:00`.** `ieee_data_availability_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Đối chiếu bản gốc R0113 và năm dòng sổ, giấy phép R0308 tr. 1, 18 trang PDF Anh, 135 mã băm, 136 thành viên trong ZIP và bản nhận xét đã lưu. Checklist, S2, luồng PRISMA, tài liệu tham khảo và bản Việt khớp bản nền.
+- **Kiểm sau sửa.** Bản dựng từ thư mục giải nén khớp văn bản, ảnh và liên kết 18/18 trang. Mốc checklist vẫn đúng. Kiểm thử PRISMA 7/7, đối chiếu phạm vi 15/15, đối chiếu S2 xác nhận 48/88/0. Hồ sơ tác giả và truy cập ngoài dự án tiếp tục theo trạng thái hiện có.
+
+SHA-256 ứng viên: PDF `c1244aa9e6ae6db956597f10f2d584d0bc68273cc9e420f43b6a056b9c48af80`, ZIP `2abb7317bbf036ff35339e1c4786074b0e58fd259b7916ff4ecab1b5e0146dbc`.

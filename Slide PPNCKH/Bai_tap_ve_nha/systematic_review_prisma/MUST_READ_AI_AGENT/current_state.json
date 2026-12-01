@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T16:40:16+07:00",
+  "updated_at": "2026-12-01T16:47:31+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_f24_pending_local_approval",
-    "summary": "IEEE English F24 revision reconciles R0157 with original evidence, reports archived-form agreement separately from joint re-review, and extends descriptive sensitivity. S2 and PRISMA 48/88/0 are unchanged."
+    "status": "ieee_f25_pending_local_approval",
+    "summary": "IEEE English F25 clarifies access to project-held records and why five R0113 entries are held from retained RQ5. S2 and PRISMA 48/88/0 are unchanged."
   },
   "task": {
-    "task_id": "hk261-ieee-f24-review-revision",
+    "task_id": "hk261-ieee-data-availability",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T16:34:19+07:00",
-    "completed_at": "2026-12-01T16:40:16+07:00",
-    "updated_at": "2026-12-01T16:40:16+07:00",
-    "decision_id": "hk261-ieee-f24-review-revision-v1",
+    "started_at": "2026-12-01T16:45:07+07:00",
+    "completed_at": "2026-12-01T16:47:31+07:00",
+    "updated_at": "2026-12-01T16:47:31+07:00",
+    "decision_id": "hk261-ieee-data-availability-v1",
     "checkpoint_path": "manuscript/ieee_journal/main.pdf"
   },
   "next_task": {
-    "task_id": "hk261-ieee-f24-review-revision-closeout",
+    "task_id": "hk261-ieee-data-availability-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact local F24 task commit, which descends from d91ea61.",
-    "acceptance": "Merge the approved revision locally. Verify the English PDF, checklist and S1-S4 package, preserve S2 and PRISMA 48/88/0, and clean the merged task branch and worktree."
+    "action": "Await author approval of the exact local F25 commit based on merged 7589151.",
+    "acceptance": "Merge locally; verify the English PDF, S4 and S1-S4 package, preserve S2 and PRISMA 48/88/0, and clean the merged branch and worktree. No push."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -2062,6 +2062,33 @@
         "PASS: late-pair and all-four omissions give 96 and 94 retained entries; all 17 sequential studies remain.",
         "PASS: 18 portable PDF pages match repository rendering, text and links; all 135 ZIP hashes verify.",
         "PASS: 7 PRISMA and 15 scope-reconciliation tests; unchanged S2 and PRISMA 48/88/0."
+      ],
+      "approved_and_merged_commit": "7589151ee0ccb5ff136bb2343d2073f3b73ffb"
+    },
+    "ieee_f25_data_availability": {
+      "baseline_commit": "7589151ee0ccb5ff136bb2343d2073f3b73ffb",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md",
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "S2_unchanged": true,
+      "ieee_outputs_sha256": {
+        "main.pdf": "c1244aa9e6ae6db956597f10f2d584d0bc68273cc9e420f43b6a056b9c48af80",
+        "HK261_IEEE_S1-S4.zip": "2abb7317bbf036ff35339e1c4786074b0e58fd259b7916ff4ecab1b5e0146dbc"
+      },
+      "scope_audit": {
+        "reviewer": "ieee_data_availability_scope",
+        "coverage": "PASS",
+        "scope": "PASS",
+        "unauthorized_changes": 0
+      },
+      "checks": [
+        "PASS: independent F25 requirement coverage and scope compliance; zero unauthorized changes.",
+        "PASS: R0113 source pp. 9, 10 and 12 and outcome ledger support five held entries. R0308 publisher PDF p. 1 documents CC BY 4.0.",
+        "PASS: portable build matches all 18 English PDF pages in rendering, text and links; all 135 ZIP hashes match.",
+        "PASS: PRISMA reconciles to 48/88/0. Seven PRISMA tests and 15 scope tests passed. S2, all checklist anchors and Vietnamese PDF are unchanged."
       ]
     }
   },

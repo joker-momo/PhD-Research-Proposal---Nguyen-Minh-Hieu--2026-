@@ -11,7 +11,7 @@ Unless specified otherwise, page references are one-based physical pages of the 
 
 The archive rebuilds both IEEE PDFs from the supplied LaTeX and provides the analysis ledgers for tracing results. The upstream Python commands in `build_technical_survey.py` and `build_editorial_evidence.py` require the full repository checkout and their historical Springer paths and inputs.
 
-Publisher PDFs are identified by report ID and physical locator. Access to the original reports is subject to their distribution terms.
+Publisher PDFs are identified by report ID and physical locator. Access to the original reports is subject to their distribution terms. The package includes the CC BY 4.0 ACM MobiSys version of R0308 for the [eligibility check documented below](#joint-r1r2-re-review-on-1-december-2026).
 
 ## Protocol changes and follow-up
 
@@ -185,7 +185,7 @@ The contrast rows use different types of comparators. Orion compares with cloud-
 
 R0157 [57] contributes two retained component-level RQ5 entries. Physical p. 2, §2.1 and Fig. 2 report up to 2.3× energy with Wi-Fi transmission versus no transmission on GAP8 using the same one-block ResNet. Physical p. 6, §4.2 and Fig. 6 report a nearly sixfold throughput increase when image size was reduced. A later result of up to 56% energy savings remains in the source workbook because the first qualifying energy result already occupies that report-domain slot. The approximately three-minute operating duration describes the integrated indoor demonstration (physical p. 6, §4.2 and Fig. 8). The component results do not quantify end-to-end multi-UAV performance.
 
-R0113 [31] remains in the architecture and appraisal synthesis. The signed workbook preserves the reported values in Tables 1–4 (physical pp. 10–13). The outcome ledger holds five result domains. The paper describes both simulation and hardware-in-the-loop testing (physical p. 9). Table 3 (physical p. 12) reports average navigation latency by swarm size without assigning those values to either test setting. These numerical results are outside the retained RQ5 count.
+R0113 [31] remains in the architecture and appraisal synthesis. The signed workbook preserves the reported values in Tables 1–4 (physical pp. 10–13). Section V-C explains why all five ledger entries remain outside the retained RQ5 count. The paper describes both simulation and hardware-in-the-loop testing (physical p. 9), but does not identify the setting for the individual results recorded from Tables 1 and 3 (physical pp. 10 and 12). For example, Table 3 reports average navigation latency by swarm size without assigning those values to either setting.
 
 ### Open interpretation questions for RQ5
 

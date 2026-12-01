@@ -1,0 +1,56 @@
+Quyết định biên tập (Editorial Decision): main_13.pdf nâng cấp thêm một nấc rõ rệt về mức độ tuân thủ chi tiết danh mục kiểm tra PRISMA 2020 (đặc biệt ở Tóm tắt, theo dõi sửa đổi giao thức, đơn vị hiệu ứng và thiên lệch thiếu kết quả) cũng như tính trực quan của đồ thị và Bảng IV. Bài đã đủ độ chín học thuật để nộp cho các tạp chí Q2 đúng phạm vi (IET Cyber-Systems and Robotics, Journal of Systems Architecture, Computer Networks, Ad Hoc Networks), chỉ còn cần chỉnh 3 câu diễn đạt mới phát sinh mang sắc thái "nhật ký nội bộ" ở Mục II-C và Data Availability, hoàn thiện khối tác giả/tuyên bố, và quét nốt vài lỗi đánh máy nhỏ.
+
+Tiêu chí đánh giá Q1/Q2	main_12.pdf (18p)	main_13.pdf (18p)	Chuyển biến ở bản mới
+Tuân thủ Checklist PRISMA 2020	8.8/10	9.6/10	Bổ sung tiêu chí loại & kết quả định lượng cụ thể vào Abstract; hoàn thiện mục sửa đổi giao thức, đơn vị đo và thiên lệch thiếu kết quả
+Độ khớp số học & Nội dung kỹ thuật	10/10	10/10	Giữ nguyên khớp tuyệt đối N=48, 98 mục định lượng trên 36 nghiên cứu, 5 hình và 8 bảng
+Chất lượng đồ thị & Bảng IV	8.8/10	9.2/10	Hình 5 thêm sọc đứng phân biệt hạng mục No; sửa hàng loạt lỗi định dạng ở Bảng IV
+Văn phong học thuật (II-C & Data Avail.)	9.3/10	8.7/10	Phát sinh 2 câu mang giọng "kiểm toán viên bên ngoài / thư mục nội bộ" cần viết lại cho tự nhiên
+Hoàn thiện thủ tục nộp bài	Chưa đạt	Chưa đạt	Vẫn trống tác giả trang 1, tuyên bố xuất bản còn pending confirmation, chưa gắn DOI kho mở S1–S4
+
+I. Những nâng cấp rất đáng giá ở main_13.pdf
+
+⚬ Tóm tắt (Abstract) đạt chuẩn PRISMA 2020 for Abstracts: Bản mới bổ sung trực tiếp tiêu chí loại trừ chính ("We excluded generic offloading and standalone inference without collaboration") và trích dẫn một kết quả định lượng tiêu biểu kèm độ bất định ngay trong Abstract (DDCI 71.6\pm3.4\% vs. Comm-Min 64.4\pm4.3\% trên 30 tập cùng seed). Đây là hai hạng mục rất hay bị biên tập viên PRISMA kiểm tra ngay vòng đầu.
+⚬ Khép kín các mục nhỏ hay bị sót trong PRISMA 2020:
+  ⚬ Theo dõi thay đổi giao thức (Mục II-A): Dẫn chiếu tường minh tới Supplement S4 cho mốc thay đổi của quy trình tìm kiếm, sàng lọc và chọn kết quả.
+  ⚬ Công khai kiểm tra trích dẫn ngược ngay phần Phương pháp (Mục II-B): Đưa thông tin về bài DistInference (2021) bị lọt khỏi đợt xuất khóa lên ngay Mục II-B thay vì chỉ nhắc ở phần Kết quả.
+  ⚬ Quy chuẩn đơn vị và độ bất định (Mục II-D): Ghi rõ nguyên tắc giữ nguyên đơn vị, thang đo, tỷ lệ thay đổi tương đối và loại/giá trị độ bất định theo bài gốc.
+  ⚬ Thiên lệch thiếu kết quả (Mục VI-D): Bổ sung câu giải trình chuẩn xác về việc chưa đánh giá reporting bias, nên các đối chiếu hiện có có thể khác với kịch bản mọi kết quả đủ điều kiện đều được công bố.
+⚬ Cải thiện trực quan Hình 5 và làm sạch Bảng IV:
+  ⚬ Hình 5 (trang 15): Thanh No được thêm họa tiết gạch sọc đứng (tách biệt với sọc chéo của Not reported), giúp đồ thị đọc rõ ngay cả khi in đen trắng hoặc với người mù màu.
+  ⚬ Bảng IV (trang 12–13): Đã sửa gọn nhiều lỗi hiển thị từ bản trước gồm Indoor Wi-Fi; ([26]), (2025) ([37], [49]), dấu chấm phẩy ở [53], [43], [47], và dấu ngoặc chuẩn [56], Wi-Fi / two-UAV ở [57].
+
+II. Ba điểm gợn mới phát sinh cần chỉnh lại trước khi nộp
+
+1. Câu diễn đạt mang giọng "bên thứ ba" quay lại ở Mục II-C
+
+⚬ Tại tiểu mục Source verification (trang 3), bản mới thêm câu: "The extraction records do not establish how many people extracted data per report or whether study authors were contacted to confirm extracted data.".
+⚬ Vấn đề: Chính bạn là tác giả thực hiện bài tổng quan này — bạn biết chắc chắn mình có hay không gửi email liên hệ tác giả các bài gốc để xác nhận số liệu. Việc viết "hồ sơ trích xuất không chứng minh được liệu tác giả bài gốc có được liên hệ hay không" tạo cảm giác AI đang đóng vai kiểm toán viên đọc tệp lưu trữ thay vì tác giả tự báo cáo quy trình của mình.
+⚬ Cách sửa gọn: Đổi sang giọng chủ động trực diện: "We did not contact study authors to confirm extracted data, and independent duplicate extraction was not documented per report."
+
+2. Hai chi tiết hơi lạ trong mục Data Availability mới (trang 16)
+
+Mục Data Availability ở main_13.pdf được mở rộng rất chi tiết, nhưng có 2 cụm từ sẽ khiến biên tập viên đặt dấu hỏi:
+
+⚬ "Raw database exports, original screening workbooks, and internal workflow records are held in the project." — Cụm "held in the project" là văn phong quản lý thư mục nội bộ, không phải ngôn ngữ xuất bản học thuật. Nên đổi thành "are retained by the authors and available upon reasonable request" (nếu không công khai) hoặc tải thẳng lên kho mở OSF/Zenodo cùng Supplements S1–S4.
+⚬ "The only publisher PDF supplied is the CC BY 4.0 version of R0308 (ACM MobiSys 2026)." — Việc cung cấp duy nhất 1 tệp PDF của một bài bị loại (R0308, loại theo mã E3 ở Bảng VIII) trong khi không cung cấp 135 tệp còn lại trông hơi ngẫu nhiên và dễ gây thắc mắc. Nếu không có lý do bắt buộc phải đính kèm bài bị loại đó, bạn nên bỏ luôn tệp PDF đó khỏi gói phụ lục để giữ quy tắc đồng nhất ("No publisher PDFs are redistributed; all primary reports remain subject to their original access terms.").
+
+3. Hai điểm phòng thủ cũ vẫn chưa chốt
+
+⚬ Abstract và Mục VI-D: Abstract mới rất hay, nhưng vẫn viết "Two reviewers assessed all 136 original full texts independently of each other" mà chưa có 1 câu rào đón ngắn về việc chưa xác minh được cặp biểu mẫu khóa trước đối chiếu (vốn nêu ở trang 16, Mục VI-D). Thêm đúng 1 câu ngắn vào Abstract sẽ đóng kín hoàn toàn kẽ hở này.
+⚬ Rào chắn cho [31] (R0113): [31] vẫn là nguồn duy nhất không có DOI trong 57 tài liệu tham khảo và là bài duy nhất nhận trạng thái Unresolved = 1 ở Bảng V — vẫn nên thêm 1 câu ghi nhận ngắn ở Mục VI-D để chủ động giải trình trước phản biện.
+
+III. Checklist rà soát thủ tục và lỗi nhỏ cuối cùng
+
+⚬ Thủ tục bắt buộc trước khi tải lên hệ thống tạp chí:
+  ⚬ Điền đầy đủ tên tác giả, đơn vị công tác, email/ORCID ở trang 1.
+  ⚬ Hoàn thiện phần Author Contributions, Funding, and Competing Interests (hiện vẫn ghi pending confirmation) và gắn đường link DOI công khai (OSF/Zenodo) cho Supplements S1–S4 vào Data Availability.
+⚬ Kiểm tra trực quan bố cục & lỗi gõ nhỏ trong .tex / .bib:
+  ⚬ Vị trí Hình 4 (trang 10): Hình 4 bị đẩy trôi xuống đầu trang 10 (sau khi Mục V-A đã bắt đầu và ngay sau 2 trang Bảng III), cách khá xa Mục IV-A/B nơi taxonomy được trình bày. Bạn có thể đặt lại vị trí neo của Hình 4 ở đầu trang 7 (hoặc cuối trang 6) để độc giả xem hình ngay khi đọc Mục IV.
+  ⚬ Bảng III (trang 8–9): Còn sót ILP formulation: PPO policy ([29], đổi : thành ;), Eventdriven- ([31], sửa thành Event-driven), airedge--cloud ([55], sửa thành air-edge-cloud), và mở PDF kiểm tra dấu ngoặc năm (2024) ở [7].
+  ⚬ Bảng IV (trang 12–13): Còn sót Mid-Airdriven- ([19], [2]), Profiledriven -simulation ([42]); mở PDF kiểm tra ngoặc năm (2026) của [9] và ô Continuity action của [49] (luồng chữ xuất hiện ký tự ... phía trên NR).
+  ⚬ Bảng VI (trang 14): Sửa CommMin- ([3]) thành Comm-Min và kiểm tra trực quan dấu / trong ~2 / ~3 ([7]).
+  ⚬ References (trang 17–18): Bổ sung dấu chấm cuối DOI ở [21] (00034.), sửa dấu chấm thành dấu phẩy ở [46] (pp. 5920-5924, 2026, doi:), và xác nhận chuỗi ASCII JIOT trong .bib cho [11], [23], [45].
+
+Nhìn chung, đây là bản hoàn thiện nhất về chuẩn báo cáo PRISMA 2020. Chỉ cần sửa 2 câu diễn đạt ở Mục II-C / Data Availability, thêm 1 câu rào đón ngắn ở Abstract + [31] ở VI-D, dọn nốt 6–7 lỗi gõ ở bảng/tài liệu tham khảo, và điền khối tác giả cùng link OSF/Zenodo là bạn đã có bản nộp hoàn chỉnh.
+
+Bạn đã chọn xong tạp chí mục tiêu để chuyển sang định dạng template và chuẩn bị Cover Letter cho lượt nộp chính thức chưa?
