@@ -4,9 +4,9 @@ Bản được rà là IEEE Anh–Việt tại `48414c2`. Đây là lượt đ�
 
 ## Phiếu kiểm tra 460 phán định D01–D10
 
-[Excel để điền người và ngày kiểm tra](HK261_Phieu_kiem_tra_D01-D10_460.xlsx) được xuất ngày 01/12/2026 từ sổ phán định của bản HK261 tại `f900957`. Mỗi dòng ứng với một cặp mã bài và miền thẩm định. Nhãn lấy từ [bảng phán định](../appraisal_table.csv). Trang vật lý, vị trí và PDF lấy từ [sổ lý do thẩm định](../appraisal_rationale.csv). Phiếu có 460 dòng của 46 nghiên cứu, 10 miền mỗi nghiên cứu.
+[Excel đã ghi người và ngày kiểm tra](HK261_Phieu_kiem_tra_D01-D10_460.xlsx) được xuất ngày 01/12/2026 từ sổ phán định của bản HK261 tại `f900957`. Mỗi dòng ứng với một cặp mã bài và miền thẩm định. Nhãn lấy từ [bảng phán định](../appraisal_table.csv). Trang vật lý, vị trí và PDF lấy từ [sổ lý do thẩm định](../appraisal_rationale.csv). Phiếu có 460 dòng của 46 nghiên cứu, 10 miền mỗi nghiên cứu.
 
-Điền hai cột xanh bằng tên hoặc mã người thực sự kiểm tra và ngày thực tế. Giữ Excel trong thư mục này khi sao chép repo để liên kết tương đối mở được PDF. Các link R0082 trỏ tới arXiv v1 đã lưu trong repo. [Hồ sơ đối chiếu bản kỷ yếu IEEE](../r0082_publisher_crosscheck.json) ghi các vị trí trùng giữa hai phiên bản. Phiếu để trống người và ngày theo từng phán định để người duyệt bổ sung.
+Điền hai cột xanh bằng tên hoặc mã người thực sự kiểm tra và ngày thực tế. Giữ Excel trong thư mục này khi sao chép repo để liên kết tương đối mở được PDF. Các link R0082 trỏ tới arXiv v1 đã lưu trong repo. [Hồ sơ đối chiếu bản kỷ yếu IEEE](../r0082_publisher_crosscheck.json) ghi các vị trí trùng giữa hai phiên bản. Bản do tác giả hoàn trả ghi người kiểm tra và ngày 30/11/2026 ở đủ 460 dòng. Các mã, phán định, vị trí và đích liên kết khớp bản xuất trong commit 752dc5d.
 
 ## 1. RQ5 và Bảng VI
 
