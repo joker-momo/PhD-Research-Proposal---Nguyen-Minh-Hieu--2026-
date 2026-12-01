@@ -918,3 +918,21 @@ LOCKED: AI disclosure, funding declaration, remaining sources and study data, S2
 
 - Scientific Writing và Humanizer giữ nguyên câu tác giả cung cấp và mức xác nhận về hỗ trợ. Bản Việt chuyển ngữ từ câu đó. Checklist mục 25 ghi nhận lời cảm ơn, còn tài trợ và vai trò nhà tài trợ vẫn chờ xác nhận. Mục 24 và 27 trỏ sang trang thực tế sau khi dàn lại.
 - Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:17:38+07:00`, SHA-256 diff `c85c6bf824f33c5af66b3faf1288aa43cfd2375689c9bdbace678f9107626ab5`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Kiểm bản Anh trang 16, bản Việt trang 17, 136 thành viên ZIP, 135 mã SHA-256, AI và tài trợ giữ nguyên, S2 và PRISMA 48/88/0. Bảy kiểm thử PRISMA đạt.
+
+### Bổ sung thông tin tác giả IEEE
+
+- Tiếp tục lúc `2026-12-01T21:30:19+07:00` với tên và email theo thứ tự tác giả cung cấp.
+
+```text
+BASELINE: d78f164b71f541abc179939260277989774fe869. Author supplies three names and three emails in order. Local and official faculty records support affiliations. No PRISMA content changes.
+ALLOWED_EDITS:
+- A1 | main.tex | before \maketitle | IEEEtran author byline and footnote with three supplied names/emails in order, shared faculty and university affiliation, corresponding author proposed as the lead author; set PDF author metadata.
+- A2 | main_vi.tex | before \maketitle | Vietnamese equivalent of A1.
+- A3 | sections/en/declarations.tex | Author Contributions paragraph | name the documented lead reviewer's screening and direct source verification contributions; leave other roles and final approval pending.
+- A4 | sections/vi/declarations.tex | Đóng góp của tác giả paragraph | Vietnamese translation of A3.
+ALLOWED_SYNC: both PDFs, genuinely displaced English or Vietnamese locators in checklist/S4, same-inventory S1–S4 ZIP and SHA256SUMS, review history and automation decision log.
+LOCKED: all other prose, title, evidence and screening roles, acknowledgment wording, AI, funding and conflicts declarations, tables, figures, equations, citations, S2 and PRISMA 48/88/0.
+```
+
+- Nguồn đơn vị: trang bìa đề cương trong repo (`sections/frontmatter/titlepage.tex`) và các trang HCMUT của [Bộ môn Công nghệ phần mềm](https://cse.hcmut.edu.vn/bo-mon-cong-nghe-phan-mem) và [Bộ môn Kỹ thuật Máy tính](https://cse.hcmut.edu.vn/en/bo-mon-ky-thuat-may-tinh). Giữ cách ghi tên và email theo tác giả cung cấp. Dùng mẫu chú thích đơn vị của [IEEE Editorial Style Manual](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Editorial-Style-Manual-for-Authors.pdf). Hieu là tác giả liên hệ dự kiến. Scientific Writing và Humanizer giữ phần đóng góp giới hạn ở sàng lọc và đối chiếu nguồn đã có hồ sơ; các vai trò khác và duyệt bản cuối chờ xác nhận.
+- Kiểm độc lập `declaration_scope` lúc `2026-12-01T21:33:36+07:00`, SHA-256 diff `0b3a3682691063e07e341c8dfe57c63f0429cd9c0fd9a33050abc5f05e029d25`. Lượt đầu phát hiện đầu checklist còn ghi 18 trang. Lượt cuối **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Cả hai PDF 19 trang, đủ tên, đơn vị và ba email có liên kết. Bản dựng lại từ ZIP khớp 38 trang về lớp chữ, ảnh và đích trang PDF. ZIP giữ 136 thành viên, đạt 135 mã SHA-256. S2, sổ số lượng và PRISMA 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt.
