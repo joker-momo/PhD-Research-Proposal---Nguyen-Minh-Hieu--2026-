@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:03:13+07:00",
+  "updated_at": "2026-12-01T14:25:12+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_eligibility_revision_verified",
-    "summary": "The official S2 register incorporates final R1/R2 decisions and subsequent author approvals. Both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
+    "status": "ieee_f21_merged_local",
+    "summary": "The F21 revisions were merged into local main at 3ed3cdd. The official S2 register, both IEEE editions and S1–S4 report 48 included, 88 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-review-regression-register",
+    "task_id": "hk261-f21-prisma-state-sync",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T13:52:52+07:00",
-    "completed_at": "2026-12-01T14:03:13+07:00",
-    "updated_at": "2026-12-01T14:03:13+07:00",
-    "decision_id": "hk261-ieee-review-regression-register-v2",
-    "checkpoint_path": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md"
+    "started_at": "2026-12-01T14:24:47+07:00",
+    "completed_at": "2026-12-01T14:25:12+07:00",
+    "updated_at": "2026-12-01T14:25:12+07:00",
+    "decision_id": "hk261-f21-prisma-state-sync-v1",
+    "checkpoint_path": "MUST_READ_AI_AGENT/current_state.json"
   },
   "next_task": {
-    "task_id": "hk261-ieee-review-regression-register-closeout",
+    "task_id": "hk261-f21-prisma-state-sync-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await exact approval for the local HK261 IEEE revision and the expanded feedback and rebuttal record.",
-    "acceptance": "The user approves the verified commit, then local merge and cleanup pass."
+    "action": "Await user approval of the state-sync commit before merging it locally.",
+    "acceptance": "The user approves the exact state-sync commit, then local merge and cleanup pass."
   },
   "project": {
     "target_venue": "SN Computer Science",
@@ -71,8 +71,8 @@
     "retrieval_reports": 136,
     "screened_reports": 136,
     "working_decisions": {
-      "include": 46,
-      "exclude": 90,
+      "include": 48,
+      "exclude": 88,
       "uncertain": 0
     },
     "restart_inventory": {
@@ -1971,6 +1971,18 @@
         "PASS: Abstracts, Section V-C and Table V agree with the ledger in both 18-page PDFs. Seventeen changed pages were visually checked.",
         "PASS: 111 archive payload checksums and 36 portable-build page rasters match the local PDFs."
       ]
+    },
+    "ieee_f21_integration": {
+      "status": "merged_local",
+      "merged_commit": "3ed3cdd4c5549976fb90fcb68e65ac8c75178719",
+      "merged_into": "main",
+      "prisma": {
+        "include": 48,
+        "exclude": 88,
+        "awaiting": 0
+      },
+      "prisma_counts_path": "restart_2026_11_26/prisma/prisma_counts.json",
+      "review_record": "MUST_READ_AI_AGENT/REVIEW_CASE_HISTORY.md"
     }
   },
   "blockers": [],
