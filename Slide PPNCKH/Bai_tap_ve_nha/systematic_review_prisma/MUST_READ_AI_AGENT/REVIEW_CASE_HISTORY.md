@@ -883,3 +883,22 @@ LOCKED: captions’ text, figure art, table captions, manuscript sections, citat
 
 - Cả hai bản dùng cùng cách căn giữa chú thích hình vừa một dòng. Hình 1 và Hình 5 đổi vị trí theo chiều ngang. So ảnh ở tỷ lệ 2× trên đủ 37 trang xác nhận chỉ hai vùng chú thích mỗi bản đổi. Lớp chữ, số trang và đích điều hướng khớp bản nền. ZIP giữ 136 thành viên và 135 dòng SHA-256. S2 khớp và PRISMA vẫn 48/88/0.
 - Kiểm độc lập lúc `2026-12-01T19:23:12+07:00`, `caption_scope`, SHA-256 diff `73d8dd5ce592f09d495348744b17edd2f175c7f723c368a734cdee7413e7349e`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hình 1 và 5 trong hai PDF lệch tâm dưới 0,05 pt. Hình 2–4, chữ và đích PDF giữ nguyên. 135 mã băm hợp lệ; S2 và PRISMA 48/88/0 giữ nguyên. Hai lượt dựng lại từ ZIP khớp ảnh và lớp chữ trên 37 trang.
+
+## Trình bày phần khai báo cuối bài theo mẫu
+
+- Mở tác vụ lúc `2026-12-01T21:08:16+07:00` theo ảnh mẫu tác giả gửi.
+
+```text
+BASELINE: abc60c2e0d7306d394f82bff67d54745ff00b953. Author requests the six end-matter labels in the supplied example. PRISMA 25–27; preserve items 8–9 reporting.
+ALLOWED_EDITS:
+- D1 | IEEE sections/en/declarations.tex | Statements and Declarations | separate Author Contributions, Funding, Data Availability Statement and Conflicts of Interest into four bold run-in labels, each appearing once. Retain the existing data-availability paragraph verbatim and mark unconfirmed items as pending.
+- D2 | IEEE sections/en/acknowledgment.tex | Acknowledgment | add an Acknowledgments line marked pending and rename the AI label to Use of Generative AI. Preserve the entire AI disclosure verbatim after the label.
+- D3 | IEEE sections/vi/declarations.tex | Tuyên bố | translate D1, preserve the current data-availability text verbatim.
+- D4 | IEEE sections/vi/acknowledgment.tex | Lời cảm ơn | translate D2, preserve the current AI disclosure text verbatim after the label.
+ALLOWED_SYNC: IEEE checklist items 25–27 only to match headings and verified locations; checklist and supplement_s4.md locators only if displaced; main.pdf and main_vi.pdf; same-member HK261_IEEE_S1-S4.zip and SHA256SUMS; review history and automation decision log.
+LOCKED: other LaTeX sources, tables, figures, references, claims, AI disclosure content, raw data, S1–S3 and PRISMA 48/88/0. No invented contributors, funding, sponsor roles, acknowledgments or conflict declarations.
+```
+
+- Dùng Scientific Writing để giữ mức xác nhận của từng khai báo, rồi dùng Humanizer để rút gọn câu chờ xác nhận. Bản Việt dịch theo bản Anh. Nội dung về dữ liệu và việc sử dụng AI giữ nguyên.
+- Checklist chỉ đổi tên vị trí ở mục 25–27. Cả sáu nhãn cùng nằm ở tr. 16 bản Anh và tr. 17 bản Việt. S4 vẫn dẫn đúng vị trí. Hai lượt dựng độc lập từ ZIP khớp 37 trang về lớp chữ, ảnh dựng và trang đích điều hướng. Bản Anh và bản Việt đều giữ 57 tham khảo và các liên kết ra ngoài.
+- Kiểm độc lập lúc `2026-12-01T21:13:02+07:00`, subagent `declaration_scope`, SHA-256 diff `8fbee5c22e68f40553a6c4c27ff40624ff98d4bdb153c4dca98e9fbee8524547`. **PASS đủ yêu cầu**, **PASS đúng phạm vi**. So bản dựng Poppler, kiểm đủ các tệp thay đổi và xác nhận bảy bản sao cập nhật trong ZIP. Gói giữ 136 thành viên và 135 SHA-256 hợp lệ. S2 và sổ PRISMA khớp từng byte với nền, 48/88/0. Bảy kiểm thử đối chiếu PRISMA đạt.
