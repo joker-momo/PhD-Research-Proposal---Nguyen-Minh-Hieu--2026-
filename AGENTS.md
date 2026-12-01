@@ -30,6 +30,14 @@ PRE_TASK_GIT_STATUS: branch, staged/modified/untracked counts, preceding commit
 CODE_FIRST_DECISION: REUSE_EXISTING | WRITE_SCRIPT | MANUAL -- one sentence
 ```
 
+For each HK261 task that edits the paper, add the required scope brief from
+the [manuscript edit scope and independent check](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/03_WORKFLOW_AND_GATES.md#manuscript-edit-scope-and-independent-check)
+before anyone edits it. Under B3, require one independent, read-only subagent
+to verify that the final diff covers every requirement and stays within that
+brief. A FAIL or BLOCKED verdict requires an immediate warning and stops
+approval, commit, publication and integration until a recheck passes. Record
+each verdict in the HK261 review history.
+
 ## Git workflow and user approval
 
 **Local commits only for AI agents.** AI agents may create commits locally.

@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:54:08+07:00",
+  "updated_at": "2026-12-01T15:00:09+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "ieee_s4_agreement_pending_local_approval",
-    "summary": "The bilingual IEEE revision on merged baseline 891449b confines the descriptive archived-form comparison to S4. Both editions report independent full-text eligibility assessment and the final PRISMA counts of 48 included, 88 excluded and zero awaiting. The verified revision awaits local integration approval."
+    "summary": "The bilingual IEEE revision keeps archived-form statistics in S4. The HK261 task brief now locks edit locations and requires an independent scope check. F22 passed recheck after a checklist locator correction. The checked revision awaits local approval; PRISMA remains 48/88/0."
   },
   "task": {
     "task_id": "hk261-ieee-s4-descriptive-agreement",
     "owner": "CODEX_WRITING",
     "status": "completed",
     "started_at": "2026-12-01T14:51:15+07:00",
-    "completed_at": "2026-12-01T14:54:08+07:00",
-    "updated_at": "2026-12-01T14:54:08+07:00",
-    "decision_id": "hk261-ieee-s4-descriptive-agreement-v1",
+    "completed_at": "2026-12-01T15:00:09+07:00",
+    "updated_at": "2026-12-01T15:00:09+07:00",
+    "decision_id": "hk261-ieee-s4-descriptive-agreement-v2",
     "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
     "task_id": "hk261-ieee-s4-descriptive-agreement-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await user approval of the exact bilingual IEEE revision that confines archived-form statistics to S4 before merging locally.",
+    "action": "Await approval of the exact F22 revision with the manuscript edit scope rule and independent audit.",
     "acceptance": "Merge the approved commit locally, verify both PDFs and the supplement archive, and clean the task branch and worktree."
   },
   "project": {

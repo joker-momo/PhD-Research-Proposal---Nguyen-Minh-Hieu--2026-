@@ -84,6 +84,54 @@ For every material change:
    can only see an input from the canonical checkout, keep the checkpoint
    isolated until the user approves integration.
 
+## Manuscript edit scope and independent check
+
+Apply this check to every HK261 paper revision in either language, including
+copyedits and changes introduced through shared LaTeX inputs, tables, figures,
+data, citations or supplements. The task owner records the scope brief with
+the [review history](REVIEW_CASE_HISTORY.md#phạm-vi-sửa-và-kiểm-tra-độc-lập)
+and includes it in the implementer's assignment before editing. Give the
+independent subagent the same brief verbatim, with the baseline and candidate.
+
+    BASELINE: exact Git commit, feedback IDs and affected PRISMA items
+    ALLOWED_EDITS: one row per location
+      ID | EN/VI file | section and paragraph opening or stable LaTeX label |
+      exact change and required result | binary check
+    ALLOWED_SYNC: named derived files or outputs, permitted changes and checks
+    LOCKED: every location outside the list and any named evidence, counts,
+      citations, disclosures or other invariants that must be preserved
+
+Use a table, figure or equation label and row, panel or caption where
+applicable. Page and line numbers can supplement those anchors. Name each
+language's target, even when the edit is equivalent. List intended rebuilds,
+checklist and supplement updates explicitly. Expected pagination, line-wrap
+or generated metadata changes may be approved as derived effects. A rebuild
+does not authorize unrelated changes to source, data, archive contents or
+claims. If work requires another location, report it and obtain scope
+approval before editing it. Append the brief revision and its authorizing
+decision to the history.
+
+After editing and validation, dispatch one read-only subagent who did not
+design or implement the changes. Give it the exact baseline, final candidate
+and applicable evidence. It inspects the full candidate diff, including
+staged, unstaged and relevant new files, and compares affected PDF or archive
+contents where source alone cannot establish scope. The review must account
+for every requested location and every changed hunk or derived output.
+The subagent returns PASS/FAIL/BLOCKED separately for requirement coverage
+and scope compliance, with file and location evidence. Overall PASS requires
+both checks to pass and zero unapproved changes.
+
+For a missing edit, unapproved change or unverifiable diff, the subagent
+alerts the task owner immediately, with the exact location and expected
+behavior. The task owner surfaces that warning to the user and stops the B3
+gate before commit or closeout approval. Correct within the authorized scope
+or obtain approval for a scope change, then submit the updated candidate for
+independent recheck. If the subagent or evidence is unavailable, record
+BLOCKED. Record all attempts, corrections and the independent recheck. Any
+subsequent change to the reviewed deliverables invalidates their PASS. The
+check verifies revision scope and does not replace human PDF-source
+verification, the PRISMA release gate or the user's approval of the commit.
+
 ## Manuscript review regression gate
 
 Use the [HK261 review register](REVIEW_REGRESSION_REGISTER.md) as the entry

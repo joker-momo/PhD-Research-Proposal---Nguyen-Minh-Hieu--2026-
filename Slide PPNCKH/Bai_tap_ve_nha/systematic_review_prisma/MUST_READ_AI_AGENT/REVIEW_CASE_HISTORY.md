@@ -23,6 +23,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 từ 13:57 | `732baf3` và lần bổ sung hồ sơ này | Đưa nguồn F21 và các vòng cũ vào sổ; đối chiếu F21 với `b90dda6`; ghi rõ phần đồng ý, phần cần phản biện và phần còn thiếu. [Chỉ mục F21](#chỉ-mục-f21), [HK-P01](#hk-p01), [HK-R03](#hk-r03). |
 | 2026-12-01 14:12 | Bản sửa trên nền `97e77b8` | Sửa Hình 1, mô tả 47 hồ sơ, Bảng VIII và trang của [57]. Kiểm hai bản IEEE và ZIP. [Đối chiếu sau sửa F21](#đối-chiếu-sau-sửa-f21). |
 | 2026-12-01 14:54 | Bản sửa trên nền `891449b` | Đưa số đối chiếu hai phiếu vào S4, giữ mô tả đánh giá độc lập của R1/R2. [F22](#đối-chiếu-sau-sửa-f22). |
+| 2026-12-01 15:00 | Kiểm độc lập bản sửa F22 sau `d26b12e` | [Đối chiếu phạm vi](#kiểm-độc-lập-phạm-vi-f22). Sửa thiếu trang 5 ở checklist mục 13 và kiểm lại. |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -48,6 +49,18 @@ trang/vị trí. Không dùng ngày ghi hồi cứu làm ngày của lần xử 
   Đóng toàn bộ mã chỉ khi đã xử lý hoặc giải trình tất cả ý ban đầu và đã
   kiểm lại các ý có sửa. Mỗi ý còn lại cần có hành động tiếp theo hoặc lý do
   giữ giới hạn. Bổ sung vòng mới bên dưới thay vì thay lại kết luận cũ.
+
+## Phạm vi sửa và kiểm tra độc lập
+
+Áp dụng mẫu này cho mỗi vòng sửa bản thảo theo [quy tắc khóa phạm vi](03_WORKFLOW_AND_GATES.md#manuscript-edit-scope-and-independent-check).
+Đặt bản ghi ngay dưới lần sửa tương ứng trong hồ sơ theo mã và dẫn tới đó
+từ dòng thời gian. Bổ sung vòng mới theo thứ tự thời gian.
+
+| Trường | Nội dung cần ghi |
+| --- | --- |
+| Bản giao việc | Task ID, thời điểm và múi giờ, người thực hiện, commit nền, mã nhận xét và mục PRISMA. Dẫn tới bản giao việc nguyên văn, gồm từng vị trí được sửa trong cả hai bản, nội dung cần sửa, tiêu chí đạt, đầu ra được đồng bộ và phần khóa. |
+| Đối chiếu độc lập | ID subagent, thời điểm, định danh bản đã kiểm (mã băm diff hoặc bản chụp có thể truy lại), kết quả riêng về đủ yêu cầu và đúng phạm vi. Ghi vị trí minh chứng cho từng kết quả, số thay đổi ngoài phạm vi và kết luận PASS, FAIL hoặc BLOCKED. |
+| Cảnh báo và kiểm lại | Khi FAIL hoặc BLOCKED, ghi vị trí, lý do, cảnh báo đã gửi, việc sửa hoặc quyết định mở rộng phạm vi của người dùng. Giữ kết quả từng lần kiểm. Gắn kết quả PASS cuối với commit được tạo sau kiểm tra. |
 
 ## Hồ sơ theo mã
 
@@ -479,3 +492,32 @@ c6d8be4b9d4a6db1fccc9ebad5a1ed9c668d570dd049a6baaa7ca4ef65987b07  main.pdf
 4fea0ae903e8b71bbbbebe736d5329cbed4eb7d38da85b01988a15994bce3e6d  main_vi.pdf
 bb2dfd584a97be9ff4b57735f9291871364bf32b38dd6a634acf6177861d0279  HK261_IEEE_S1-S4.zip
 ```
+
+### Kiểm độc lập phạm vi F22
+
+Ghi lúc `2026-12-01T15:00:09+07:00` bởi Codex. Task `hk261-ieee-s4-descriptive-agreement`,
+nền nội dung `891449b`. Phạm vi dưới đây được tái lập từ yêu cầu F22
+đã nhận và giao cho subagent khi kiểm `d26b12e`. Hai tệp đích là
+`main.tex` (Anh) và `main_vi.tex` (Việt). Mục PRISMA liên
+quan gồm 2, 8, 13 (vị trí trang), 16a, 23c và 27.
+
+| Vị trí bản Anh | Vị trí bản Việt | Thay đổi được phép và tiêu chí đạt |
+| --- | --- | --- |
+| Abstract, đoạn “Collaborative neural inference…” | Tóm tắt, đoạn “Suy luận nơ-ron phối hợp…” | Chuyển số đối chiếu phiếu và nhãn tệp R2 ra khỏi tóm tắt. Giữ đánh giá độc lập 136 toàn văn và số cuối 48/88. |
+| §II-C, đoạn “Screening and eligibility” | §II-C, đoạn “Sàng lọc và đánh giá đủ điều kiện” | Viết trực tiếp việc R2 đưa ra 136 quyết định trên phiếu R2 và không tra S2. Chuyển phương pháp tính sang S4. |
+| §III-A, đoạn “The searches returned 693 records…” và đoạn đối chiếu phiếu ngay sau đó | §III-A, đoạn “Lượt tìm kiếm thu được 693 bản ghi…” và đoạn đối chiếu phiếu ngay sau đó | Dẫn tới S4. Giữ số liệu PRISMA và quyết định sau rà soát; số đối chiếu hai phiếu chỉ nằm trong S4. |
+| §VI-D, đoạn “Initial AI suggestions…” | §VI-D, đoạn “Phân loại và trích xuất ban đầu có AI hỗ trợ…” | Giữ quyết định cá nhân của R2, nhãn sau đối chiếu, hai thay đổi trạng thái và giới hạn xác minh cặp phiếu khóa trước đối chiếu. |
+
+Đồng bộ được phép gồm mục checklist liên quan và vị trí trang, S4 (bảng
+chéo, phép tính, phiên bản phiếu và chỉ mục trang), hai PDF dựng lại,
+gói ZIP và manifest, sổ F22 và trạng thái tác vụ. Khóa các đoạn khác,
+bảng kỹ thuật, tài liệu tham khảo, khai báo AI, kết luận, S2 và PRISMA 48/88/0.
+
+| Lần kiểm | Bản đã kiểm | Đủ yêu cầu | Đúng phạm vi | Cảnh báo, xử lý và minh chứng |
+| --- | --- | --- | --- | --- |
+| 1 · `hk261_scope_audit` | F22 tại `d26b12e`. Quy tắc mới trên cùng nền, SHA-256 diff `f811e6efe761f637460358d24564fc4d6918a19e4e482166ffb6a34a1d18ddd2`. | **FAIL** với F22. Quy tắc mới **PASS**. | **PASS**, 0 thay đổi ngoài phạm vi. | Subagent cảnh báo ngay khi phát hiện checklist mục 13 thiếu trang 5, nơi §IV-B tiếp tục và trình bày kiểm tra độ nhạy. Codex báo người dùng và dừng trước commit. |
+| 2 · `hk261_scope_audit` | Nền `d26b12e`, SHA-256 diff `6fab2ca73c85de17bcc84e5180ade2a7ad49f9b3f79a85a56f784047a2f7b4f1`. | **PASS** cho F22 và quy tắc. | **PASS**, 0 thay đổi ngoài phạm vi. | Đủ 8 vị trí LaTeX theo yêu cầu. Mục 13 dẫn trang 3–5, 8, 11 và 14. So với `d26b12e`, chỉ sửa số trang trong checklist và đồng bộ đúng mục đó cùng manifest trong ZIP. 111/111 mã băm khớp. Hai LaTeX, hai PDF và S4 khớp từng byte. S2 và PRISMA 48/88/0 giữ nguyên. |
+
+SHA-256 của ZIP sau kiểm lại là `95f802fc16064af83135d476711ea3e560d46bb89c7606f0d9c0b49bab988d00`. Bản ghi kiểm và
+trạng thái được bổ sung sau kiểm tra. Commit chứa bản ghi gắn kết quả PASS
+với đúng nội dung đã kiểm. Quy tắc được lưu tại [phạm vi sửa bản thảo và kiểm độc lập](03_WORKFLOW_AND_GATES.md#manuscript-edit-scope-and-independent-check).

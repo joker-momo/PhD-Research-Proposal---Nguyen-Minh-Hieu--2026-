@@ -10,6 +10,7 @@ Sổ duy nhất để tra các nhận xét về bản thảo, bộ dữ liệu v
 - [Từng ý trong nhận xét F21, bản main_13](REVIEW_CASE_HISTORY.md#chỉ-mục-f21)
 - [Đối chiếu sau sửa F21](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f21)
 - [Đối chiếu sau sửa F22, bản main_15](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22)
+- [Mẫu ghi phạm vi sửa và kiểm tra độc lập](REVIEW_CASE_HISTORY.md#phạm-vi-sửa-và-kiểm-tra-độc-lập)
 - [Nhật ký chạy kiểm](#nhật-ký-chạy-kiểm)
 
 Bấm mã ở cột đầu để mở phần phản biện, cách xử lý, kết quả và điều kiện đóng.
@@ -18,7 +19,7 @@ Bấm mã ở cột đầu để mở phần phản biện, cách xử lý, kế
 
 1. Trước khi sửa, chọn các mã bị ảnh hưởng theo nội dung, đầu vào và đầu ra. Đọc các nhận xét nguồn, ghi mốc Git và mục PRISMA bị ảnh hưởng. Nếu góp ý lặp lại, dùng lại mã cũ và thêm nguồn. Nếu có vấn đề mới cần phép kiểm khác, cấp mã mới.
 2. Ghi đánh giá từng ý, mức đồng ý và lý do, hướng xử lý, tiêu chí đạt và căn cứ trong [hồ sơ theo mã](REVIEW_CASE_HISTORY.md#hồ-sơ-theo-mã). Tách ý có kết luận khác nhau thành mã con.
-3. Sau khi sửa, chạy lại phép kiểm cho các mã bị ảnh hưởng. Với bản dự định nộp, rà toàn bộ mục đang mở và chạy toàn bộ phép kiểm áp dụng, kể cả các mục đã đóng. Đối chiếu hai PDF đã biên dịch, checklist và bản S1–S4 đóng gói thực tế khi các sản phẩm đó bị ảnh hưởng. Chạy [cổng phát hành PRISMA 2020](PRISMA_2020_RULE.md#prisma-2020-release-gate).
+3. Với việc sửa paper, trước khi sửa lưu phạm vi đã giao theo từng vị trí. Sau khi sửa, ghi kết quả của subagent độc lập theo [quy tắc khóa phạm vi](03_WORKFLOW_AND_GATES.md#manuscript-edit-scope-and-independent-check). Chỉ tiếp tục khi kiểm đủ yêu cầu và phạm vi đều PASS. Chạy lại phép kiểm cho các mã bị ảnh hưởng. Với bản dự định nộp, rà toàn bộ mục đang mở và chạy toàn bộ phép kiểm áp dụng, kể cả các mục đã đóng. Đối chiếu hai PDF đã biên dịch, checklist và bản S1–S4 đóng gói thực tế khi các sản phẩm đó bị ảnh hưởng. Chạy [cổng phát hành PRISMA 2020](PRISMA_2020_RULE.md#prisma-2020-release-gate).
 4. Ghi việc đã làm và kết luận bao phủ trong hồ sơ theo mã. Ghi lần kiểm bên dưới với mã, commit hoặc SHA-256 của bản kiểm, ngày, người kiểm, kết quả và bằng chứng. Ghi trang PDF vật lý, tệp và khóa dòng khi phù hợp. Khi thất bại, mở lại đúng mã cũ. Chỉ ghi **Đã xử lý** cho toàn bộ mã khi đã đối chiếu đủ mọi ý ban đầu. Ghi rõ ý nào còn mở hoặc đã được giải trình. Giữ lịch sử các lần kiểm.
 5. Dùng trạng thái **Mở** khi đã xác minh lỗi, **Cần kiểm** khi còn phải đối chiếu, **Đã xử lý** khi có bằng chứng, **Giới hạn đã nêu** khi phạm vi hoặc dữ liệu hiện tại chưa cho phép kết luận mạnh hơn, và **Chờ tác giả** cho thông tin hoặc quyết định cần xác nhận. Mỗi lần kiểm ghi PASS, FAIL hoặc N/A kèm lý do. N/A cần lý do theo đúng phạm vi bản sửa.
 
@@ -137,3 +138,4 @@ Các lần kiểm trong bảng này tra theo mã. Mở [hồ sơ phản biện](
 | 2026-12-01 14:12 (+07) | Nền `97e77b8`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f21) | Codex | HK-P01, HK-R03–R04, HK-V08, HK-V10 | **PASS** cho các sửa đổi F21 được giao. Hai PDF tr. 2–5, 16 và 18. Checklist mục 8, 16, S4 và 111/111 mã băm trong ZIP khớp. Hai bản dựng lại từ ZIP khớp đủ trang. S2 giữ nguyên, PRISMA 48/88/0. |
 | 2026-12-01 14:19 (+07) | Nền `bfbc462`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#xác-minh-bổ-sung-f21) | Codex | HK-P07, HK-R02, HK-V10 | **PASS** cho xác minh bản xuất bản R0113, bổ sung giới hạn tính κ ở tr. 1 hai bản và tái dựng từ ZIP. DOI cấp bài và hồ sơ phản biện riêng còn thiếu bằng chứng công khai. S2, PRISMA 48/88/0 và RQ5 giữ nguyên. |
 | 2026-12-01 14:54 (+07) | Nền `891449b`, [SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f22) | Codex | HK-R01–R02, HK-Q02, HK-P07, HK-V02/V09–V10, HK-X01 | **PASS** cho sửa cách trình bày, đối chiếu bảng chéo, bản dựng, checklist và gói. Chờ tác giả về hồ sơ nộp. |
+| 2026-12-01 15:00 (+07) | Nền `d26b12e`, [kiểm độc lập phạm vi F22](REVIEW_CASE_HISTORY.md#kiểm-độc-lập-phạm-vi-f22) | Codex và subagent độc lập | F22, HK-V10 | **FAIL → PASS**. Bổ sung trang 5 vào checklist mục 13, đồng bộ ZIP. Đủ vị trí sửa, 0 thay đổi ngoài phạm vi. |
