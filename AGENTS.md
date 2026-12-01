@@ -94,6 +94,37 @@ and integration into the local `main` branch.
 
 Advance an HK261 phase only after its acceptance gate and B4 approval pass.
 
+### Conventional Commits
+
+Use Conventional Commits for every new task commit in this repository. The
+subject format is `type(scope): imperative summary`. Use lowercase English
+for the type and scope. Keep the summary in English, concise, and free of a
+trailing period. Use one commit per distinct change. Add an optional body after
+a blank line when the rationale, verification, or migration needs explaining.
+
+| Type | Use |
+| --- | --- |
+| `feat` | Add a capability or new deliverable |
+| `fix` | Correct a defect or verified error |
+| `docs` | Update documentation, rules, or review records |
+| `refactor` | Reorganize sources with equivalent output |
+| `test` | Add or improve verification |
+| `build` | Change build tools or packaging |
+| `ci` | Change CI configuration |
+| `chore` | Perform other repository maintenance |
+
+Use a short scope naming the affected area, such as `ieee`, `prisma`,
+`supplements` or `git`. A scope may contain lowercase letters, digits and
+hyphens. Before committing, review the staged paths and verify that the type,
+scope and summary describe the staged outcome. Follow B4–B6 for approval and
+local integration. Existing commit history is preserved.
+
+Examples:
+
+- `refactor(ieee): split bilingual manuscripts into section files`
+- `docs(git): standardize commit messages`
+- `fix(prisma): correct the full-text exclusion label`
+
 ### Task closeout reminders
 
 A task is ready for closeout approval only after every requirement passes B3
