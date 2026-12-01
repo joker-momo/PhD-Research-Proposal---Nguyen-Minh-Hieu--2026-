@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:41:51+07:00",
+  "updated_at": "2026-12-01T12:55:56+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "Both IEEE editions report the 47-report R1/R2 joint re-review separately from the archived synthesis set. The completed D01–D10 workbook documents R1 and date for 460 engineering appraisal judgments. S2 and PRISMA remain 46 included, 90 excluded and zero awaiting. Submission declarations remain pending."
+    "summary": "Both IEEE editions document the nine differences from S2 in the 47-report R1/R2 joint re-review. Two entries await verification in that separate review. The completed D01–D10 workbook documents 460 judgments. S2 and PRISMA remain 46 included, 90 excluded and zero awaiting. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-ieee-consensus-appraisal",
+    "task_id": "hk261-ieee-nine-rereview-cases",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T12:31:23+07:00",
-    "updated_at": "2026-12-01T12:41:51+07:00",
-    "completed_at": "2026-12-01T12:41:51+07:00",
-    "decision_id": "hk261-ieee-consensus-appraisal-v1",
+    "started_at": "2026-12-01T12:52:54+07:00",
+    "updated_at": "2026-12-01T12:55:56+07:00",
+    "completed_at": "2026-12-01T12:55:56+07:00",
+    "decision_id": "hk261-ieee-nine-rereview-cases-v1",
     "checkpoint_path": "manuscript/ieee_journal/supplement_s4.md"
   },
   "next_task": {
@@ -1825,6 +1825,51 @@
         "payload_hashes_verified": 104
       },
       "rendered_pdf_pages_verified": 35
+    },
+    "ieee_joint_review_case_table_revision": {
+      "recorded_at": "2026-12-01T12:55:56+07:00",
+      "joint_review_total": 47,
+      "match_S2": 38,
+      "differ_from_S2": 9,
+      "proposed_include": [
+        "R0157",
+        "R0113"
+      ],
+      "awaiting_verification": [
+        "R0028",
+        "R0081"
+      ],
+      "proposed_exclusion_code_changes": [
+        "R0271",
+        "R0023",
+        "R0170",
+        "R0308",
+        "R0007"
+      ],
+      "version_dependent_report": "R0308",
+      "table": "VIII",
+      "physical_page": {
+        "en": 16,
+        "vi": 16
+      },
+      "pdf_pages": {
+        "en": 18,
+        "vi": 18
+      },
+      "checklist_total": 27,
+      "checklist_items_updated": [
+        8,
+        16
+      ],
+      "archive_payloads_verified": 104,
+      "archive_sha256": "7073d13205bf2d4c7cb7a90c16698b91a4694077e5325e30700a9a29f3cad06a",
+      "prisma_tests_passed": 7,
+      "prisma": {
+        "include": 46,
+        "exclude": 90,
+        "awaiting": 0
+      },
+      "S2_unchanged": true
     }
   },
   "blockers": [],
