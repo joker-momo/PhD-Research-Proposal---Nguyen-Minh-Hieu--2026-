@@ -4,6 +4,10 @@
 \definecolor{appPartial}{HTML}{A1C5D1}
 \definecolor{appNR}{HTML}{DEDEDA}
 \definecolor{appNo}{HTML}{934B32}
+\newcommand{\appraisalno}[2]{%
+  \filldraw[fill=appNo!25,draw=appNo!65!black,line width=.25pt] #1 rectangle #2;
+  \fill[pattern=vertical lines,pattern color=appNo!65!black] #1 rectangle #2;
+}
 \newcommand{\appraisalbar}[6]{%
   \node[anchor=east,inner sep=2pt] at (-1,-#1) {#2};
   \pgfmathsetmacro{\yesend}{#3*100/48}
@@ -19,7 +23,7 @@
   \ifnum#1=9\relax
     \node[fill=white,inner sep=1.4pt] at (55,-#1) {#5/48 not reported};
   \fi
-  \ifnum#6>0\relax\fill[appNo] (\nrend,-#1-.29) rectangle (100,-#1+.29);\fi
+  \ifnum#6>0\relax\appraisalno{(\nrend,-#1-.29)}{(100,-#1+.29)}\fi
 }
 \input{technical_appraisal_bars}
 \foreach \tick in {0,25,50,75,100}{
@@ -28,7 +32,11 @@
 }
 \draw[black!45] (0,-10.42)--(100,-10.42);
 \foreach \x/\shade/\labeltext in {0/appYes/Yes,20/appPartial/Partial,46/appNR/Not reported,82/appNo/No}{
-  \fill[\shade] (\x,-12.03) rectangle (\x+4,-11.70);
+  \ifnum\x=82\relax
+    \appraisalno{(\x,-12.03)}{(\x+4,-11.70)}
+  \else
+    \fill[\shade] (\x,-12.03) rectangle (\x+4,-11.70);
+  \fi
   \ifnum\x=46\relax
     \fill[pattern=north east lines,pattern color=black!36]
       (\x,-12.03) rectangle (\x+4,-11.70);

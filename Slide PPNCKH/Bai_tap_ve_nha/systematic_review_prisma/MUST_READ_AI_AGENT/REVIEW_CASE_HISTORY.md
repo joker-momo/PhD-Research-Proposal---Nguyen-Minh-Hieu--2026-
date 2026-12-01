@@ -26,6 +26,7 @@ nhận truy được. Các đánh giá được hồi cứu từ bản góp ý v
 | 2026-12-01 15:00 | Kiểm độc lập bản sửa F22 sau `d26b12e` | [Đối chiếu phạm vi](#kiểm-độc-lập-phạm-vi-f22). Sửa thiếu trang 5 ở checklist mục 13 và kiểm lại. |
 | 2026-12-01 15:09 | F23 trên nền `bbcd4c1` | [Kiểm đủ yêu cầu và đúng phạm vi](#đối-chiếu-sau-sửa-f23). S4, ngoại lệ R0308 và hai bản dựng đã qua kiểm độc lập. |
 | 2026-12-01 15:15 | Nền `dc31d25` | F23 đã vào main local. [Kiểm sau khi tách nguồn IEEE](#tách-nguồn-latex-ieee-anhviệt). |
+| 2026-12-01 15:28 | `35a2d33` | [Dàn trang IEEE tiếng Anh](#dàn-trang-ieee-tiếng-anh-sau-35a2d33). |
 
 Các dòng sau này ghi theo thời điểm thực tế và nối đến mã hồ sơ. Trong mỗi
 hồ sơ, thêm sự kiện theo thời gian, giữ cả kết quả cũ khi nhận xét tái diễn.
@@ -597,3 +598,21 @@ ZIP khớp đủ 36 trang cho mỗi bộ. Cảnh báo font của bản Việt gi
 Bảy bài kiểm đối soát PRISMA đạt. S1–S3, S2, checklist và 48/88/0 giữ nguyên.
 
 Mốc cuối sau lượt 4 dùng ZIP SHA-256 `fa9886a1a28c9314c919f203dfa1a0ddb950fde4904a9f705e9b44a4168ba2d3` và bộ 22 section SHA-256 `e0614b824a35b6e2931319fec61cb7adac5caadc7dc6aa8e3e90c631499d98df`. SHA-256 của `AGENTS.md` gốc giữ nguyên mốc kiểm trước.
+
+## Dàn trang IEEE tiếng Anh sau 35a2d33
+
+Phạm vi ghi lúc `2026-12-01T15:28:21+07:00`. Người thực hiện CODEX_WRITING. Tác giả yêu cầu ưu tiên bản tiếng Anh sau lượt rà trình bày cả hai PDF.
+
+```text
+BASELINE: 35a2d33b88d3ad8a86b2f1287efa715b23aec764; lượt rà trình bày sau 35a2d33; PRISMA 3, 17, 18, 23, 27.
+ALLOWED_EDITS:
+- sections/en/introduction.tex, tab:related: tách chú giải Bảng I thành các nhóm dễ đọc, giữ nguyên chữ và ký hiệu.
+- technical_appraisal_figure.tex, fig:appraisalbar: thêm kiểu tô phân biệt No với Yes ở thanh và chú giải khi xem xám; giữ nguyên dữ liệu, nhãn và số.
+- technical_evaluation.tex, tab:evaluation: phân lại độ rộng cột ở hai nửa Bảng IV để giảm ngắt dòng đặc biệt ở [9]; giữ nội dung, thứ tự và 48 dòng.
+- main.tex, bibliography: thêm điểm ngắt cột theo IEEEtran cho trang tài liệu tham khảo cuối; giữ 57 mục theo đúng thứ tự.
+ALLOWED_SYNC: biên dịch main.pdf tiếng Anh; ZIP chỉ thay các tệp Anh bị ảnh hưởng và mã SHA-256; chỉ đổi các mốc trang mục liên quan trong checklist/S4 nếu khác; ghi phạm vi và kết quả kiểm trong sổ lịch sử.
+LOCKED: Toàn bộ nguồn và PDF bản Việt, nội dung khoa học, các số liệu, trích dẫn, khai báo AI, S1–S3, S2, PRISMA 48/88/0 và các vị trí ngoài phạm vi.
+```
+
+- Lượt 1 · `2026-12-01T15:30:39+07:00` · `hk261_en_layout_scope`: cảnh báo hàng chỉ mục nằm ngoài bảng thời gian. Đã đưa hàng vào cuối bảng, giữ nguyên ứng viên IEEE (diff SHA-256 `9db682062ee65b5538cf6a9ef295fc18afcdd08a8ed087500a92d408263fcb80`).
+- Lượt 2 · `2026-12-01T15:31:13+07:00` · `hk261_en_layout_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**, 0 thay đổi ngoài phạm vi. Bảng I chỉ ngắt đoạn. Hình 5 phân biệt No ở thanh và chú giải khi xem xám. Bảng IV giữ đủ 48 dòng, khoảng đứng giữa [9] và [40] giảm từ 70,5 xuống 60,6 pt. Bản Anh giữ 18 trang, 57 mục tham khảo, hai cột cuối lệch khoảng 17 pt. Các mốc trang checklist/S4 khớp. ZIP khớp 133/133 mã băm, bản dựng từ ZIP chỉ khác định danh nội bộ PDF. Bản Việt, S2, PRISMA 48/88/0 và khai báo AI giữ nguyên.
