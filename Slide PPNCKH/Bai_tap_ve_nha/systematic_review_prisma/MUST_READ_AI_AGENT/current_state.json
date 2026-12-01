@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:15:54+07:00",
+  "updated_at": "2026-12-01T12:22:52+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
     "status": "editorial_revision_verified_human_work_pending",
-    "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows and reviewer checks for all 460 appraisal judgments. Both IEEE editions and Supplements S1–S4 were verified. Item-level appraisal verifier metadata and submission declarations remain pending."
+    "summary": "R1 attested direct original-PDF checks for 244 source-workbook rows. The completed appraisal workbook records verifier and date for all 460 judgments. The author confirmed the outcome of the joint R1/R2 review of 47 reports. The current S2 and PRISMA counts remain unchanged. Submission declarations remain pending."
   },
   "task": {
-    "task_id": "hk261-appraisal-review-workbook",
+    "task_id": "hk261-r1-r2-consensus-evidence",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T10:13:55+07:00",
-    "updated_at": "2026-12-01T10:15:54+07:00",
-    "completed_at": "2026-12-01T10:15:54+07:00",
-    "decision_id": "hk261-appraisal-review-workbook-v1",
-    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx"
+    "started_at": "2026-12-01T12:18:42+07:00",
+    "updated_at": "2026-12-01T12:22:52+07:00",
+    "completed_at": "2026-12-01T12:22:52+07:00",
+    "decision_id": "hk261-r1-r2-consensus-evidence-v1",
+    "checkpoint_path": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/Phan_quyet_doc_lap_HK261_R1_R2_2026-12-01.md"
   },
   "next_task": {
     "task_id": "hk261-confirm-r2-identity",
@@ -1719,6 +1719,34 @@
       "domains": 10,
       "relative_pdf_links_verified": 460,
       "reviewer_date_pairs_blank": 460
+    },
+    "appraisal_reviewer_date_workbook_completed": {
+      "path": "restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx",
+      "template_commit": "752dc5d",
+      "archive_commit": "278a95f",
+      "sha256": "137e897bfc4365db443834b35e8038bd2435cf12e6c2023ad4518c31ec08078e",
+      "judgments": 460,
+      "reports": 46,
+      "domains": 10,
+      "relative_pdf_links_verified": 460,
+      "reviewer_date_pairs_completed": 460,
+      "review_date": "2026-11-30"
+    },
+    "r1_r2_joint_review_2026_12_01": {
+      "path": "restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/Phan_quyet_doc_lap_HK261_R1_R2_2026-12-01.md",
+      "author_confirmation_date": "2026-12-01",
+      "sha256": "08ca7c18efd8c734587b0a8bf848b52fd9ea62b940680eaf6fd5e0ec6a216013",
+      "reports": 47,
+      "dispositions": {
+        "include": 19,
+        "exclude": 26,
+        "awaiting": 2
+      },
+      "s2_matches": 38,
+      "differences": 9,
+      "version_dependent_exclusion_code": "R0308",
+      "applied_to_s2": false,
+      "pre_discussion_agreement_estimated": false
     }
   },
   "blockers": [],
