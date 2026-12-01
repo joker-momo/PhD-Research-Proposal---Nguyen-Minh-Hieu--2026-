@@ -62,28 +62,41 @@ section order in the final manuscript:
 Iterate Methods -> Results -> Discussion -> Introduction until all claims and
 measurements agree. Never repair a scientific mismatch only by rewriting prose.
 
-## Manuscript copyedit with Humanizer
+## Manuscript writing and copyedit
 
-Draft and revise HK261 in English. After drafting or revising English prose,
-read and apply the repository's `.agents/skills/humanizer/SKILL.md` before
-finalizing the text. Review the surrounding section for context and edit only
-the prose authorized in the task brief. Keep existing wording wherever it is
-clearer or more precise.
+Draft and revise HK261 in English. Read the surrounding section for context
+and edit only the prose authorized in the task brief.
+
+1. **Draft for scientific accuracy.** Read the installed `scientific-writing`
+   skill (on the project host, `/Users/joker/.codex/skills/scientific-writing/SKILL.md`).
+   Use it to organize the argument, describe methods as performed, tie claims
+   to verified evidence, distinguish findings from interpretation, and report
+   uncertainty and limitations. Draft in the project's IEEE LaTeX sources and
+   use the existing HK261 evidence records and PRISMA 2020 checklist.
+2. **Edit for natural academic English.** Read and apply the repository's
+   `.agents/skills/humanizer/SKILL.md` to the authorized draft. Prefer direct
+   wording, clear transitions and readable sentence lengths. Remove repetitive
+   phrasing when the distinction being repeated is already clear.
+3. **Verify before keeping the edit.** Compare each edit with the scientific
+   draft and its evidence. Keep it only if the prose reads more clearly and the
+   same claim, scope and level of certainty remain. Keep the earlier wording
+   when an edit weakens a necessary qualification or obscures a technical term.
+   Resolve conflicts in favor of the PRISMA 2020 project rule and the evidence.
+   For example, preserve the distinction between an unknown test setting and
+   a test that the study did not perform.
+
+Preserve domain terms, definitions, labels and acronyms, measured values and
+units, denominators, conditions, uncertainty, the scope and strength of claims,
+citations and locators. Keep reviewer roles and AI disclosures accurate.
+Protect technical terminology and LaTeX syntax during stylistic edits.
 
 When the author requests a refreshed Vietnamese reading copy, translate the
 approved English manuscript and check the translation for fidelity. Send any
 proposed scientific or editorial change through the English revision process
 first, then reflect the approved result in the translation.
 
-Check each proposed edit against the draft and the evidence. Preserve domain
-terms, definitions, labels and acronyms, measured values and units, denominators,
-conditions, uncertainty, the scope and strength of claims, citations and
-locators. Keep reviewer roles and AI disclosures accurate. Treat terminology
-and LaTeX syntax as protected when a change is stylistic. Resolve any conflict
-in favor of the PRISMA 2020 project rule and the source evidence.
-
-Record the pass and retained changes in the task review. The usual independent
-scope check still applies to the final diff.
+Record both skill passes and any material wording decisions in the task review.
+The usual independent scope check still applies to the final diff.
 
 ## Change and review gate
 
