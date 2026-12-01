@@ -12,7 +12,7 @@ These studies use an infrastructure tier or coordinate aerial edge servers with 
 \begin{figure*}[!tp]
 \centering
 \input{technical_architecture_figure}
-\caption{Illustrative execution topologies. Solid arrows show data flow, including tasks sent to workers and results returned to the head. Dashed arrows denote coordination or recovery signaling. In panel (b), one UAV head dispatches tasks and merges results returned by the workers. Panel (c) illustrates a route that uses the cloud.}\label{fig:topologies}
+\caption{Illustrative topologies: (a) peer transport~\cite{R0010,R0121}, (b) one UAV head dispatching tasks and merging results~\cite{R0014,R0118}, and (c) a cloud-assisted route~\cite{R0001,R0080}. Solid arrows show data flow. Dashed arrows show coordination or recovery signaling.}\label{fig:topologies}
 \end{figure*}
 
 \subsection{Partition and dispatch granularity}
@@ -38,7 +38,7 @@ A dispatcher can allocate an inference request or expert, or transfer tracker st
 \end{figure*}
 
 \subsection{A common optimization formulation}
-A given inference request induces a directed graph $G=(V,E)$ whose operations or stages lie in $V$ and whose data dependencies lie in $E$. Denote a partition, exit, representation or dispatch choice by $\mathbf{x}$ and a stage-to-device or migration assignment by $\mathbf{y}$. Let $\mathbf{q}$ be UAV positions or trajectories and $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ denote compute rates, transmit powers, and bandwidth shares. A schematic family of objectives is
+A given inference request induces a directed graph $G=(V,E)$ whose operations or stages lie in $V$ and whose data dependencies lie in $E$. Denote a partition, exit, representation or dispatch choice by $\mathbf{x}$ and a stage-to-device or migration assignment by $\mathbf{y}$. Let $\mathbf{q}$ be UAV positions or trajectories and $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ denote compute rates, transmit powers, and bandwidth shares. Motivated by examples of partitioning, placement, allocation, and transfer~\cite{R0001,R0006,R0058,R0080}, we use a schematic family of objectives:
 \begin{equation}
 \begin{aligned}
 \min_{\mathbf{x},\mathbf{y},\mathbf{q},\mathbf{r}}\quad
@@ -48,7 +48,7 @@ A given inference request induces a directed graph $G=(V,E)$ whose operations or
 \end{equation}
 where $\omega$ contains workload arrivals, channel variation, and node availability. The terms are end-to-end latency, system energy, task-specific inference quality $A_{\mathrm{inf}}$, and recovery cost. Scale each weight to put its term on a common objective scale, and report the metric units and any reference values used for normalization. A recovery penalty can represent lost work or interruption cost. If recovery delay is already included in $T_{\mathrm{e2e}}$, its separate penalty must account for a distinct cost or state the intentional weighting.
 
-A crossed dependency $e=(u,v)$ with payload $s_e(\mathbf{x})$ contributes communication delay. A first-order decomposition on the link from $i$ to $j$ is
+A crossed dependency $e=(u,v)$ with payload $s_e(\mathbf{x})$ contributes communication delay. Tensor delivery and inference allocation over changing links motivate a first-order decomposition from $i$ to $j$~\cite{R0121,R0092}:
 \begin{equation}
  T_{e,ij}\approx T^{\mathrm{queue}}_{ij}
      +\frac{s_e(\mathbf{x})}{R_{ij}(\mathbf{q},\mathbf{r},\omega)}

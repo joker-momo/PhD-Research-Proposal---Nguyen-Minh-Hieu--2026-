@@ -12,7 +12,7 @@ Các nghiên cứu này dùng một tầng hạ tầng hoặc phối hợp các 
 \begin{figure*}[!tp]
 \centering
 \input{vi/technical_architecture_figure}
-\caption{Minh họa các cấu trúc thực thi. Mũi tên liền chỉ luồng dữ liệu, gồm tác vụ gửi đến các nút thực thi và kết quả trả về UAV đầu đàn. Mũi tên đứt chỉ tín hiệu điều phối hoặc phục hồi. Trong ô (b), một UAV trưởng giao tác vụ và hợp nhất kết quả trả về. Ô (c) minh họa tuyến dùng đám mây.}\label{fig:topologies}
+\caption{Minh họa cấu trúc thực thi: (a) truyền giữa các nút ngang hàng~\cite{R0010,R0121}, (b) một UAV đầu đàn giao tác vụ và hợp nhất kết quả~\cite{R0014,R0118}, (c) tuyến qua đám mây~\cite{R0001,R0080}. Mũi tên liền chỉ luồng dữ liệu. Mũi tên đứt chỉ tín hiệu điều phối hoặc phục hồi.}\label{fig:topologies}
 \end{figure*}
 
 \subsection{Mức hạt phân chia và điều phối}
@@ -38,7 +38,7 @@ Bộ điều phối có thể phân công yêu cầu suy luận hoặc chuyên g
 \end{figure*}
 
 \subsection{Một dạng bài toán tối ưu chung}
-Một yêu cầu suy luận xác định đồ thị có hướng $G=(V,E)$ với phép toán hoặc giai đoạn trong $V$ và quan hệ phụ thuộc dữ liệu trong $E$. Gọi $\mathbf{x}$ là lựa chọn phân chia, thoát, biểu diễn hoặc điều phối, và $\mathbf{y}$ là phép gán giai đoạn cho thiết bị hoặc gán đích di chuyển. Đặt $\mathbf{q}$ là vị trí hoặc quỹ đạo UAV, và $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ biểu thị tốc độ tính toán, công suất phát và phần băng thông. Một họ hàm mục tiêu minh họa có dạng
+Một yêu cầu suy luận xác định đồ thị có hướng $G=(V,E)$ với phép toán hoặc giai đoạn trong $V$ và quan hệ phụ thuộc dữ liệu trong $E$. Gọi $\mathbf{x}$ là lựa chọn phân chia, thoát, biểu diễn hoặc điều phối, và $\mathbf{y}$ là phép gán giai đoạn cho thiết bị hoặc gán đích di chuyển. Đặt $\mathbf{q}$ là vị trí hoặc quỹ đạo UAV, và $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ biểu thị tốc độ tính toán, công suất phát và phần băng thông. Từ các ví dụ về phân chia, bố trí, phân bổ và truyền~\cite{R0001,R0006,R0058,R0080}, chúng tôi viết hàm mục tiêu minh họa:
 \begin{equation}
 \begin{aligned}
 \min_{\mathbf{x},\mathbf{y},\mathbf{q},\mathbf{r}}\quad
@@ -48,7 +48,7 @@ Một yêu cầu suy luận xác định đồ thị có hướng $G=(V,E)$ vớ
 \end{equation}
 trong đó $\omega$ gồm lượt tải đến, biến động kênh và tình trạng sẵn có của nút. Các hạng tử lần lượt là độ trễ đầu cuối, năng lượng hệ thống, chất lượng suy luận theo tác vụ $A_{\mathrm{inf}}$ và chi phí phục hồi. Chọn thang trọng số để đưa các hạng tử về cùng thang mục tiêu, đồng thời báo cáo đơn vị và giá trị tham chiếu dùng để chuẩn hóa. Khoản phạt phục hồi có thể biểu thị phần việc mất hoặc chi phí gián đoạn. Nếu độ trễ phục hồi đã nằm trong $T_{\mathrm{e2e}}$, khoản phạt riêng cần phản ánh chi phí khác hoặc nói rõ chủ ý đặt trọng số.
 
-Một cạnh phụ thuộc đi qua ranh giới $e=(u,v)$ có tải $s_e(\mathbf{x})$ làm tăng độ trễ truyền thông. Phân rã bậc nhất trên liên kết từ $i$ đến $j$ là
+Một cạnh phụ thuộc đi qua ranh giới $e=(u,v)$ có tải $s_e(\mathbf{x})$ làm tăng độ trễ truyền thông. Các ví dụ truyền tensor và phân công khi liên kết đổi~\cite{R0121,R0092} gợi ý phân rã bậc nhất từ $i$ đến $j$:
 \begin{equation}
  T_{e,ij}\approx T^{\mathrm{queue}}_{ij}
      +\frac{s_e(\mathbf{x})}{R_{ij}(\mathbf{q},\mathbf{r},\omega)}

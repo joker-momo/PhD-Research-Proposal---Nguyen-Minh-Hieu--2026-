@@ -848,3 +848,24 @@ SHA-256: PDF Anh `6423f943e5a47990b92c8fe7fec16db0b02272ca8f13fba72df60bbca0b173
 - 2026-12-01T18:19:58+07:00. Kiểm độc lập bởi subagent kdense_scope. Lần đầu FAIL A5 vì tên mục R0157 và ghi nhận câu dịch A2 chưa chỉ đúng đối tượng đo. Sau sửa, PASS cả A1–A5 và phạm vi. Đối chiếu Công thức (2) tr. 7, Bảng VI tr. 14, [31] tr. 17 Anh và tr. 18 Việt với PDF, nguồn gốc và ZIP. Không phát hiện sửa ngoài phạm vi.
 
 SHA-256: main.pdf a8fde8436524fec5ff4aec0ea0495a056d74248d6474483971142381d3a6dbeb, main_vi.pdf abf34fbd644fe0e43d6604b34cf1c10e11d733889028ea36df645134785db4af, HK261_IEEE_S1-S4.zip 6229e25e958e564a946336c5f3b523fffbdd5547de0d356eb23c4e9146bf0e5d.
+
+## Căn cứ khoa học của hình và công thức IEEE
+
+- Mở tác vụ lúc `2026-12-01T19:12:47+07:00` theo yêu cầu của tác giả sau lượt rà 8 bảng, 5 hình và 3 công thức. Đồng ý sửa thông số tái tạo Hình 2 và làm rõ căn cứ Hình 3–4, Công thức (1)–(2). PRISMA 13a, 13c, 17 và 27 liên quan đến quy tắc mã hóa, cách trình bày và khả năng truy vết.
+
+```text
+BASELINE: eed396a94af11ae7958170805c9930dda3c133c6. Author-approved follow-up to the display provenance audit. PRISMA 13a, 13c, 17 and 27.
+ALLOWED_EDITS:
+- F2 | IEEE supplement_s4.md | Figure 2 row, panel A | change 0.16 cm to 0.14 cm and verify against TikZ.
+- F3 | IEEE sections/en/architectures.tex and sections/vi/architectures.tex | fig:topologies caption | add representative sources for each panel, retaining that panel (c) illustrates one cloud route.
+- F4 | IEEE sections/en/methodology.tex and sections/vi/methodology.tex | continuity coding paragraph in II-E; S4 Figure 4 row | clarify the documented event/response decision boundary for all six primary classes and how mixed cases are read, using accepted codes. Keep classification counts and underlying records.
+- E1/E2 | IEEE sections/en/architectures.tex and sections/vi/architectures.tex | lead-in/example text adjacent to eq:objective and eq:link | cite the existing primary examples separately from the review’s schematic formulas. Keep the math and claims intact.
+ALLOWED_SYNC: IEEE checklist item 13a and genuinely displaced English page locators in checklist and S4, if any; both rebuilt PDFs with normal typography/layout and citation renumbering if any; same-member S1–S4 ZIP with changed IEEE copies and SHA256SUMS; this review history and automation decision log.
+LOCKED: all other sources, S1–S3, S2 bytes and screening decisions, PRISMA 48/88/0, bibliography entries, data, methods performed, equations, figure art and all table contents.
+```
+
+- Scientific Writing đối chiếu nội dung với sổ mã hóa, S4 và PDF gốc. Humanizer rà lại độ gọn và giữ mức khẳng định, rồi chuyển ngữ các đoạn tương ứng. Mục 13a của checklist dẫn quy tắc continuity.
+- Hai PDF dựng thành công, bản Anh 18 trang và bản Việt 19 trang; mỗi bản giữ 57 trích dẫn cùng thứ tự. Hình 3 ở tr. 6 và Công thức (1)–(2) ở tr. 7 trong cả hai bản. Bản Anh dời đầu Mục V và §V-A từ tr. 7 sang tr. 10. S4 đã dẫn nội dung §V-A ở tr. 10 và các mốc checklist còn hợp lệ.
+- ZIP giữ 136 thành viên và 135 mã SHA-256, đồng bộ tám tệp IEEE. S2 và sổ luồng PRISMA khớp từng byte với nền và với ZIP. Tính lại từ 136 quyết định cho 48/88/0.
+- Kiểm độc lập lượt 1 báo FAIL vì bản dịch chưa giữ đủ nhánh điều kiện ở §II-E và liên kết mục 13a chưa trỏ đúng ví dụ Hình 4 trong S4. Đã làm rõ bản dịch, sửa đích 13a, dựng lại bản Việt và cập nhật mốc trang bản dịch trong đoạn Vietnamese edition của S4. Việc đồng bộ đoạn này đi theo yêu cầu của tác giả về hai PDF và S1–S4.
+- Kiểm độc lập lượt 2 lúc `2026-12-01T19:18:44+07:00`, `display_provenance_scope`, SHA-256 diff `71ce0ecc62529e37e4fc604971e3711af09493132516df784be2814ef40bee13`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. Hai lỗi lượt 1 đã được xử lý. Xác nhận sáu nhóm continuity, 48 mã không đổi, phép toán không đổi, 57 tham khảo cùng thứ tự, 135 mã băm và các mốc S4. Hai bản dựng từ ZIP khớp toàn bộ 37 trang về văn bản, ảnh và đích liên kết. Bảy kiểm thử đối chiếu PRISMA đạt.
