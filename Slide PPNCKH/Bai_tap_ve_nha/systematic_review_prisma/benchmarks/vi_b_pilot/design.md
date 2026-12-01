@@ -1,0 +1,22 @@
+# §VI-B synthetic pilot design
+
+This pilot exercises the measurement procedure proposed in [§VI-B](../../manuscript/ieee_journal/sections/en/discussion.tex). It is separate from the systematic review. PRISMA 2020 checklist items and the evidence synthesis are unaffected.
+
+## Question and comparison
+
+For a synthetic two-stage classifier workload, does allowing a worker change during a disruption increase the proportion of eligible requests receiving a valid output by their original deadline? The working hypothesis is that alternate-path availability helps under a single fault. A rival explanation is that any improvement depends entirely on the assumed healthy spare, retry cost, and available capacity. An identical no-fault pair is a negative control. The result applies to these model assumptions.
+
+The model has one ingress, two workers and one observation sink. Each policy gets the same graph, a 1-slot ingress and 1-slot service resource per worker. Both prefer the primary worker. The fixed policy waits for the primary route. The adaptive policy can use the reserve route when the primary path is unavailable. If a disruption invalidates in-flight work, both policies restart that worker attempt from the original ingress state. Both use the same retry rule. A planned departure removes the primary path for the remaining run and supplies neither policy with advance migration. A temporary link interruption removes one outgoing edge for 700 ms. Abrupt worker loss removes the worker and all its edges. Include a no-fault control with identical time boundaries.
+
+## Layout and inputs
+
+Use 12 independent workload seeds per fault condition, including the no-fault control, for 48 pairs and 96 policy runs. This is a fixed engineering pilot budget for testing the measurement pipeline. The seeds are derived from a public master seed, with separate streams for interarrival times, service demands and policy order. Within each pair, use the same request trace, work demands and fault schedule. Run both policies in a seeded order and reset the simulator between runs. The paired run is the analysis unit.
+
+All times are integer milliseconds. Requests arrive starting at 0 ms, 65–125 ms apart, with releases below 5,000 ms. Each request has a 250 ms original deadline. Ingress stage service is 10 ms. Each route transmission uses 10 ms per edge and worker service demand is 55–100 ms. The prescribed event time is 2,000 ms. The late-arrival cohort covers requests from 2,000 ms through the release window; the pending cohort includes released requests without an accepted output strictly before onset. Stop observing at 5,500 ms, inclusive. The pre-event interval lets the queue advance before injection; it is not validated as steady state. Preserve the offered trace and timestamps for each request.
+
+## Analysis fixed before the run
+
+- **Primary:** within each pair, subtract fixed-placement from adaptive-placement deadline satisfaction, in percentage points. Use the affected cohorts combined. Keep every eligible request in the denominator, including those without an output. Show the mean and sample SD of the paired differences by condition and the min/max.
+- **Secondary:** for each policy and cohort, record first valid output at the sink minus event onset, and count runs with no valid output by cutoff among all runs with an eligible request. List median recovery among recovered runs with its denominator. Report late outputs and requests with no output separately via the request ledger.
+- **Validity checks:** no-fault policies agree, paired requests use identical inputs, unsuccessful recovery is explicit, and reported metrics reconstruct from the request log. A valid output is a simulated request token delivered after a complete, uninterrupted worker attempt and both transmissions. No neural predictions, model accuracy, radio physics, energy, or field data enter this pilot.
+- **Interpretation:** descriptive only. Full restart versus checkpointing, multiple simultaneous faults, and empirical calibration are outside this first model. Planned departure and abrupt worker loss use distinct failure operations but can produce similar outcomes here because both are permanent single-worker outages without advance migration. Before a confirmatory benchmark, specify a practically important contrast, calibrate inputs, and plan independent replications using the paired variability.

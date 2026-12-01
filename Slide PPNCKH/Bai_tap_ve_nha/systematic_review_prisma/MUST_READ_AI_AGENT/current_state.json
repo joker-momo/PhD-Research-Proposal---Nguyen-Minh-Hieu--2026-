@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T18:19:58+07:00",
+  "updated_at": "2026-12-01T18:28:11+07:00",
   "goal": {
     "version": "HK261-PRISMA-RESTART-20261126-v1",
-    "status": "ieee_kdense_paper_audit_pending_local_approval",
-    "summary": "36112f4 merged and its worktree removed. Citation and measurement audit checked the IEEE paper and clarified the link equation, Table VI source locators and R0113 link. Both PDFs and S1–S4 rebuilt and independently scope-checked. S2 and PRISMA 48/88/0 preserved."
+    "status": "vi_b_synthetic_pilot_pending_local_approval",
+    "summary": "IEEE citation and units audit 07a2009 merged. The separate §VI-B synthetic SimPy–NetworkX pilot is complete and reproducible. Manuscripts, S2 and PRISMA 48/88/0 are unchanged from the merged baseline."
   },
   "task": {
-    "task_id": "hk261-ieee-kdense-paper-audit",
+    "task_id": "hk261-vi-b-synthetic-pilot",
     "owner": "CODEX_WRITING",
     "status": "completed",
-    "started_at": "2026-12-01T18:12:35+07:00",
-    "completed_at": "2026-12-01T18:19:58+07:00",
-    "updated_at": "2026-12-01T18:19:58+07:00",
-    "decision_id": "hk261-ieee-kdense-paper-audit-v1",
-    "checkpoint_path": "manuscript/ieee_journal/main.pdf"
+    "started_at": "2026-12-01T18:25:13+07:00",
+    "completed_at": "2026-12-01T18:28:11+07:00",
+    "updated_at": "2026-12-01T18:28:11+07:00",
+    "decision_id": "hk261-vi-b-synthetic-pilot-v1",
+    "checkpoint_path": "benchmarks/vi_b_pilot/README.md"
   },
   "next_task": {
-    "task_id": "hk261-ieee-kdense-paper-audit-closeout",
+    "task_id": "hk261-vi-b-synthetic-pilot-closeout",
     "owner": "CODEX_WRITING",
     "status": "blocked",
-    "action": "Await author approval of the exact verified bilingual IEEE revision commit.",
-    "acceptance": "Merge locally, verify both PDFs and the supplement archive, preserve S2 and PRISMA 48/88/0, and remove the merged branch and worktree without push."
+    "action": "Await the author's approval of the exact verified pilot commit.",
+    "acceptance": "Integrate the approved pilot locally, reproduce its results, verify manuscript and S2 byte preservation and PRISMA 48/88/0, then remove the merged branch and worktree. No push."
   },
   "project": {
     "target_venue": "SN Computer Science",

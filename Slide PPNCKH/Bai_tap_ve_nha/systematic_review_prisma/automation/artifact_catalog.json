@@ -989,6 +989,37 @@
         "evidence",
         "quantitative data"
       ]
+    },
+    {
+      "artifact_id": "hk261-vi-b-synthetic-pilot",
+      "name": "HK261 §VI-B synthetic continuity pilot",
+      "path": "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/pilot.py",
+      "purpose": "Reproduce paired fixed/adaptive simulations and independently readable outcome ledgers under synthetic fault conditions.",
+      "entrypoint": "python pilot.py --output <directory> (run from benchmarks/vi_b_pilot with requirements.txt installed)",
+      "inputs": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/design.md",
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/requirements.txt",
+        "synthetic input streams defined in pilot.py"
+      ],
+      "outputs": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/results/deadline_summary.csv",
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/results/pairs.csv",
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/results/recovery_summary.csv",
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/results/requests.csv",
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/results/runs.csv"
+      ],
+      "tests": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/benchmarks/vi_b_pilot/test_pilot.py"
+      ],
+      "test_command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v (run from benchmarks/vi_b_pilot)",
+      "status": "active",
+      "tags": [
+        "benchmark",
+        "SimPy",
+        "NetworkX",
+        "paired simulation",
+        "synthetic data"
+      ]
     }
   ]
 }

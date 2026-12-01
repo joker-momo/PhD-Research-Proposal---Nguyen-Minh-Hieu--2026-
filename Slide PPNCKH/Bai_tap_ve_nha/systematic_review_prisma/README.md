@@ -12,6 +12,10 @@ The [PRISMA restart ledger](restart_2026_11_26/prisma/prisma_counts.json) record
 
 The IEEE manuscript still awaits confirmation of authorship, contributions, funding and competing interests. Submission is pending.
 
+## Benchmark pilot
+
+- [§VI-B synthetic pilot](benchmarks/vi_b_pilot/README.md) contains the SimPy and NetworkX model, synthetic request traces and paired results. It is separate from the review corpus and supplements.
+
 ## Directory map
 
 - `protocol.md`: review question, eligibility criteria, and planned methods.

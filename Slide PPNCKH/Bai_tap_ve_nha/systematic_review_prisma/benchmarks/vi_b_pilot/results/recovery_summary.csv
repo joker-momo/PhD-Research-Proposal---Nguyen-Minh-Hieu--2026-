@@ -1,0 +1,17 @@
+scenario,policy,cohort,eligible_runs,recovered_runs,no_recovery_runs,median_among_recovered_ms
+no_fault,fixed,pending_at_onset,12,12,0,57.0
+no_fault,fixed,arrived_after_onset,12,12,0,285.5
+no_fault,adaptive,pending_at_onset,12,12,0,57.0
+no_fault,adaptive,arrived_after_onset,12,12,0,285.5
+planned_departure,fixed,pending_at_onset,12,0,12,
+planned_departure,fixed,arrived_after_onset,12,0,12,
+planned_departure,adaptive,pending_at_onset,12,12,0,93.0
+planned_departure,adaptive,arrived_after_onset,12,12,0,295.0
+link_interruption,fixed,pending_at_onset,12,12,0,796.0
+link_interruption,fixed,arrived_after_onset,12,12,0,979.5
+link_interruption,adaptive,pending_at_onset,12,12,0,96.0
+link_interruption,adaptive,arrived_after_onset,12,12,0,279.5
+worker_loss,fixed,pending_at_onset,12,0,12,
+worker_loss,fixed,arrived_after_onset,12,0,12,
+worker_loss,adaptive,pending_at_onset,12,12,0,95.0
+worker_loss,adaptive,arrived_after_onset,12,12,0,245.5
