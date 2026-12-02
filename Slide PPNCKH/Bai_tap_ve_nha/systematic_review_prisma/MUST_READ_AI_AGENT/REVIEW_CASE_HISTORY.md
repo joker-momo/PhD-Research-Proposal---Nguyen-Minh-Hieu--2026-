@@ -1056,3 +1056,24 @@ SCOPE AMENDMENT: Under the authorized independent-extraction synchronization, re
 ```
 
 - Kiểm lại lúc `2026-12-02T08:24:43+07:00` với `extraction_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi** trên diff SHA-256 `410f252542c2986e50d08a34aa8bff12d443a0cd36b0390a8e36c9801265dbb5`. Bản Anh và Việt đều có phương pháp tr. 3, giới hạn tr. 16 và khai báo AI nguyên văn tr. 17. Checklist chỉ đổi mục 9 và 25. Mục 9 còn Partial vì hồ sơ chưa ghi cách xử lý chênh lệch trích xuất và việc liên hệ tác giả nghiên cứu gốc. Gói 136 thành viên, 135 checksum đạt. Dựng lại từ gói khớp 38 trang về chữ, ảnh raster và đích liên kết. Tài liệu tham khảo Anh R0073 chuyển từ tr. 18 sang tr. 17 do dồn dòng. Bảy kiểm thử PRISMA đạt. S2 khớp từng byte với mốc gốc và trong gói. PRISMA vẫn 48 đưa vào, 88 loại và 0 chờ. Sau lượt rà chỉ thêm kết quả vào nhật ký.
+
+
+## Ghi tên người trích xuất R2 trong bản IEEE Anh
+
+Bắt đầu `2026-12-02T09:57:54+07:00`. Tác giả yêu cầu thêm Nguyen Hoang Dung và địa chỉ email đã cung cấp vào §II-C và danh sách tác giả. Mục PRISMA 9 và thông tin đầu bài bị ảnh hưởng. Vai trò và giới hạn hiện có được đối chiếu với xác nhận trước đó trong sổ này và hồ sơ S4.
+
+```text
+BASELINE: 52c554b80b1dbcc206a367e486b1a61d31dbdb27. Follow-up to PRISMA 9 audit and author-directed R2 identification.
+ALLOWED_EDITS:
+- EN main.tex | author byline, first footnote, PDF author metadata | append Nguyen Hoang Dung in fourth position and add his supplied clickable contact email. Preserve the three existing authors, their order, their affiliation and contact details, and the existing corresponding author. Do not infer R2's affiliation.
+- EN sections/en/methodology.tex | §II-C, Source verification, first sentence | identify Nguyen Hoang Dung as R2 and add the supplied clickable email. Keep the scope of the independence claim.
+- EN sections/en/declarations.tex | Author Contributions | record R2's verified full-text screening and extraction. Keep the existing contribution and final-approval caveat.
+- prisma_2020_checklist.md | item 9 | link the R2 identity to the extraction role and retain Partial/remaining caveats.
+- supplement_s4.md | Human verification coverage | identify R2 consistently and preserve limits. In Vietnamese edition description, clarify that the reading copy predates this English byline update, if needed.
+ALLOWED_SYNC: rebuilt English PDF, same-member S1–S4 ZIP and checksum manifest, internal package README only to correct edition or page information, objectively displaced English PDF locators, review history and automation decision log.
+LOCKED: S1–S3 including S2, PRISMA 48/88/0, Vietnamese source and PDF, all other statements and data, cited evidence, fixed checklist status and counts, AI declaration, figures and tables.
+```
+
+- Dùng Academic Research Suite cho lượt sửa có phạm vi, Scientific Writing để ràng buộc tên và đóng góp với hồ sơ rồi Humanizer để rà câu mới, và PDF để kiểm chữ, bố cục và liên kết thư. Phần đóng góp chỉ ghi hai việc đã xác nhận. Câu về phê duyệt bản cuối giữ nguyên.
+
+- Lúc `2026-12-02T10:00:45+07:00`, `r2_byline_scope` trả **PASS đủ yêu cầu**, **PASS đúng phạm vi** trên diff SHA-256 `93b58fc6f10e28f3081063cb9aff1db444524f5a28e5c38fdb69f74ff1f39299`. Bản Anh có bốn tác giả, email R2 bấm được ở trang 1 và 3, đóng góp ở trang 16. Checklist mục 9 giữ Partial, mục 26 dẫn trang 17 sau dàn trang. ZIP giữ 136 thành viên, 135 checksum đạt, tám thành viên thay đổi đúng phạm vi. Bản Anh dựng lại từ ZIP khớp chữ, ảnh và đích liên kết trên 19 trang. Bảy kiểm thử PRISMA đạt. Bản Việt, S2 và PRISMA 48/88/0 giữ nguyên. Sau kiểm độc lập chỉ thêm kết quả vào nhật ký.
