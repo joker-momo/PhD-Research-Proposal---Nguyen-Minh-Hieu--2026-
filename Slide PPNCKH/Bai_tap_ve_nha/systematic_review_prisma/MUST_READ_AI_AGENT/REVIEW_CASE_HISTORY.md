@@ -1263,3 +1263,7 @@ LOCKED: Phiếu XLSX gốc trong repo và ZIP, S2, 48/88/0, Hình 1, Bảng VIII
 - **Rà độc lập — PASS độ bao phủ và phạm vi.** `a14_scope` kiểm diff nhị phân SHA-256 `abc45d6a6c63de2c93126d6af467316cc63692cc4104c7e09b19d7a96a134fc6` sau khi xác nhận S4:230 và S3:14,18. Sau rà chỉ bổ sung sổ và nhật ký.
 - **PDF và ZIP — PASS.** Hai PDF 18/19 trang khớp bản dựng từ ZIP. §II-C ở trang in 3 nêu giới hạn xác nhận, lời khai ở trang in 17 nêu người rà PDF và ngày theo A14. ZIP giữ 138 thành viên, 15 thay đổi trong phạm vi và 137 checksum hợp lệ. Mốc ngắt cột danh mục tham khảo bản Anh chuyển từ mục 45 sang 44 để giữ 18 trang.
 - **Dữ liệu — PASS.** Phiếu XLSX có cùng SHA-256 `4127bc1246a07ec41071559e1ba087e8ca2db08a0104232b749be94662892220` trong repo và ZIP. Chỉ sửa người, ngày xác nhận và ghi chú của 34 dòng chỉ mục. S2 giữ nguyên từng byte, 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử PRISMA đạt.
+
+## HK261-SUB-07 — Chi tiết vận hành trong bản diễn giải của ZIP
+
+Trên nền `95fffca045bb666c3166731c63877bddfb8af581`, rút gọn phần vận hành của lượt rà năm hồ sơ trong bản diễn giải của ZIP và bỏ nhắc lặp về khai báo ở bản giao thức trong ZIP. Giữ kết quả PASS/FAIL, các giới hạn và toàn bộ liên kết hồ sơ. PRISMA 8 và 9 giữ nội dung báo cáo. Hai PDF, hồ sơ gốc, phiếu nguồn và S2 giữ từng byte. ZIP giữ 138 thành viên và đạt 137 checksum. S2 giữ 48 đưa vào, 88 loại, 0 chờ.
