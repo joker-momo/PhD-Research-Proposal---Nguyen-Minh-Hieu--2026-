@@ -1313,3 +1313,16 @@ LOCKED: S1–S3 scientific payloads and raw evidence, S2 and PRISMA flow/48 INCL
 - **Nguồn gốc và giữ nội dung — PASS.** Hai CSV khớp 887 bộ ba khóa trên 46 nghiên cứu tại đợt 27-11, gồm 276 nhóm kỹ thuật, 105 mục số liệu, 46 mục độ phủ và 460 phán định thẩm định. Hồ sơ độc lập, A14 và hai quyết định D04 giữ phạm vi chứng cứ ban đầu. PRISMA 9 vẫn Partial. Giữ 57 tài liệu tham khảo và các đích thư/nguồn. S2, Hình 1 và bản Việt khớp từng byte. PRISMA 48/88/0 và 7/7 kiểm thử đạt.
 - **Bản dựng và gói — PASS.** PDF Anh dàn lại thành 19 trang. Bản dựng từ ZIP khớp lớp chữ, pixel ở 144 dpi, liên kết và 126 đích nội bộ trên 19 trang. Bốn đích đánh số tự động của danh sách cũ có 0 liên kết đến. ZIP giữ 133 thành viên, 132 checksum hợp lệ và chỉ đổi 13 thành viên nội dung đã nêu cùng manifest. Checklist và S4 khớp bản đóng gói.
 - **Rà độc lập** lúc `2026-12-02T17:55:10+07:00` bởi `ieee_editorial_check`: lượt đầu yêu cầu chỉnh dẫn trang ASAP của S4 và nêu chính xác hai mốc trong Abstract. Đã sửa và rà lại. **PASS đủ yêu cầu E01–E09. PASS phạm vi.** Diff nhị phân thư mục IEEE SHA-256 `35d6b5aedca27befbbc18024a0adfe32b6ae649e18db33f3b3d1fa7e1a732b28`. Sau lượt rà chỉ ghi kết quả vào sổ và nhật ký.
+
+## HK261-AI-SHORT — Concise English disclosure
+
+```text
+BASELINE: 5cc6f47d47d00958eefa93294a6e4dd8704ea53f; author asks to simplify the two quoted paragraphs; PRISMA 8–9.
+ALLOWED_EDITS: A1 | EN sections/en/acknowledgment.tex | first two paragraphs under Use of Generative AI | combine into one shorter paragraph; summarize preliminary screening, initial extraction and cross-checking; retain tool attribution for the two archived source-check files, endorsement provenance, RQ5 duplicate-extraction limit and uncertainty about prior exposure. The author authorizes replacing the list of screening batches and rechecks and omitting the repeated 887/46 counts here; the underlying descriptions and counts remain traceable in S4, II-D and review history.
+ALLOWED_SYNC: rebuild main.pdf; update the matching English source and PDF members plus SHA256SUMS in the existing ZIP; update checklist and S4 locators only if reflow moves their targets; append the scope and verification record.
+LOCKED: remaining disclosure including A14 and manuscript drafting; institutional acknowledgment; English body and source verification records; Vietnamese edition; S2, counts/flow, 48/88/0; archive inventory and unrelated content.
+```
+
+- **Biên tập.** Scientific Writing giữ hai giai đoạn sàng lọc, nguồn đối soát, xác nhận của R1/R2, giới hạn của lượt rà RQ5 và sự không chắc chắn về thời điểm người rà thấy gợi ý. Humanizer gộp hai đoạn được trích thành một đoạn từ 142 xuống 84 từ, không tính tiêu đề. Các chi tiết A14 và hỗ trợ bản thảo giữ nguyên.
+- **Rà độc lập — PASS đủ yêu cầu, PASS phạm vi.** `short_ai_check` xác nhận lúc `2026-12-02T18:02:15+07:00` trên diff thư mục IEEE có SHA-256 `67f2b8e083afcae06bea1387545dffdb519fb377d3d8377ff34d8609d47a134b`. Sau khi khôi phục tên hai giai đoạn sàng lọc, checklist mục 8 và 9 cùng vị trí S4 vẫn khớp.
+- **Kiểm bản dựng và dữ liệu — PASS.** Vai trò công cụ chỉ ở tr. 17. Văn bản đổi ở tr. 17–18 do dàn lại phần cuối, giữ đủ 57 tài liệu tham khảo. Bản dựng từ ZIP khớp 19 trang về lớp chữ, ảnh và liên kết. ZIP giữ 133 thành viên và 132 checksum hợp lệ. S2 và bản Việt khớp từng byte; 48/88/0 và 7/7 kiểm thử PRISMA đạt.
