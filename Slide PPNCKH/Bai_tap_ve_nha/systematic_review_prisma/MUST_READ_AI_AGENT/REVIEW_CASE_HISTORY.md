@@ -1014,3 +1014,22 @@ LOCKED: all other typography/layout, contents, author byline and declarations, c
 - Dùng PDF và Scientific Visualization để kiểm chữ, bố cục, cỡ chữ thực tế, vùng ảnh thay đổi và khả năng tái tạo. Không có thay đổi nội dung báo cáo PRISMA.
 - Kiểm độc lập lần đầu báo **FAIL phạm vi** trên diff SHA-256 `5bbd95f5e8f496dc75c99733d24f2e65d813baf189477de704fb4ada28bd12e9`. MuPDF ở 288 dpi phát hiện 6.720 pixel thay đổi ngoài tiêu đề Hình 4 trên tr. 8. Sửa lúc `2026-12-02T06:41:10+07:00`: phóng chữ trong hộp giữ kích thước gốc của nút TikZ, duy trì chữ đậm 11,58 pt. Đối chiếu lại tr. 8 ở 288 dpi thấy 0 pixel và 0 pt lệch vị trí chữ ngoài vùng tiêu đề. Dựng lại PDF và đóng gói lại để kiểm độc lập lần hai.
 - Kiểm lại lúc `2026-12-02T06:41:47+07:00` với `integrated_typography_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi**. SHA-256 diff ứng viên `0020db813a4fdc6c9f94b5c33ec2e1c1c65ae4a66dddbc357bd02277d92cf73a`. So 19 trang ở 288 dpi, 0 pixel và 0 pt lệch ngoài vùng được phép. Nội dung, trang PDF, các vị trí dẫn chiếu và khai báo khớp `87d1942`. 11 tiêu đề hình đậm 11,58 pt và 16 đầu cột chữ thường 7,97 pt. PDF từ ZIP khớp chữ, ảnh và đích liên kết trên 19 trang. Gói 136 thành viên, 135 checksum đạt. Bảy kiểm thử PRISMA đạt và S2/48/88/0, bản Việt giữ nguyên. Sau lượt kiểm chỉ thêm kết quả vào nhật ký.
+
+
+## Xác nhận sau lượt rà nộp bản IEEE Anh b250a4b
+
+Nguồn là trả lời trực tiếp của tác giả trong cuộc trao đổi HK261 sau lượt rà bản
+`b250a4b70a5592afa14a72d07d0c54bd39dcf50a`. Ghi nhận lúc `2026-12-02T08:18:02+07:00`.
+Theo dõi HK-X01, PRISMA 9, 25 và 26.
+
+| Mục | Xác nhận của tác giả | Khi chuẩn bị bản nộp |
+| --- | --- | --- |
+| Tạp chí đích | Chưa chọn tạp chí. Tạm giữ bản IEEE Journal hiện tại. | Kiểm thể loại bài và yêu cầu nộp khi có tên tạp chí cụ thể. |
+| Đóng góp và phê duyệt tác giả | Tác giả sẽ cung cấp chi tiết sau. | Chờ vai trò thực tế của từng tác giả và xác nhận duyệt bản cuối. |
+| Hỗ trợ và xung đột lợi ích | Tác giả xác nhận không có hỗ trợ và không có xung đột lợi ích. Việc không có tài trợ đã được xác nhận trước đó. | Khi sửa bản thảo, xử lý câu cảm ơn hiện quy hỗ trợ cho trường để khớp xác nhận mới. |
+| Trích xuất dữ liệu | Nguyen Minh Hieu và đồng nghiệp Nguyen Hoang Dung là hai người trích xuất dữ liệu từ các báo cáo và làm việc độc lập. | Khi sửa §II-C–II-D và mục 9, ghi đúng hai người và tính độc lập. Việc liên hệ tác giả nghiên cứu gốc và cách xử lý chênh lệch trích xuất chưa được xác nhận trong lượt này. |
+
+Danh tính người trích xuất được lưu để truy xuất phương pháp. Tư cách đồng tác giả
+và cách công bố danh tính hoặc thông tin liên hệ cần được chốt riêng. Lượt này
+chưa có quyết định mới về DistInference hay quyền chia sẻ hai phiếu kiểm chứng
+trong gói S1–S4. Bản thảo, hai PDF, checklist, S1–S4, S2 và PRISMA 48/88/0 giữ nguyên.
