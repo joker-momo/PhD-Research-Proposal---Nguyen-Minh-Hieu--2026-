@@ -1033,3 +1033,26 @@ Danh tính người trích xuất được lưu để truy xuất phương pháp
 và cách công bố danh tính hoặc thông tin liên hệ cần được chốt riêng. Lượt này
 chưa có quyết định mới về DistInference hay quyền chia sẻ hai phiếu kiểm chứng
 trong gói S1–S4. Bản thảo, hai PDF, checklist, S1–S4, S2 và PRISMA 48/88/0 giữ nguyên.
+
+
+## Trích xuất độc lập và lời cảm ơn IEEE Anh–Việt
+
+Bắt đầu `2026-12-02T08:19:50+07:00`. Yêu cầu sửa trực tiếp hai bản theo xác nhận đã lưu tại
+`861bf08`. Tác động PRISMA 9 và 25. Mục 26 đã khớp xác nhận trước đó.
+
+```text
+BASELINE: 861bf08755b315647d27c8e50e0004e2a06e2923.
+ALLOWED_EDITS:
+- EN/VI acknowledgment.tex, institutional thanks only: remove the unsupported claim of institutional support. Retain the heading and the exact AI paragraph.
+- EN/VI methodology.tex, II-C Source verification paragraph: record independent human extraction by R1 and R2, distinguish AI-assisted initial extraction and cross-checking, and retain uncertainty on contact with primary-study authors. Translate from the revised English.
+ALLOWED_SYNC: checklist items 9 and 25, S4 Human verification coverage and Vietnamese reading-copy description, any objectively displaced PDF locators, both built PDFs, same-member S1–S4 ZIP with these files and accurate README page counts, review history and automation decision log.
+LOCKED: all other text and disclosures, author byline, AI, scientific data and analysis, figures and tables, S1–S3 including S2, and PRISMA 48/88/0. Use reviewer codes in public-facing files.
+```
+
+- Lượt rà độc lập đầu lúc `2026-12-02T08:22:02+07:00` báo **FAIL đủ yêu cầu** trên diff SHA-256 `958e02ee647f6283d9fa47d434c7584c9da56355d8ecb73ff372184c8aeac9b6`. Câu cũ về trích xuất độc lập còn ở §VI-D hai bản và dòng §II-C trong bảng đối chiếu của S4.
+
+```text
+SCOPE AMENDMENT: Under the authorized independent-extraction synchronization, replace only the stale duplicate-extraction sentence in EN/VI discussion.tex, Section VI-D, with the unresolved extraction discrepancy procedure. In S4, replace only the contradictory sentence in the Section II-C bounded-evidence row with a link to the updated workflow and limits. All other restrictions remain in force.
+```
+
+- Kiểm lại lúc `2026-12-02T08:24:43+07:00` với `extraction_scope`: **PASS đủ yêu cầu**, **PASS đúng phạm vi** trên diff SHA-256 `410f252542c2986e50d08a34aa8bff12d443a0cd36b0390a8e36c9801265dbb5`. Bản Anh và Việt đều có phương pháp tr. 3, giới hạn tr. 16 và khai báo AI nguyên văn tr. 17. Checklist chỉ đổi mục 9 và 25. Mục 9 còn Partial vì hồ sơ chưa ghi cách xử lý chênh lệch trích xuất và việc liên hệ tác giả nghiên cứu gốc. Gói 136 thành viên, 135 checksum đạt. Dựng lại từ gói khớp 38 trang về chữ, ảnh raster và đích liên kết. Tài liệu tham khảo Anh R0073 chuyển từ tr. 18 sang tr. 17 do dồn dòng. Bảy kiểm thử PRISMA đạt. S2 khớp từng byte với mốc gốc và trong gói. PRISMA vẫn 48 đưa vào, 88 loại và 0 chờ. Sau lượt rà chỉ thêm kết quả vào nhật ký.
