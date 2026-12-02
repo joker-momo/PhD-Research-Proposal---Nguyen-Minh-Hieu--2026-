@@ -1,6 +1,6 @@
 # PRISMA 2020 checklist for the HK261 IEEE journal manuscript
 
-Page references are one-based physical pages of the [19-page English IEEE journal PDF](main.pdf). The [reconciled counts](../../restart_2026_11_26/prisma/prisma_counts.json) and [flow diagram](prisma_flow.pdf) record 48 included, 88 excluded and zero awaiting classification among 136 assessed full texts. R0116 is separately counted as the single unretrieved report. [S4](supplement_s4.md#vietnamese-edition) gives a page map for the Vietnamese edition.
+Page references are one-based physical pages of the [18-page English IEEE journal PDF](main.pdf). The [reconciled counts](../../restart_2026_11_26/prisma/prisma_counts.json) and [flow diagram](prisma_flow.pdf) record 48 included, 88 excluded and zero awaiting classification among 136 assessed full texts. R0116 is separately counted as the single unretrieved report. [S4](supplement_s4.md#vietnamese-edition) gives a page map for the Vietnamese edition.
 
 The checklist maps reporting to the [PRISMA 2020 statement](https://doi.org/10.1136/bmj.n71) and [official 27-item checklist](https://www.prisma-statement.org/prisma-2020-checklist). Status describes what the review reports and identifies where methods or evidence are partial, unperformed or awaiting confirmation.
 

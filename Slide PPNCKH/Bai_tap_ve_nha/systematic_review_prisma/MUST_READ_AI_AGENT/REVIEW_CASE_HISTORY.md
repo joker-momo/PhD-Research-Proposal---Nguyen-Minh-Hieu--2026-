@@ -1077,3 +1077,21 @@ LOCKED: S1–S3 including S2, PRISMA 48/88/0, Vietnamese source and PDF, all oth
 - Dùng Academic Research Suite cho lượt sửa có phạm vi, Scientific Writing để ràng buộc tên và đóng góp với hồ sơ rồi Humanizer để rà câu mới, và PDF để kiểm chữ, bố cục và liên kết thư. Phần đóng góp chỉ ghi hai việc đã xác nhận. Câu về phê duyệt bản cuối giữ nguyên.
 
 - Lúc `2026-12-02T10:00:45+07:00`, `r2_byline_scope` trả **PASS đủ yêu cầu**, **PASS đúng phạm vi** trên diff SHA-256 `93b58fc6f10e28f3081063cb9aff1db444524f5a28e5c38fdb69f74ff1f39299`. Bản Anh có bốn tác giả, email R2 bấm được ở trang 1 và 3, đóng góp ở trang 16. Checklist mục 9 giữ Partial, mục 26 dẫn trang 17 sau dàn trang. ZIP giữ 136 thành viên, 135 checksum đạt, tám thành viên thay đổi đúng phạm vi. Bản Anh dựng lại từ ZIP khớp chữ, ảnh và đích liên kết trên 19 trang. Bảy kiểm thử PRISMA đạt. Bản Việt, S2 và PRISMA 48/88/0 giữ nguyên. Sau kiểm độc lập chỉ thêm kết quả vào nhật ký.
+
+
+## Chuẩn hóa 57 tài liệu tham khảo IEEE
+
+Căn cứ lượt rà 57 mục tại b2cd441 và yêu cầu tiếp tục trên chính bản này. Áp dụng Citation Management, Academic Research Suite và kiểm soát Scientific Writing rồi Humanizer đối với câu giải thích mới. Ưu tiên giữ đúng định danh và phiên bản đã trích. Các mục PRISMA và dữ liệu khoa học chỉ đọc.
+
+```text
+BASELINE: b2cd4416f242b521653890c2c6948ff7c05d1922. Bibliography format follow-up; no change to PRISMA reporting status.
+ALLOWED_EDITS:
+- EN main.tex | bibliography control and bibliography block only | select IEEE author-list control and the English reference file, preserve numbering and all in-text citation keys.
+- EN references_ieee.bib | all 57 baseline references | IEEE display normalization and publisher-supported fields, with unchanged cited identities. Preserve all author lists in data.
+- EN reference_metadata_audit.csv | 57 numbered reference rows | trace publisher or publisher-deposited metadata and record unresolved fields.
+- supplement_s4.md and IEEE README.md | reference audit, build input links, and English reference locations only | link the English bibliography and verification evidence; retain the frozen Vietnamese input.
+ALLOWED_SYNC: EN PDF bibliography and resulting pagination, objectively displaced English PDF locators in S4/checklist and archive README, S1–S4 ZIP bibliography and audit additions with refreshed checksums, review history and decision log.
+LOCKED: Vietnamese sources and PDF; legacy references.bib for VI; all EN text outside the bibliography block and its control, author byline, AI disclosure, scientific data, every in-text citation key and order, S1–S3 including S2, and PRISMA 48/88/0.
+```
+
+- Lúc `2026-12-02T10:10:17+07:00`, `ieee_reference_scope` trả **PASS đủ yêu cầu** và **PASS đúng phạm vi** cho danh sách SHA-256 các deliverables có digest `ee7d46787b2459769e2aff2d8ca773e4ffc9de4e7fafa948f79a50267079eb0f`. Cả 57 khóa giữ nguyên vị trí, 56 DOI duy nhất và URL nhà xuất bản của [31] giữ nguyên đích. PDF Anh 18 trang, danh mục ở trang 17–18. Hai bản dựng từ ZIP khớp ảnh, chữ và URI với bản đóng gói. ZIP có 138 tệp và 137 checksum đạt. Bảy kiểm thử PRISMA đạt, S2 và PRISMA 48/88/0 giữ nguyên. Các trường nguồn chưa xác minh được có ghi trong CSV. Sau lượt rà chỉ ghi kết quả vào nhật ký.
