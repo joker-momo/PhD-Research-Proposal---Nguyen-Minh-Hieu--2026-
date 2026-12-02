@@ -1326,3 +1326,17 @@ LOCKED: remaining disclosure including A14 and manuscript drafting; institutiona
 - **Biên tập.** Scientific Writing giữ hai giai đoạn sàng lọc, nguồn đối soát, xác nhận của R1/R2, giới hạn của lượt rà RQ5 và sự không chắc chắn về thời điểm người rà thấy gợi ý. Humanizer gộp hai đoạn được trích thành một đoạn từ 142 xuống 84 từ, không tính tiêu đề. Các chi tiết A14 và hỗ trợ bản thảo giữ nguyên.
 - **Rà độc lập — PASS đủ yêu cầu, PASS phạm vi.** `short_ai_check` xác nhận lúc `2026-12-02T18:02:15+07:00` trên diff thư mục IEEE có SHA-256 `67f2b8e083afcae06bea1387545dffdb519fb377d3d8377ff34d8609d47a134b`. Sau khi khôi phục tên hai giai đoạn sàng lọc, checklist mục 8 và 9 cùng vị trí S4 vẫn khớp.
 - **Kiểm bản dựng và dữ liệu — PASS.** Vai trò công cụ chỉ ở tr. 17. Văn bản đổi ở tr. 17–18 do dàn lại phần cuối, giữ đủ 57 tài liệu tham khảo. Bản dựng từ ZIP khớp 19 trang về lớp chữ, ảnh và liên kết. ZIP giữ 133 thành viên và 132 checksum hợp lệ. S2 và bản Việt khớp từng byte; 48/88/0 và 7/7 kiểm thử PRISMA đạt.
+
+## HK261-REF-FLOW — Remove fixed bibliography break
+
+```text
+BASELINE: fb7e01fafc8590fa2ad73c7d4c8d50936fb6b11c, follow-up to pending disclosure revision; layout-only, with locator parity checked under PRISMA 27.
+ALLOWED_EDITS: R1 | EN main.tex | bibliography settings before bibliographystyle output | remove hard-coded IEEEtriggeratref{44} to let IEEEtran flow citations across columns. Confirm the bibliography has no artificial break before [44], every numbered reference is present and in order, and every internal citation lands on its correct entry.
+ALLOWED_SYNC: rebuild English main.pdf; adjust only obsolete English page numbers in IEEE checklist/S4 if pagination changes; update matching contents and SHA256SUMS in ZIP; record review and decision.
+LOCKED: manuscript prose including concise AI disclosure, all 57 bibliography entries, citation keys and assigned labels, Vietnamese edition, all scientific evidence and S2/counts 48/88/0, ZIP inventory, and all unrelated paths.
+```
+
+- **Phạm vi dàn trang bổ sung.** Khi bỏ ngắt cưỡng bức, hai dòng cuối của [57] còn rơi sang tr. 19. R1 cho phép giảm hệ số giãn dòng riêng của danh mục từ 0,95 xuống tối thiểu 0,92, giữ cỡ chữ và dàn trang thân bài. Kiểm [57] đầy đủ ở tr. 18 và không còn trang lẻ.
+
+- **Rà độc lập — PASS yêu cầu và phạm vi.** Ghi nhận lúc `2026-12-02T18:07:47+07:00` từ `short_ai_check` trên diff nhị phân thư mục IEEE SHA-256 `a874473c95a4ee8a5fb81c3317fa583df1664741880cbeb1cbc90613230da916`. Hai lượt kiểm xác nhận [43]–[44] nối tiếp ở tr. 18, [57] nằm trọn ở tr. 18 và đủ 57 mục theo thứ tự. PDF giữ nguyên ảnh và lớp chữ ở tr. 1–16. Lượt rà độc lập xác nhận nội dung trước danh mục ở tr. 17 và toàn bộ văn bản danh mục giữ nguyên sau khi chuẩn hóa ngắt dòng.
+- **PDF, checklist và ZIP — PASS.** 57/57 điểm đến và 429/429 liên kết trích dẫn khớp số mục in. Checklist ghi 18 trang. Vị trí [22] tr. 18 ở S4 vẫn đúng. Bản dựng từ ZIP khớp 18 trang về lớp chữ, ảnh ở 144 dpi và liên kết. 133 thành viên và 132 checksum hợp lệ. S2, Hình 1, bản Việt và nguồn khai báo AI giữ nguyên từng byte. PRISMA 48/88/0, cả 7 kiểm thử đạt.
