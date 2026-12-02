@@ -1267,3 +1267,11 @@ LOCKED: Phiếu XLSX gốc trong repo và ZIP, S2, 48/88/0, Hình 1, Bảng VIII
 ## HK261-SUB-07 — Chi tiết vận hành trong bản diễn giải của ZIP
 
 Trên nền `95fffca045bb666c3166731c63877bddfb8af581`, rút gọn phần vận hành của lượt rà năm hồ sơ trong bản diễn giải của ZIP và bỏ nhắc lặp về khai báo ở bản giao thức trong ZIP. Giữ kết quả PASS/FAIL, các giới hạn và toàn bộ liên kết hồ sơ. PRISMA 8 và 9 giữ nội dung báo cáo. Hai PDF, hồ sơ gốc, phiếu nguồn và S2 giữ từng byte. ZIP giữ 138 thành viên và đạt 137 checksum. S2 giữ 48 đưa vào, 88 loại, 0 chờ.
+
+
+## HK261-SUB-08 — Minh chứng trong ZIP nộp bài
+
+- **Phạm vi — PASS.** Chỉ cập nhật ZIP nộp bài và nhật ký rà. Đưa hai CSV đối soát 887 mục, sổ rà toàn văn 44 báo cáo, báo cáo rà năm hồ sơ và phiếu R0157/R0113 ra khỏi ZIP. Các bản gốc giữ nguyên trong dự án. Danh mục tệp nội bộ ghi đủ năm đường dẫn, gồm ba nguồn lịch sử mà S2 vẫn trỏ tới theo phiên bản đã khóa.
+- **Truy xuất và quy vai trò — PASS.** Chỉ mục trong ZIP giữ 34 dòng của phiếu R0157/R0113 và các vị trí PDF gốc. Các trường xác nhận của hai người rà giữ theo hồ sơ. S3, S4 và checklist trong ZIP chỉ rõ vị trí truy tiếp. Bản phân phối của phiếu R1 460 dòng chỉ đổi ba nhãn định dạng trong XML giao diện. Toàn bộ dữ liệu ô và đường dẫn của phiếu R1 giữ nguyên.
+- **S2 và bản phát hành — PASS.** ZIP có 133 tệp và 132 SHA-256 hợp lệ. Cả hai PDF IEEE giữ nguyên từng byte, phần khai báo ở trang 17. S2 có 136 mã duy nhất và giữ 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử đối soát PRISMA đạt. Mục 9 trong checklist vẫn Partial.
+- **Skill đã dùng.** Academic Research Suite, Scientific Writing và PDF. Minh chứng kiểm tra gồm danh mục ZIP, số SHA-256, chỉ mục từng dòng cùng đối chiếu PDF theo trang.
