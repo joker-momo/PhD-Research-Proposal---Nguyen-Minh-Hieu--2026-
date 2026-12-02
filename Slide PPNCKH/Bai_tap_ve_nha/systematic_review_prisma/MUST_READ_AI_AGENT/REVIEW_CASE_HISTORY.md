@@ -1179,3 +1179,23 @@ Ngày 2026-12-02, đối chiếu hai PDF bản xuất bản do tác giả cung c
 - **PDF đối chiếu.** `A_Secure_and_Intelligent_Data_Sharing_Scheme_for_UAV-Assisted_Disaster_Rescue.pdf`, SHA-256 `9dda5d8f14c62ebf0e64ce98ae9109b51dd07c9e55ba7f695472788922f57d05`.
 
 Đối chiếu trang gốc bằng PyMuPDF 1.26.7. Mốc PRISMA của S2 giữ **48 đưa vào, 88 loại, 0 chờ**.
+
+## HK261-SUB-03 — Đồng bộ hai phán định bản xuất bản vào IEEE Anh
+
+Căn cứ yêu cầu đồng bộ của tác giả và hai phán định tại HK261-SUB-02, trên nền `8e8eb477ccb128049ea876bb68a4d654ed7f75ae`. Mục PRISMA 6 và 16b. Dùng Scientific Writing, Humanizer của dự án và PDF để giữ đúng phương pháp, cách diễn đạt và vị trí minh chứng.
+
+```text
+BASELINE: 8e8eb477ccb128049ea876bb68a4d654ed7f75ae; HK261-SUB-02; PRISMA 6, 16b và phần dẫn chiếu liên quan.
+ALLOWED_EDITS:
+- EN methodology.tex §II-B | ghi bản kỷ yếu DistInference đã kiểm | có kết quả E1–E7 và ranh giới tập khóa.
+- EN study-selection.tex §III-B | ghi kết quả DistInference trong lượt rà bổ sung | giữ số đếm và phạm vi tổng hợp.
+- EN discussion.tex §VI-D | bỏ trạng thái chờ của DistInference, ghi E3 cho bản IEEE R0170 | phân biệt E7 của arXiv v1.
+- IEEE checklist mục 6 và 16b | dẫn phán định đã chốt và S4 | giữ nguyên quyết định S2.
+- IEEE S4, Protocol changes and follow-up và Follow-up source check | thêm hai phán định, DOI, trang in và mục | khớp HK261-SUB-02.
+ALLOWED_SYNC: PDF Anh, các thành viên tương ứng trong ZIP và SHA256SUMS, mốc trang bị dịch chuyển nếu có, sổ rà và nhật ký kiểm tra.
+LOCKED: S2, PRISMA 48/88/0 và Hình 1; Bảng VIII và mã E7 của arXiv v1; bản Việt; R0113, RQ5, D04, mô tả 887 mục, tác giả, khai báo, tài liệu tham khảo và mọi nội dung ngoài phạm vi.
+```
+
+- **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `published_scope` xác nhận lúc `2026-12-02T16:00:58+07:00` trên diff nhị phân SHA-256 `c3b9ad1c396cafa7a2cd8d8eee9c087c23a1c37e11f2670c41a77645ce83e33f`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
+- **PDF và ZIP — PASS.** PDF Anh giữ 18 trang. Nội dung sửa ở tr. 2, 4 và 15. Tr. 16 chỉ dàn lại phần tiếp nối. Giữ đủ 129 đích trang nội bộ. Cả 18 trang khớp chữ và ảnh với bản dựng từ ZIP. Gói giữ 138 thành viên và 137 checksum hợp lệ. Chỉ thay sáu thành viên nội dung và SHA256SUMS.
+- **Phạm vi khóa — PASS.** S2, sổ đếm PRISMA, sơ đồ luồng, nguồn Bảng VIII và PDF Việt giống từng byte với nền. S2 giữ E7 cho arXiv v1 R0170 và số 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử PRISMA đều đạt.
