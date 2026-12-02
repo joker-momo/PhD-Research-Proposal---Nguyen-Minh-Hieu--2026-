@@ -1113,3 +1113,23 @@ LOCKED: checklist including item 25, AI disclosure, all other source text, Engli
 - **Bản dựng, phụ lục và mục khóa — PASS.** PDF Anh vẫn 18 trang. Trang 1–16 khớp từng pixel. Trang 17 có một câu cảm ơn và trang 17–18 dàn lại danh mục. Giữ đủ 57 mốc trích dẫn, 129 đích nội bộ và 61 URI. Gói S1–S4 giữ 138 thành viên, có đủ 137 mã SHA-256 hợp lệ và dựng lại PDF Anh khớp với bản giao. Trong gói chỉ thay hai tệp nội dung là PDF Anh và nguồn của mục cảm ơn, cùng tệp checksum. Mục 25, khai báo AI, bản Việt và S2 giữ nguyên. Bảy kiểm thử đối soát PRISMA đạt với 48 đưa vào, 88 loại và 0 chờ.
 - **Chống lặp — PASS.** `AGENTS.md` và quy trình HK261 yêu cầu lưu danh mục nội dung đã duyệt, kiểm phần bị bỏ hoặc thay thế ở nguồn, PDF và gói, kiểm liên kết sau khi dàn trang, ghi nhận căn cứ cho phần được phép xóa và đưa kiểm tra vào lượt rà độc lập.
 - **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `acknowledgment_scope` xác minh diff nhị phân SHA-256 `7d1c35b2d99e26e52129f931d2833ef2620dc7717b325fddab543d8b56a62347` trước khi ghi kết quả kiểm tra. Hoàn tất kiểm tra lúc `2026-12-02T10:44:54+07:00`. Sau lượt rà chỉ bổ sung hai bản ghi kiểm tra.
+
+## HK261-SUB-01 — Xác nhận tác giả và rà trước khi nộp
+
+Mốc `75caf3e`. Tác giả xác nhận HCMUT là cơ quan của Nguyen Hoang Dung, R2 đọc và đánh giá độc lập, Nguyen Thanh Cong và Pham Hoang Anh hướng dẫn và góp ý. Tác giả chấp thuận đổi tiêu đề, yêu cầu chỉ rõ chênh lệch trích xuất, giao đánh giá phương án phụ lục và đồng ý rà thêm tài liệu sát ranh giới. Phạm vi PRISMA 1–2, 6, 9 và 27. Chưa có xác nhận duyệt bản cuối của cả bốn tác giả hoặc tên tạp chí.
+
+```text
+BASELINE: 75caf3e9ce353007a27eb765417304955b600e0c.
+ALLOWED_EDITS:
+- EN main.tex | title and fourth author's affiliation only | explicit systematic review subtitle and HCMUT/VNU-HCM for Nguyen Hoang Dung; retain the other authors' faculty and all emails.
+- EN sections/en/declarations.tex | Author Contributions only | R1 investigation/validation, R2 independent full-text assessment and previously confirmed independent extraction, both supervisors' guidance and manuscript feedback; retain pending final approval.
+- EN sections/en/methodology.tex, study-selection.tex, discussion.tex | DistInference sentences only | report the supplementary preprint check and published-full-text boundary; no eligibility change.
+- IEEE checklist | main 1, 6, 9 and abstract title row, plus page locators changed by reflow | reflect title, targeted follow-up and traceability limit.
+- S4 | Protocol changes and follow-up, source yields, Human verification coverage and page locators changed by reflow only | record separately dated supplementary inspection, R0170/R0113 evidence boundary and identity of historical extraction comparison.
+ALLOWED_SYNC: English PDF and seven changed text members of S1–S4, manifest, review history, automation decision log.
+LOCKED: S1–S3 including S2; counts 48/88/0 and flow; reviewer workbooks, archive member list, scientific synthesis, tables/figures, AI declaration, acknowledgment, funding, conflict statement, author emails, and Vietnamese sources/PDF.
+```
+
+- **Kết quả — PASS.** PDF Anh 18 trang, giữ 57 tài liệu tham khảo. Tựa đề và cơ quan R2 ở trang 1, đóng góp và tài trợ ở trang 16, dữ liệu, xung đột lợi ích, lời cảm ơn và khai báo AI ở trang 17. S4 ghi rõ ranh giới bằng chứng khi rà DistInference, R0170 và R0113. Mục 9 ghi phân biệt hồ sơ đối soát Gemini/Codex (887 mục, 12 dòng tác giả xử lý riêng) và hồ sơ trích xuất độc lập của hai người.
+- **Chia sẻ minh chứng.** Đề xuất tài liệu nộp dùng CSV theo mã báo cáo, khóa trường, trang, phán định và mã người rà. Giữ hai phiếu gốc có thông tin người rà trong gói làm việc và cung cấp theo yêu cầu qua tác giả liên hệ, theo điều kiện truy cập. Chờ xác nhận quy cách khi chọn tạp chí.
+- **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `submission_confirmation_scope` phát hiện số trang mục 27 cần sửa ở lượt đầu, sau đó xác nhận trang 17 và gói đã đồng bộ. Diff được kiểm có SHA-256 `015047061151628c584d715ce6d7f3978d3372f791ddfbfa4b767036cfb625fd`. Ghi nhận kết quả lúc `2026-12-02T12:02:23+07:00`. Gói giữ 138 thành viên và 137 checksum hợp lệ. PDF dựng từ gói có 18 trang khớp từng ảnh và 129 đích nội bộ. S2, bản Việt và PRISMA 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt. Sau lượt xác nhận chỉ ghi bổ sung bản ghi kiểm tra và quyết định dùng lại công cụ.
