@@ -1159,3 +1159,23 @@ LOCKED: all unrelated locations; Vietnamese reading edition; Springer body and g
 - The 18-page IEEE English PDF changes at three authorized locations on physical pp. 14, 15 and 16. The build from the archive matches on all 18 rendered pages, and the 129 named destinations retain their page locations.
 - The ZIP retains 138 members and verifies all 137 hashes. S1, S2, PRISMA 48/88/0, RQ5 and the Vietnamese reading copy match the baseline. Seven PRISMA reconciliation tests pass.
 - Evidence recorded at `2026-12-02T15:25:23+07:00`.
+
+## HK261-SUB-02 — Rà bổ sung bản xuất bản của DistInference và R0170
+
+Ngày 2026-12-02, đối chiếu hai PDF bản xuất bản do tác giả cung cấp theo [tiêu chí E1–E7 của HK261](../restart_2026_11_26/protocol_restart.md#p03--eligibility-all-e1e7-must-be-established-for-include). Ghi kết quả ở cấp phiên bản để truy vết theo PRISMA 5 và 16b. Phạm vi gồm đúng hai PDF. Các quyết định và số đếm của tập đã khóa giữ nguyên.
+
+### DistInference — INCLUDE trong đợt rà bổ sung
+
+- **Bản xuất bản.** Dhuheir và cộng sự, *Efficient Real-Time Image Recognition Using Collaborative Swarm of UAVs and Convolutional Networks*, IEEE IWCMC 2021, tr. in **1954–1959**. DOI **10.1109/IWCMC51323.2021.9498967**, in ở lề trái tr. **1954**. Toàn văn tiếng Anh và có phản biện, đáp ứng E5–E7. [IEEE Xplore](https://ieeexplore.ieee.org/document/9498967/) · [Crossref](https://api.crossref.org/works/10.1109/IWCMC51323.2021.9498967) · [Hồ sơ phản biện HKUST](https://researchportal.hkust.edu.hk/en/publications/efficient-real-time-image-recognition-using-collaborative-swarm-o/)
+- **E1 và E3.** Tr. **1955–1956**, §III-A và Hình 2 mô tả các UAV thực thi từng phần của yêu cầu suy luận CNN. Tr. **1956–1957**, §III-B mô hình hóa vị trí thực thi từng lớp và độ trễ truyền đầu ra giữa UAV. Tr. **1957–1958**, §III-C và Thuật toán 1 mô tả cách DistInference gán từng lớp cho UAV theo độ trễ và giới hạn bộ nhớ, tính toán.
+- **E2 và E4.** Tr. **1958–1959**, §IV báo cáo mô phỏng đa UAV. Hình 4 so sánh độ trễ với nghiệm tối ưu. Hình 5(c) thay đổi số UAV với 10 yêu cầu và 10 lớp CNN. Hình 6 so sánh lượng dữ liệu trao đổi giữa CNN tuần tự và ResNet. Kết luận E1–E7 áp dụng cho bản IEEE. DistInference tiếp tục nằm ngoài tập S2 đã khóa.
+- **PDF đối chiếu.** `marwan-dhuheir-efficient-real-time-image-recognition.pdf`, SHA-256 `6b75d14beeacb9eb49b6af2838f0f77bbff349f5dc91debec419cbb7bbbe97e1`.
+
+### R0170 — EXCLUDE (E3) đối với bản xuất bản IEEE
+
+- **Bản xuất bản.** Wang và cộng sự, *A Secure and Intelligent Data Sharing Scheme for UAV-Assisted Disaster Rescue*, IEEE/ACM Transactions on Networking, tập 31, số 6, tháng 12/2023, tr. in **2422–2438**. DOI **10.1109/TNET.2022.3226458**, in ở chân tr. **2422**. [Hồ sơ IEEE](https://www.computer.org/csdl/journal/nt/5555/01/10106022/1MuViuRLOO4)
+- **E3.** Tr. **2427**, §IV-C mô tả chuyển tải tác vụ xử lý và lưu trữ ngoài chuỗi sang phương tiện mặt đất. Tr. **2431–2433**, §V-C, Bảng II và Thuật toán 1–2 (tr. **2432**) cho thấy CNN trong DQN tính giá trị Q để UAV chọn mức chi trả và để xe chọn mức tài nguyên tính toán cung cấp (AoCR). Tr. **2433–2435**, §VI-A–B trình bày mô phỏng chính sách và hệ thống, với Hình 12–13 đo độ trễ chuyển tải và năng lượng UAV tiết kiệm. Phương pháp và đánh giá này không xác lập một tải suy luận DNN/CNN được thực thi cộng tác theo tiêu chí E3.
+- **Đối chiếu S2.** Dòng R0170 trong S2 vẫn là **EXCLUDE (E7)** đối với **arXiv v1**. Phán định **E3** ở trên áp dụng riêng cho phiên bản xuất bản mang DOI IEEE.
+- **PDF đối chiếu.** `A_Secure_and_Intelligent_Data_Sharing_Scheme_for_UAV-Assisted_Disaster_Rescue.pdf`, SHA-256 `9dda5d8f14c62ebf0e64ce98ae9109b51dd07c9e55ba7f695472788922f57d05`.
+
+Đối chiếu trang gốc bằng PyMuPDF 1.26.7. Mốc PRISMA của S2 giữ **48 đưa vào, 88 loại, 0 chờ**.
