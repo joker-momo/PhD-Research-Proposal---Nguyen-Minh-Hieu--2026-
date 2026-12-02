@@ -1241,3 +1241,25 @@ LOCKED: S2 CSV, hồ sơ lịch sử gốc, phiếu và dữ liệu nguồn kể
 - **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `ai_disclosure_scope` xác nhận lúc `2026-12-02T16:17:59+07:00` trên diff nhị phân SHA-256 `92a3869ebdc904a1d759671c4154f7cabef7a6e410a34618a3840a8017def79d`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
 - **PDF và ZIP — PASS.** Phần khai báo vai trò nằm ở trang in 17 của cả hai bản. Bản Anh 18 trang và bản Việt 19 trang khớp chữ và ảnh với bản dựng từ ZIP; giữ 129 và 130 đích nội bộ tương ứng. ZIP giữ 138 thành viên và đạt 137 checksum; 22 thành viên thay đổi trong phạm vi. Các mô tả trong checklist, phụ lục và bản diễn giải phát hành đã tập trung nội dung vai trò về phần khai báo.
 - **S2 và dữ liệu nguồn — PASS.** Sổ S2, sổ đếm, sơ đồ luồng, hồ sơ lịch sử gốc và hai phiếu nguồn giữ từng byte. Hai phiếu có cùng 887 khóa trên 46 nghiên cứu. Giữ 48 đưa vào, 88 loại và 0 chờ. Bảy kiểm thử PRISMA đều đạt.
+
+## HK261-SUB-06 — Nguồn gốc phiếu R0157/R0113 theo A14
+
+Yêu cầu của tác giả áp dụng trên bản đang chờ duyệt. Căn cứ `Hướng dẫn!A14`, ngày trên phiếu là ngày Codex rà PDF (01/12/2026), R1/R2 là người được phân công và phiếu chưa ghi nhận xác nhận của họ. Phiếu được lưu nguyên. Dùng Scientific Writing, Humanizer và PDF.
+
+```text
+BASELINE: c5faf68bce120a00c8687797a2a60a1d493cc715; PRISMA 8, 9 và 18; yêu cầu sửa mô tả phiếu theo A14.
+ALLOWED_EDITS:
+- EN/VI methodology.tex §II-C, Screening and eligibility / Source verification | mô tả riêng phán định sàng lọc chung và phiếu kiểm nguồn của hai bài | giữ mọi phán định, bỏ quy kết chưa được xác nhận của phiếu.
+- EN/VI supplementary-material.tex | mô tả trung tính các hồ sơ kiểm nguồn.
+- EN/VI acknowledgment.tex | chỉ ở đây nêu Codex rà PDF cho phiếu R0157/R0113 ngày 01/12/2026; phiếu chưa ghi xác nhận R1/R2.
+- Checklist mục 8, 9 và 18 | sửa nguồn gốc phiếu và giữ phân biệt 460 phán định ban đầu và 20 phán định bổ sung.
+- S4 lịch sử sàng lọc, kết quả R0113, độ phủ kiểm nguồn, chỉ mục và rà chung | bỏ mô tả phiếu đã ký hoặc xác nhận; giữ liên kết, số lượng và phán định.
+- S3 bảng đường dẫn và trách nhiệm người duyệt | cùng nguồn gốc, giữ căn cứ phân loại riêng.
+- IEEE human_source_verification_index.csv | chỉ sửa người/ngày/phần ghi chú ở 34 dòng dẫn phiếu; giữ phán định, vị trí và đơn vị.
+ALLOWED_SYNC: Hai PDF IEEE, mốc ngắt cột tài liệu tham khảo trong main.tex nếu cần để giữ bản Anh 18 trang, các tệp đã nêu trong ZIP, README gói và checksum, mốc trang nếu dàn trang đổi, sổ rà và nhật ký.
+LOCKED: Phiếu XLSX gốc trong repo và ZIP, S2, 48/88/0, Hình 1, Bảng VIII, số đo, 480 phán định, D04, RQ5, tên tác giả, vai trò đã công bố khác, hồ sơ nguồn và nội dung ngoài phạm vi.
+```
+
+- **Rà độc lập — PASS độ bao phủ và phạm vi.** `a14_scope` kiểm diff nhị phân SHA-256 `abc45d6a6c63de2c93126d6af467316cc63692cc4104c7e09b19d7a96a134fc6` sau khi xác nhận S4:230 và S3:14,18. Sau rà chỉ bổ sung sổ và nhật ký.
+- **PDF và ZIP — PASS.** Hai PDF 18/19 trang khớp bản dựng từ ZIP. §II-C ở trang in 3 nêu giới hạn xác nhận, lời khai ở trang in 17 nêu người rà PDF và ngày theo A14. ZIP giữ 138 thành viên, 15 thay đổi trong phạm vi và 137 checksum hợp lệ. Mốc ngắt cột danh mục tham khảo bản Anh chuyển từ mục 45 sang 44 để giữ 18 trang.
+- **Dữ liệu — PASS.** Phiếu XLSX có cùng SHA-256 `4127bc1246a07ec41071559e1ba087e8ca2db08a0104232b749be94662892220` trong repo và ZIP. Chỉ sửa người, ngày xác nhận và ghi chú của 34 dòng chỉ mục. S2 giữ nguyên từng byte, 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử PRISMA đạt.
