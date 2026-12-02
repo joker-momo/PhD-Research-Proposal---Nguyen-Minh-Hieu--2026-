@@ -1199,3 +1199,23 @@ LOCKED: S2, PRISMA 48/88/0 và Hình 1; Bảng VIII và mã E7 của arXiv v1; b
 - **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `published_scope` xác nhận lúc `2026-12-02T16:00:58+07:00` trên diff nhị phân SHA-256 `c3b9ad1c396cafa7a2cd8d8eee9c087c23a1c37e11f2670c41a77645ce83e33f`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
 - **PDF và ZIP — PASS.** PDF Anh giữ 18 trang. Nội dung sửa ở tr. 2, 4 và 15. Tr. 16 chỉ dàn lại phần tiếp nối. Giữ đủ 129 đích trang nội bộ. Cả 18 trang khớp chữ và ảnh với bản dựng từ ZIP. Gói giữ 138 thành viên và 137 checksum hợp lệ. Chỉ thay sáu thành viên nội dung và SHA256SUMS.
 - **Phạm vi khóa — PASS.** S2, sổ đếm PRISMA, sơ đồ luồng, nguồn Bảng VIII và PDF Việt giống từng byte với nền. S2 giữ E7 cho arXiv v1 R0170 và số 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử PRISMA đều đạt.
+
+## HK261-SUB-04 — Nguồn gốc của 887 mục và PRISMA 9
+
+Yêu cầu tiếp theo của tác giả áp dụng trên bản ứng viên `e27d7894f460bf35fdf2910e5d244db74ceca5eb` đang chờ duyệt. Phạm vi bổ sung là mô tả 887 mục trong PRISMA 9.
+
+```text
+BASELINE: e27d7894f460bf35fdf2910e5d244db74ceca5eb; HK261-SUB-01; PRISMA 9.
+ALLOWED_EDITS:
+- EN methodology.tex §II-C, Source verification | mô tả hai tệp đối chiếu cùng 887 khóa trên 46 nghiên cứu | giữ vai trò R1/R2 và 12 phán định có nguồn.
+- IEEE checklist mục 9 | dẫn hồ sơ trong S4 và nêu phần chưa xác lập | giữ trạng thái Partial và bằng chứng kiểm PDF.
+- IEEE S4, Human verification coverage, đoạn mở đầu | định danh hai CSV và căn cứ xác nhận; thay câu khái quát về phiếu còn thiếu bằng giới hạn truy vết có căn cứ | giữ riêng trích xuất độc lập, kiểm nguồn và D04.
+ALLOWED_SYNC: PDF Anh, bốn tệp tương ứng trong ZIP và SHA256SUMS, mốc trang bị dịch chuyển nếu có, sổ rà và nhật ký kiểm tra.
+LOCKED: S2, PRISMA 48/88/0 và Hình 1, bản Việt, dữ liệu và phiếu nguồn, DistInference/R0170, D04, RQ5, khai báo AI và nội dung ngoài phạm vi.
+```
+
+Dùng Scientific Writing để kiểm phát biểu theo hồ sơ, Humanizer của dự án để chỉnh câu trong phạm vi, và PDF để đối chiếu bản dựng. Từng CSV của R1 và R2 có 887 khóa duy nhất, khớp nhau theo bộ ba `packet_id`, `check_type`, `check_key` và bao phủ 46 nghiên cứu. README của gói lưu xác nhận ngày 27-11, còn xác nhận R1/R2 trích xuất độc lập ngày 02-12 có căn cứ riêng.
+
+- **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `prisma9_scope` xác nhận lúc `2026-12-02T16:05:17+07:00` trên diff nhị phân SHA-256 `eb538e492367a6f3e880cb8d2d0b8d684dfd22348a1111c74bffca27d5e677a3`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
+- **Minh chứng — PASS.** Hai CSV, hồ sơ xác nhận ngày 27-11 và 12 phán định ưu tiên khớp các dẫn chiếu trong S4. Mục 9 giữ Partial vì chưa có căn cứ xác lập phạm vi trích xuất trùng theo từng báo cáo, cách xử lý chênh lệch và việc liên hệ tác giả nghiên cứu gốc.
+- **PDF và ZIP — PASS.** Chỉ trang 3 đổi. Bản dựng từ ZIP khớp cả 18 trang, 129 đích trang giữ nguyên. Gói giữ 138 thành viên và đạt 137 checksum. S2, sổ đếm, sơ đồ PRISMA và PDF Việt giống từng byte với nền. Bảy kiểm thử đạt ở mốc 48/88/0.
