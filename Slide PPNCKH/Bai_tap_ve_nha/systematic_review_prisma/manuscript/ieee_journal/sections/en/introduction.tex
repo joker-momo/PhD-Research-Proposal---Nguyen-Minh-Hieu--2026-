@@ -1,15 +1,13 @@
 \section{Introduction}\label{sec:intro}
 \subsection{Motivation and technical coupling}
-In a multi-UAV inference system, placing a model cut determines which operators stay on the source device and which intermediate data cross the link. At a fixed precision and encoding, a smaller activation has fewer bytes to send. The latency benefit depends on how much computation moves off the source and how quickly the link can carry the payload~\cite{R0001,R0010,R0092,R0121}.
+When several UAVs share an inference workload, where should each operation run, and what happens to an outstanding request if a worker or link fails? A model cut determines which operators stay on the source device and which intermediate data cross the link. At a fixed precision and encoding, a smaller activation has fewer bytes to send. The latency benefit depends on how much computation moves off the source and how quickly the link can carry the payload~\cite{R0001,R0010,R0092,R0121}.
 
 A departing worker can interrupt a stage, make intermediate state inaccessible, or take a required model expert offline when no replica is reachable. Even a placement that fits in memory can miss the original deadline if migration or recomputation delays the result. Planned reassignment, fallback to another path, and abrupt worker loss therefore call for distinct tests~\cite{R0002,R0038,R0062,R0110,R0118,R0292}.
 
 Civil infrastructure inspection and precision agriculture illustrate applications for UAV edge AI~\cite{survey_uav_edge_ai}. What matters at the application level depends on the workload. A classification batch can be assessed by throughput and the fraction of requests that meet their deadlines. Tracking also requires knowing whether successive outputs remain usable across an interruption.
 
 \subsection{Position relative to existing surveys}
-Table~\ref{tab:related} contrasts seven relevant secondary sources. McEnroe et al. cover the interaction of edge computing and AI across UAV functions and applications~\cite{survey_uav_edge_ai}. Xia et al. emphasize management of compute and communication resources, while Ning et al. organize the literature around mobile edge computing and learning in the Internet of UAVs~\cite{survey_uav_resource,survey_iouav_mec_ml}. Cao et al. examine networking and collaboration at swarm scale~\cite{survey_uav_swarm_ci}. These works provide context for the availability of resources, topology decisions, and the operational constraints of mobile platforms.
-
-Ren et al. review collaborative deep neural network (DNN) inference at the edge, and Wang et al. survey collaboration across end devices, edge infrastructure, and cloud services over the deep-learning lifecycle~\cite{survey_collab_dnn,survey_end_edge_cloud}. Hao et al. classify DNN partitioning strategies and survey modeling and experimental tools~\cite{survey_hao2026}. Among the seven surveys in Table~\ref{tab:related}, direct coverage of partitioning or inference recovery does not establish joint coverage of multi-UAV systems, partition decisions, and recovery evidence. This survey maps multi-UAV neural inference studies by what is partitioned or dispatched, which system decisions are optimized, and what evidence supports continued inference after a disruption.
+The seven surveys in Table~\ref{tab:related} document different parts of this problem. UAV surveys cover edge applications, resource management, mobile-edge learning, and collaboration at swarm scale~\cite{survey_uav_edge_ai,survey_uav_resource,survey_iouav_mec_ml,survey_uav_swarm_ci}. Surveys of deep neural networks (DNNs) cover collaborative inference, device--edge--cloud execution, and partitioning methods and tools~\cite{survey_collab_dnn,survey_end_edge_cloud,survey_hao2026}. The inspected material did not establish joint coverage of multi-UAV systems, partition decisions, and recovery evidence. We examine these dimensions together by tracing what each system distributes, which decisions it optimizes, and what it measures after a disruption.
 
 \begin{table}[!t]
 \caption{Documented coverage of selected related surveys across seven dimensions.}\label{tab:related}
@@ -32,7 +30,9 @@ This review & \surveycheck & \surveycheck & \surveycheck & \surveyadj & \surveya
 \par\smallskip A check marks direct coverage, a triangle marks related or limited coverage, and ? marks coverage unestablished in the inspected material.\end{table}
 
 \subsection{Research questions and contributions}
-The review asks the following questions.
+We classify what each system distributes and which placement, mobility, and resource decisions it can change (Fig.~\ref{fig:taxonomy}, Table~\ref{tab:architecture}, and Section~\ref{sec:architecture}). We then examine which disruptions studies test and which responses they measure (Fig.~\ref{fig:taxonomy} and Table~\ref{tab:evaluation}). Our ten-domain appraisal and within-study comparisons show where limited reporting and differing test conditions constrain interpretation (Tables~\ref{tab:outcomes} and \ref{tab:appraisal}). These findings inform the benchmark proposed in Section~\ref{sec:discussion}.
+
+Five questions guide the review.
 \begin{enumerate}
 \item[\textbf{RQ1}] Which architectures, inference tasks, neural families, collaboration topologies, and partition granularities have been evaluated?
 \item[\textbf{RQ2}] Which partition, assignment, placement, compute, radio, or trajectory variables are optimized, with what objectives, constraints, and methods?
@@ -40,10 +40,4 @@ The review asks the following questions.
 \item[\textbf{RQ4}] How do studies represent and evaluate mobility, link interruption, node failure, and recovery?
 \item[\textbf{RQ5}] Which within-study metrics support findings about latency, energy, communication, accuracy, reliability, and scalability, and what limits their interpretation?
 \end{enumerate}
-Sections~\ref{sec:methods} and~\ref{sec:selection} describe protocol and corpus, Sections~\ref{sec:architecture} and~\ref{sec:evaluation} answer the five questions, and Section~\ref{sec:discussion} proposes a benchmark design. The survey contributes four outputs.
-\begin{enumerate}
-\item A PRISMA 2020 record of study selection (Fig.~\ref{fig:flow} and Supplement~S2).
-\item A taxonomy and formulation for placement, partition granularity, mobility, and resource allocation (Fig.~\ref{fig:taxonomy}, Table~\ref{tab:architecture}, and Section~\ref{sec:architecture}).
-\item A classification of disruptions and the responses evaluated or described (Fig.~\ref{fig:taxonomy} and Table~\ref{tab:evaluation}).
-\item A ten-domain appraisal and condition-specific comparisons that identify limits to reproducibility and transfer (Tables~\ref{tab:outcomes} and \ref{tab:appraisal}).
-\end{enumerate}
+Sections~\ref{sec:methods} and~\ref{sec:selection} describe the protocol and corpus, with the PRISMA 2020 selection record in Fig.~\ref{fig:flow} and Supplement~S2. Sections~\ref{sec:architecture} and~\ref{sec:evaluation} answer the five questions.

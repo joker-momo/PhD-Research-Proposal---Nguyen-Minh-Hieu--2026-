@@ -1,5 +1,7 @@
 \section{Architectures, Partitioning, and Optimization}\label{sec:architecture}
 \subsection{Execution topologies and architectural patterns}
+The inference path determines whether peers exchange data directly, a head coordinates work, or an infrastructure tier participates. The choice determines which transfers the system must support and where coordination takes place.
+
 \textbf{Intra-swarm peers (\groupcite{topology}{peer}).}
 In peer systems, the primary inference path stays within the aerial group. A UAV can assign a task to a neighbor or send an activation to a later stage~\cite{R0010,R0092}. Each stage requires adequate compute and a path that can carry the incoming payload. The reference-tensor study models the traffic such a payload generates on the underlying link~\cite{R0121}.
 
@@ -16,6 +18,8 @@ These studies use an infrastructure tier or coordinate aerial edge servers with 
 \end{figure*}
 
 \subsection{Partition and dispatch granularity}
+Partition and dispatch choices determine what travels between workers, from activations and spatial tiles to entire requests or tracker state. Each choice brings a different dependency into the placement decision.
+
 \textbf{Sequential layers or stages (\groupcite{unit}{layer}).}
 At a sequential cut the source executes a prefix and sends its activation to the next assigned device~\cite{R0010,R0092}. A multi-cut path repeats the transition. Under an ideal pipeline with independent stages and a steady backlog, first-result latency follows the full path and the steady inter-result interval is bounded below by its slowest stage. Stage profiles and link accounting are needed to evaluate an actual pipeline.
 
@@ -29,7 +33,9 @@ A directed acyclic graph expresses which operations must finish before a depende
 Adaptive designs vary a model, precision, or transmitted representation along with placement. An edge--cloud policy can send more data based on prediction confidence~\cite{R0080}. The reported comparison pairs accuracy with latency at specified conditions. The two sample means describe the accuracy and latency observed in that setting.
 
 \textbf{Expert, whole-request, and state dispatch (\groupcite{unit}{request}).}
-A dispatcher can allocate an inference request or expert, or transfer tracker state~\cite{R0058,R0118,R0292}. For whole-request dispatch the collaboration is in orchestration across nodes. For expert dispatch the chosen destination must host the expert or provide access to it. For tracker handoff the transferred state and tracking performance define the continuity boundary. Both planning studies satisfy the request-level rule through evaluated assignments of identifiable inference work. Wang and Deng describe server-side language-model planning and on-device vision-language feedback, and compare orchestration configurations using response time and task success at the planning-system level (their Table~2)~\cite{R0223}. Xiao et al. assign planning requests across a small edge model and a large cloud model and compare model-use policies~\cite{R0145}. Omitting both in the sensitivity analysis gives 9 dispatch studies among 46, compared with 11 among 48 in the full corpus. Studies with retained numerical entries fall from 36 to 35, and all 52 matched entries remain (Supplement~S3). Omitting the two joint inclusions leaves 9/46 dispatch studies and 96 entries from 35 studies. Omitting all four leaves 7/44 and 94 entries from 34 studies. Both analyses retain the same 17 sequential-partition studies (15 simulation or trace, two bench, zero outdoor; Supplement~S4).
+A dispatcher can allocate an inference request or expert, or transfer tracker state~\cite{R0058,R0118,R0292}. For whole-request dispatch the collaboration is in orchestration across nodes. For expert dispatch the chosen destination must host the expert or provide access to it. For tracker handoff the transferred state and tracking performance define the continuity boundary. Both planning studies satisfy the request-level rule through evaluated assignments of identifiable inference work. Wang and Deng describe server-side language-model planning and on-device vision-language feedback, and compare orchestration configurations using response time and task success at the planning-system level (their Table~2)~\cite{R0223}. Xiao et al. assign planning requests across a small edge model and a large cloud model and compare model-use policies~\cite{R0145}.
+
+In the sensitivity analysis, omitting both planning studies gives 9 dispatch studies among 46, compared with 11 among 48 in the full corpus. Studies with retained numerical entries fall from 36 to 35, and all 52 matched entries remain (Supplement~S3). Omitting the two joint inclusions leaves 9/46 dispatch studies and 96 entries from 35 studies. Omitting all four leaves 7/44 and 94 entries from 34 studies. Both analyses retain the same 17 sequential-partition studies (15 simulation or trace, two bench, zero outdoor; Supplement~S4).
 
 \begin{figure*}[!tp]
 \centering
@@ -38,7 +44,7 @@ A dispatcher can allocate an inference request or expert, or transfer tracker st
 \end{figure*}
 
 \subsection{A common optimization formulation}
-A given inference request induces a directed graph $G=(V,E)$ whose operations or stages lie in $V$ and whose data dependencies lie in $E$. Denote a partition, exit, representation or dispatch choice by $\mathbf{x}$ and a stage-to-device or migration assignment by $\mathbf{y}$. Let $\mathbf{q}$ be UAV positions or trajectories and $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ denote compute rates, transmit powers, and bandwidth shares. Motivated by examples of partitioning, placement, allocation, and transfer~\cite{R0001,R0006,R0058,R0080}, we use a schematic family of objectives:
+A given inference request induces a directed graph $G=(V,E)$ whose operations or stages lie in $V$ and whose data dependencies lie in $E$. Denote a partition, exit, representation or dispatch choice by $\mathbf{x}$ and a stage-to-device or migration assignment by $\mathbf{y}$. Let $\mathbf{q}$ be UAV positions or trajectories and $\mathbf{r}=(\mathbf{f},\mathbf{p},\mathbf{b})$ denote compute rates, transmit powers, and bandwidth shares. Motivated by examples of partitioning, placement, allocation, and transfer~\cite{R0001,R0006,R0058,R0080}, we use the following schematic objective to organize the design choices:
 \begin{equation}
 \begin{aligned}
 \min_{\mathbf{x},\mathbf{y},\mathbf{q},\mathbf{r}}\quad
@@ -60,6 +66,8 @@ With payload $s_e$ in bits and effective rate $R_{ij}$ in bits per second, all d
 Assignment constraints connect the graph to device roles. Typical bounds concern peak working memory, energy, deadline, link feasibility, and vehicle separation. Memory includes weights and live intermediate state, with replicas counted at their actual locations. Mobility feasibility limits where nodes can move. The expectation in~\eqref{eq:objective} averages cost across scenarios. A separate reliability constraint can specify a minimum probability of meeting a deadline or the disruptions a system must tolerate. Constraints need only apply to the study setting. A stationary test can set $\mathbf{q}$ exogenously. A request auction can fix the model graph and choose $\mathbf{y}$, while layer-and-hover co-design varies both placement and geometry~\cite{R0006,R0058}. In a threshold-driven transfer policy, $\mathbf{x}$ changes the payload and accuracy boundary~\cite{R0080}. Equation~\ref{eq:objective} provides a vocabulary for comparing these subproblems. It does not imply that every study measured every term.
 
 \subsection{Optimization scopes and solution methods}
+The methods differ in which decisions they optimize and which resources they treat as fixed. Online comparisons also depend on which steps each study includes in its timing.
+
 \textbf{Mathematical optimization (\groupcite{optimizer}{math}).}
 Graph and resource models define the subproblem for mathematical optimization. The hover-position subproblem in the hybrid layer-cut and hover design and the language-model placement problem use different variables and feasibility constraints~\cite{R0006,R0074}. Reported solver guarantees and costs apply to their corresponding subproblem and test conditions.
 
