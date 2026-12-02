@@ -17,6 +17,15 @@ R0082's bibliography identifies the IEEE proceedings publication. The archived e
 
 The [S2 author statement](supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) records that the author and a colleague assigned the appraisal ratings. The retained appraisal rationales and the R1/R2 records document the underlying source locators and the AI-assisted source reviews.
 
+## Joint review of two baseline comparability judgments
+
+On 2 December 2026, the lead reviewer reported that R1 and R2 agreed to change the D04 ratings for R0080 and R0121 from Yes to Partial. The archived workbook retains the earlier ratings. The current [appraisal table](../../restart_2026_11_26/synthesis/final_46/appraisal_table.csv) and [summary](../../restart_2026_11_26/synthesis/final_46/appraisal_summary.csv) show 4 Yes and 44 Partial ratings across 48 studies.
+
+| Report | Evidence for Partial |
+| --- | --- |
+| R0080 | Physical pp. 5–6, Table I and Fig. 3. Table I supports the matched 100 Mb/s contrasts. The separate 100 MHz sweep labels the comparator GDUP in Fig. 3 and GSUP in the text. R0080-Q03 remains outside the retained outcomes. |
+| R0121 | Physical pp. 5–9, Eq. (7), Table 3, Fig. 3, and Conclusions. The one-hop transmission comparisons use the same tensor and rate. The results give the quorum probabilities 0.93 and 0.74 for thresholds of 3 and 4 at the same tensor delivery probability, while the Conclusions attribute them to a protocol change at threshold 3. The current outcome ledger retains the bounded one-hop estimates. |
+
 ## Twelve priority decisions
 
 The author resolved the 12 listed items after reviewing the AI-assisted comparison. The [decision ledger](../../restart_2026_11_26/integrity/source_review_887/r1_r2_reconciliation/author_decisions.csv) records the author confirmations. The [application data](../../restart_2026_11_26/synthesis/final_46/author_decision_application.json) record each coding change and open issue. Physical PDF pages are counted from one. The comparison did not repeat the extraction independently for all reports and did not change eligibility.

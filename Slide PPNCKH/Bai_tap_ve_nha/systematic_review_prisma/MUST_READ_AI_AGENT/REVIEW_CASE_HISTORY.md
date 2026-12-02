@@ -1133,3 +1133,29 @@ LOCKED: S1–S3 including S2; counts 48/88/0 and flow; reviewer workbooks, archi
 - **Kết quả — PASS.** PDF Anh 18 trang, giữ 57 tài liệu tham khảo. Tựa đề và cơ quan R2 ở trang 1, đóng góp và tài trợ ở trang 16, dữ liệu, xung đột lợi ích, lời cảm ơn và khai báo AI ở trang 17. S4 ghi rõ ranh giới bằng chứng khi rà DistInference, R0170 và R0113. Mục 9 ghi phân biệt hồ sơ đối soát Gemini/Codex (887 mục, 12 dòng tác giả xử lý riêng) và hồ sơ trích xuất độc lập của hai người.
 - **Chia sẻ minh chứng.** Đề xuất tài liệu nộp dùng CSV theo mã báo cáo, khóa trường, trang, phán định và mã người rà. Giữ hai phiếu gốc có thông tin người rà trong gói làm việc và cung cấp theo yêu cầu qua tác giả liên hệ, theo điều kiện truy cập. Chờ xác nhận quy cách khi chọn tạp chí.
 - **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `submission_confirmation_scope` phát hiện số trang mục 27 cần sửa ở lượt đầu, sau đó xác nhận trang 17 và gói đã đồng bộ. Diff được kiểm có SHA-256 `015047061151628c584d715ce6d7f3978d3372f791ddfbfa4b767036cfb625fd`. Ghi nhận kết quả lúc `2026-12-02T12:02:23+07:00`. Gói giữ 138 thành viên và 137 checksum hợp lệ. PDF dựng từ gói có 18 trang khớp từng ảnh và 129 đích nội bộ. S2, bản Việt và PRISMA 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt. Sau lượt xác nhận chỉ ghi bổ sung bản ghi kiểm tra và quyết định dùng lại công cụ.
+
+
+## HK261-D04-01 — Joint decision on baseline comparability
+
+On 2 December 2026, the lead reviewer reported that R1 and R2 jointly approved changing the two D04 judgments from YES to PARTIAL. The other 37 judgments in the focused comparison retain their previous labels.
+
+```text
+BASELINE: de6002f000bfefa6ddeaacf89c559d602ffc4ace; HK261-D04-01; PRISMA 9, 18 and 27.
+ALLOWED_EDITS:
+- Data appraisal_table.csv, appraisal_rationale.csv, appraisal_summary.csv | R0080/R0121 D04 and D04 aggregates only | YES to PARTIAL for two pairs; source locators and original file hashes; 4 YES / 44 PARTIAL / 48. Retain the recorded provider provenance of prior locators.
+- EN sections/en/evaluation.tex | the sentence starting “Ratings were partial” in §V-D | change only D04 aggregate 42/48 to 44/48.
+- EN technical_appraisal.tex | Table VII D04 row | 4 YES, 44 PARTIAL, 0 NR, 0 NO, 8.3% YES.
+- EN technical_appraisal_bars.tex | Figure 5 D04 bar | same counts and denominator.
+- IEEE human_source_verification_index.csv | D04 rows for R0080 and R0121 only | keep archived workbook verdict and locator intact; link current joint decision in S3 and explain supersession.
+- S3 supplement_s3.md and IEEE supplement_s4.md | add one targeted D04 decision note/section and source locators, aggregate and unchanged outcome boundary.
+- IEEE prisma_2020_checklist.md | items 9, 18 and 27 only | record the focused joint appraisal comparison without implying matched independent extraction or formal risk-of-bias assessment; fix page locators only if affected by reflow.
+ALLOWED_SYNC: English main.pdf, the corresponding changed members of the existing S1–S4 ZIP plus SHA256SUMS, and precise scope/verification records in REVIEW_CASE_HISTORY.md and automation/decision_log.jsonl.
+LOCKED: all unrelated locations; Vietnamese reading edition; Springer body and generated files; archived reviewer worksheets; S1 and S2 sources and payloads; PRISMA flow and 48/88/0; other 478 study/domain decisions, RQ5 (98 retained, 52 matched and 46 descriptive), claims outside scope, citations, disclosures and archive inventory.
+```
+
+- **Skills and scope.** Academic Research Suite kept the revision limited to the agreed locations. Scientific Writing tied the aggregate to the corrected appraisal table. The project Humanizer pass kept the original sentence and replaced its D04 count. Scientific Visualization checked the rendered D04 bar against its input counts and Table VII.
+- Independent hk261_d04_scope PASS on completion and scope for binary diff SHA-256 6df5d0c0f375e405b3ed208bbd7610b776cda2c9cb57e239b05e5f6326252965.
+- Canonical matrix has 480 ratings with exactly two D04 changes; all 60 summary rows reconcile. Three added PDF excerpts and their source hashes were verified.
+- The 18-page IEEE English PDF changes at three authorized locations on physical pp. 14, 15 and 16. The build from the archive matches on all 18 rendered pages, and the 129 named destinations retain their page locations.
+- The ZIP retains 138 members and verifies all 137 hashes. S1, S2, PRISMA 48/88/0, RQ5 and the Vietnamese reading copy match the baseline. Seven PRISMA reconciliation tests pass.
+- Evidence recorded at `2026-12-02T15:25:23+07:00`.
