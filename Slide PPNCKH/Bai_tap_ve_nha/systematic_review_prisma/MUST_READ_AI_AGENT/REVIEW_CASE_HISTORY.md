@@ -1275,3 +1275,18 @@ Trên nền `95fffca045bb666c3166731c63877bddfb8af581`, rút gọn phần vận 
 - **Truy xuất và quy vai trò — PASS.** Chỉ mục trong ZIP giữ 34 dòng của phiếu R0157/R0113 và các vị trí PDF gốc. Các trường xác nhận của hai người rà giữ theo hồ sơ. S3, S4 và checklist trong ZIP chỉ rõ vị trí truy tiếp. Bản phân phối của phiếu R1 460 dòng chỉ đổi ba nhãn định dạng trong XML giao diện. Toàn bộ dữ liệu ô và đường dẫn của phiếu R1 giữ nguyên.
 - **S2 và bản phát hành — PASS.** ZIP có 133 tệp và 132 SHA-256 hợp lệ. Cả hai PDF IEEE giữ nguyên từng byte, phần khai báo ở trang 17. S2 có 136 mã duy nhất và giữ 48 đưa vào, 88 loại, 0 chờ. Bảy kiểm thử đối soát PRISMA đạt. Mục 9 trong checklist vẫn Partial.
 - **Skill đã dùng.** Academic Research Suite, Scientific Writing và PDF. Minh chứng kiểm tra gồm danh mục ZIP, số SHA-256, chỉ mục từng dòng cùng đối chiếu PDF theo trang.
+
+
+## HK261-SUB-09 — Khớp lời dẫn phụ lục với ZIP nộp bài
+
+```text
+BASELINE: 2bc47e08d5e57f9aa7df39aa0e1f41322318c556, HK261-SUB-08, PRISMA 9 và 27.
+ALLOWED_EDITS: A1 | EN sections/en/supplementary-material.tex | Supplementary material, trang 17 | ghi đúng tài liệu đóng gói và hồ sơ giữ trong repo. A2 | prisma_2020_checklist.md | mục 9 | đồng bộ vị trí minh chứng và giữ Partial. A3 | supplement_s4.md | năm dòng khác bản trong ZIP tại các mục độ phủ xác minh, rà chung và lịch sử sàng lọc | ghi đúng vị trí tệp gốc và đường dẫn tra cứu.
+ALLOWED_SYNC: Dựng PDF IEEE Anh, cho phép dàn lại chữ tại trang 17 và phần tham khảo liền kề nếu cần. Đồng bộ bốn tệp tương ứng và checksum trong ZIP. Ghi kết quả rà vào sổ và nhật ký.
+LOCKED: Bản Việt, S2 và 48/88/0, dữ liệu gốc, khoa học và số liệu, D04, quyết định rà bổ sung, tác giả, lời cảm ơn, lời khai AI, tên tạp chí, trạng thái duyệt bản cuối và các phần ngoài phạm vi.
+```
+
+- **Vị trí và truy xuất — PASS.** Trang 17 nêu S2 chứa sổ quyết định, vai trò người rà và nhật ký xử lý. Hai phiếu đối soát nguồn nằm trong dự án và có đường dẫn tại `PROJECT_ONLY_LINKS.md`. Checklist chỉ đổi mục 9, vẫn Partial. S4 chỉ đổi năm dòng 218, 230, 232, 325 và 345. Địa chỉ của phiếu R0157/R0113, chỉ mục 34 dòng và giới hạn xác nhận theo A14 khớp gói.
+- **Rà độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** Người rà yêu cầu khôi phục ý lưu báo cáo gốc theo điều kiện truy cập. Sau khi sửa và dựng lại, `supplement_locator_check` kiểm lại toàn bộ diff SHA-256 `5342265c2de1b4fc3758d05b40415d88d104a3b723ec0301e6522675d336a156`, ghi nhận lúc `2026-12-02T17:34:35+07:00`. Chữ trước mục phụ lục và phần tài liệu tham khảo ở trang 17 khớp bản nền. Bản dựng 18 trang chỉ đổi chữ và ảnh ở trang 17, giữ các đích liên kết.
+- **ZIP và dữ liệu khóa — PASS.** ZIP giữ 133 tệp và đủ 132 checksum. Chỉ thay bốn tệp đích và SHA256SUMS. Dựng từ ZIP cuối khớp PDF sau khi chuẩn hóa siêu dữ liệu lúc dựng. S2, sổ đếm và PDF Việt giống từng byte với nền. Bảy kiểm thử PRISMA đạt ở 48 đưa vào, 88 loại, 0 chờ. Tạp chí đích và phê duyệt bản cuối chờ tác giả.
+- **Skill đã dùng.** Academic Research Suite, Scientific Writing, Humanizer và PDF.
