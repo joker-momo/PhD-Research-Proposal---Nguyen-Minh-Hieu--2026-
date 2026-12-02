@@ -149,6 +149,27 @@ claims. If work requires another location, report it and obtain scope
 approval before editing it. Append the brief revision and its authorizing
 decision to the history.
 
+### Retention check for approved manuscript content
+
+Record the exact Git baseline and the approved content that must remain in
+the candidate. Check the title, authors and affiliations, Abstract, each
+section, figures and captions, tables, equations, references, declarations
+(including acknowledgments and AI disclosure), checklist, and S1–S4 entry
+points. List any authorized removal with its prior locator, scope, approval
+reference, and intended disposition. A correction to a factual claim only
+authorizes changing that claim. For example, removing an unsupported
+statement about institutional support leaves any approved neutral thanks in
+place. If the purpose cannot be retained with wording supported by the
+record, ask for a decision before deleting the passage.
+
+Review removed and replaced lines against the inventory, compare section
+and element presence in the rendered PDF, and compare the supplement
+archive's inventory and payload changes. Check hyperlinks and artifact
+locators after moves or pagination changes. Record a PASS, FAIL, or BLOCKED
+result and source, physical page, or archive member for each affected item
+in the review history. The independent reviewer repeats this check and
+flags any unexplained loss before commit.
+
 After editing and validation, dispatch one read-only subagent who did not
 design or implement the changes. Give it the exact baseline, final candidate
 and applicable evidence. It inspects the full candidate diff, including

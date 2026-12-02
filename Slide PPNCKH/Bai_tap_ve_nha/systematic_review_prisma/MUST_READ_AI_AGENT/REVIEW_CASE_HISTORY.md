@@ -1095,3 +1095,21 @@ LOCKED: Vietnamese sources and PDF; legacy references.bib for VI; all EN text ou
 ```
 
 - Lúc `2026-12-02T10:10:17+07:00`, `ieee_reference_scope` trả **PASS đủ yêu cầu** và **PASS đúng phạm vi** cho danh sách SHA-256 các deliverables có digest `ee7d46787b2459769e2aff2d8ca773e4ffc9de4e7fafa948f79a50267079eb0f`. Cả 57 khóa giữ nguyên vị trí, 56 DOI duy nhất và URL nhà xuất bản của [31] giữ nguyên đích. PDF Anh 18 trang, danh mục ở trang 17–18. Hai bản dựng từ ZIP khớp ảnh, chữ và URI với bản đóng gói. ZIP có 138 tệp và 137 checksum đạt. Bảy kiểm thử PRISMA đạt, S2 và PRISMA 48/88/0 giữ nguyên. Các trường nguồn chưa xác minh được có ghi trong CSV. Sau lượt rà chỉ ghi kết quả vào nhật ký.
+
+## HK261-ACK-01 — Khôi phục lời cảm ơn và kiểm nội dung đã duyệt
+
+Bắt đầu `2026-12-02T10:42:25+07:00`. Tác giả yêu cầu khôi phục lời cảm ơn HCMUT và VNU-HCM với cách diễn đạt trung tính. Câu cũ được thêm ở `d78f164` và bị bỏ ở `52c554b` khi đồng bộ xác nhận không có hỗ trợ. Đồng ý sửa lời cảm ơn vì có thể giữ phép lịch sự học thuật mà không gán trường vai trò hỗ trợ. Mục 25 tiếp tục dùng xác nhận đã có.
+
+```text
+BASELINE: fa3a55dc254c999a21766bf79e6b4d2e51526845; HK261-ACK-01; PRISMA 25 locked.
+ALLOWED_EDITS:
+- EN sections/en/acknowledgment.tex | Acknowledgment, directly before Use of Generative AI | insert one neutral sentence naming both institutions; require no support or funding claim.
+- AGENTS.md and 03_WORKFLOW_AND_GATES.md | HK261 manuscript edit and independent check | require retention audit, explicit authorization for deletion, and independent confirmation of source, rendered PDF and archive parity.
+ALLOWED_SYNC: English main.pdf (only the acknowledgment and consequent pagination); replace those two English members and checksums in the existing S1–S4 ZIP; record the full audit in review history and automation decision log.
+LOCKED: checklist including item 25, AI disclosure, all other source text, English author list, citations and numeric results, Vietnamese edition, S1–S4 sources and all unrelated archive members, S2 and PRISMA 48/88/0.
+```
+
+- **Đối chiếu lịch sử — PASS.** Rà sáu commit từ `87d1942` đến `fa3a55d`, xét tiêu đề, tên tác giả và cơ quan, nội dung các mục, bảng/hình và chú thích, phương trình, tài liệu tham khảo, các khai báo, checklist và gói S1–S4. Các thay đổi còn lại có căn cứ trong lịch sử định dạng, bổ sung R2 và chuẩn hóa tài liệu tham khảo. Không phát hiện nội dung đã duyệt nào khác bị mất trong phạm vi đối chiếu.
+- **Bản dựng, phụ lục và mục khóa — PASS.** PDF Anh vẫn 18 trang. Trang 1–16 khớp từng pixel. Trang 17 có một câu cảm ơn và trang 17–18 dàn lại danh mục. Giữ đủ 57 mốc trích dẫn, 129 đích nội bộ và 61 URI. Gói S1–S4 giữ 138 thành viên, có đủ 137 mã SHA-256 hợp lệ và dựng lại PDF Anh khớp với bản giao. Trong gói chỉ thay hai tệp nội dung là PDF Anh và nguồn của mục cảm ơn, cùng tệp checksum. Mục 25, khai báo AI, bản Việt và S2 giữ nguyên. Bảy kiểm thử đối soát PRISMA đạt với 48 đưa vào, 88 loại và 0 chờ.
+- **Chống lặp — PASS.** `AGENTS.md` và quy trình HK261 yêu cầu lưu danh mục nội dung đã duyệt, kiểm phần bị bỏ hoặc thay thế ở nguồn, PDF và gói, kiểm liên kết sau khi dàn trang, ghi nhận căn cứ cho phần được phép xóa và đưa kiểm tra vào lượt rà độc lập.
+- **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `acknowledgment_scope` xác minh diff nhị phân SHA-256 `7d1c35b2d99e26e52129f931d2833ef2620dc7717b325fddab543d8b56a62347` trước khi ghi kết quả kiểm tra. Hoàn tất kiểm tra lúc `2026-12-02T10:44:54+07:00`. Sau lượt rà chỉ bổ sung hai bản ghi kiểm tra.

@@ -78,6 +78,14 @@ brief. A FAIL or BLOCKED verdict requires an immediate warning and stops
 approval, commit, publication and integration until a recheck passes. Record
 each verdict in the HK261 review history.
 
+For every HK261 manuscript edit, record the approved content that must
+survive and verify it in the source, PDF, and S1–S4 package before B3.
+Treat a change in factual wording and removal of the underlying approved
+content as separate decisions. Require explicit authorization to remove an
+approved passage, label, link, file, or disclosure. When a confirmed fact
+rules out an earlier phrase, preserve the rest of the passage and request a
+decision if no evidence-supported wording can retain its purpose.
+
 ## Git workflow and user approval
 
 **Local commits only for AI agents.** AI agents may create commits locally.
