@@ -15,7 +15,7 @@ The [historical reread review](../../restart_2026_11_26/extraction/rq5_uniform/r
 
 R0082's bibliography identifies the IEEE proceedings publication. The archived extraction uses physical pages counted from one in the retained arXiv v1 PDF. All six field anchors, all ten appraisal anchors and all four result figure captions were cross-checked at the same physical pages in the author-supplied IEEE proceedings PDF. The [cross-check](../../restart_2026_11_26/synthesis/final_46/r0082_publisher_crosscheck.json) records the file fingerprints and results. Source review records overlap with R0019 and the distinct technical evaluations. Shared run provenance remains unresolved. The figure-only R0082 results contribute zero exact outcome entries.
 
-The [S2 author statement](supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) records that the author and a colleague assigned the appraisal ratings. The retained appraisal rationales and the R1/R2 records document the underlying source locators and the AI-assisted source reviews.
+The [S2 author statement](supplement_s2_adjudication.md#author-statement-on-reviewer-responsibilities) records that the author and a colleague assigned the appraisal ratings. The retained appraisal rationales and the R1/R2 records document the underlying source locators and the archived source checks.
 
 ## Joint review of two baseline comparability judgments
 
@@ -28,7 +28,7 @@ On 2 December 2026, the lead reviewer reported that R1 and R2 agreed to change t
 
 ## Twelve priority decisions
 
-The author resolved the 12 listed items after reviewing the AI-assisted comparison. The [decision ledger](../../restart_2026_11_26/integrity/source_review_887/r1_r2_reconciliation/author_decisions.csv) records the author confirmations. The [application data](../../restart_2026_11_26/synthesis/final_46/author_decision_application.json) record each coding change and open issue. Physical PDF pages are counted from one. The comparison did not repeat the extraction independently for all reports and did not change eligibility.
+The author resolved the 12 listed items after reviewing the source-check comparison. The [decision ledger](../../restart_2026_11_26/integrity/source_review_887/r1_r2_reconciliation/author_decisions.csv) records the author confirmations. The [application data](../../restart_2026_11_26/synthesis/final_46/author_decision_application.json) record each coding change and open issue. Physical PDF pages are counted from one. The comparison did not repeat the extraction independently for all reports and did not change eligibility.
 
 | Decision | Applied finding | Open evidence |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ The author resolved the 12 listed items after reviewing the AI-assisted comparis
 
 ## Eligibility and reviewer responsibilities
 
-The [current S2 eligibility register](supplement_s2_eligibility.csv) records 48 inclusions and 88 exclusions across 136 assessed reports. No report awaits classification. The [official reviewer decisions](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/R1_R2_consensus_s2_decisions.csv) link the current dispositions to the joint review and report-version evidence. The [joint verification workbook](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/HK261_Phieu_kiem_chung_R0157_R0113_da_dien.xlsx) preserves the checked extraction and 20 appraisal judgments for R0113 and R0157. The [completed R1 appraisal workbook](../../restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx) preserves the 460 judgments for the earlier set. These records document direct human PDF checks. The AI tools supported preliminary extraction and cross-checking.
+The [current S2 eligibility register](supplement_s2_eligibility.csv) records 48 inclusions and 88 exclusions across 136 assessed reports. No report awaits classification. The [official reviewer decisions](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/R1_R2_consensus_s2_decisions.csv) link the current dispositions to the joint review and report-version evidence. The [joint verification workbook](../../restart_2026_11_26/synthesis/final_46/human_review_packet/submitted_pair_comparison/HK261_Phieu_kiem_chung_R0157_R0113_da_dien.xlsx) preserves the checked extraction and 20 appraisal judgments for R0113 and R0157. The [completed R1 appraisal workbook](../../restart_2026_11_26/synthesis/final_46/human_source_audit/HK261_Phieu_kiem_tra_D01-D10_460.xlsx) preserves the 460 judgments for the earlier set. These records document direct human PDF checks. See the [IEEE Acknowledgment](../ieee_journal/main.pdf) for the roles in preliminary extraction and cross-checking.
 
 See [IEEE S4](../ieee_journal/supplement_s4.md) for screening and evidence provenance.
 

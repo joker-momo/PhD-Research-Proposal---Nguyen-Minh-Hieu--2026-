@@ -48,11 +48,11 @@ making their own decisions. R2 did not consult S2 during screening. The
 describe the joint re-review and subsequent closures.
 
 The [review log](human_adjudication_log.csv) retains the preliminary
-AI-assisted decisions and later author adjudication. Gemini and Codex
-supported preliminary assessment and evidence checking. The human
-screening forms and joint review have separate records. Likewise, the
-historical Codex-assisted and Gemini-assisted source-verification sheets
-concern extraction and appraisal of the original 46-study synthesis.
+decisions and later author adjudication. The human screening forms and
+joint review have separate records. The two historical source-verification
+sheets concern extraction and appraisal of the original 46-study
+synthesis. See the [IEEE Acknowledgment](../ieee_journal/main.pdf) for the
+roles in preliminary assessment and source checking.
 
 ## Screening and adjudication history
 
@@ -69,7 +69,7 @@ eligibility register.
 
 ## S2 appendix. R1 source-verification record
 
-The [historical Codex-assisted source-verification sheet](../../restart_2026_11_26/synthesis/final_46/human_review_packet/R1/source_verification.csv)
+The [historical R1 source-verification sheet](../../restart_2026_11_26/synthesis/final_46/human_review_packet/R1/source_verification.csv)
 records 887 evidence checks for the original 46-study synthesis.
 The [report-to-packet key](../../restart_2026_11_26/synthesis/final_46/human_review_packet/coordinator/key.csv)
 links report IDs to these source checks. The active eligibility decisions
@@ -77,7 +77,7 @@ are documented above and synthesis and appraisal are described in [S3](supplemen
 
 ## S2 appendix. R2 source-verification record
 
-The [historical Gemini-assisted source-verification sheet](../../restart_2026_11_26/synthesis/final_46/human_review_packet/R2/source_verification.csv)
+The [historical R2 source-verification sheet](../../restart_2026_11_26/synthesis/final_46/human_review_packet/R2/source_verification.csv)
 records 887 evidence checks for the original 46-study synthesis. Its role
 and provenance are described in the
 [verification packet](../../restart_2026_11_26/synthesis/final_46/human_review_packet/README.md#xác-nhận-hai-phiếu-đối-chiếu-nguồn).

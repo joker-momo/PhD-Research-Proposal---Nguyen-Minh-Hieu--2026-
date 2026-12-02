@@ -1219,3 +1219,25 @@ Dùng Scientific Writing để kiểm phát biểu theo hồ sơ, Humanizer củ
 - **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `prisma9_scope` xác nhận lúc `2026-12-02T16:05:17+07:00` trên diff nhị phân SHA-256 `eb538e492367a6f3e880cb8d2d0b8d684dfd22348a1111c74bffca27d5e677a3`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
 - **Minh chứng — PASS.** Hai CSV, hồ sơ xác nhận ngày 27-11 và 12 phán định ưu tiên khớp các dẫn chiếu trong S4. Mục 9 giữ Partial vì chưa có căn cứ xác lập phạm vi trích xuất trùng theo từng báo cáo, cách xử lý chênh lệch và việc liên hệ tác giả nghiên cứu gốc.
 - **PDF và ZIP — PASS.** Chỉ trang 3 đổi. Bản dựng từ ZIP khớp cả 18 trang, 129 đích trang giữ nguyên. Gói giữ 138 thành viên và đạt 137 checksum. S2, sổ đếm, sơ đồ PRISMA và PDF Việt giống từng byte với nền. Bảy kiểm thử đạt ở mốc 48/88/0.
+
+## HK261-SUB-05 — Tập trung mô tả vai trò công cụ ở cuối bài
+
+Tác giả yêu cầu sửa toàn bộ vị trí đã rà ở bản ứng viên đang chờ duyệt để mô tả vai trò công cụ tại mục cuối. Dùng Scientific Writing, Humanizer của dự án và PDF. Bản Việt đồng bộ các đoạn thuộc lượt sửa này.
+
+```text
+BASELINE: fbea865480dd7ad2c2c7ee28e59e962be8f45d4f; PRISMA 2, 8 và 9; yêu cầu tiếp theo của tác giả.
+ALLOWED_EDITS:
+- EN/VI abstract.tex | bỏ mô tả công cụ ở câu 465 bản ghi | giữ vai trò R1 và 465.
+- EN/VI methodology.tex §II-C | dẫn hồ sơ sàng lọc và hai tệp 887 khóa | giữ riêng trích xuất độc lập, hồ sơ kiểm nguồn và các xác nhận.
+- EN/VI study-selection.tex §III-A | định danh đợt đối soát quyết định phân loại và giữ dẫn S2/S4.
+- EN/VI discussion.tex §VI-D | chuyển giới hạn tiếp xúc với gợi ý và khả năng ảnh hưởng về cuối bài.
+- EN/VI acknowledgment.tex | tập trung công bố vai trò theo công đoạn, nguồn gốc 887 khóa, giới hạn và vai trò viết | giữ lời cảm ơn và xác nhận của người duyệt chính.
+- Checklist PRISMA 2, 8 và 9 | dẫn phần cuối khi liên quan, giữ đánh giá và vai trò người duyệt.
+- S2 và S3 văn bản diễn giải, S4 Human verification coverage, Change notes, Screening workflow provenance, post-reconciliation comparison | giữ liên kết, phân biệt trích xuất và kiểm nguồn, dẫn phần cuối về vai trò.
+ALLOWED_SYNC: PDF Anh/Việt, ZIP cùng danh mục và checksum; README gói cùng các bản diễn giải phát hành của giao thức, hồ sơ năm báo cáo sát ngưỡng, README phiếu nguồn và ghi chú quy trình của lượt kiểm nguồn RQ5 trước sửa bản thảo (thành viên ZIP `restart_2026_11_26/extraction/rq5_uniform/review.md:19`). Các bản diễn giải giữ đủ định danh, đích dẫn chiếu và được đánh dấu nếu khác bản lịch sử dự án.
+LOCKED: S2 CSV, hồ sơ lịch sử gốc, phiếu và dữ liệu nguồn kể cả mã truy vết, PRISMA 48/88/0, Hình 1, DistInference/R0170, RQ5, D04, điều kiện bằng chứng, tên tác giả, lời cảm ơn và các mục ngoài phạm vi.
+```
+
+- **Kiểm phạm vi độc lập — PASS đủ yêu cầu, PASS đúng phạm vi.** `ai_disclosure_scope` xác nhận lúc `2026-12-02T16:17:59+07:00` trên diff nhị phân SHA-256 `92a3869ebdc904a1d759671c4154f7cabef7a6e410a34618a3840a8017def79d`. Sau xác nhận chỉ ghi kết quả kiểm vào sổ rà và nhật ký.
+- **PDF và ZIP — PASS.** Phần khai báo vai trò nằm ở trang in 17 của cả hai bản. Bản Anh 18 trang và bản Việt 19 trang khớp chữ và ảnh với bản dựng từ ZIP; giữ 129 và 130 đích nội bộ tương ứng. ZIP giữ 138 thành viên và đạt 137 checksum; 22 thành viên thay đổi trong phạm vi. Các mô tả trong checklist, phụ lục và bản diễn giải phát hành đã tập trung nội dung vai trò về phần khai báo.
+- **S2 và dữ liệu nguồn — PASS.** Sổ S2, sổ đếm, sơ đồ luồng, hồ sơ lịch sử gốc và hai phiếu nguồn giữ từng byte. Hai phiếu có cùng 887 khóa trên 46 nghiên cứu. Giữ 48 đưa vào, 88 loại và 0 chờ. Bảy kiểm thử PRISMA đều đạt.
