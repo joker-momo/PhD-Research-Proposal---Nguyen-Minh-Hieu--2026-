@@ -1370,3 +1370,21 @@ LOCKED: Author names and contributions, other declarations, R1 source verificati
 
 - **Căn cứ và kiểm tra.** Tác giả xác nhận bản thảo trong chat HK261 ngày 02/12/2026 khi trả lời câu đang chờ xác nhận của cả bốn tác giả. Scientific Writing và Humanizer giữ nguyên phần đóng góp, chỉ thay câu cuối. PDF trang 17 ghi “All authors approved the final manuscript.” PDF vẫn 18 trang; thay đổi kết xuất giới hạn ở trang 17–18, gồm dàn lại danh mục. Cả 57 đích trích dẫn khớp mục in, vị trí [22] ở trang 18 vẫn đúng. Checklist và S4 khớp bản đã duyệt về vị trí. ZIP giữ 133 thành viên, thay hai tệp nội dung và manifest; 132 checksum hợp lệ. PDF dựng từ ZIP khớp từng byte. S2, số 48/88/0, hồ sơ R1 và bản Việt giữ từng byte; bảy kiểm thử PRISMA đạt.
 - **Rà độc lập.** `author_approval_check` trả **PASS yêu cầu và PASS phạm vi** đối với diff IEEE SHA-256 `da7e497c2cf67cf1805d9a69546b67fcde09c3b2bf8c6495891d21354247ec3e`. Kiểm đúng một câu, văn bản trang 17–18, 125 đích PDF, 88 liên kết URI, 132 checksum và ZIP chỉ đổi hai tệp cùng manifest.
+
+## HK261-IEEE-COPYEDIT — Editorial comments on the English paper
+
+```text
+BASELINE: 97642193a36a8c4922aa3fe4efb36bb418218969, editorial comments assessed in the HK261 chat and authorized by “ok sửa đi”, PRISMA 8, 9, 27.
+ALLOWED_EDITS:
+- E1 | EN methodology.tex, Section II-C Screening and eligibility | retain attribution of the 136 decisions to R1.
+- E2 | EN methodology.tex, Section II-D Independent extraction | remove duplicate email and state what the records leave unclear.
+- E3 | EN evaluation.tex, Section V-C | identify the five held RQ5 items as from Hemasri and Reddy [31].
+- E4 | EN acknowledgment.tex, Use of Generative AI | move the A14 details to S4 and retain tool roles, endorsements and limitations.
+- E5 | EN supplementary-material.tex | refer to the Data Availability Statement for the project-held forms.
+ALLOWED_SYNC: English PDF, affected checklist and S4 text and locators, matching ZIP payload and checksums, review history and automation decision.
+LOCKED: Author approval, R1's 34 checks, 887 source checks, original forms, S2 and 48/88/0, Vietnamese edition, scientific data, figures, tables, citations and ZIP inventory.
+```
+
+- **Kiểm căn cứ và giữ nội dung.** Scientific Writing giữ quy kết của R1 về 136 quyết định, tách 887 mục đối soát khỏi trích xuất độc lập và phân biệt xác nhận trực tiếp 34 dòng ngày 30/11 với lượt đối soát ghi ở A14 ngày 01/12. Humanizer dự án làm gọn các câu ở §II-C, §II-D và tr. 17. Chi tiết A14 và tình trạng chưa ký nằm ở S4, checklist mục 9 vẫn Partial. Tr. 14 giữ nguyên năm mục RQ5 chưa dùng và trích dẫn [31]. Giữ xác nhận bản thảo của toàn bộ tác giả, điều kiện tiếp cận, và nội dung khoa học.
+- **PDF và ZIP — PASS.** PDF Anh 18 trang, thay nội dung tr. 3, 14, 17 và dàn lại tr. 4. Bản dựng từ ZIP khớp lớp chữ và hình kết xuất của 18 trang. Cả 57 nhãn tài liệu tham khảo khớp đích; thay đổi liên kết duy nhất là email lặp trong thân bài. ZIP giữ 133 thành viên và đạt 132 SHA-256. S2, phiếu gốc, bản Việt và mốc 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt.
+- **Rà độc lập — PASS yêu cầu và PASS phạm vi.** Ghi nhận lúc `2026-12-02T23:07:17+07:00` từ `copyedit_independent` trên diff IEEE SHA-256 `cb5e071888b88cec5ddd9e51fe6a31c20ae7c9c3673dc9ca4a32f1922a2435c9`. Kiểm đủ E1–E5, trang PDF thay đổi, 57 đích trích dẫn và bảy tệp nội dung cập nhật trong ZIP. Đã dọn hai tệp phát sinh do LaTeX trước khi chốt lượt rà.
