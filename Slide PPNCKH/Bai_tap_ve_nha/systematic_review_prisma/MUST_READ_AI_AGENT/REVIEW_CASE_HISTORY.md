@@ -1698,3 +1698,20 @@ ALLOWED_SYNC: Rebuild main.pdf and main_vi.pdf. Replace their archive copies, bo
 LOCKED: Preserve other manuscript prose, original evidence, author approval pending, S2 48/88/0, PRISMA 9 and 19 Partial, and the R0121 200 B restriction.
 
 Independent B3 verdict: PASS. Both 19-page renders have the locked language in the sole acknowledgment disclosure, English page 17 and Vietnamese pages 17–18. The verified scope is the retained material only. Pages 1–16 have unchanged extracted text. ZIP inventory stays at 135 members with 134 valid hashes and matching checkout copies. S2 remains byte-identical at 48/88/0, checklist 9/19 remain Partial, R0121 remains limited to 200 B, and final author approval remains pending. Thirty-three tests and English draft lint passed. This wording is frozen for future edits.
+
+## HK261-METHOD-DATES — Ngày thao tác nội bộ trong bản IEEE Anh
+
+**Nền Git** `efb98da913a5655f8ee7bddab2eb10da08954756`. Nối tiếp lượt tích hợp Hard-Gate theo yêu cầu của tác giả. Bốn chỗ sửa nằm ở §II-C–II-D, [nguồn Methods](../manuscript/ieee_journal/sections/en/methodology.tex). PDF Anh được dựng lại và hai tệp Anh được cập nhật trong ZIP. Giữ bản Việt theo mốc Anh đã duyệt.
+
+| Ngày trong bản cũ | Thông tin giữ ở Methods | Nơi giữ ngày và căn cứ |
+|---|---|---|
+| 1 December 2026 | Hai người rà cùng xem 47 báo cáo sau sàng lọc độc lập. | [S4, biên bản rà chung](../manuscript/ieee_journal/supplement_s4.md#joint-r1r2-re-review-on-1-december-2026) |
+| 27 November 2026 | Hồ sơ xác nhận cho hai bảng đối chiếu nguồn với cùng 887 mục được dẫn sang S4. | [S4, phạm vi xác minh](../manuscript/ieee_journal/supplement_s4.md#human-verification-coverage) |
+| 30 November 2026 | Giữ R1 là người kiểm 460 phán định gốc và 34 mục của hai bài bổ sung. | [S4, phạm vi xác minh](../manuscript/ieee_journal/supplement_s4.md#human-verification-coverage) |
+| 3 December 2026 | Giữ hai lượt chấm riêng và việc thống nhất theo v1.2 trên 48 nghiên cứu. | [S4, nguy cơ sai lệch theo tổng hợp](../manuscript/ieee_journal/supplement_s4.md#risk-of-bias-by-synthesis) |
+
+PRISMA 6 giữ ngày truy vấn 26/11 và ngày dò ngược 30/11 tại §II-B. Căn cứ và trạng thái các mục 8–9, 11, 18, 20a và 24c vẫn truy được tại Methods, checklist và S4. Hai mục 9 và 19 vẫn Partial. S2 giữ nguyên 48/88/0 và R0121 chỉ dùng cặp 200 B. Lời khai AI và trạng thái chờ duyệt bản cuối giữ nguyên.
+
+Academic Research Suite dùng để xác định phạm vi sửa. Scientific Writing rồi Humanizer dùng cho bốn đoạn Methods. Kiểm hai trang dàn lại bằng PyMuPDF. PDF vẫn 19 trang và 572 liên kết. ZIP giữ 135 mục, kiểm đủ 134 SHA-256. Dựng lại từ ZIP khớp văn bản và đích định danh của PDF Anh. Hard-Gate thường 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
+
+**B3 độc lập** PASS độ phủ và phạm vi theo diff bản thảo SHA-256 `465ee1972e1c46ec2ddfd154464e437cf470327d81a736872a00d3fd9e621651`. Hai trang 3–4 là các trang duy nhất đổi văn bản và ảnh render. Bốn vị trí sửa vẫn đủ vai trò, số và thủ tục. PDF Anh giữ 572 liên kết và 126 đích. ZIP chỉ đổi hai bản sao tiếng Anh và SHA256SUMS.
