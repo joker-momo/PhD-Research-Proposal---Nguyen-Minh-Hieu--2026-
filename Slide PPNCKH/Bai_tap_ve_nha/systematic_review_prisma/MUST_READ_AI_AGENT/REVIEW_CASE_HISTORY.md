@@ -1715,3 +1715,13 @@ PRISMA 6 giữ ngày truy vấn 26/11 và ngày dò ngược 30/11 tại §II-B.
 Academic Research Suite dùng để xác định phạm vi sửa. Scientific Writing rồi Humanizer dùng cho bốn đoạn Methods. Kiểm hai trang dàn lại bằng PyMuPDF. PDF vẫn 19 trang và 572 liên kết. ZIP giữ 135 mục, kiểm đủ 134 SHA-256. Dựng lại từ ZIP khớp văn bản và đích định danh của PDF Anh. Hard-Gate thường 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
 
 **B3 độc lập** PASS độ phủ và phạm vi theo diff bản thảo SHA-256 `465ee1972e1c46ec2ddfd154464e437cf470327d81a736872a00d3fd9e621651`. Hai trang 3–4 là các trang duy nhất đổi văn bản và ảnh render. Bốn vị trí sửa vẫn đủ vai trò, số và thủ tục. PDF Anh giữ 572 liên kết và 126 đích. ZIP chỉ đổi hai bản sao tiếng Anh và SHA256SUMS.
+
+## HK261-AUTHOR-ROLES — Đóng góp tác giả và hai PDF
+
+**Nền Git** `8ef729da0830329ec178d3f6647cb03a32c6c38e`. Tác giả duyệt cách trình bày đã đề xuất. Sửa một đoạn đóng góp tác giả trong [bản Anh](../manuscript/ieee_journal/sections/en/declarations.tex) và [bản Việt](../manuscript/ieee_journal/sections/vi/declarations.tex). Ghi riêng từng người theo công việc đã có căn cứ. Giữ đúng câu chờ duyệt bản cuối ở cả hai bản.
+
+Đồng bộ [Methods tiếng Việt](../manuscript/ieee_journal/sections/vi/methodology.tex) với bốn câu đã chỉnh ở bản Anh tại mốc nền. Giữ ngày truy vấn 26/11 và dò ngược 30/11. Giữ S4, checklist, lời khai AI đã khóa, R0121 cặp 200 B và S2 48/88/0. Hai mục PRISMA 9 và 19 vẫn Partial. Việc trình bày vai trò ở khai báo giữ nguyên phần báo cáo quy trình ở PRISMA 8–9.
+
+Hai đoạn khai báo hiển thị ở trang 17. Cả hai PDF 19 trang, cùng 126 đích liên kết mỗi bản và 572/570 liên kết. Hai bản dựng lại từ ZIP khớp văn bản từng trang và đích liên kết. ZIP giữ 135 tệp, 134 SHA-256 hợp lệ. Chỉ hai PDF, ba nguồn được nêu ở trên và SHA256SUMS đổi trong ZIP. Hard-Gate bản Anh đạt 0 lỗi và 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
+
+**B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `5519d34193cce11f9afd12d844a744c0a7d9069523d8bff23a1acf02f29a7b76`. Hai đoạn khai báo, bốn dòng Methods tiếng Việt, cả hai PDF và năm tệp thay trong ZIP khớp phạm vi. Kiểm trực quan trang 17 của hai bản và cả 13 trang dàn lại của bản Việt.
