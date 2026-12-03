@@ -1853,3 +1853,19 @@ BASELINE: `3cf0b93196ef375f9ba49bd38c2349d5bf50b6a4`. On 4 December 2026, the au
 LOCKED: funding declaration, pending final-author approval, AI disclosure, all other prose, S2 and 48/88/0, items 9 and 19 Partial, and the R0121 200 B restriction. The five local files on main are outside this task.
 
 B3 independent review: PASS for P25-1 through P25-3 on deliverable diff SHA-256 `0c54c5f1e66e1b14256888949365734f28d9434d6671acf00158c7d7e71f8993`. Both PDFs have 19 pages and show the acknowledgment on p. 17. The English page 17 and Vietnamese pages 17–18 were inspected. Link destinations and order are unchanged. The 135 ZIP entries pass CRC and all 134 payload hashes match. Exactly six content payloads changed. Rebuilds from ZIP match every page in text, rendering and links. Draft lint and 42 tests pass. S2 and the decision ledger are byte-identical. Applied Academic Research Suite, Scientific Writing, the project-local Humanizer and PDF verification.
+
+## HK261-SEARCH-MONTH-01 — Display the database search month
+
+BASELINE: `79bea7cfc19457504e56414ff602a001e243950b`. The author requested month-only display of the executed database search and its eligibility cutoff in the manuscript. The executed day remains 26 November 2026. S1 already records the date, timestamp bases, queries, and filters for all eight runs.
+
+| ID | Location | Authorized change and acceptance |
+| --- | --- | --- |
+| SM-1 | Abstract, §II-A, §II-B, Figure 2 label and caption in English and Vietnamese | Display November 2026 and refer readers to S1 for the exact cutoff. Preserve the four database names, publication eligibility interval, manual ACM capture, and search and screening decisions. Leave §III-B unchanged. |
+| SM-2 | PRISMA main items 2 and 6, Abstract item 4, and S4 | Mark the abstract date coverage Partial. Keep main item 6 Reported with an S1 locator. Update only the two S4 descriptions of where the date appears. |
+| SM-3 | Both compiled PDFs and ZIP S1–S4 | Keep 19 pages per edition, verify the cutoff text on pp. 1, 2 and 6, and synchronize the 12 affected ZIP payloads and manifest. Preserve figure data, exact S1 records, and S2 48/88/0. |
+
+LOCKED: all other manuscript content, AI disclosure, pending final-author approval, review support item 25 Reported, items 9 and 19 Partial, the R0121 200 B restriction, and the five local files on main.
+
+Verification: Standard lint and 42 regression tests passed. CRC and all 134 ZIP hashes passed. Both PDFs rebuilt from the ZIP and matched text, rendering, and links on all 19 pages per edition. Figure 2 was visually inspected in both PDFs. S1 and both S2 files match the baseline and the archive. The edit used Academic Research Suite, Scientific Writing, the project-local Humanizer, and PDF checks.
+
+B3 independent review: PASS for SM-1 through SM-3 on deliverable diff SHA-256 `d069034b772bb1e21d7ce5ec28a74abf50d7f744d5496ce35d84cf52731f3e7c`. The reviewer opened the changed pages in both PDFs, checked the Figure 2 renderings and named destinations, verified the exact archive payload scope and checksum manifest, and confirmed the locked evidence and reporting statuses.
