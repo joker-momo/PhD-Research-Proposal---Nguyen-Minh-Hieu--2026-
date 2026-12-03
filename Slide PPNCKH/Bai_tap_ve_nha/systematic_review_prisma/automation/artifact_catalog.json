@@ -1020,6 +1020,36 @@
         "paired simulation",
         "synthetic data"
       ]
+    },
+    {
+      "artifact_id": "hk261-manuscript-editorial-lint",
+      "name": "HK261 manuscript editorial lint",
+      "path": "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/scripts/lint_manuscript.sh",
+      "purpose": "Check an English manuscript's live LaTeX input graph, Abstract length, editorial patterns and DOI syntax before PDF review.",
+      "entrypoint": "From the HK261 directory: bash scripts/lint_manuscript.sh [--entry PATH] [--max-words N] [--submission]",
+      "inputs": [
+        "English LaTeX entry point and literal input files",
+        "Referenced BibTeX files",
+        "Venue abstract limit",
+        "Draft or submission mode"
+      ],
+      "outputs": [
+        "File and line diagnostics",
+        "Abstract word count",
+        "Exit 0 pass, 1 finding, or 2 blocked"
+      ],
+      "tests": [
+        "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/scripts/test_lint_manuscript.py"
+      ],
+      "test_command": "From the HK261 directory: python3 scripts/test_lint_manuscript.py",
+      "status": "active",
+      "tags": [
+        "manuscript",
+        "latex",
+        "abstract",
+        "doi",
+        "lint"
+      ]
     }
   ]
 }

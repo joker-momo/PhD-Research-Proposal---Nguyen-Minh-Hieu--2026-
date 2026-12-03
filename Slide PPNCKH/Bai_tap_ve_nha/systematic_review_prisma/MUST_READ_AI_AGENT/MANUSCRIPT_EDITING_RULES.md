@@ -1,0 +1,107 @@
+# Academic manuscript writing and editing rules
+
+Use these rules for every HK261 manuscript edit. The approved evidence, PRISMA
+2020, author decisions and existing project gates govern all changes. The
+authors retain responsibility for research decisions and approval.
+
+## 1. Authorial voice and evidence
+
+- Use direct scientific prose for documented actions. Replace audit narration
+  such as “R1 reported that two reviewers assessed the reports” with “Two
+  reviewers independently assessed all 136 full texts” only where supported.
+  Preserve which reviewer performed each action and attribute an attestation
+  when attribution carries meaning.
+- State archival limitations directly in *Threats to validity*. For example,
+  “File metadata alone cannot verify that both workbooks were locked before the
+  first comparison.” Preserve field-level duplicate extraction limits.
+- State that reviewers did not contact study authors only when documented.
+  Apply a PDF-only condition only to the reviewer for whom it is documented.
+
+## 2. Internal artifacts and submission declarations
+
+- Keep spreadsheet cells, local paths, project-only filenames, workflow notes
+  and unnecessary correspondence out of manuscript prose, acknowledgments and
+  reader-facing supplementary notes. Preserve precise locators in approved
+  evidence ledgers and audit tables.
+- Use authors and the original LaTeX citation in narrative prose. For example,
+  write “Kasianchuk and Lastivka [4]” in place of visible “R0121”. Preserve
+  citation keys. Report IDs may remain in adjudication tables and traceability
+  supplements.
+- Keep correspondence details in the title-page author information or
+  authorized data-availability correspondence line. Preserve approved AI-use
+  disclosure and all other declarations.
+- Keep explicit pending approval in working copies. For submission, flag
+  pending declarations and placeholders (TBD, TODO) and resolve them before
+  release. Change approval wording only after author confirmation.
+
+## 3. Abstract
+
+- Use at most 250 words, or the stricter limit required by the confirmed venue.
+  Count after every edit and check the compiled abstract. Set the limit using
+  --max-words when needed.
+- Define abbreviations on first use. Avoid R1, R2, RoB, S2, S4 and other
+  internal shorthand. Prefer corpus-level findings over isolated study
+  metrics. Check punctuation after math and counts.
+- Check against Methods, Results and *Threats to validity*. Report agreement
+  from archived forms with its actual provenance and limitations.
+
+## 4. PRISMA, counts and agreement
+
+- Use the approved S2 register, PRISMA reconciliation and analysis ledgers as
+  sources for counts. Keep S2 and 48/88/0 frozen absent a separate authorized
+  reconciliation. Inspect all dependent summaries after an authorized change:
+  Abstract, flow and reason codes, Methods, Results, sensitivity analyses,
+  figures, tables, checklist and supplements.
+- Compare definitions and ID sets before interpreting unequal counts. For
+  continuity, Figure 4(d) classifies evidence and the risk-of-bias domain
+  assesses claims. The current groups of 27 and 26 overlap in 23 studies.
+  Explain their different criteria without forcing counts to match.
+- Report agreement on archived forms descriptively. Reserve locked
+  pre-comparison reliability wording for verifiable pre-comparison decision
+  pairs with timestamp evidence. Preserve dates, denominators and deferrals.
+- Maintain one declared synthesis population. Keep eligible reports identified
+  outside the locked search distinct from inclusions in that search. Use the
+  existing reconciliation tests and report-level joins for affected analyses.
+
+## 5. LaTeX, tables and references
+
+- Use math mode and commands for symbols and variables in English pdfLaTeX,
+  such as $\kappa$ and $A_{\mathrm{inf}}$. Keep sentence periods and commas
+  outside math. Inspect rendered glyphs.
+- Use compound modifiers such as UAV-based, full-text, real-time, ground-based,
+  event-driven, air-edge-cloud, Mid-Air-driven and profile-driven. Check
+  dropped letters, displaced hyphens and plural acronyms such as UAVs.
+- Bind citations and years where necessary. Match footnote markers to rows,
+  inspect question marks, ticks and triangles, and leave room between numeric
+  columns. Check the PDF before treating extraction artifacts as print errors.
+- Check the source bibliography and PDF link targets. A DOI must be ASCII,
+  contain no whitespace and use the correct characters. Apply the target
+  venue's bibliography style. If a DOI is unavailable, use a verified
+  publication URL when appropriate. Report evidence limits when documented.
+
+## 6. Figures, tables and rendered PDF
+
+- For Matplotlib, use bbox_inches='tight', pad_inches=0.05 or explicit margins.
+  Check label edges in the actual PDF. Adjust bounds and placement in the
+  appropriate renderer for TikZ figures and LaTeX floats.
+- Use patterns or other distinguishable encodings alongside color where needed
+  for grayscale and accessibility. Keep floats near their first callout where
+  feasible without impairing layout.
+- Inspect affected pages and spot-check the Abstract, PRISMA flow, appraisal
+  figure, Tables I–VIII and References for clipping, overlap, missing glyphs
+  and page spillover. Recheck checklist and supplement locators if pages move.
+
+## 7. Completion and status
+
+1. Separate scientific and count changes from copyediting whenever practical.
+   Inspect the diff for changes outside the brief and reintroduced defects.
+2. Run bash scripts/lint_manuscript.sh from the HK261 directory. The default
+   target is manuscript/ieee_journal/main.tex. Use --entry PATH for another
+   English LaTeX source, --max-words N for a stricter venue limit and
+   --submission to treat pending approval as an error. The linter scans
+   literal TeX and BibTeX inputs. It does not expand TeX macros or inspect PDFs.
+3. Build the requested PDF, verify the rendered checks above and verify
+   affected PRISMA items. Run the existing reconciliation tests when applicable.
+4. Report lint, build, visual inspection and PRISMA results separately as
+   PASS, FAIL or BLOCKED. Resolve findings within the authorized edit and
+   follow the existing approval workflow.

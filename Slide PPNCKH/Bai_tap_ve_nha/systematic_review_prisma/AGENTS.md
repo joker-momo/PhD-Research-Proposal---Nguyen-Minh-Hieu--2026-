@@ -20,3 +20,10 @@ This survives compaction/restart/model changes; re-read root AGENTS.md and
 03_WORKFLOW_AND_GATES.md. Hook configuration is not proof of runtime enforcement.
 
 The [HK261 PRISMA 2020 rule](MUST_READ_AI_AGENT/PRISMA_2020_RULE.md) is required reading for every HK261 task.
+
+## Manuscript editing and verification
+
+For every manuscript edit, read and follow
+[MUST_READ_AI_AGENT/MANUSCRIPT_EDITING_RULES.md](MUST_READ_AI_AGENT/MANUSCRIPT_EDITING_RULES.md).
+Run bash scripts/lint_manuscript.sh from this directory for the English IEEE
+copy, then complete the build, PDF inspection and PRISMA checks specified there.
