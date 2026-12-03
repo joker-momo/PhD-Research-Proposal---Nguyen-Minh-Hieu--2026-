@@ -1635,3 +1635,27 @@ LOCKED: All other manuscript content, figures, tables, bibliography, citations, 
 - SHA-256 `main.pdf`: `73a0ee7856072b588296a85fbacde11727ea73165ccc4a6fb9c333620efdfc52`.
 - SHA-256 `HK261_IEEE_S1-S4.zip`: `641250d694986d5210ab0705ec9f7dc561252b3847421e84c870990e322eb489`.
 - **Independent coverage and scope: PASS / PASS.** Read-only reviewer `report_id_scope` verified ID-01–ID-11 against S2/S4 and inspected the full candidate. The PDF link targets and named destination pages match the baseline. The ZIP contains only the six declared payload changes. No findings. The isolated archive rebuild also matches all 19 rendered pages at 72 dpi.
+
+## HK261-LINT-65 — Giọng văn và nguồn minh chứng
+
+Tác giả yêu cầu xử lý 65 lượt báo của linter, gồm các lượt lặp trong ZIP. Sổ phiên bản HK261-PRISMA-689 xác định tác nhân và trình tự của lượt tái rà ghi tại S4 dòng 611. Dùng Academic Research Suite, Scientific Writing, Humanizer và PDF. Giữ phiếu gốc và điều kiện kiểm chứng.
+
+```text
+BASELINE: 2a7698a312cc7bdeabf9b1e2ed535ed5c8c91698. HK-R01, HK-R05, HK-X01, HK-V09, HK261-SUB-06/07, HK261-PRISMA-689. PRISMA 6, 8, 9, 18, 19, 20a, 25 and 27.
+ALLOWED_EDITS:
+- E1 | EN and VI sections/{en,vi}/acknowledgment.tex, Use of Generative AI | identify Codex as the actor for the separate 30 November 2026 recheck of the 136 reports after it consulted the earlier R2 form | historical tool role appears only in the disclosures; other roles and final human decisions retained.
+- V1 | VI sections/vi/abstract.tex, line 2 | state the two-reviewer full-text procedure directly, following the current English | 465/136/48/88, all other claims unchanged.
+- V2 | VI sections/vi/methodology.tex, Screening, Data Collection and Source Verification, lines 19, 24, 28 | match English on screening, extraction, R2's access and R1's 34 checks | counts, dates, actor and caveats retained.
+- C1 | EN prisma_2020_checklist.md items 6, 8, 9, 19 | retain dated attestations and distinguish workflows in direct paper prose; refer to the original instructions tab and S4 for the cell locator | statuses, counts, locators and evidentiary limits retained.
+- S1 | EN supplement_s4.md lines 42, 140, 459, 499, 503, 513, 551, 605, 609, 611, 612, 616, 627, 652 | revise reviewer narration and separate recheck without relabeling who did it; keep the A14 locator, archived history, attestations and screening/application boundaries | no loss of dates, dispositions, form provenance, comparison inputs, PDF locators or evidence limits.
+- S2 | EN supplement_s3.md lines 77 and 105 | direct joint D04 decision; preserve the original instructions tab and link to S4 for the exact workbook locator; retain R1's later direct checks | D04, dates, counts and sources retained.
+- Z1 | archive root README.md line 3 | replace cell reference in narrative with linked S4 locator, keep the actual source and package versions | links and counts retained.
+- Z2 | archive human_review_packet/README.md line 12 | clarify that the author adopted the decisions from R1's form, preserving all 15 decisions and the audit link | archive-specific distribution text only; original project copy unchanged.
+ALLOWED_SYNC: IEEE main.pdf and main_vi.pdf rebuilt; edited source/checklist/S3/S4 and both PDFs replaced in HK261_IEEE_S1-S4.zip; only the two designated ZIP READMEs and SHA256SUMS otherwise change. Allow derived line wrap, pagination, metadata and any necessary page-count/locator update, with rendered page and link checks. Record sổ rà and automation decision.
+LOCKED: Six main checkout files; original forms, locators and authentic human and tool roles; S2 and 48/88/0; PRISMA 9 and 19 Partial; R0121 only 200 B; all original PDFs, data, claims, citations, configurations, affiliations, statements and package paths outside this brief; no lint rule changes, no submission or push.
+```
+
+- **Yêu cầu và phạm vi — PASS.** Rà độc lập `editorial_65_b3` cho PASS yêu cầu và PASS phạm vi trên diff sản phẩm SHA-256 `8d25fa7e46aa901b664f1b6ca37245740f1ff613cb74021a063fe497d6ed5000`. S4 dòng 611 giữ phiên bản, 19:31:27, trình tự và 46/88/2 của lượt tái rà. Lời khai Anh–Việt nêu Codex thực hiện lượt này sau khi xem phiếu R2 cũ. Phiếu R2 dùng lần đối chiếu đầu tiên giữ nguyên. Vị trí `Hướng dẫn!A14`, lượt kiểm riêng ngày 01/12 và lượt R1 trực tiếp kiểm 34 mục ngày 30/11 giữ nguyên.
+- **PDF và ZIP — PASS.** Mỗi PDF 19 trang và 126 đích tên, có 572 liên kết Anh và 570 liên kết Việt. Hai bản dựng từ ZIP trùng nội dung từng trang và đích liên kết. Phần khai báo AI bắt đầu ở trang 17 cả hai bản, với phần cuối đoạn tiếng Việt sang trang 18. ZIP giữ 135 thành viên. 12 thành viên đổi trong phạm vi, gồm SHA256SUMS. Cả 134 checksum hợp lệ.
+- **Lint và mốc khóa — PASS.** Draft 0 lỗi. Chế độ nộp còn cờ duyệt bản cuối theo bản nền. 16 ca lint và 7 ca PRISMA đạt. 9/19 vẫn Partial, R0121 chỉ dùng cặp 200 B, S2 giữ nguyên 48/88/0. Sáu tệp trên main khớp SHA-256 trước và sau.
+- **SHA-256 sản phẩm.** main.pdf `6137a28cb37ae8a6c7712e812ae2f6732b9c60650d6d46527cd61212640d9e6b`; main_vi.pdf `2ba34eaedafbe41064f9bebc1c3411dd10989aa3dfa7b07bdcb0c904554d6b8a`; HK261_IEEE_S1-S4.zip `e84e66c852b5367abbc8f18a26b84969d2adc156aa67a544900513394f41582f`.
