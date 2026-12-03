@@ -1741,3 +1741,14 @@ Nền Git `3b22b94e46711ae15b61d716be99e5ca6981a07b`. Sau khi được báo rằ
 [PRISMA 25](../manuscript/ieee_journal/prisma_2020_checklist.md) chuyển sang Partial. [S4](../manuscript/ieee_journal/supplement_s4.md#human-verification-coverage) ghi hai trường trong lời cảm ơn và giới hạn thông tin về hình thức hỗ trợ, vai trò trong tổng quan. Khai báo không nhận tài trợ giữ nguyên. Giữ nguyên lời khai AI, câu chờ duyệt, S2 48/88/0, PRISMA 9/19 Partial và R0121 cặp 200 B. Cập nhật sáu tệp phụ thuộc và SHA256SUMS trong ZIP cùng hai bản dựng 19 trang.
 
 **B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `d36d7efbbe4f12bf70ad5275f4b6636ac277a7431e85ad2fc84168a481501841`. Hai PDF chỉ thay văn bản và ảnh render ở trang 17. Hai bản dựng từ ZIP khớp văn bản 19 trang và các đích liên kết. ZIP đạt 134/134 mã băm. Hard-Gate bản Anh 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
+
+## HK261-CONCLUSION-BIAS — Kết luận và nguy cơ sai lệch
+
+- BASELINE `f958a3e83687723cf4f78b576e00852fb060e912`. Phản hồi của tác giả về bốn điểm ở §VII, liên quan PRISMA 23a và 23d. Dùng Academic Research Suite, Scientific Writing và Humanizer.
+- C1 | [Kết luận Anh](../manuscript/ieee_journal/sections/en/conclusion.tex) | `sec:conclusion` | Sửa cách mở đầu, nêu rõ 17 nghiên cứu phân chia tuần tự và 3 nghiên cứu có bằng chứng chính từ ngắt kết nối có kiểm soát. Phân biệt toàn bộ 94 kết quả giữ lại với các so sánh ghép cặp. Nêu 63 mức thiếu thông tin và 85 mức có lo ngại theo B3/B5. Dẫn Công thức (3) cho phép đo thời gian phục hồi.
+- C2 | [Kết luận Việt](../manuscript/ieee_journal/sections/vi/conclusion.tex) | `sec:conclusion` | Dịch đủ phát hiện, số liệu và giới hạn từ bản Anh.
+- ALLOWED_SYNC Hai PDF, hai tệp nguồn Kết luận và SHA256SUMS trong ZIP. LOCKED Các phần khác, lời cảm ơn, lời khai AI, checklist, S2 48/88/0 và R0121 ở cặp 200 B.
+
+**B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `85e7f9830e0772c52ec11191b33fe7cd1407a8ec39a72a2da923a85d24112778`. Đối chiếu 48 nghiên cứu, 17 báo cáo phân chia tuần tự gồm 11 mô phỏng, 4 dấu vết, 2 thử trên bàn và 0 đa UAV ngoài trời. Ba nghiên cứu lấy ngắt kết nối có kiểm soát làm bằng chứng chính. B3 và B5 lần lượt có 63 và 85 kết quả ở các mức đã nêu trên tổng số 94. Kiểm ảnh render trang 17–19 của hai bản. Hai liên kết mới đi từ Kết luận trang 17 đến Công thức (3) trang 16. S4 đã ghi nhầm trang 14 cho công thức này từ bản nền. Mục đó nằm ngoài phạm vi sửa Kết luận.
+
+Hai bản dựng từ ZIP khớp văn bản, điểm đến liên kết và ảnh render của 19 trang. ZIP đạt 134/134 mã băm. Hard-Gate bản Anh 0 lỗi và 37/37 kiểm thử đạt. Lint chế độ nộp chỉ báo chờ duyệt bản cuối. Sáu tệp cục bộ trên main khớp mã băm gốc.
