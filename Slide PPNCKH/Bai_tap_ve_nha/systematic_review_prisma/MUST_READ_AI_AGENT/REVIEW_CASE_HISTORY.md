@@ -1725,3 +1725,11 @@ Academic Research Suite dùng để xác định phạm vi sửa. Scientific Wri
 Hai đoạn khai báo hiển thị ở trang 17. Cả hai PDF 19 trang, cùng 126 đích liên kết mỗi bản và 572/570 liên kết. Hai bản dựng lại từ ZIP khớp văn bản từng trang và đích liên kết. ZIP giữ 135 tệp, 134 SHA-256 hợp lệ. Chỉ hai PDF, ba nguồn được nêu ở trên và SHA256SUMS đổi trong ZIP. Hard-Gate bản Anh đạt 0 lỗi và 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
 
 **B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `5519d34193cce11f9afd12d844a744c0a7d9069523d8bff23a1acf02f29a7b76`. Hai đoạn khai báo, bốn dòng Methods tiếng Việt, cả hai PDF và năm tệp thay trong ZIP khớp phạm vi. Kiểm trực quan trang 17 của hai bản và cả 13 trang dàn lại của bản Việt.
+
+## HK261-THANKS — Câu cảm ơn trong bản IEEE
+
+Nền Git `d93b488e56e9c61e1d319c18125082b22ba01fc4`. Tác giả gửi câu tiếng Anh mới để mở đầu phần Acknowledgment. [Nguồn Anh](../manuscript/ieee_journal/sections/en/acknowledgment.tex) dùng nguyên câu và thêm dấu chấm kết câu. [Nguồn Việt](../manuscript/ieee_journal/sections/vi/acknowledgment.tex) chuyển chủ ngữ thành “Chúng tôi”. Cả hai giữ nguyên tên trường và phần khai báo AI. Phạm vi không thay đổi quy trình hay kết quả PRISMA.
+
+Hai PDF được dựng lại, giữ 19 trang và 126 đích mỗi bản. Chỉ văn bản trang 17 đổi. ZIP chỉ thay hai nguồn lời cảm ơn, hai PDF và SHA256SUMS, giữ 135 thành viên và 134 mã băm hợp lệ. Đóng góp tác giả, trạng thái chờ duyệt, S2 48/88/0, 9/19 Partial, R0121 cặp 200 B, checklist và S4 giữ nguyên.
+
+**B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `4565adf566ac02f74ca81f95ba763d69cc604a5744dfd3bec9681e1895a7df3b`. Mở hai ảnh trang 17 và đối chiếu chỉ câu cảm ơn đổi. Cả hai bản dựng lại từ ZIP khớp văn bản 19 trang và các đích. Hard-Gate bản Anh 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
