@@ -2,4 +2,4 @@
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
-exec python3 "$script_dir/lint_manuscript.py" "$@"
+exec "${HK261_PYTHON:-python3}" "$script_dir/lint_manuscript.py" "$@"

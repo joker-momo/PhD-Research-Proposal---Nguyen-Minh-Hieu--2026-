@@ -95,13 +95,23 @@ authors retain responsibility for research decisions and approval.
 
 1. Separate scientific and count changes from copyediting whenever practical.
    Inspect the diff for changes outside the brief and reintroduced defects.
-2. Run bash scripts/lint_manuscript.sh from the HK261 directory. The default
-   target is manuscript/ieee_journal/main.tex. Use --entry PATH for another
-   English LaTeX source, --max-words N for a stricter venue limit and
-   --submission to treat pending approval as an error. The linter scans
-   literal TeX and BibTeX inputs. It does not expand TeX macros or inspect PDFs.
-3. Build the requested PDF, verify the rendered checks above and verify
-   affected PRISMA items. Run the existing reconciliation tests when applicable.
+2. Run `bash scripts/lint_manuscript.sh` from the HK261 directory.
+   The default target is `manuscript/ieee_journal/main.tex`. The linter scans
+   literal TeX and BibTeX inputs and checks S2 against the PRISMA ledger,
+   including 48/88/0, flow arithmetic, the Partial status of items 9 and 19,
+   and local checklist links and Markdown headings. Editorial notes flag
+   selected terminology, unit spacing, undefined abbreviations at first use
+   in the Abstract, and filler phrases for human review. Use `--entry PATH`
+   for a different English LaTeX source and `--prisma-root PATH` to include
+   the HK261 evidence checks with that source. Use `--max-words N` for the
+   venue limit and `--submission` to require confirmed author approval.
+3. Build the requested PDF and pass it to the linter with
+   `--pdf manuscript/ieee_journal/main.pdf`. Use `HK261_PYTHON` to select
+   an existing Python environment with pypdf if needed. The PDF check reads
+   the page tree and named destinations and compares the distinct DOI targets
+   with the selected BibTeX inputs offline. Inspect the rendered pages as
+   described above and verify any affected PRISMA items and source claims.
+   Run the existing reconciliation tests when applicable.
 4. Report lint, build, visual inspection and PRISMA results separately as
    PASS, FAIL or BLOCKED. Resolve findings within the authorized edit and
    follow the existing approval workflow.
