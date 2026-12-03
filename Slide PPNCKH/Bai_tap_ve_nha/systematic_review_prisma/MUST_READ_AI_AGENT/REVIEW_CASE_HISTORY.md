@@ -1733,3 +1733,11 @@ Nền Git `d93b488e56e9c61e1d319c18125082b22ba01fc4`. Tác giả gửi câu ti�
 Hai PDF được dựng lại, giữ 19 trang và 126 đích mỗi bản. Chỉ văn bản trang 17 đổi. ZIP chỉ thay hai nguồn lời cảm ơn, hai PDF và SHA256SUMS, giữ 135 thành viên và 134 mã băm hợp lệ. Đóng góp tác giả, trạng thái chờ duyệt, S2 48/88/0, 9/19 Partial, R0121 cặp 200 B, checklist và S4 giữ nguyên.
 
 **B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `4565adf566ac02f74ca81f95ba763d69cc604a5744dfd3bec9681e1895a7df3b`. Mở hai ảnh trang 17 và đối chiếu chỉ câu cảm ơn đổi. Cả hai bản dựng lại từ ZIP khớp văn bản 19 trang và các đích. Hard-Gate bản Anh 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
+
+## HK261-STUDY-SUPPORT — Hỗ trợ nghiên cứu trong Lời cảm ơn
+
+Nền Git `3b22b94e46711ae15b61d716be99e5ca6981a07b`. Sau khi được báo rằng checklist và S4 ghi không có hỗ trợ từ tổ chức, tác giả nhắc lại nguyên câu cần dùng để cảm ơn HCMUT và VNU-HCM đã hỗ trợ nghiên cứu. Câu đó được thêm vào [bản Anh](../manuscript/ieee_journal/sections/en/acknowledgment.tex), với bản dịch tương ứng ở [bản Việt](../manuscript/ieee_journal/sections/vi/acknowledgment.tex).
+
+[PRISMA 25](../manuscript/ieee_journal/prisma_2020_checklist.md) chuyển sang Partial. [S4](../manuscript/ieee_journal/supplement_s4.md#human-verification-coverage) ghi hai trường trong lời cảm ơn và giới hạn thông tin về hình thức hỗ trợ, vai trò trong tổng quan. Khai báo không nhận tài trợ giữ nguyên. Giữ nguyên lời khai AI, câu chờ duyệt, S2 48/88/0, PRISMA 9/19 Partial và R0121 cặp 200 B. Cập nhật sáu tệp phụ thuộc và SHA256SUMS trong ZIP cùng hai bản dựng 19 trang.
+
+**B3 độc lập** PASS độ phủ và phạm vi, SHA-256 diff bản thảo `d36d7efbbe4f12bf70ad5275f4b6636ac277a7431e85ad2fc84168a481501841`. Hai PDF chỉ thay văn bản và ảnh render ở trang 17. Hai bản dựng từ ZIP khớp văn bản 19 trang và các đích liên kết. ZIP đạt 134/134 mã băm. Hard-Gate bản Anh 0 lỗi, 37/37 kiểm thử đạt. Chế độ nộp chỉ báo chờ duyệt bản cuối.
