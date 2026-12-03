@@ -1888,3 +1888,20 @@ ALLOWED_SYNC: rebuild the 19-page Vietnamese PDF, update the two READMEs and the
 Verification: Both new builds match all 19 pages in text, rendering and links. All 126 named destinations remain valid, with 11 page destinations moving due to reflow. The Vietnamese Acknowledgment now occupies p. 18. ZIP CRC and all 134 checksums passed. Draft lint and 42 regression tests passed.
 
 B3 independent review: Initial locator check found that the single Vietnamese edition paragraph in S4 still referenced the superseded English source and acknowledgment pagination. Both locators were synchronized and the independent recheck passed coverage and scope for VR-1 through VR-6 on artifact diff SHA-256 `2b1d0fecbee241e3f3d1ad6ea8592b779eda0c31cae218f85a9caeaa847eebab`. The reviewer inspected affected PDF pages, verified ZIP members and CRC/checksums, matched the backup manifest, and confirmed all locked items and internal link targets.
+
+## HK261-S4-LINKS-01 — Index two archived screening workbooks from S4
+
+```text
+BASELINE: 592be136450ac4b72f4e18a2688cb214f85fb3e5. Người dùng yêu cầu sửa hai liên kết. PRISMA 8 và 27: sửa vị trí tra minh chứng, giữ nội dung và trạng thái.
+ALLOWED_EDITS:
+  S4-1 | supplement_s4.md | Post-reconciliation screening-form comparison, Original R1 workbook, dòng 609 | Change only the link target to ../../PROJECT_ONLY_LINKS.md | Resolves to the ZIP root index listing the original R1 workbook.
+  S4-2 | supplement_s4.md | same table, 30 November R2 workbook used for the first comparison, dòng 612 | Change only the link target to ../../PROJECT_ONLY_LINKS.md | Resolves to the ZIP root index listing the original R2 workbook.
+ALLOWED_SYNC: Replace only the packaged S4 and its checksum entry. Append the task brief and verdict to the internal review history and the code-first decision to the internal decision log.
+LOCKED: Every other deliverable and archive payload; both PDF sources and PDFs; PRISMA checklist, S1 26/11/2026 and S2 48/88/0; original workbooks, disclosures, pending venue and author approval, stash and five local files.
+```
+
+Decision: Use the existing ZIP index. In the extracted package the two links lead to the provenance entries for the respective internal workbooks.
+
+Verification (HK-V10): Both links resolved relative to the extracted S4 to the ZIP root index, which still lists each original workbook path. ZIP CRC and all 134 SHA-256 checks passed across 135 members. Only the S4 payload and its digest changed. Both PDFs, the checklist, S1 (26 November 2026), and S2 (48/88/0) matched the approved baseline byte for byte. Draft manuscript lint passed. Venue and final author approval remain pending. Main, the stash, and the five local file hashes matched the initial checkout. Academic Research Suite and Scientific Writing were used for scope and provenance.
+
+B3 independent review: Coverage PASS and scope PASS for S4-1 and S4-2 on deliverable diff SHA-256 `676e84d174d08879cfcd59e350d1c4256bd9f617cc0720f951cc1ec834def440`. The reviewer independently resolved both ZIP links, confirmed both workbook paths in the index and worktree, compared the ZIP payloads, verified all 134 digests, and checked the preserved Git and reporting state.
