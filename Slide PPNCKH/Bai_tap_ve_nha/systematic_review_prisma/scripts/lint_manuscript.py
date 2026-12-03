@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
-from manuscript_evidence_checks import DOI_VALUE, check_pdf, check_prisma
+from manuscript_evidence_checks import DOI_VALUE, check_figure_exports, check_pdf, check_prisma
 from manuscript_hcmut_checks import (
     MANUAL_CONTENT, MANUAL_SUBMISSION, RESULT_SIGNAL, check_hcmut_affiliation,
     check_hcmut_bibliography, check_hcmut_structure,
@@ -50,6 +50,11 @@ PATTERNS = {
         0,
     ),
 }
+AUDIT_VOICE = re.compile(r"\b(?:attestations?|account records|R[12]['’]s account|retained in the project)\b", re.I)
+INTERNAL_DATE = re.compile(r"\b(?:(?:2[7-9]|30)\s+November|(?:[1-9]|[12]\d|3[01])\s+December)\b", re.I)
+BACKWARD_SEARCH = re.compile(r"\bbackward (?:check|search) on 30 November(?: 2026)?\b", re.I)
+TABLE_TYPO = re.compile(r"\bILP formulation:[ \t]*PPO\b|\bSim[ \t]*&|\\compactcolumnheading\{Sim\}")
+CYRILLIC = re.compile(r"[\u0400-\u052f]")
 APPROVAL = re.compile(r"\b(?:pending confirmation|awaits confirmation)\b", re.I)
 REPORT_ID = re.compile(r"\b(?:R0\d{3}|ID\s+\d+)\b")
 EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b", re.I)
@@ -106,7 +111,8 @@ def collect(entry: Path) -> tuple[dict[Path, str], set[Path]]:
 
 def lint(
     entry: Path, limit: int, submission: bool, *, prisma_root: Path | None, pdf: Path | None,
-    hcmut: bool, evidence_zip: Path | None
+    hcmut: bool, evidence_zip: Path | None, hard_gate: bool = False,
+    figure_scripts: tuple[Path, ...] = (),
 ) -> int:
     sources, bibliographies = collect(entry)
     errors = 0
@@ -150,6 +156,16 @@ def lint(
         for code, pattern in EDITORIAL_NOTES.items():
             for hit in pattern.finditer(prose):
                 report(code, path, text, hit.start(), repr(hit[0]), note=True)
+        if hard_gate:
+            for code, pattern in (("AUDIT_VOICE", AUDIT_VOICE), ("TABLE_TYPO", TABLE_TYPO), ("CYRILLIC", CYRILLIC)):
+                for hit in pattern.finditer(prose):
+                    report(code, path, text, hit.start(), repr(hit[0]))
+            if path.name in {"technical_architecture.tex", "technical_evaluation.tex"}:
+                for hit in re.finditer(r"(?m)^\s*\\cite\{[^}]+\}\\newline\s*(\(20\d{2}\))(?=\s*&)", text):
+                    report("TABLE_YEAR", path, text, hit.start(1), "wrap table year in \\mbox")
+            date_prose = BACKWARD_SEARCH.sub(blank, re.sub(r"[~]", " ", prose))
+            for hit in INTERNAL_DATE.finditer(date_prose):
+                report("INTERNAL_DATE", path, text, hit.start(), repr(hit[0]))
         for hit in APPROVAL.finditer(prose):
             report("APPROVAL", path, text, hit.start(), repr(hit[0]), note=not submission)
         for hit in GREEK.finditer(text):
@@ -193,6 +209,9 @@ def lint(
         for path in sorted(bibliographies)
     }
     for path, text in bib_sources.items():
+        if hard_gate:
+            for hit in CYRILLIC.finditer(text):
+                report("CYRILLIC", path, text, hit.start(), repr(hit[0]))
         for pattern in (DOI_FIELD, DOI_COMMAND):
             for field in pattern.finditer(text):
                 value = next(part for part in field.groups() if part is not None)
@@ -237,8 +256,16 @@ def lint(
     if prisma_root is not None:
         checklist = prisma_root / IEEE_DIRECTORY / "prisma_2020_checklist.md"
         record_checks("PRISMA", check_prisma(prisma_root, checklist))
+    if hard_gate:
+        scripts = set(figure_scripts) | set(entry.parent.glob("*.py")) | set((entry.parent / "scripts").rglob("*.py"))
+        record_checks("FIGURE_EXPORT", check_figure_exports(scripts))
     if pdf is not None:
-        record_checks("PDF", check_pdf(pdf, source_dois))
+        record_checks("PDF", check_pdf(
+            pdf, source_dois, check_text=hard_gate,
+            ieee_english=hard_gate and entry == DEFAULT_ENTRY,
+        ))
+    if hard_gate and not errors:
+        print("ALL LINT GATES PASSED")
 
     status = "FAIL" if errors else "PASS"
     print(f"{status}: {errors} error(s); {len(sources)} TeX and {len(bibliographies)} BibTeX file(s)")
@@ -247,6 +274,9 @@ def lint(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("compiled_pdf", nargs="?", type=Path, help="run the hard gate on this compiled PDF")
+    parser.add_argument("--hard-gate", action="store_true", help="enable strict source and compiled PDF checks")
+    parser.add_argument("--figure-script", action="append", type=Path, default=[], help="also check a figure script outside the manuscript directory")
     parser.add_argument("--entry", type=Path, default=DEFAULT_ENTRY)
     parser.add_argument("--max-words", type=int, default=250)
     parser.add_argument("--submission", action="store_true", help="fail on pending author approval")
@@ -255,6 +285,13 @@ def main() -> int:
     parser.add_argument("--hcmut", action="store_true", help="apply HK261 HCMUT writing checks")
     parser.add_argument("--evidence-zip", type=Path, help="scan a submission ZIP's reader-facing text")
     args = parser.parse_args()
+    if args.compiled_pdf is not None and args.pdf is not None:
+        parser.error("specify the PDF once, as a positional argument or with --pdf")
+    hard_gate = args.hard_gate or args.compiled_pdf is not None
+    pdf = args.compiled_pdf or args.pdf
+    if hard_gate and (pdf is None or not pdf.is_file()):
+        print("BLOCKED: hard gate requires an existing compiled PDF", file=sys.stderr)
+        return 2
     if args.max_words < 1:
         parser.error("--max-words must be positive")
     if args.hcmut and args.max_words < 150:
@@ -267,7 +304,8 @@ def main() -> int:
             evidence_zip = entry.parent / ARCHIVE_NAME
         return lint(
             entry, args.max_words, args.submission, prisma_root=prisma_root,
-            pdf=args.pdf, hcmut=args.hcmut, evidence_zip=evidence_zip,
+            pdf=pdf, hcmut=args.hcmut, evidence_zip=evidence_zip, hard_gate=hard_gate,
+            figure_scripts=tuple(args.figure_script),
         )
     except (OSError, ValueError, KeyError, TypeError, IndexError, BadZipFile, ParseError) as error:
         print(f"BLOCKED: {error}", file=sys.stderr)

@@ -88,9 +88,10 @@ authors retain responsibility for research decisions and approval.
 
 ## 6. Figures, tables and rendered PDF
 
-- For Matplotlib, use bbox_inches='tight', pad_inches=0.05 or explicit margins.
-  Check label edges in the actual PDF. Adjust bounds and placement in the
-  appropriate renderer for TikZ figures and LaTeX floats.
+- For Matplotlib, use `bbox_inches='tight'` with `pad_inches` of at least 0.06.
+  An explicit `subplots_adjust(left=0.28)` or wider on the same figure directly
+  before saving is also accepted for horizontal plots. Inspect the exported
+  labels in the PDF. Adjust bounds in TikZ or LaTeX for figures made there.
 - Use patterns or other distinguishable encodings alongside color where needed
   for grayscale and accessibility. Keep floats near their first callout where
   feasible without impairing layout.
@@ -128,13 +129,30 @@ authors retain responsibility for research decisions and approval.
    are notes. Add `--submission` to check the HCMUT/VNU-HCM affiliation and
    author email domain. Verify actual eligibility, roles, applicable funding,
    venue and the submission requirements in the author record.
-3. Build the requested PDF and pass it to the linter with
-   `--pdf manuscript/ieee_journal/main.pdf`. Use `HK261_PYTHON` to select
-   an existing Python environment with pypdf if needed. The PDF check reads
-   the page tree and named destinations and compares the distinct DOI targets
-   with the selected BibTeX inputs offline. Inspect the rendered pages as
-   described above and verify any affected PRISMA items and source claims.
-   Run the existing reconciliation tests when applicable.
+3. Build the English PDF and run the hard gate from the HK261 directory:
+
+   ```sh
+   bash scripts/lint_manuscript.sh manuscript/ieee_journal/main.pdf
+   bash scripts/lint_manuscript.sh --submission manuscript/ieee_journal/main.pdf
+   ```
+
+   The first command checks the draft. The second is for release and requires
+   documented author approval. The hard gate rejects internal audit wording,
+   internal work dates, known table and symbol errors, and Cyrillic homoglyphs.
+   It preserves the PRISMA search window, database search date and documented
+   backward search on 30 November 2026. Keep internal task dates in S4.
+   Preserve the locked **Use of Generative AI** text and evidence provenance.
+
+   Use `HK261_PYTHON` to select an existing Python environment with pypdf.
+   The linter checks the referenced bibliography against PDF link targets.
+   It checks compiled text at κ, Tables II, VI and VIII, and Figure 5. Python
+   scripts next to the entry point and under its `scripts/` are scanned. Pass
+   `--figure-script PATH` for each generator outside those directories.
+   Inspect the actual PDF and run reconciliation tests as applicable.
+
+   Exit 0 prints `ALL LINT GATES PASSED`. Exit 1 reports findings. Exit 2
+   reports missing inputs or an execution failure. Resolve findings against
+   the evidence, rebuild and rerun before declaring completion.
 4. Report lint, build, visual inspection and PRISMA results separately as
    PASS, FAIL or BLOCKED. Resolve findings within the authorized edit and
    follow the existing approval workflow.

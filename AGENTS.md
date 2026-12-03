@@ -273,6 +273,24 @@ in HK261's `MUST_READ_AI_AGENT/04_A2A_DELEGATION.md`.
 For Gemini.app, commit the brief first and authorize only the next batch in
 canonical state. Use the checkpoint fields in the delegation rules.
 
+## HK261 manuscript hard gate
+
+1. Use direct authorial prose for documented work. Keep internal audit wording
+   and file locators in the evidence record. Require confirmed author approval
+   in submission mode and preserve an accurate pending declaration in drafts.
+2. Report the executed search dates required by PRISMA. Keep dates of internal
+   review operations in S4 rather than the manuscript narrative.
+3. Inspect the compiled PDF for math symbols, table labels, footnotes and
+   wrapped citation years. Check the DOI targets against BibTeX.
+4. Guard Matplotlib exports against label clipping. Inspect the actual
+   rendered PDF for all affected figures, including TikZ Figure 5.
+5. After every manuscript edit, build the PDF and run
+   `bash scripts/lint_manuscript.sh manuscript/ieee_journal/main.pdf` from HK261.
+   Require exit 0 and `ALL LINT GATES PASSED` before marking the edit complete.
+   Use `--submission` for release and follow the
+   [manuscript rules](Slide%20PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/MUST_READ_AI_AGENT/MANUSCRIPT_EDITING_RULES.md)
+   for evidence and rendering checks.
+
 ## Skills and hooks
 
 The advisory router selects at most one primary and two non-overlapping support

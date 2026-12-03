@@ -380,6 +380,85 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
         ):
             self.assertIn(detail, result.stdout)
 
+    def test_hard_gate_requires_existing_pdf(self):
+        for arguments in (("--hard-gate",), (str(self.root / "missing.pdf"),)):
+            with self.subTest(arguments=arguments):
+                result = self.run_lint(*arguments)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("requires an existing compiled PDF", result.stderr)
+                self.assertNotIn("ALL LINT GATES PASSED", result.stdout)
+
+    def test_hard_gate_pdf_text_and_figure_regressions(self):
+        from manuscript_evidence_checks import check_figure_exports, pdf_text_findings
+
+        valid = [
+            "Unweighted Cohen’s κ is 0.613.",
+            "TABLE II\nPartition or dispatch unit Analyt. Sim. Trace",
+            "TABLE VI\nDDCI Comm-Min, three participating\nUA Vs",
+            "Fig. 5. Engineering appraisal across ten domains.\nNetwork and mobility realism",
+            "TABLE VIII\n*R1 verified the two marked reports",
+        ]
+        self.assertEqual(pdf_text_findings(valid, ieee_english=True), [])
+        broken = [page.replace("κ", "").replace("Network", "etwork") for page in valid]
+        failures = pdf_text_findings(broken + ["[ 29] 2026) (", ""], ieee_english=True)
+        for fragment in ("κ", "Figure 5 label", "[ 29]", "2026) (", "no extractable text"):
+            self.assertTrue(any(fragment in failure for failure in failures), failures)
+        script = self.write("plot.py", "fig.savefig('a.pdf', bbox_inches='tight', pad_inches=0.06)\n")
+        self.assertEqual(check_figure_exports({script})[0], [])
+        script.write_text("fig.savefig('a.pdf', bbox_inches='tight', pad_inches=0.03)\n")
+        self.assertIn("pad_inches >= 0.06", check_figure_exports({script})[0][0])
+
+        script.write_text("fig.subplots_adjust(left=0.28)\nfig.savefig('a.pdf')\n")
+        self.assertEqual(check_figure_exports({script})[0], [])
+        script.write_text("fig.subplots_adjust(left=0.28)\nother.savefig('a.pdf')\n")
+        self.assertEqual(len(check_figure_exports({script})[0]), 1)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("pypdf") and importlib.util.find_spec("reportlab"),
+        "pypdf and reportlab are required for a rendered PDF fixture",
+    )
+    def test_hard_gate_clean_pdf_prints_completion_banner(self):
+        from reportlab.pdfgen.canvas import Canvas
+
+        pdf = self.root / "main.pdf"
+        canvas = Canvas(str(pdf))
+        canvas.drawString(72, 720, "A clean compiled page.")
+        canvas.linkURL("https://doi.org/10.1109/JIOT.2026.1234567", (72, 700, 180, 730))
+        canvas.save()
+        result = self.run_lint(str(pdf))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("ALL LINT GATES PASSED", result.stdout)
+
+    @unittest.skipUnless(importlib.util.find_spec("pypdf"), "pypdf is required for PDF fixtures")
+    def test_hard_gate_checks_nested_source_and_preserves_backward_search_date(self):
+        from pypdf import PdfWriter
+
+        pdf = self.root / "main.pdf"
+        writer = PdfWriter()
+        writer.add_blank_page(612, 792)
+        writer.write(pdf)
+        source = self.root / "sections/methods.tex"
+        source.write_text(
+            source.read_text()
+            + "\nA backward check on 30 November 2026 found one record.\n"
+            + "The reviewers met on 30 November 2026. R1’s attestation was retained in the project.\n"
+            + r"\compactcolumnheading{Sim}" + " and ILP formulation: PPO. ЛОТ.\n",
+            encoding="utf-8",
+        )
+        self.entry.write_text(self.entry.read_text() + r"\input{technical_architecture}" + "\n")
+        self.write(
+            "technical_architecture.tex",
+            r"\cite{R0121}\newline(2025) & data" + "\n"
+            + r"\cite{R0121}\newline\mbox{(2026)} & data" + "\n",
+        )
+        result = self.run_lint(str(pdf))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout.count("FAIL TABLE_YEAR"), 1, result.stdout)
+        self.assertEqual(result.stdout.count("FAIL INTERNAL_DATE"), 1, result.stdout)
+        for code in ("AUDIT_VOICE", "TABLE_TYPO", "CYRILLIC", "PDF"):
+            self.assertIn(f"FAIL {code}", result.stdout)
+        self.assertNotIn("ALL LINT GATES PASSED", result.stdout)
+
     @unittest.skipUnless(importlib.util.find_spec("pypdf"), "pypdf is required for PDF fixtures")
     def test_pdf_checks_readability_and_exact_doi_targets(self):
         from pypdf import PdfWriter
