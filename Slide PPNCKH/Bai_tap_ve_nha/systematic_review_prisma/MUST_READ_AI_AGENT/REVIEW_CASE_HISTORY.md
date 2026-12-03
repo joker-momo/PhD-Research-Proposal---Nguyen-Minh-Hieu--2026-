@@ -1767,3 +1767,11 @@ Nền Git `9bc837d05d601a4f4b24334ff1a65581c528cf07`. Tác giả xác nhận th�
 - Phạm vi đồng bộ gồm hai PDF, hai nguồn Kết luận và bảng mã băm trong ZIP. Giữ Abstract, các nội dung khác, lời khai AI, checklist, S2 48/88/0 và R0121 ở cặp 200 B.
 
 **B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `71647b6161df9209c60498c99ad4a5b69fe4ca72f208953bcd01797b06365bf8`. Hai PDF giữ 19 trang, chỉ thay trang 17. Liên kết dẫn đến Công thức (3) ở trang 16. Bản dựng từ ZIP khớp văn bản, ảnh render và đích liên kết. ZIP đạt 134/134 mã băm và CRC, lint 0 lỗi với S2 48/88/0 và 37/37 kiểm thử đạt. Lint chế độ nộp chỉ báo chờ duyệt của các tác giả. Năm tệp cục bộ trên main khớp mã băm trước tác vụ.
+
+## HK261-CONCLUSION-RECOVERY-TIME — Đại lượng đo phục hồi
+
+Nền Git `8153366b2ce5bedb5b18bc4c93e64d9fe4e4506d`. Theo yêu cầu tác giả, thêm một từ ở §VII bản Anh để ghi đúng đại lượng thời gian trong Công thức (3), liên quan PRISMA 23d. Biên tập bằng Scientific Writing và Humanizer. Kiểm mã LaTeX: `mobility` và `results` không có ngắt từ thừa. Bản Việt đã dùng “đo thời gian phục hồi”.
+
+Phạm vi đồng bộ gồm PDF Anh, hai tệp bản Anh tương ứng trong ZIP và bảng mã băm. Giữ nguyên nguồn và PDF Việt, các vị trí ngoài §VII, checklist, lời khai AI và S2 48/88/0.
+
+**B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `81753aa94f93969f21bb0b4f8954c37102aab177c90f5d9c97556f86757cd8b9`. PDF Anh 19 trang, chỉ trang 17 thay đổi. Liên kết Công thức (3) từ trang 17 dẫn đến trang 16. Bản dựng từ ZIP khớp văn bản, ảnh render và đích liên kết. ZIP đạt CRC và 134/134 mã băm, lint 0 lỗi, 37/37 kiểm thử đạt. Bản Việt và năm tệp cục bộ trên main giữ nguyên.
