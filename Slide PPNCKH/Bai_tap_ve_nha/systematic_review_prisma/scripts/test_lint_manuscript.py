@@ -162,7 +162,7 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
 
         result = list(disclosure_findings(text, language=None))
         self.assertEqual([code for code, _, _ in result].count("AI_DISCLOSURE"), 1)
-        self.assertEqual([code for code, _, _ in result].count("AI_TOOL_NAME"), 3)
+        self.assertEqual([code for code, _, _ in result].count("AI_TOOL_NAME"), 2)
 
     def test_main_entry_rejects_duplicate_or_other_language_disclosure(self):
         import lint_manuscript

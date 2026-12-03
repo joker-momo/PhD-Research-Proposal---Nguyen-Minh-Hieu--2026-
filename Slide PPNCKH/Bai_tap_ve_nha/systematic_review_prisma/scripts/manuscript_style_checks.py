@@ -71,8 +71,8 @@ ACKNOWLEDGMENTS = {
 }
 # Change these only with the author's approval of the new wording.
 DISCLOSURE_SHA256 = {
-    "en": "8f711668785157f3bf6f09aa142a0549c1b2e979fe2cd12670fd925c36c52f46",
-    "vi": "46be5ec0841ec9d0397784d26815dc0d39ee9ac3464a0af470a5081725874298",
+    "en": "22b61d22f8fc7fa3c2d7c59e4ff419f92d951b8c5affe115fc7b5d59491a609b",
+    "vi": "170bace7924ce5c8c55d2f30cc67d3c101c9f94b8c05dbb1308eb12ac03a1422",
 }
 DISCLOSED_TOOL_NAME = re.compile(r"\b(?:Gemini|Codex)\b", re.I)
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"

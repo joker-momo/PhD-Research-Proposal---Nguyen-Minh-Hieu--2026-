@@ -1686,3 +1686,15 @@ ALLOWED_SYNC: Rebuild both PDFs and replace their copies, the two acknowledgment
 LOCKED: Keep all other content, author approval pending, archived screening provenance, S2 48/88/0, PRISMA 9/19 Partial and R0121's 200 B restriction.
 
 Independent B3 verdict: PASS. The screening journal supports the names and roles. Rendering confirms the English disclosure on page 17 and Vietnamese disclosure across pages 17–18. The names appear only in each edition's declaration and its source. The archive retains 135 members with 134 valid hashes. S2 remains byte-identical at 48/88/0, items 9/19 remain Partial, R0121 remains restricted to 200 B and author approval remains pending. All 33 tests pass.
+
+### Scope of the authors' verification
+
+BASELINE: 7630063deb83770df034cb2df7ae590db2306192. The author supplied the exact English wording and clarified that the verification statement excludes AI suggestions. PRISMA 8–9 retain the documented human roles and S4 verification limits.
+
+ALLOWED_EDITS: Replace only the English disclosure with the supplied wording and qualify the verification sentence to cover AI-assisted material retained in the manuscript and supplements. Translate that paragraph into Vietnamese. Update the two lint fingerprints and the test for tool-name placement.
+
+ALLOWED_SYNC: Rebuild main.pdf and main_vi.pdf. Replace their archive copies, both acknowledgment sources and SHA256SUMS.
+
+LOCKED: Preserve other manuscript prose, original evidence, author approval pending, S2 48/88/0, PRISMA 9 and 19 Partial, and the R0121 200 B restriction.
+
+Independent B3 verdict: PASS. Both 19-page renders have the locked language in the sole acknowledgment disclosure, English page 17 and Vietnamese pages 17–18. The verified scope is the retained material only. Pages 1–16 have unchanged extracted text. ZIP inventory stays at 135 members with 134 valid hashes and matching checkout copies. S2 remains byte-identical at 48/88/0, checklist 9/19 remain Partial, R0121 remains limited to 200 B, and final author approval remains pending. Thirty-three tests and English draft lint passed. This wording is frozen for future edits.
