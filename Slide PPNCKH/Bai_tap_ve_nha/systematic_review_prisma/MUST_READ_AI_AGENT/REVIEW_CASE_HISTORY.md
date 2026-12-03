@@ -1869,3 +1869,22 @@ LOCKED: all other manuscript content, AI disclosure, pending final-author approv
 Verification: Standard lint and 42 regression tests passed. CRC and all 134 ZIP hashes passed. Both PDFs rebuilt from the ZIP and matched text, rendering, and links on all 19 pages per edition. Figure 2 was visually inspected in both PDFs. S1 and both S2 files match the baseline and the archive. The edit used Academic Research Suite, Scientific Writing, the project-local Humanizer, and PDF checks.
 
 B3 independent review: PASS for SM-1 through SM-3 on deliverable diff SHA-256 `d069034b772bb1e21d7ce5ec28a74abf50d7f744d5496ce35d84cf52731f3e7c`. The reviewer opened the changed pages in both PDFs, checked the Figure 2 renderings and named destinations, verified the exact archive payload scope and checksum manifest, and confirmed the locked evidence and reporting statuses.
+
+## HK261-VI-RECOVERY-01 — Recover Vietnamese changes against the approved English edition
+
+BASELINE: `ae5f4ca4bcd1f09890fec3a63897e3bcfa4777fa`. The author authorized a backup of the old `codex/hk261-vi-refresh` worktree at `b622ad8` and a selective transfer. The backup contains a full working-file archive excluding the linked Git administrative pointer, a binary patch, baseline and inventory records, and SHA-256 digests. The archive was read through and all 11 modified files matched the worktree byte for byte.
+
+| ID | Vietnamese source | Accepted changes grounded in the baseline English edition |
+| --- | --- | --- |
+| VR-1 | Abstract | Align the synthesis description, the 63/94 and 85/94 risk-of-bias findings, and the proposed timing endpoint. Keep the month-only search and undated backward check. Remove the standalone scheduling sentence from the abstract where the English no longer states it. |
+| VR-2 | Methodology | Name reports in the joint re-review, the 34 original-PDF checks, and the matched Kasianchuk and Lastivka comparison. Retain the R1-only data-collection statement and the restriction to 200 bytes. |
+| VR-3 | Study selection | Name the reports in the decision recap and align the archived-form caveat without altering dispositions or agreement counts. |
+| VR-4 | Evaluation | Name the 200-byte comparison and explain the 26 and 27 study groups with 23 studies in common. Keep the two overhead shares and other results. |
+| VR-5 | Discussion | Identify the disaster-rescue report in reader-facing prose and state the limits of archived file metadata. Retain the R1-only extraction statement. |
+| VR-6 | Declarations | Name the CC BY 4.0 MobiSys paper. Retain the access terms, funding, final-approval status, and author and AI disclosures. |
+
+ALLOWED_SYNC: rebuild the 19-page Vietnamese PDF, update the two READMEs and the S4 Vietnamese edition paragraph (source revision and acknowledgment p. 18), and update ten ZIP payloads plus SHA256SUMS. The S4 update resolves the stale Vietnamese edition locator found during scope review. English PDF and sources, checklist, all other S4 text, figure and table data, exact S1 date and eight timestamps, S2 48/88/0, and all other archive payloads remain locked. Main, its five local files, the old worktree and the stash remain unchanged pending approval.
+
+Verification: Both new builds match all 19 pages in text, rendering and links. All 126 named destinations remain valid, with 11 page destinations moving due to reflow. The Vietnamese Acknowledgment now occupies p. 18. ZIP CRC and all 134 checksums passed. Draft lint and 42 regression tests passed.
+
+B3 independent review: Initial locator check found that the single Vietnamese edition paragraph in S4 still referenced the superseded English source and acknowledgment pagination. Both locators were synchronized and the independent recheck passed coverage and scope for VR-1 through VR-6 on artifact diff SHA-256 `2b1d0fecbee241e3f3d1ad6ea8592b779eda0c31cae218f85a9caeaa847eebab`. The reviewer inspected affected PDF pages, verified ZIP members and CRC/checksums, matched the backup manifest, and confirmed all locked items and internal link targets.
