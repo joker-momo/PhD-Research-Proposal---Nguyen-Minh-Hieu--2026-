@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
+from manuscript_abbreviation_checks import check_abbreviations
 from manuscript_evidence_checks import DOI_VALUE, check_figure_exports, check_pdf, check_prisma
 from manuscript_hcmut_checks import (
     MANUAL_CONTENT, MANUAL_SUBMISSION, RESULT_SIGNAL, check_hcmut_affiliation,
@@ -63,12 +64,6 @@ EDITORIAL_NOTES = {
     "TERM": re.compile(r"\b(?:fulltext|real time (?=inference|processing|scheduling))\b", re.I),
     "UNIT": re.compile(r"(?<=\d)(?:GHz|MHz|kHz|Hz|MiB|MB|KiB|kB|ms|fps)\b|\b\d+B (?=payload\b)"),
     "FILLER": re.compile(r"\bit is (?:worth noting|important to note) that\b", re.I),
-}
-ABBREVIATIONS = {
-    "UAV": r"unmanned aerial vehicles?",
-    "DNN": r"deep neural networks?",
-    "CNN": r"convolutional neural networks?",
-    "LLM": r"large language models?",
 }
 
 
@@ -192,14 +187,10 @@ def lint(
                 report("HCMUT_ABSTRACT_RESULTS", path, text, abstract.start(), "verify that the abstract gives a main numerical result", note=True)
             for hit in ABSTRACT_SHORTHAND.finditer(abstract[1]):
                 report("SHORTHAND", path, text, abstract.start(1) + hit.start(), repr(hit[0]))
-            for abbreviation, expansion in ABBREVIATIONS.items():
-                hit = re.search(rf"\b{abbreviation}s?\b", body)
-                if hit and not re.search(rf"{expansion}\s*\($", body[:hit.start()], re.I):
-                    report(
-                        "ABBREVIATION", path, text, abstract.start(1),
-                        f"check definition at first abstract use of {hit[0]}",
-                        note=True,
-                    )
+    check_abbreviations(
+        entry, sources, TEX_INPUT,
+        lambda path, target: dependency(path, entry.parent, target, ".tex"), report,
+    )
 
     if abstracts != 1:
         report("ABSTRACT", entry, "", 0, f"expected one abstract; found {abstracts}")

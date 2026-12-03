@@ -26,8 +26,8 @@ At a sequential cut the source executes a prefix and sends its activation to the
 \textbf{Sub-layer, spatial, and tensor-level boundaries (\groupcite{unit}{spatial}).}
 ASAP partitions spatial work across devices, and a workstation detector distributes image tiles and merges detections~\cite{R0014,R0125}. Convolutional tiles require halo data where receptive fields cross a tile boundary. Processing an overlap on two workers duplicates computation in that region. Language-model shards use different payloads and synchronization patterns~\cite{R0074}. Table~\ref{tab:architecture} labels the reference-tensor workload as transport analysis~\cite{R0121}.
 
-\textbf{DAG and early-exit execution (\groupcite{unit}{branch}).}
-A directed acyclic graph expresses which operations must finish before a dependent operation can start. An early exit omits later operations for requests meeting its exit rule~\cite{R0075}. Concurrent branches can shorten the critical path when workers and communication are available. An additional live replica consumes memory. Reliability inferred from a replica model and continuity observed after a fault require different evidence~\cite{R0110,R0121}.
+\textbf{Directed acyclic graphs and early-exit execution (\groupcite{unit}{branch}).}
+A directed acyclic graph (DAG) expresses which operations must finish before a dependent operation can start. An early exit omits later operations for requests meeting its exit rule~\cite{R0075}. Concurrent branches can shorten the critical path when workers and communication are available. An additional live replica consumes memory. Reliability inferred from a replica model and continuity observed after a fault require different evidence~\cite{R0110,R0121}.
 
 \textbf{Adaptive model choice and representation changes (\groupcite{unit}{adaptive}).}
 Adaptive designs vary a model, precision, or transmitted representation along with placement. An edge--cloud policy can send more data based on prediction confidence~\cite{R0080}. The reported comparison pairs accuracy with latency at specified conditions. The two sample means describe the accuracy and latency observed in that setting.
@@ -75,7 +75,7 @@ Graph and resource models define the subproblem for mathematical optimization. T
 An auction can match requests and resources through bids, and a heuristic can exchange partial information about reachable workers~\cite{R0058,R0077}. An online-cost measurement should include bids, required state exchange, and schedule recomputation when they precede execution.
 
 \textbf{Learning-led allocation (\groupcite{optimizer}{rl}).}
-Learning-led examples include PPO cell/layer allocation and DQN neighbor selection~\cite{R0019,R0092}. Centralized training with decentralized execution changes which information the policy uses at dispatch~\cite{R0106}. If observation assembly and feasibility checks precede dispatch, the full online latency includes their time as well as policy evaluation.
+Learning-led examples include PPO cell/layer allocation and deep Q-network (DQN) neighbor selection~\cite{R0019,R0092}. Centralized training with decentralized execution changes which information the policy uses at dispatch~\cite{R0106}. If observation assembly and feasibility checks precede dispatch, the full online latency includes their time as well as policy evaluation.
 
 \textbf{Hybrid search and control (\groupcite{optimizer}{hybrid}).}
 Hybrid methods combine distinct solution steps. A tiered allocation design pairs PPO with continuous resource allocation~\cite{R0001}. Any resource solve or cache update on the decision path contributes to its online latency.

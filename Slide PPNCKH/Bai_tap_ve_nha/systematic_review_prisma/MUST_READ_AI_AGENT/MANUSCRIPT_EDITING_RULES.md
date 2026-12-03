@@ -52,6 +52,25 @@ authors retain responsibility for research decisions and approval.
 - Check against Methods, Results and *Threats to validity*. Report agreement
   from archived forms with its actual provenance and limitations.
 
+### Abbreviations and source labels
+
+- Define necessary abbreviations at first visible use. Use the published name
+  followed by its abbreviation. Introduce the research-question labels as a
+  range. Give each reviewer’s full name next to R1 or R2 at first mention.
+  Treat the Abstract and main text as independent reading scopes.
+- Read headings before the paragraphs they introduce. Follow the literal TeX
+  input order in source, then verify actual reading order in the compiled PDF.
+  Give a table or figure its own caption or legend for field-specific terms,
+  including visible TikZ labels. A marked table continuation may refer to
+  its own table’s earlier legend. Another table cannot supply that legend.
+- Keep units, established scientific notation, citation/evidence locators and
+  product/model names as written. Preserve study and comparator labels and give
+  a short contextual descriptor or the source’s own expansion. Do not guess
+  an expansion. Use S2 for exclusion-code definitions. Ignore reference titles,
+  DOI and URL targets, and internal TeX commands when identifying first use.
+- The lint registry covers managed terms. Inspect new or unregistered terms,
+  graphics without literal labels and actual float placement in the PDF.
+
 ## 4. PRISMA, counts and agreement
 
 - Use the approved S2 register, PRISMA reconciliation and analysis ledgers as
@@ -108,8 +127,9 @@ authors retain responsibility for research decisions and approval.
    literal TeX and BibTeX inputs and checks S2 against the PRISMA ledger,
    including 48/88/0, flow arithmetic, the Partial status of items 9 and 19,
    and local checklist links and Markdown headings. Editorial notes flag
-   selected terminology, unit spacing, undefined abbreviations at first use
-   in the Abstract, and filler phrases for human review. Use `--entry PATH`
+   selected terminology, unit spacing and filler phrases for human review.
+   Abbreviation errors flag undefined managed terms at first use in each of
+   the Abstract and body, and missing local definitions in figures or tables. Use `--entry PATH`
    for a different English LaTeX source and `--prisma-root PATH` to include
    the HK261 evidence checks with that source. Use `--max-words N` for the
    venue limit and `--submission` to require confirmed author approval.
