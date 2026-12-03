@@ -1023,21 +1023,23 @@
     },
     {
       "artifact_id": "hk261-manuscript-editorial-lint",
-      "name": "HK261 manuscript, PRISMA and PDF lint",
+      "name": "HK261 manuscript, HCMUT, evidence and PDF lint",
       "path": "Slide PPNCKH/Bai_tap_ve_nha/systematic_review_prisma/scripts/lint_manuscript.sh",
-      "purpose": "Check English manuscript sources, PRISMA evidence consistency and the structure and DOI targets of a built PDF.",
-      "entrypoint": "From the HK261 directory: bash scripts/lint_manuscript.sh [--entry PATH] [--max-words N] [--submission] [--prisma-root PATH] [--pdf PATH]",
+      "purpose": "Check manuscript sources, HCMUT writing criteria, reader-facing evidence and PRISMA consistency, plus PDF structure and DOI targets.",
+      "entrypoint": "From the HK261 directory: bash scripts/lint_manuscript.sh [--entry PATH] [--max-words N] [--hcmut] [--submission] [--prisma-root PATH] [--evidence-zip PATH] [--pdf PATH]",
       "inputs": [
         "English LaTeX entry point and literal input files",
         "Referenced BibTeX files",
         "Venue abstract limit",
         "Draft or submission mode",
         "HK261 S2, PRISMA ledger and checklist",
+        "Reader-facing source evidence and submission ZIP",
         "Optional built PDF and Python interpreter with pypdf"
       ],
       "outputs": [
         "File and line diagnostics",
         "Abstract word count and editorial notes",
+        "Reviewer voice and AI-workflow findings in source and packaged evidence",
         "PRISMA and PDF diagnostics",
         "Exit 0 pass, 1 finding, or 2 blocked"
       ],

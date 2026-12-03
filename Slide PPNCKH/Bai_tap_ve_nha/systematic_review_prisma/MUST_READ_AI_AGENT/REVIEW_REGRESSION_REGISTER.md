@@ -146,3 +146,20 @@ Các lần kiểm trong bảng này tra theo mã. Mở [hồ sơ phản biện](
 | 2026-12-01 15:09 (+07) | Nền `bbcd4c1`, [đối chiếu F23](REVIEW_CASE_HISTORY.md#đối-chiếu-sau-sửa-f23) | Codex và subagent độc lập | F23, HK-V08, HK-V10 | **PASS**. S4 9 số trích dẫn và 4 vị trí; hai PDF và README ghi ngoại lệ R0308; 111/111 mã băm ZIP khớp. 0 thay đổi ngoài phạm vi. S2 và PRISMA 48/88/0 giữ nguyên. |
 | 2026-12-01 15:15 (+07) | Nền `dc31d25`, [tách nguồn IEEE](REVIEW_CASE_HISTORY.md#tách-nguồn-latex-ieee-anhviệt) | Codex và subagent độc lập | HK-V08, HK-V10 | **PASS** sau khi xác minh lại mã băm quy tắc Git và kiểm lại vị trí dòng phân cách LaTeX. Hai nguồn ghép ngược khớp từng byte, đủ 5 đích S4, 133/133 mã băm ZIP, S2 và PRISMA 48/88/0 giữ nguyên. |
 | 2026-12-03 09:58 (+07) | Nền `32ed80f`, [hồ sơ và SHA-256 đầu ra](REVIEW_CASE_HISTORY.md#hk261-ieee-report-id--study-identifiers-in-english-manuscript-prose) | Codex và subagent độc lập | HK-R04, HK-R05, HK-V08, HK-V10 | **PASS**. Đủ 11 vị trí trên PDF Anh tr. 3, 4, 16, 17. Lint 0 lỗi, giữ 126 đích và 572 liên kết PDF. 134/134 mã băm trong ZIP khớp. Mục 9 và 19 vẫn Partial. S2 giữ 48/88/0, R0121 chỉ dùng cặp 200 B. |
+
+## Kiểm thử chống tái diễn trong linter
+
+Chạy [linter HK261](../scripts/lint_manuscript.sh) và giữ ca kiểm trong
+[bộ kiểm thử CLI](../scripts/test_lint_manuscript.py). Các ca kiểm dưới đây
+được rút từ sổ phản biện. Khi nhận xác nhận một lỗi mới, ghi mã, phiên bản
+và vị trí, giữ ví dụ tái hiện và thêm ca hợp lệ gần giống nếu có thể kiểm
+bằng mã. Với lỗi cần phán đoán hoặc đọc PDF, ghi rõ nơi kiểm và bằng chứng
+cần đối chiếu.
+
+| Hồ sơ | Ca hồi quy tự động | Phần kiểm theo hồ sơ |
+|---|---|---|
+| HK-R01, HK-R05, HK-X01, [SUB-07](REVIEW_CASE_HISTORY.md#hk261-sub-07--chi-tiết-vận-hành-trong-bản-diễn-giải-của-zip), [AI-SHORT](REVIEW_CASE_HISTORY.md#hk261-ai-short--concise-english-disclosure) | `VOICE`, `AI_WORKFLOW`, `AI_AUTHOR` kiểm câu kể thay người rà, lời nhận xét thay tác giả, dấu vết sàng lọc/trích xuất và byline. Ca hợp lệ giữ câu mô tả thủ tục thật, nội dung nghiên cứu về AI và đoạn khai báo. | So hồ sơ xác minh với phạm vi người rà đã thực hiện. Đọc khai báo AI để xác nhận trách nhiệm và mức độ hỗ trợ. |
+| HK-V09, [SUB-06](REVIEW_CASE_HISTORY.md#hk261-sub-06--nguồn-gốc-phiếu-r0157r0113-theo-a14), [nhận xét IEEE vòng 2](history/reviewer_feedback/ieee-referee-round2.txt) | `ARTIFACT`, `EVIDENCE_ARTIFACT` và `REPORT_ID` kiểm ô tính, đường dẫn hay mã lộ trong văn bản. `TYPO` có ca cho `SAC2reports`, `Amathrminf` và lỗi từ ghép đã ghi. | Giữ nguyên phiếu A14 và đích minh chứng. So trang PDF gốc khi cần phân biệt lỗi render và lỗi trích văn bản. |
+| HK-P01, HK-P02, HK-R02 | `PRISMA` kiểm số, mã báo cáo, trạng thái mục 9, 19 và liên kết. | So cặp nhãn–số tại Hình 1. Đọc bản phiếu, thời điểm lưu và lịch sử đối chiếu trước khi diễn giải κ. |
+| HK-V08, HK-V10 | `DOI`, `PDF` và `HCMUT_CITE_KEY` kiểm chuỗi DOI, đích DOI, và khóa BibTeX được gọi trực tiếp. Lint đọc nội dung văn bản và ô tính trong ZIP. | Kiểm checksum ZIP bằng `archive_checks` trong `audit_sources.py`. So bản phát hành, trang mục, liên kết và quyền truy cập từ nguồn đã duyệt. |
+| HK-V01–V07, HK-V09 | Giữ ca từ ghép, ký tự toán, khoảng trắng đơn vị và số từ Abstract đã có. | Mở PDF để so bảng, hình, nhãn, dấu, font, ngắt trang và khả năng đọc ở cỡ in. So nội dung giữa các bản Anh–Việt khi cập nhật bài. |

@@ -9,8 +9,10 @@ authors retain responsibility for research decisions and approval.
 - Use direct scientific prose for documented actions. Replace audit narration
   such as “R1 reported that two reviewers assessed the reports” with “Two
   reviewers independently assessed all 136 full texts” only where supported.
-  Preserve which reviewer performed each action and attribute an attestation
-  when attribution carries meaning.
+  Preserve which reviewer performed each action and who supplied an attestation
+  in the evidence record. The authors state the procedure, evidence and limits
+  in the paper and reader-facing evidence. Remove outside-reviewer narration
+  such as “according to R2” or “as a reviewer, I recommend” from those texts.
 - State archival limitations directly in *Threats to validity*. For example,
   “File metadata alone cannot verify that both workbooks were locked before the
   first comparison.” Preserve field-level duplicate extraction limits.
@@ -28,8 +30,13 @@ authors retain responsibility for research decisions and approval.
   citation keys. Report IDs may remain in adjudication tables and traceability
   supplements.
 - Keep correspondence details in the title-page author information or
-  authorized data-availability correspondence line. Preserve approved AI-use
-  disclosure and all other declarations.
+  authorized data-availability correspondence line.
+- Keep AI's role in preparing this review in **Use of Generative AI**. Write
+  and verify the disclosure against the actual workflow. AI cannot be an author
+  or speak for a reviewer. Scholarly statements about AI in included studies
+  belong with the evidence and citations. Preserve original reviewer records
+  and verifiable provenance. Do not convert machine suggestions into reviewer
+  judgments or replace the name of the actual person who performed an action.
 - Keep explicit pending approval in working copies. For submission, flag
   pending declarations and placeholders (TBD, TODO) and resolve them before
   release. Change approval wording only after author confirmation.
@@ -105,6 +112,22 @@ authors retain responsibility for research decisions and approval.
    for a different English LaTeX source and `--prisma-root PATH` to include
    the HK261 evidence checks with that source. Use `--max-words N` for the
    venue limit and `--submission` to require confirmed author approval.
+   Default editorial checks cover reviewer narration, AI workflow outside the
+   acknowledgment, AI in the byline, and known text regressions. For the
+   standard entry point they also inspect source supplements and the
+   S1–S4 ZIP. Use `--evidence-zip PATH` for another package. Diagnostics
+   identify the file and line or the worksheet and cell. ZIP scanning covers
+   TeX, Markdown, plain text, CSV, JSON, PSV and readable XLSX cell strings.
+   Review images, scanned pages, and authored PDF content that has no source
+   in the package separately. The checker reports patterns for review and
+   leaves evidence intact.
+   Use `--hcmut` for the HCMUT writing profile. It checks a title below 20
+   words, keywords, an abstract of at least 150 words and cited BibTeX keys.
+   The existing HK261 abstract ceiling is 250 by default. Title acronyms,
+   possible absence of a numerical result and unused bibliography keys
+   are notes. Add `--submission` to check the HCMUT/VNU-HCM affiliation and
+   author email domain. Verify actual eligibility, roles, applicable funding,
+   venue and the submission requirements in the author record.
 3. Build the requested PDF and pass it to the linter with
    `--pdf manuscript/ieee_journal/main.pdf`. Use `HK261_PYTHON` to select
    an existing Python environment with pypdf if needed. The PDF check reads
@@ -115,3 +138,10 @@ authors retain responsibility for research decisions and approval.
 4. Report lint, build, visual inspection and PRISMA results separately as
    PASS, FAIL or BLOCKED. Resolve findings within the authorized edit and
    follow the existing approval workflow.
+
+5. For a confirmed editorial fault, update the existing
+   [regression register](REVIEW_REGRESSION_REGISTER.md) with the case ID,
+   location, cause, and check that would catch it again. Add a failing
+   example and a neighboring valid example to the linter tests when the
+   distinction is detectable in source. Give context-dependent checks an
+   explicit human verification step and record it in the same register.

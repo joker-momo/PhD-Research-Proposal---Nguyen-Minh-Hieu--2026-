@@ -5,8 +5,17 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
+from zipfile import BadZipFile
 
 from manuscript_evidence_checks import DOI_VALUE, check_pdf, check_prisma
+from manuscript_hcmut_checks import (
+    MANUAL_CONTENT, MANUAL_SUBMISSION, RESULT_SIGNAL, check_hcmut_affiliation,
+    check_hcmut_bibliography, check_hcmut_structure,
+)
+from manuscript_style_checks import (
+    ACKNOWLEDGMENTS, ARCHIVE_NAME, blank, editorial_findings, evidence_documents,
+)
 
 HK261_ROOT = Path(__file__).resolve().parent.parent
 IEEE_DIRECTORY = Path("manuscript/ieee_journal")
@@ -29,10 +38,6 @@ GREEK = re.compile(
     r"\N{GREEK SMALL LETTER ALPHA}-\N{GREEK SMALL LETTER OMEGA}]"
 )
 PATTERNS = {
-    "VOICE": (
-        r"\b(?:R[12]\s+(?:reported|confirmed|identified)|According\s+to\s+R[12])\b",
-        re.I,
-    ),
     "ARTIFACT": (
         r"\b(?:cell\s+[A-Z]{1,3}\d+|PROJECT_ONLY_LINKS(?:\.md)?|held in the project)\b"
         r"|(?:/(?:Users|Volumes|home|tmp)/|[A-Za-z]:\\Users\\)",
@@ -41,7 +46,7 @@ PATTERNS = {
     "PLACEHOLDER": (r"\b(?:TBD|TODO)\b", 0),
     "TYPO": (
         r"\b(?:Eventdriven-|airedge--cloud|Mid-Airdriven-|Profiledriven|"
-        r"CommMin-|UAVS\b|orkload-)|Cohen['’]s\s+is\b",
+        r"CommMin-|UAVS\b|orkload-|SAC2reports\b|Amathrminf\b)|Cohen['’]s\s+is\b",
         0,
     ),
 }
@@ -60,10 +65,6 @@ ABBREVIATIONS = {
     "CNN": r"convolutional neural networks?",
     "LLM": r"large language models?",
 }
-
-
-def blank(match: re.Match[str]) -> str:
-    return "".join("\n" if character == "\n" else " " for character in match[0])
 
 
 def read_source(path: Path) -> str:
@@ -104,14 +105,15 @@ def collect(entry: Path) -> tuple[dict[Path, str], set[Path]]:
 
 
 def lint(
-    entry: Path, limit: int, submission: bool, *, prisma_root: Path | None, pdf: Path | None
+    entry: Path, limit: int, submission: bool, *, prisma_root: Path | None, pdf: Path | None,
+    hcmut: bool, evidence_zip: Path | None
 ) -> int:
     sources, bibliographies = collect(entry)
     errors = 0
     abstracts = 0
     source_dois: set[str] = set()
 
-    def report(code: str, path: Path, text: str, offset: int, detail: str, *, note: bool = False):
+    def report(code: str, path: Path | str, text: str, offset: int, detail: str, *, note: bool = False):
         nonlocal errors
         line = text.count("\n", 0, offset) + 1
         level = "NOTE" if note else "FAIL"
@@ -120,6 +122,11 @@ def lint(
 
     for path, text in sources.items():
         prose = CITATION.sub(blank, text)
+        acknowledgment = path in {
+            entry.parent.joinpath(*parts[1:]) for parts in ACKNOWLEDGMENTS
+        }
+        for code, hit in editorial_findings(prose, format=".tex", acknowledgment=acknowledgment):
+            report(code, path, text, hit.start(), repr(hit[0]))
         for code, (pattern, flags) in PATTERNS.items():
             for hit in re.finditer(pattern, prose, flags):
                 report(code, path, text, hit.start(), repr(hit[0]))
@@ -146,6 +153,10 @@ def lint(
             print(f"ABSTRACT {path}:{line}: {count} words (limit {limit})")
             if count > limit:
                 report("LENGTH", path, text, abstract.start(), f"{count} exceeds {limit}")
+            if hcmut and count < 150:
+                report("HCMUT_ABSTRACT_MIN", path, text, abstract.start(), f"{count} words; expected at least 150")
+            if hcmut and not RESULT_SIGNAL.search(body):
+                report("HCMUT_ABSTRACT_RESULTS", path, text, abstract.start(), "verify that the abstract gives a main numerical result", note=True)
             for hit in ABSTRACT_SHORTHAND.finditer(abstract[1]):
                 report("SHORTHAND", path, text, abstract.start(1) + hit.start(), repr(hit[0]))
             for abbreviation, expansion in ABBREVIATIONS.items():
@@ -160,8 +171,11 @@ def lint(
     if abstracts != 1:
         report("ABSTRACT", entry, "", 0, f"expected one abstract; found {abstracts}")
 
-    for path in sorted(bibliographies):
-        text = re.sub(r"(?m)^[ \t]*%[^\n]*", blank, path.read_text(encoding="utf-8"))
+    bib_sources = {
+        path: re.sub(r"(?m)^[ \t]*%[^\n]*", blank, path.read_text(encoding="utf-8"))
+        for path in sorted(bibliographies)
+    }
+    for path, text in bib_sources.items():
         for pattern in (DOI_FIELD, DOI_COMMAND):
             for field in pattern.finditer(text):
                 value = next(part for part in field.groups() if part is not None)
@@ -169,6 +183,19 @@ def lint(
                     report("DOI", path, text, field.start(), repr(value))
                 else:
                     source_dois.add(value.casefold())
+
+    if hcmut:
+        check_hcmut_structure(sources, entry, WORD, report)
+        check_hcmut_bibliography(sources, bib_sources, report)
+        report("HCMUT_MANUAL", entry, "", 0, MANUAL_CONTENT, note=True)
+        if submission:
+            check_hcmut_affiliation(entry, sources[entry], EMAIL, report)
+            report("HCMUT_MANUAL", entry, "", 0, MANUAL_SUBMISSION, note=True)
+
+    evidence_directory = prisma_root / IEEE_DIRECTORY if prisma_root is not None else None
+    for path, text, suffix, acknowledgment in evidence_documents(evidence_directory, evidence_zip):
+        for code, hit in editorial_findings(text, format=suffix, acknowledgment=acknowledgment):
+            report(code, path, text, hit.start(), repr(hit[0]))
 
     def record_checks(group: str, result: tuple[list[str], str]) -> None:
         nonlocal errors
@@ -197,14 +224,24 @@ def main() -> int:
     parser.add_argument("--submission", action="store_true", help="fail on pending author approval")
     parser.add_argument("--prisma-root", type=Path, help="HK261 evidence root for a custom entry")
     parser.add_argument("--pdf", type=Path, help="check a built PDF and its DOI annotations")
+    parser.add_argument("--hcmut", action="store_true", help="apply HK261 HCMUT writing checks")
+    parser.add_argument("--evidence-zip", type=Path, help="scan a submission ZIP's reader-facing text")
     args = parser.parse_args()
     if args.max_words < 1:
         parser.error("--max-words must be positive")
+    if args.hcmut and args.max_words < 150:
+        parser.error("--hcmut requires --max-words of at least 150")
     try:
         entry = args.entry.resolve()
         prisma_root = args.prisma_root or (HK261_ROOT if entry == DEFAULT_ENTRY else None)
-        return lint(entry, args.max_words, args.submission, prisma_root=prisma_root, pdf=args.pdf)
-    except (OSError, ValueError, KeyError, TypeError) as error:
+        evidence_zip = args.evidence_zip
+        if evidence_zip is None and entry == DEFAULT_ENTRY:
+            evidence_zip = entry.parent / ARCHIVE_NAME
+        return lint(
+            entry, args.max_words, args.submission, prisma_root=prisma_root,
+            pdf=args.pdf, hcmut=args.hcmut, evidence_zip=evidence_zip,
+        )
+    except (OSError, ValueError, KeyError, TypeError, IndexError, BadZipFile, ParseError) as error:
         print(f"BLOCKED: {error}", file=sys.stderr)
         return 2
 
