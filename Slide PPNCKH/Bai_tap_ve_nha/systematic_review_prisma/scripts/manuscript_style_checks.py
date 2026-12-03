@@ -71,10 +71,10 @@ ACKNOWLEDGMENTS = {
 }
 # Change these only with the author's approval of the new wording.
 DISCLOSURE_SHA256 = {
-    "en": "b471f66586a36f946a26d61b5d8c6776fc6ddb21122e608b3c3b47ed1967893d",
-    "vi": "02d064e587f516e23ba552437b72abaa946c8fd4e7c5327bcca23d18fd4eb295",
+    "en": "8f711668785157f3bf6f09aa142a0549c1b2e979fe2cd12670fd925c36c52f46",
+    "vi": "46be5ec0841ec9d0397784d26815dc0d39ee9ac3464a0af470a5081725874298",
 }
-RETIRED_TOOL_NAME = re.compile(r"\b(?:Gemini|Codex)\b", re.I)
+DISCLOSED_TOOL_NAME = re.compile(r"\b(?:Gemini|Codex)\b", re.I)
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -109,8 +109,9 @@ def editorial_findings(
 
 
 def disclosure_findings(text: str, *, language: str | None) -> Iterator[tuple[str, int, str]]:
-    """Check the fixed disclosure and reject retired tool names in public text."""
-    for hit in RETIRED_TOOL_NAME.finditer(text):
+    """Check the fixed disclosure and restrict tool names to that paragraph."""
+    visible = mask_disclosure(text, text) if language is not None else text
+    for hit in DISCLOSED_TOOL_NAME.finditer(visible):
         yield "AI_TOOL_NAME", hit.start(), repr(hit[0])
 
     paragraphs = list(DISCLOSURE.finditer(text))

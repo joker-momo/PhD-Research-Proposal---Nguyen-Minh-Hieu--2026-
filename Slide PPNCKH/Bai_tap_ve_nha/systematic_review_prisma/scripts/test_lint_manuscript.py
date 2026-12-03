@@ -139,7 +139,7 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
         result = self.run_lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_locked_disclosure_detects_changes_duplicates_and_retired_names(self):
+    def test_locked_disclosure_detects_changes_duplicates_and_misplaced_names(self):
         from manuscript_style_checks import disclosure_findings
 
         ieee = SCRIPT.parent.parent / "manuscript" / "ieee_journal"
@@ -148,7 +148,7 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
                 path = ieee / "sections" / language / "acknowledgment.tex"
                 text = path.read_text(encoding="utf-8")
                 self.assertEqual(list(disclosure_findings(text, language=language)), [])
-                edited = text.replace("ChatGPT", "another tool")
+                edited = text.replace("Google Gemini", "another tool")
                 self.assertEqual(
                     [code for code, _, _ in disclosure_findings(edited, language=language)],
                     ["AI_DISCLOSURE"],
@@ -156,11 +156,13 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
                 for candidate in ("", text + "\n" + text):
                     result = list(disclosure_findings(candidate, language=language))
                     self.assertEqual([code for code, _, _ in result], ["AI_DISCLOSURE"])
+                outside = text + "\n\nGemini and Codex.\n"
+                result = list(disclosure_findings(outside, language=language))
+                self.assertEqual([code for code, _, _ in result], ["AI_TOOL_NAME", "AI_TOOL_NAME"])
 
-        result = list(disclosure_findings(text + "\nGemini and Codex.", language=None))
-        self.assertEqual(
-            [code for code, _, _ in result], ["AI_TOOL_NAME", "AI_TOOL_NAME", "AI_DISCLOSURE"],
-        )
+        result = list(disclosure_findings(text, language=None))
+        self.assertEqual([code for code, _, _ in result].count("AI_DISCLOSURE"), 1)
+        self.assertEqual([code for code, _, _ in result].count("AI_TOOL_NAME"), 3)
 
     def test_main_entry_rejects_duplicate_or_other_language_disclosure(self):
         import lint_manuscript

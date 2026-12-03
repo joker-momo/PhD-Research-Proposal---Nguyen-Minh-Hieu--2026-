@@ -1674,3 +1674,15 @@ ALLOWED_SYNC: Rebuild main.pdf and main_vi.pdf, and replace only their copies an
 LOCKED: Preserve the acknowledgment thanks, all other manuscript content, checklist, S1–S4 evidence payloads, original project logs, author approval pending, S2 at 48/88/0, PRISMA 9 and 19 Partial and R0121 at 200 B.
 
 Independent B3 verdict: PASS. A read-only reviewer inspected the English PDF at page 17 and Vietnamese PDF at pages 17–18. The original thanks, reviewer authority, and source-check limits remain. Both PDFs contain 19 pages and 126 named destinations. The submission contains zero occurrences of the two retired tool names. The ZIP keeps all 135 members and validates all 134 hashes. The four replaced payloads match their checkout copies. S2 is byte-identical with 48/88/0. The lock rejects an alternate-language or duplicate acknowledgment. The combined 33-test run, registry validation and diff checks pass. The baseline Vietnamese lint diagnostics and pending author approval remain as documented in the task decision.
+
+### Correction of tool names
+
+BASELINE: 87d2dc94680ffe57c9d34f583d6b49d0bbdd75a4. The author clarified that ChatGPT and Claude were examples in the supplied disclosure template. The baseline screening logs and original acknowledgment record Google Gemini and OpenAI Codex. PRISMA 8–9 retain workflow and verification limits.
+
+ALLOWED_EDITS: Replace only the EN and VI disclosure paragraphs with the verified tool names and scope. Update the hashes and lint tests to allow those names inside the locked disclosure only.
+
+ALLOWED_SYNC: Rebuild both PDFs and replace their copies, the two acknowledgment sources and SHA256SUMS in ZIP.
+
+LOCKED: Keep all other content, author approval pending, archived screening provenance, S2 48/88/0, PRISMA 9/19 Partial and R0121's 200 B restriction.
+
+Independent B3 verdict: PASS. The screening journal supports the names and roles. Rendering confirms the English disclosure on page 17 and Vietnamese disclosure across pages 17–18. The names appear only in each edition's declaration and its source. The archive retains 135 members with 134 valid hashes. S2 remains byte-identical at 48/88/0, items 9/19 remain Partial, R0121 remains restricted to 200 B and author approval remains pending. All 33 tests pass.
