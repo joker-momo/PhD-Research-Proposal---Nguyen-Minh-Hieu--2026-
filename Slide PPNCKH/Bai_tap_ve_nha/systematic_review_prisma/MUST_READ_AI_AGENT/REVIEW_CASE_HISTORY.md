@@ -1794,3 +1794,16 @@ LOCKED: all locations outside the scope, original reviewer workbooks and attesta
 B3 evidence: Scientific Writing, project-local Humanizer, Academic Research Suite and the PDF skill. The first independent pass flagged R2-1 because the declarations named extraction without naming collection. The recheck passed coverage R2-1–R2-4 and scope independently on manuscript binary diff SHA-256 `d6176b179f88a54c9928c418c3feaa6068f549e8d2bdb9ad4452c8eee6624c15`. Both editions attribute collection and extraction to R1 and screening and risk-of-bias assessment to R2 (PDF physical pp. 3 and 17). Checklist item 8 reports the PDF handoff, and item 9 and S4 distinguish R1 extraction from archived workbook comparisons. The risk-of-bias evidence remains intact.
 
 Retention and release checks: PASS for approved title, byline, affiliations, abstract, section coverage, figures, tables, references, equations and declarations other than the authorized role wording. Both PDFs have 19 pages, with 126 named destinations each. The Conclusion link targets Eq. (3) on physical p. 16 in both. The final ZIP rebuilds produced identical page text, links and raster renderings. All 134 archive checksums and the archive CRC passed. The exact 10 changed payloads were both PDFs, six authorized TeX files, the checklist and S4. Draft hard-gate lint, 22 lint tests and 15 reconciliation tests passed. S2 48/88/0, items 9/19 Partial, R0121 200 B, locked AI declarations and pending final author approval were preserved.
+
+## HK261-R2-ROLE-02 — Name reviewers on first mention
+
+BASELINE: `38e46f41a8b10608424370925a09f46376171cb9`. Author requested explicit reviewer names at first appearance. Related checks: HK-R01 and PRISMA items 8–9.
+
+| ID | Location | Authorized edit and acceptance |
+| --- | --- | --- |
+| R2-N1 | `sections/en/methodology.tex`, §II-C “Screening and eligibility” | Use “Nguyen Minh Hieu (R1)” at the first mention of the lead reviewer and “Nguyen Hoang Dung (R2)” at the PDF handoff. Preserve role and screening wording. |
+| R2-N2 | `sections/vi/methodology.tex`, §II-C “Sàng lọc và đánh giá đủ điều kiện” | Apply the same two name–identifier pairs with Vietnamese prose. Preserve roles and screening wording. |
+
+ALLOWED_SYNC: rebuild both PDFs and replace the corresponding two TeX files and two PDFs in the S1–S4 archive, with its checksum manifest. Audit page locators. LOCKED: all other manuscript source, checklist and S4 text, S2 and 48/88/0, all original evidence, and all confirmed role assignments. The previous local candidate is revised on the same worktree.
+
+B3 independent recheck: PASS coverage R2-N1/R2-N2 and PASS scope on manuscript diff SHA-256 `e9aa5186db0a8e6cebf37e157b651568ec2c872bfe7580b4530c98d22a833fd3`. Both names are visible on English p. 3, R1 on Vietnamese p. 2, and R2 on Vietnamese p. 3. The first-mention paragraph is in §II-C in both. Scope preserves all other prose, claims, declarations and 126 named destination pages per PDF. Both PDFs have 19 pages and match the independent ZIP builds in page text, links and render. ZIP CRC and 134 hashes pass, with four payload replacements and the checksum manifest. Draft lint and 37 tests pass. S2 48/88/0, items 9/19 Partial and R0121 200 B remain intact. Applied Academic Research Suite, Scientific Writing, local Humanizer and PDF verification.
