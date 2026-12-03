@@ -29,7 +29,7 @@ Publisher PDFs are identified by report ID and physical locator. Access to the o
 
 The [English bibliography](references_ieee.bib) retains all 57 citations in their original order. The [metadata audit](reference_metadata_audit.csv) links 56 DOI records to their publishers’ deposits and links R0113 [31] to the journal article page. The archived publisher PDF confirms the issue and pages for R0113. Its article DOI remains unverified.
 
-Six IEEE entries use the early-access year and DOI. Their archived accepted manuscripts and publisher deposits did not establish final issue pagination or the day of publication. The audit distinguishes those records from R0145 [56], which ACM lists as an accepted manuscript available online. The Vietnamese reading copy uses its archived bibliography to preserve reproducibility.
+Six IEEE entries use the early-access year and DOI. Their archived accepted manuscripts and publisher deposits did not establish final issue pagination or the day of publication. The audit distinguishes those records from R0145 [56], which ACM lists as an accepted manuscript available online. Both editions use the same normalized IEEE bibliography and citation numbering.
 
 ## Protocol changes and follow-up
 
@@ -69,7 +69,7 @@ The abstract on p. 1 uses 465 deduplicated title-and-abstract records from [the 
 
 ### Vietnamese edition
 
-The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) are the author’s reading copy from the English revision at `19c52cb`, with the updated abstract, Figure 3 caption, continuity coding in Section II-E, lead-ins to Equations 1–2, and the revised extraction and acknowledgment text translated from earlier approved English revisions. They share the citation numbering, study IDs, quantitative cells, and figure, table, and equation numbering. Figure captions, plot labels, and table text are translated. The PRISMA counts and exclusion categories are shared with the reconciled flow. The [Vietnamese figure source](vi/prisma_flow.tex) reproduces the flow in translation. The five figures occur on physical pages 5, 6, 6, 8, and 16. Tables I–VIII occur on pages 2, 5, 9–10, 12–13, 15, 15, 16, and 16, respectively. Equations 1–3 occur on pages 7, 7, and 14. The Vietnamese Acknowledgment is on page 17. The Vietnamese reading copy predates the addition of Nguyen Hoang Dung to the English byline. The PRISMA checklist links to the English edition.
+The [Vietnamese PDF](main_vi.pdf) and [XeLaTeX source](main_vi.tex) are the author’s reading copy of the English revision at `3e7adc19135d65d4366f8623a0d1d97a762fd824`. The two editions share the four-author byline, study IDs, quantitative entries, citation numbering, and figure, table, and equation numbering. Figure captions, plot labels, and table text are translated. The PRISMA counts and exclusion categories are shared with the reconciled flow. The [Vietnamese figure source](vi/prisma_flow.tex) reproduces the flow in translation. Figures 1–5 appear on physical pp. 5, 6, 7, 8, and 16. Tables I–VIII appear on pp. 1, 5, 9–10, 12–13, 15, 15, 16, and 17, respectively. Equations 1–3 appear on pp. 7, 7, and 16. The Vietnamese Acknowledgment spans pp. 17–18. The PRISMA checklist links to the English edition.
 
 ### R1-approved corrections to Tables III–IV
 

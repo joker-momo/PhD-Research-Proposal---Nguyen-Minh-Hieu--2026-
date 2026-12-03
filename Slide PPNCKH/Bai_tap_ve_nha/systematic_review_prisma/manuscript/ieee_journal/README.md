@@ -2,7 +2,7 @@
 
 Bản định dạng hai cột dùng lớp IEEEtran journal V1.8b và kiểu thư mục IEEEtran 1.14 từ [gói IEEEtran](https://ctan.org/pkg/ieeetran). Nguồn nội dung là bản HK261 tại commit 8105b06. Mẫu dùng cho journal IEEE nói chung.
 
-Hai bản giữ cùng các tài liệu được trích, mã nghiên cứu và số liệu tổng hợp. Bản Anh dùng định dạng danh mục IEEE đã chuẩn hóa.
+Hai bản giữ cùng các tài liệu được trích, mã nghiên cứu và số liệu tổng hợp. Cả hai bản dùng chung danh mục IEEE đã chuẩn hóa.
 
 | Ngôn ngữ | Nguồn LaTeX | PDF |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ main.tex          Điểm vào bản tiếng Anh
 main_vi.tex       Điểm vào bản tiếng Việt
 sections/en/      Nội dung tiếng Anh theo từng mục
 sections/vi/      Nội dung tiếng Việt, tên tệp tương ứng
-references_ieee.bib   Danh mục chuẩn hóa của bản Anh
-references.bib        Danh mục dùng để tái tạo bản Việt lưu trữ
+references_ieee.bib   Danh mục IEEE chuẩn hóa dùng chung
+references.bib        Danh mục của các bản lưu trước đây
 vi/               Nguồn bảng và hình tiếng Việt
 ```
 
@@ -28,7 +28,7 @@ trong cả hai bản. S4 liên kết trực tiếp đến các tệp chứa vị
 
 ### Biên dịch
 
-Biên dịch trong thư mục này với latexmk và BibTeX. Bản Anh dùng pdfLaTeX. Bản Việt dùng XeLaTeX với Times New Roman, Arial và Courier New được cài trên máy. Các nhãn và bảng dịch trong thư mục `vi/` dùng lại mã nghiên cứu, số đếm và vị trí đã kiểm tra. Bản Việt dùng để đọc và được cập nhật theo bản Anh đã duyệt khi tác giả yêu cầu. Nội dung bản dịch theo bản Anh tại `19c52cb`, với tóm tắt dịch theo bản Anh trong cùng gói.
+Biên dịch trong thư mục này với latexmk và BibTeX. Bản Anh dùng pdfLaTeX. Bản Việt dùng XeLaTeX với Times New Roman, Arial và Courier New được cài trên máy. Các nhãn và bảng dịch trong thư mục `vi/` dùng lại mã nghiên cứu, số đếm và vị trí đã kiểm tra. Bản Việt dùng để đọc và được cập nhật theo bản Anh đã duyệt khi tác giả yêu cầu. Bản dịch hiện hành theo bản Anh tại `3e7adc19135d65d4366f8623a0d1d97a762fd824`.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex

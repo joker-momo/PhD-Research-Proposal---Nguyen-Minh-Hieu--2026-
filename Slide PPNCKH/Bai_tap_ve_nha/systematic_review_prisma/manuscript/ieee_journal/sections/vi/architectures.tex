@@ -1,5 +1,7 @@
 \section{Kiến trúc, phân chia và tối ưu}\label{sec:architecture}
 \subsection{Cấu trúc thực thi và mẫu kiến trúc}
+Đường suy luận quyết định các nút truyền dữ liệu trực tiếp, phối hợp qua một đầu mối hay sử dụng thêm một tầng hạ tầng. Lựa chọn này xác định các luồng dữ liệu cần hỗ trợ và nơi diễn ra việc điều phối.
+
 \textbf{Nút ngang hàng trong đàn (\groupcite{topology}{peer}).}
 Trong hệ ngang hàng, đường suy luận chính nằm trong nhóm UAV. Một UAV có thể giao tác vụ cho nút lân cận hoặc gửi tensor kích hoạt tới giai đoạn tiếp theo~\cite{R0010,R0092}. Mỗi giai đoạn cần đủ tài nguyên tính toán và một tuyến có thể truyền dữ liệu đến. Nghiên cứu tensor tham chiếu mô hình hóa lưu lượng mà dữ liệu đó tạo ra trên liên kết~\cite{R0121}.
 
@@ -16,6 +18,8 @@ Các nghiên cứu này dùng một tầng hạ tầng hoặc phối hợp các 
 \end{figure*}
 
 \subsection{Mức hạt phân chia và điều phối}
+Cách phân chia và điều phối quyết định phần được truyền giữa các nút thực thi, từ tensor kích hoạt và ô ảnh đến toàn bộ yêu cầu hoặc trạng thái theo dõi. Mỗi cách đặt ra một quan hệ phụ thuộc riêng khi bố trí công việc.
+
 \textbf{Lớp hoặc giai đoạn tuần tự (\groupcite{unit}{layer}).}
 Tại điểm cắt tuần tự, nguồn thực thi phần đầu và gửi tensor kích hoạt đến thiết bị tiếp theo được giao~\cite{R0010,R0092}. Tuyến nhiều điểm cắt lặp lại bước chuyển này. Với đường ống lý tưởng có các giai đoạn độc lập và hàng chờ luôn có việc, độ trễ kết quả đầu tiên phụ thuộc vào cả tuyến. Khoảng cách ổn định giữa hai kết quả có cận dưới là thời gian của giai đoạn chậm nhất. Cần hồ sơ đo theo giai đoạn và hạch toán liên kết để đánh giá đường ống thực tế.
 
@@ -29,7 +33,9 @@ ASAP chia công việc theo không gian giữa các thiết bị. Bộ phát hi�
 Thiết kế thích nghi thay đổi mô hình, độ chính xác số hoặc biểu diễn được truyền cùng với bố trí. Chính sách biên--đám mây có thể gửi thêm dữ liệu dựa trên độ tin cậy dự đoán~\cite{R0080}. Đối sánh báo cáo độ chính xác cùng độ trễ ở các điều kiện nêu rõ. Hai trung bình mẫu mô tả kết quả quan sát tại thiết lập đó.
 
 \textbf{Điều phối chuyên gia, toàn yêu cầu và trạng thái (\groupcite{unit}{request}).}
-Bộ điều phối có thể phân công yêu cầu suy luận hoặc chuyên gia, hoặc chuyển trạng thái bộ theo dõi~\cite{R0058,R0118,R0292}. Khi điều phối cả yêu cầu, sự phối hợp nằm ở việc phân công giữa các nút. Khi điều phối chuyên gia, nút đích phải chứa hoặc truy cập được chuyên gia. Khi bàn giao bộ theo dõi, trạng thái được chuyển và hiệu năng theo dõi xác định phạm vi đánh giá tính liên tục. Cả hai nghiên cứu lập kế hoạch đáp ứng quy tắc ở cấp yêu cầu vì có đánh giá việc phân công phần việc suy luận xác định được. Wang và Deng mô tả việc lập kế hoạch bằng mô hình ngôn ngữ trên máy chủ và phản hồi thị giác--ngôn ngữ trên thiết bị. Họ so sánh các cấu hình điều phối qua thời gian đáp ứng và tỷ lệ thành công tác vụ ở cấp hệ thống lập kế hoạch (Bảng~2 của bài gốc)~\cite{R0223}. Xiao và cộng sự phân công yêu cầu lập kế hoạch giữa mô hình nhỏ ở biên và mô hình lớn trên đám mây, rồi so sánh các chính sách sử dụng mô hình~\cite{R0145}. Khi bỏ cả hai trong phân tích độ nhạy, còn 9 nghiên cứu điều phối trong 46 nghiên cứu, so với 11 trong 48 ở tập đầy đủ. Số nghiên cứu có mục định lượng được giữ giảm từ 36 xuống 35 và vẫn giữ đủ 52 mục đối sánh (Phụ lục~S3). Khi bỏ hai nghiên cứu được đưa vào sau lượt rà chung, còn 9/46 nghiên cứu điều phối và 96 mục từ 35 nghiên cứu. Khi bỏ cả bốn, còn 7/44 nghiên cứu điều phối và 94 mục từ 34 nghiên cứu. Cả hai phân tích vẫn giữ cùng 17 nghiên cứu phân chia tuần tự (15 mô phỏng hoặc dữ liệu vết, hai bệ thử, không có đánh giá ngoài trời; Phụ lục~S4).
+Bộ điều phối có thể phân công yêu cầu suy luận hoặc chuyên gia, hoặc chuyển trạng thái bộ theo dõi~\cite{R0058,R0118,R0292}. Khi điều phối cả yêu cầu, sự phối hợp nằm ở việc phân công giữa các nút. Khi điều phối chuyên gia, nút đích phải chứa hoặc truy cập được chuyên gia. Khi bàn giao bộ theo dõi, trạng thái được chuyển và hiệu năng theo dõi xác định phạm vi đánh giá tính liên tục. Cả hai nghiên cứu lập kế hoạch đáp ứng quy tắc ở cấp yêu cầu vì có đánh giá việc phân công phần việc suy luận xác định được. Wang và Deng mô tả việc lập kế hoạch bằng mô hình ngôn ngữ trên máy chủ và phản hồi thị giác--ngôn ngữ trên thiết bị. Họ so sánh các cấu hình điều phối qua thời gian đáp ứng và tỷ lệ thành công tác vụ ở cấp hệ thống lập kế hoạch (Bảng~2 của bài gốc)~\cite{R0223}. Xiao và cộng sự phân công yêu cầu lập kế hoạch giữa mô hình nhỏ ở biên và mô hình lớn trên đám mây, rồi so sánh các chính sách sử dụng mô hình~\cite{R0145}.
+
+Bỏ riêng từng nghiên cứu lập kế hoạch còn 10/47 nghiên cứu điều phối, so với 11/48 trong tổng hợp đầy đủ. Khi bỏ Xiao và cộng sự~\cite{R0145}, vẫn còn 94 kết quả định lượng từ 36 nghiên cứu. Khi bỏ Wang và Deng~\cite{R0223}, còn 92 từ 35 nghiên cứu. Bỏ cả hai còn 9/46 nghiên cứu điều phối và 92 kết quả từ 35 nghiên cứu. Cả ba trường hợp đều giữ 48 so sánh cùng điều kiện. Bỏ hai nghiên cứu được đưa vào sau lượt rà chung còn 9/46 nghiên cứu điều phối và 92 kết quả từ 35 nghiên cứu. Bỏ cả bốn còn 7/44 và 90 kết quả từ 34 nghiên cứu. Mọi trường hợp đều giữ cùng 17 nghiên cứu phân chia tuần tự (15 dùng mô phỏng hoặc dấu vết, hai thử trên bàn và không có nghiên cứu ngoài trời). Phụ lục~S4 cung cấp số đếm chi tiết.
 
 \begin{figure*}[!tp]
 \centering
@@ -60,6 +66,8 @@ Với tải $s_e$ tính bằng bit và tốc độ hữu hiệu $R_{ij}$ bằng 
 Các ràng buộc phân công nối đồ thị với vai trò thiết bị. Các giới hạn điển hình gồm bộ nhớ làm việc cực đại, năng lượng, hạn chót, tính khả thi liên kết và khoảng cách giữa phương tiện. Bộ nhớ gồm trọng số và trạng thái trung gian đang hoạt động, với bản sao được tính tại vị trí thực. Tính khả thi về di động giới hạn nơi nút có thể đến. Kỳ vọng trong~\eqref{eq:objective} lấy trung bình chi phí qua các kịch bản. Ràng buộc độ tin cậy riêng có thể đặt xác suất tối thiểu đáp ứng hạn hoặc quy định loại gián đoạn phải chịu được. Ràng buộc cần phù hợp với bối cảnh nghiên cứu. Thử nghiệm tĩnh có thể ấn định $\mathbf{q}$ từ bên ngoài. Đấu giá yêu cầu có thể giữ cố định đồ thị mô hình và chọn $\mathbf{y}$, còn đồng thiết kế điểm cắt và vị trí bay treo thay đổi cả bố trí lẫn hình học~\cite{R0006,R0058}. Với chính sách truyền theo ngưỡng, $\mathbf{x}$ thay đổi tải truyền và phạm vi độ chính xác~\cite{R0080}. Công thức~\ref{eq:objective} diễn đạt chung các bài toán con. Phạm vi chỉ số đo thay đổi theo từng nghiên cứu.
 
 \subsection{Phạm vi tối ưu và phương pháp giải}
+Các phương pháp khác nhau ở những quyết định được tối ưu và tài nguyên được giữ cố định. So sánh chi phí trực tuyến còn phụ thuộc vào các bước được tính thời gian trong mỗi nghiên cứu.
+
 \textbf{Tối ưu toán học (\groupcite{optimizer}{math}).}
 Mô hình đồ thị và tài nguyên xác định bài toán con cho tối ưu toán học. Bài toán vị trí bay treo trong thiết kế lai điểm cắt--bay treo và bài toán bố trí mô hình ngôn ngữ dùng biến và ràng buộc khả thi khác nhau~\cite{R0006,R0074}. Bảo đảm và chi phí của bộ giải áp dụng cho bài toán con và điều kiện thử tương ứng.
 
