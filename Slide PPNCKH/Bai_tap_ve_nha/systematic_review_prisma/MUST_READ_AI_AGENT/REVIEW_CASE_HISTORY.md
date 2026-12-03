@@ -1606,3 +1606,32 @@ ALLOWED_SYNC: English PDF, affected checklist and S4 notes and locators, and the
 - **Coverage and scope: PASS / PASS.** Independent reviewer editorial_scope_check confirmed the complete candidate. The abstract was refined to distinguish separate ratings from reconciliation, then the final candidate passed both checks again. All 57 references and 61 external URI targets remain. Numbered figure, table and equation page destinations remain.
 - **Build and retention: PASS.** IEEE source comparison, PDF inspection and baseline checks confirm the approved content outside the edited passages. The isolated ZIP build matches all 19 page texts and rasters and 126 destinations. The ZIP keeps 135 members with 134 verified digests. Seven PRISMA reconciliation tests passed. S2 remains byte-identical at 48/88/0. ZIP SHA-256: 1a27a455462a4d22f9aeaf757409e55b051665b2c28e5bb044cbef2ae1c5081f.
 - **Workflow.** Academic Research Suite, Scientific Writing, Humanizer and PDF were used. Reused the IEEE LaTeX workflow, ZIP checksum manifest and PRISMA reconciliation tests. Verified 2026-12-03T09:18:56+07:00 for local author review.
+
+### HK261-IEEE-REPORT-ID — Study identifiers in English manuscript prose
+
+BASELINE: `32ed80f1edfd89168c591ff3f57afbcd99c4c2e6`. Local linter reported 11 REPORT_ID occurrences. The author authorized these replacements and an isolated worktree that preserves all six local files on main. Relevant PRISMA items are 8, 9, 16b, 23b and 27. The edit preserves the decisions and their evidentiary basis. Regression references include HK-R04 and HK-R05.
+
+ALLOWED_EDITS:
+
+| ID | English source and paragraph | Replacement and acceptance |
+| --- | --- | --- |
+| ID-01 | methodology.tex:21, joint review | Name Caruso et al. for R0028 and keep E3. |
+| ID-02 | methodology.tex:21, joint review | Name the IDEA demo for R0081 and keep E7. |
+| ID-03 | methodology.tex:21, joint review | Name E2AR for R0157 and retain its inclusion. |
+| ID-04 | methodology.tex:21, joint review | Name Hemasri and Reddy for R0113 and retain their study's inclusion. |
+| ID-05 | methodology.tex:28, original-PDF verification | Name E2AR for R0157 and retain the scope and date of verification. |
+| ID-06 | methodology.tex:28, original-PDF verification | Name Hemasri and Reddy for R0113 and retain the same scope and date. |
+| ID-07 | study-selection.tex:7, review results | Name Caruso et al. for R0028 and keep E3 and the table reference. |
+| ID-08 | study-selection.tex:7, review results | Name the IDEA demo for R0081 and keep E7 and the table reference. |
+| ID-09 | study-selection.tex:7, fourth exclusion-code change | Identify R0238 by its dynamic knowledge graph topic and keep E2 to E3 and the S4 locator. |
+| ID-10 | discussion.tex:39, search limitations | Identify R0170 by its UAV-assisted disaster rescue data-sharing topic and keep IEEE E3, arXiv v1 E7 and the S4 locator. |
+| ID-11 | declarations.tex:6, data availability | Identify R0308 by its MobiSys UAV-tracking study title keywords and keep the CC BY 4.0 statement and S4 eligibility locator. |
+
+ALLOWED_SYNC: Rebuild the English PDF and update the four existing English TeX copies, the English PDF copy and their hashes in ZIP S1–S4. Record verification in the review history and automation decision log.
+
+LOCKED: All other manuscript content, figures, tables, bibliography, citations, links, approved disclosures, Vietnamese reading copy, checklist and S4, other archive payloads, original evidence, S2 and ledger bytes, 48/88/0, items 9 and 19 Partial, R0121-Q01 as the only retained R0121 result at 200 B, and the six local files on main. The audit table retains its report keys for traceability.
+
+- **Local verification: PASS.** The final IEEE English draft reports zero REPORT_ID findings and zero lint errors. The pending author approval remains a draft note. The English LaTeX build and the isolated ZIP build produce identical page text and matching link targets. Both have 19 pages. Relative to the baseline, text reflows only on pp. 3, 4, 16 and 17. All 126 named destination pages and 572 link annotation targets are retained. All 134 ZIP payload hashes verify. Only the English PDF, its four edited source files and SHA256SUMS differ inside the 135-member archive. Ten lint fixtures and seven PRISMA tests pass. S2 and the count ledger remain byte-identical at 48/88/0. Checklist items 9 and 19 remain Partial. The RQ5 ledger retains only R0121-Q01 at 200 B. The six local main files match their before-edit hashes. Rendered pp. 3, 4, 16 and 17 were inspected. Scientific Writing, the project Humanizer and the PDF skill guided this limited editorial change.
+- SHA-256 `main.pdf`: `73a0ee7856072b588296a85fbacde11727ea73165ccc4a6fb9c333620efdfc52`.
+- SHA-256 `HK261_IEEE_S1-S4.zip`: `641250d694986d5210ab0705ec9f7dc561252b3847421e84c870990e322eb489`.
+- **Independent coverage and scope: PASS / PASS.** Read-only reviewer `report_id_scope` verified ID-01–ID-11 against S2/S4 and inspected the full candidate. The PDF link targets and named destination pages match the baseline. The ZIP contains only the six declared payload changes. No findings. The isolated archive rebuild also matches all 19 rendered pages at 72 dpi.
