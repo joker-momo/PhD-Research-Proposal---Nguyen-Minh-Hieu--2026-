@@ -1590,3 +1590,19 @@ LOCKED: The authoritative English manuscript, its approved PDF bytes in Git and 
 - **PDF build and navigation: PASS.** Both builds have 19 physical pages, 126 named destinations per edition, 57 linked citation destinations and aligned numbering for five figures, eight tables and three equations. The English build matches the integrated PDF in text, page rasters and destination mapping. The Vietnamese rebuild from the ZIP matches the Vietnamese deliverable on those same checks. S4 records the Vietnamese page locations. XeLaTeX used fallback font shapes for class defaults and bibliography small caps without missing glyphs or overfull boxes.
 - **Preservation and archive: PASS.** The 135-member ZIP passed 134 SHA-256 checks. Only 20 authorized entries changed, including its checksum manifest. The English PDF, checklist, RQ5 and risk-of-bias datasets, and S2 match the baseline byte for byte. Seven PRISMA tests passed. All 136 assessed reports reconcile to 48 included, 88 excluded and zero awaiting. ZIP SHA-256 34e0bfe329412cb395a4c6665459368b954ffd981cb9eeaddf20584aa4c3c20d.
 - **Skills and workflow.** Academic Research Suite, Scientific Writing and PDF guided translation fidelity and PDF verification. The existing IEEE build, archive manifest and PRISMA tests were reused. The candidate is for local author review.
+
+### HK261-IEEE-EDITORIAL — Abstract, reviewer wording and continuity counts
+
+BASELINE: 1a0d46d046b9031ffa49f8350f90a7b03d31b080. The author approved four editorial changes and authorized an isolated worktree that preserves the two pre-existing local changes on main. PRISMA 2, 8, 9, 18, 19, 20a and 23c.
+
+ALLOWED_EDITS:
+- ED-01 | EN abstract.tex | Abstract | compress to fewer than 250 words, retain PRISMA reporting and the main evidence, and avoid internal reviewer labels | 247 words from the compiled PDF on p. 1.
+- ED-02 | EN methodology.tex, study-selection.tex and discussion.tex | Sections II-C, II-D, III-A and VI-D | state reviewer actions directly and retain their documentary qualifications | pp. 3–4 and 16–17 preserve the R2-only PDF restriction, first-comparison provenance, metadata limit and field-level extraction limit.
+- ED-03 | EN evaluation.tex | Section V-C | explain the Figure 4(d) and RoB totals | 27 and 26 overlap in 23 reports, with seven non-overlapping IDs in S4.
+- ED-04 | EN methodology.tex and evaluation.tex | Sections II-D and V-C | replace the two prose uses of R0121 with the authors and existing citation | pp. 3 and 11 use Kasianchuk and Lastivka [4]; 200 B and 22.5% versus 32.0% retained.
+
+ALLOWED_SYNC: English PDF, affected checklist and S4 notes and locators, and their exact ZIP payload. LOCKED: S2 and count ledger, 48/88/0, items 9 and 19 Partial, original reviewer forms, study and result ratings, 94 active results, 200 B-only R0121, bibliography, tables, figures, declarations, and Vietnamese reading copy.
+
+- **Coverage and scope: PASS / PASS.** Independent reviewer editorial_scope_check confirmed the complete candidate. The abstract was refined to distinguish separate ratings from reconciliation, then the final candidate passed both checks again. All 57 references and 61 external URI targets remain. Numbered figure, table and equation page destinations remain.
+- **Build and retention: PASS.** IEEE source comparison, PDF inspection and baseline checks confirm the approved content outside the edited passages. The isolated ZIP build matches all 19 page texts and rasters and 126 destinations. The ZIP keeps 135 members with 134 verified digests. Seven PRISMA reconciliation tests passed. S2 remains byte-identical at 48/88/0. ZIP SHA-256: 1a27a455462a4d22f9aeaf757409e55b051665b2c28e5bb044cbef2ae1c5081f.
+- **Workflow.** Academic Research Suite, Scientific Writing, Humanizer and PDF were used. Reused the IEEE LaTeX workflow, ZIP checksum manifest and PRISMA reconciliation tests. Verified 2026-12-03T09:18:56+07:00 for local author review.
