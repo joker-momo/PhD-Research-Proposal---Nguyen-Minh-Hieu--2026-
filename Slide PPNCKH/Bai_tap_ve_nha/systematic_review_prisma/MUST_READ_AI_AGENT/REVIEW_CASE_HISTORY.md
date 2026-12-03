@@ -1839,3 +1839,17 @@ BASELINE: `a7b863cf07a2165fcad3e58a4a9d45a75f2c7252`. The author approved the ta
 ALLOWED_SYNC: rebuild both PDFs and update the eight affected ZIP payloads and the checksum manifest, with exact inventory preservation. LOCKED: all other manuscript text, figures, tables, equations, references, declarations and approval status, original evidence, S2 and 48/88/0, items 9/19 Partial and the R0121 200 B restriction.
 
 B3 independent review: PASS for scope and all four requirements on deliverable diff SHA-256 `d92014b4cc55f769cb684c6a8b7d8d4d8475b7f6767d4edd7f3e08d476c8bd61`. Both 19-page PDFs show the edits on pp. 1–2 and retain all 126 named page destinations. Rebuilds from ZIP match every page in text, rendering and links. ZIP CRC and 134 SHA-256 checks pass and all 126 unrelated payloads are byte-identical. Draft lint and 42 tests pass. English Abstract has 242 words. Both declarations, S2 and the PRISMA ledger are byte-identical. The five protected files on main match their pre-task digests. Applied Academic Research Suite, Scientific Writing, the project-local Humanizer and PDF verification.
+
+## HK261-PRISMA25-01 — Close institutional support reporting
+
+BASELINE: `3cf0b93196ef375f9ba49bd38c2349d5bf50b6a4`. On 4 December 2026, the author confirmed that HCMUT and VNU-HCM provided no specific support, had no role in the review, and were acknowledged as a general courtesy.
+
+| ID | Location | Authorized change and acceptance |
+| --- | --- | --- |
+| P25-1 | English and Vietnamese Acknowledgment | Thank both institutions without attributing support. Keep the Use of Generative AI paragraph verbatim. |
+| P25-2 | Main checklist item 25 and S4 Human verification coverage | Record that the review received no specific financial or non-financial support and neither institution had a role. Mark item 25 Reported. |
+| P25-3 | English and Vietnamese PDFs and ZIP | Rebuild both PDFs and update the six affected payloads and the ZIP checksum manifest. Preserve all other payloads and the archive inventory. |
+
+LOCKED: funding declaration, pending final-author approval, AI disclosure, all other prose, S2 and 48/88/0, items 9 and 19 Partial, and the R0121 200 B restriction. The five local files on main are outside this task.
+
+B3 independent review: PASS for P25-1 through P25-3 on deliverable diff SHA-256 `0c54c5f1e66e1b14256888949365734f28d9434d6671acf00158c7d7e71f8993`. Both PDFs have 19 pages and show the acknowledgment on p. 17. The English page 17 and Vietnamese pages 17–18 were inspected. Link destinations and order are unchanged. The 135 ZIP entries pass CRC and all 134 payload hashes match. Exactly six content payloads changed. Rebuilds from ZIP match every page in text, rendering and links. Draft lint and 42 tests pass. S2 and the decision ledger are byte-identical. Applied Academic Research Suite, Scientific Writing, the project-local Humanizer and PDF verification.
