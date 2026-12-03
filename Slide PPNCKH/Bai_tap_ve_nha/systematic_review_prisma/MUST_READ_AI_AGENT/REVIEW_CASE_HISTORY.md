@@ -1775,3 +1775,22 @@ Nền Git `8153366b2ce5bedb5b18bc4c93e64d9fe4e4506d`. Theo yêu cầu tác giả
 Phạm vi đồng bộ gồm PDF Anh, hai tệp bản Anh tương ứng trong ZIP và bảng mã băm. Giữ nguyên nguồn và PDF Việt, các vị trí ngoài §VII, checklist, lời khai AI và S2 48/88/0.
 
 **B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `81753aa94f93969f21bb0b4f8954c37102aab177c90f5d9c97556f86757cd8b9`. PDF Anh 19 trang, chỉ trang 17 thay đổi. Liên kết Công thức (3) từ trang 17 dẫn đến trang 16. Bản dựng từ ZIP khớp văn bản, ảnh render và đích liên kết. ZIP đạt CRC và 134/134 mã băm, lint 0 lỗi, 37/37 kiểm thử đạt. Bản Việt và năm tệp cục bộ trên main giữ nguyên.
+
+## HK261-R2-ROLE-01 — Correct attribution of screening and data extraction
+
+BASELINE: `7ee907f02e90dc9ab55411dec7b3be0cf5fd5c5c`. Author correction in the current task and explicit replies on data collection and risk-of-bias assessment. PRISMA items 8 and 9. Items 11, 18 and 20a are retained as checked controls.
+
+| ID | Location and anchor | Authorized change and acceptance |
+| --- | --- | --- |
+| R2-1 | `sections/en/declarations.tex` and `sections/vi/declarations.tex`, author contributions | Attribute data collection and extraction to Nguyen Minh Hieu, and remove it from Nguyen Hoang Dung's contribution. Retain Nguyen Hoang Dung's screening and confirmed risk-of-bias contribution. Preserve the remaining declarations, including pending approval. |
+| R2-2 | Both `methodology.tex` files, screening and eligibility, data collection and archived source checks; first sentence of the extraction criteria paragraph | R1 supplied PDFs to R2, who screened them. R1 collected and extracted data from the 48 included reports. Preserve archival checks, noncontact with study authors, extraction rules and final screening decisions. |
+| R2-3 | Both `discussion.tex` files, limitations paragraph opening with the archived screening record | State that extraction was performed once by R1 and keep the archive limits and the distinct risk-of-bias assessment. |
+| R2-4 | `prisma_2020_checklist.md`, items 8 and 9; `supplement_s4.md`, human verification, extraction workbook comparison, claim map and screening-form history | State the confirmed roles, including PDF handoff, retain workbook paths, counts and historical evidence, and replace superseded attribution. Keep items 9 and 19 Partial. |
+
+ALLOWED_SYNC: build both tracked PDFs and synchronize corresponding source, PDFs, checklist and S4 in `HK261_IEEE_S1-S4.zip` with its checksum manifest. Update verified pagination locators if required.
+
+LOCKED: all locations outside the scope, original reviewer workbooks and attestations, S2 and 48/88/0, risk-of-bias dataset and judgments, 200 B restriction for R0121, results and their underlying data, titles, authors and affiliations, abstract, conclusion, tables, figures, equations, references, acknowledgments, locked AI declarations, and all other S1–S4 content. Primary checkout and other worktree untouched.
+
+B3 evidence: Scientific Writing, project-local Humanizer, Academic Research Suite and the PDF skill. The first independent pass flagged R2-1 because the declarations named extraction without naming collection. The recheck passed coverage R2-1–R2-4 and scope independently on manuscript binary diff SHA-256 `d6176b179f88a54c9928c418c3feaa6068f549e8d2bdb9ad4452c8eee6624c15`. Both editions attribute collection and extraction to R1 and screening and risk-of-bias assessment to R2 (PDF physical pp. 3 and 17). Checklist item 8 reports the PDF handoff, and item 9 and S4 distinguish R1 extraction from archived workbook comparisons. The risk-of-bias evidence remains intact.
+
+Retention and release checks: PASS for approved title, byline, affiliations, abstract, section coverage, figures, tables, references, equations and declarations other than the authorized role wording. Both PDFs have 19 pages, with 126 named destinations each. The Conclusion link targets Eq. (3) on physical p. 16 in both. The final ZIP rebuilds produced identical page text, links and raster renderings. All 134 archive checksums and the archive CRC passed. The exact 10 changed payloads were both PDFs, six authorized TeX files, the checklist and S4. Draft hard-gate lint, 22 lint tests and 15 reconciliation tests passed. S2 48/88/0, items 9/19 Partial, R0121 200 B, locked AI declarations and pending final author approval were preserved.
