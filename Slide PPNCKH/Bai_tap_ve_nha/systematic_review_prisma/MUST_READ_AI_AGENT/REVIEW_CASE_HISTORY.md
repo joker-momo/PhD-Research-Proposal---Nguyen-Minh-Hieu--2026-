@@ -1388,3 +1388,185 @@ LOCKED: Author approval, R1's 34 checks, 887 source checks, original forms, S2 a
 - **Kiểm căn cứ và giữ nội dung.** Scientific Writing giữ quy kết của R1 về 136 quyết định, tách 887 mục đối soát khỏi trích xuất độc lập và phân biệt xác nhận trực tiếp 34 dòng ngày 30/11 với lượt đối soát ghi ở A14 ngày 01/12. Humanizer dự án làm gọn các câu ở §II-C, §II-D và tr. 17. Chi tiết A14 và tình trạng chưa ký nằm ở S4, checklist mục 9 vẫn Partial. Tr. 14 giữ nguyên năm mục RQ5 chưa dùng và trích dẫn [31]. Giữ xác nhận bản thảo của toàn bộ tác giả, điều kiện tiếp cận, và nội dung khoa học.
 - **PDF và ZIP — PASS.** PDF Anh 18 trang, thay nội dung tr. 3, 14, 17 và dàn lại tr. 4. Bản dựng từ ZIP khớp lớp chữ và hình kết xuất của 18 trang. Cả 57 nhãn tài liệu tham khảo khớp đích; thay đổi liên kết duy nhất là email lặp trong thân bài. ZIP giữ 133 thành viên và đạt 132 SHA-256. S2, phiếu gốc, bản Việt và mốc 48/88/0 giữ nguyên. Bảy kiểm thử PRISMA đạt.
 - **Rà độc lập — PASS yêu cầu và PASS phạm vi.** Ghi nhận lúc `2026-12-02T23:07:17+07:00` từ `copyedit_independent` trên diff IEEE SHA-256 `cb5e071888b88cec5ddd9e51fe6a31c20ae7c9c3673dc9ca4a32f1922a2435c9`. Kiểm đủ E1–E5, trang PDF thay đổi, 57 đích trích dẫn và bảy tệp nội dung cập nhật trong ZIP. Đã dọn hai tệp phát sinh do LaTeX trước khi chốt lượt rà.
+
+## HK261-PRISMA-689 — Author confirmations and outstanding source records
+
+```text
+BASELINE: 774d54c2f02cfcfe8cfa28b8f3c82da86ad94975; author instructions and answers in the HK261 chat on 2 December 2026; PRISMA 6, 8 and 9.
+ALLOWED_EDITS:
+- P6 | EN methodology.tex, Section II-B; checklist item 6; S4 chronology and published-version follow-up | record the targeted DistInference backward check on 30 November 2026 as confirmed by R1; distinguish the four database searches on 26 November and the published-version follow-up on 2 December.
+- P8 | checklist item 8; S4 archived-form agreement | record R1's confirmation that both screening forms were saved before each reviewer saw the other's decisions. Retain verification limits pending exact files and save times and preserve the archived agreement result and its basis.
+- P9 | EN methodology.tex, Section II-D; EN discussion.tex, Section VI-D; checklist item 9; S4 Human verification coverage | record R1's confirmation of independent extraction across all 48 included reports and no contact with study authors. Keep field coverage and discrepancy resolution open, and preserve item 9 Partial and the distinct source-check evidence.
+ALLOWED_SYNC: English main.pdf; ZIP matching payloads and checksums; review history and automation decision.
+LOCKED: Four database searches and S1, S2 and 48/88/0, DistInference and R0170 decisions, archived agreement values, original forms, 887 source checks and 34 original-PDF checks, scientific values, figures and tables, citations, approval and Vietnamese edition.
+```
+
+- **Xác nhận và phạm vi còn mở.** R1 xác nhận trong chat ngày 02/12/2026 rằng lượt dò ngược DistInference diễn ra ngày 30/11/2026, hai phiếu sàng lọc đã được lưu trước khi hai người xem quyết định của nhau, cả 48 báo cáo đều được hai người trích xuất độc lập, và họ không liên hệ tác giả nghiên cứu gốc. R1 sẽ cung cấp hai tệp hoặc đường dẫn, mốc lưu, phạm vi trường trích xuất và cách xử lý chênh lệch. Giữ mục 8–9 ở Partial và giữ phép so sánh phiếu lưu trữ hiện hành. Tệp ngoài repo mang tên `HK261_R2_truoc_doi_chieu_2026-11-30.xlsx` là phiếu tái rà theo tiêu đề và biên bản kèm tệp, nên không dùng làm chứng cứ bản khóa của R2.
+- **Kiểm PDF và gói.** Scientific Writing và Humanizer giữ quy kết và giới hạn theo nguồn. PDF Anh vẫn 18 trang, thay tr. 2, 3, 4 và 16. Giữ 125 đích theo trang và 566 hành động liên kết. Bản dựng độc lập từ ZIP khớp lớp chữ và ảnh 18 trang, có metadata bản dựng khác. ZIP giữ 133 thành viên, 132 SHA-256 đạt và chỉ đồng bộ năm tệp nội dung. Các thành phần S2 bằng từng byte so với main và PRISMA giữ 48/88/0. Bảy kiểm thử đạt. Các dòng checklist khác và phần Abstract giữ nguyên.
+
+- **Rà độc lập bản nháp trước khi rút gọn khai báo.** `prisma_689_independent` xác nhận PASS về phạm vi và các nội dung đã có căn cứ trên diff IEEE SHA-256 `2d8d4eff61bca944ec8338a1e0543bda5ced0a67338ec54069f4943a7e5a8958`. Việc chốt mục 8 và 9 vẫn chờ hồ sơ và thông tin của R1.
+
+## HK261-PRISMA-689 — Shorten the generative AI disclosure
+
+```text
+BASELINE: 774d54c2f02cfcfe8cfa28b8f3c82da86ad94975 plus the pending PRISMA 6/8/9 draft above, IEEE diff SHA-256 2d8d4eff61bca944ec8338a1e0543bda5ced0a67338ec54069f4943a7e5a8958.
+ALLOWED_EDITS: English sections/en/acknowledgment.tex, Use of Generative AI only. Condense into one paragraph with the documented tool names and roles, reviewer decisions and uncertainty. Preserve detailed evidence and correct affected cross-references in S4. Synchronize main.pdf and ZIP payload and checksums.
+LOCKED: S1, S2, 48/88/0, original forms, 887 source checks and 34 R1 checks, A14 date and sign-off status, scientific values, figures, tables, numbered citations, author approval and Vietnamese edition.
+```
+
+- **Căn cứ.** Scientific Writing và Humanizer giữ Google Gemini và OpenAI Codex theo hồ sơ HK261, quy kết quyết định điều kiện đưa vào cho người rà và giữ giới hạn về ảnh hưởng của gợi ý. S4 giữ xuất xứ và việc xác nhận hai bộ 887 mục, giới hạn của lượt RQ5 cũ, lượt R1 kiểm 34 dòng và lượt đối soát riêng ghi ở A14.
+- **PDF và ZIP.** Khai báo nằm ở tr. 17. PDF vẫn 18 trang. Bản dựng từ ZIP khớp lớp chữ, ảnh và liên kết trên cả 18 trang. Cả 57 đích trích dẫn khớp nhãn, tài liệu [22] ở tr. 18. ZIP giữ 133 thành viên và 132 checksum SHA-256 hợp lệ. S2 giữ nguyên từng byte và số 48/88/0, bảy kiểm thử PRISMA đạt.
+- **Rà độc lập.** `short_disclosure_check` phát hiện ở lượt đầu hai vai trò chưa được phân biệt và dẫn chiếu từ S4 đến Acknowledgment còn cũ. Sau khi sửa, lượt rà lại ghi **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `a421f755d914e8916648e7056a08b2616b542f1ff5819bffcfcb074efa7e6c57`. Mục 8 và 9 vẫn chờ hai phiếu, mốc lưu, các trường trích xuất chung và quy trình xử lý khác biệt. Chỉ ghi nhật ký sau lượt rà cuối.
+
+## HK261-PRISMA-689 — Restore pending final manuscript approval
+
+- Tác giả đính chính trạng thái duyệt bản cuối trong chat HK261. Khôi phục nguyên văn câu trước commit `9764219` trong Author Contributions: “Approval of the final manuscript by all authors awaits confirmation.” Scientific Writing và Humanizer giữ nguyên các vai trò tác giả, đoạn khai báo AI và phần còn lại của bản nháp.
+- Phạm vi lần này gồm một câu trong LaTeX Anh, PDF, hai tệp tương ứng trong ZIP và SHA256SUMS. Phần nội dung bản nháp trước đó tương ứng diff IEEE `a421f755d914e8916648e7056a08b2616b542f1ff5819bffcfcb074efa7e6c57`.
+- PDF vẫn 18 trang và chỉ thay ảnh kết xuất trang 17. Bản dựng từ ZIP khớp lớp chữ, ảnh và liên kết. Cả 57 đích trích dẫn khớp nhãn, 132 checksum hợp lệ, bảy kiểm thử PRISMA đạt và S2 giữ nguyên 48/88/0.
+- Rà độc lập `approval_pending_check` trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `856961745534286b400b664d325a6898e228fe89265430f97943e160d0c936ad`. Kiểm câu trên trang 17, phần khai báo AI, ZIP và S2. Ghi nhật ký sau lượt rà.
+
+## HK261-PRISMA-689 — Expanded checklist reporting for quantitative results, limitations, implications and access
+
+- **Phạm vi.** Tiếp tục bản nháp IEEE đang chờ mục 8–9. Diff IEEE trước lượt này SHA-256 `856961745534286b400b664d325a6898e228fe89265430f97943e160d0c936ad`. Academic Research Suite, Scientific Writing và Humanizer áp dụng cho Abstract, phương pháp và kết quả RQ5, thảo luận, Data Availability, checklist và S4. Chỉ đồng bộ kết xuất, gói ZIP và các vị trí trang bị ảnh hưởng. Giữ nguyên S2, dữ liệu RQ5, nội dung bảng hình, bản Việt, câu chờ xác nhận duyệt bản cuối và khai báo AI.
+- **Căn cứ.** [PRISMA 2020 expanded checklist](https://www.prisma-statement.org/s/PRISMA_2020_expanded_checklist-yc78.pdf), sổ kết quả RQ5 và danh mục ZIP. Mục 12 nêu thước đo theo nguồn. Mục 19 ghi giới hạn của 98 kết quả từ 36 nghiên cứu. Mục 20 ghi phạm vi các tổng hợp mô tả và độ nhạy, đồng thời nêu giới hạn của đánh giá sai lệch. Các mục 11/18, 14/21 và 15/22 vẫn báo chưa thực hiện đánh giá chính thức. Thêm hàm ý chính sách về yêu cầu bằng chứng thử nghiệm phục hồi và bảng tình trạng truy cập tài liệu theo năm nhóm ở S4. Các biểu mẫu trích xuất độc lập nằm ngoài ZIP; việc tiếp cận và phiên bản chính xác chưa được xác nhận. Sửa vị trí Bảng VIII sang tr. 17 trong checklist và S4.
+- **Kiểm tra.** PDF Anh 18 trang, bản dựng từ ZIP khớp lớp chữ, hình và liên kết, 57 đích thư mục khớp nhãn. ZIP có 133 thành viên và 132 SHA-256 hợp lệ. S2 giữ nguyên từng byte ở 48/88/0. Bảy kiểm thử PRISMA đạt.
+- **Rà độc lập.** `expanded_prisma_independent` trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `b4fdedc237d7cdaaa8662076f35ff3e64377dc3c9326c5d8d0b0ef6a267f7c31`. Mục 19 và 20 vẫn Partial. Mục 8 và 9 vẫn chờ hồ sơ đã nêu. Chỉ ghi nhật ký sau lượt rà.
+
+## HK261-PRISMA-689 — Per-report outcome gaps for items 19 and 20
+
+- **Phạm vi.** Tiếp tục bản nháp chưa commit, đối chiếu kết cục cấp nghiên cứu và nguồn đóng góp cho tổng hợp theo checklist mở rộng. Chỉ sửa S3, S4, checklist mục 19–20, các bản sao tương ứng trong ZIP và nhật ký. Giữ nguyên PDF Anh và Việt, các nguồn dữ liệu và quy tắc RQ5, các phân tích độ nhạy, S2 và 48/88/0.
+- **Nguồn và cách rà.** Dùng Academic Research Suite, Scientific Writing, PDF và Uncertainty and Units. So khớp SHA-256 của 48 PDF, mở các trang kết quả theo sổ độ phủ bằng pypdfium2 5.13.0, kiểm chữ chọn được và ảnh trang cho các khối ưu tiên. S3 ghép sổ độ phủ và sổ kết cục theo mã báo cáo, chỉ rõ kết cục đã giữ, khoảng trống và vị trí gốc. Sửa mô tả cũ thành 52 so sánh cùng điều kiện, 46 kết quả mô tả, 9 treo, 3 tham chiếu chéo và 2 giá trị tham chiếu ngoài.
+- **Quyết định.** S4 ghi 7 khối kết cục có thể bổ sung ở 6 báo cáo, các điều kiện cần giữ, 9 mục treo và trường hợp cần bảng số liệu hoặc dữ liệu gốc. Mục 19–20 vẫn Partial vì độ phủ và độ chính xác chưa đủ cho mọi kết cục, và chưa có đánh giá sai lệch chính thức. Kết quả ứng viên cần xác nhận trực tiếp của tác giả trước khi đưa vào tổng hợp. Mốc 98 kết quả từ 36 nghiên cứu giữ nguyên.
+- **Kiểm tra gói.** ZIP giữ 133 thành viên, 132 SHA-256 hợp lệ, chỉ thay ba tài liệu Markdown và manifest. Các nguồn S2, RQ5 đối chiếu với main khớp từng byte. Bản PDF trong ZIP khớp bản hiện hành. Bảy kiểm thử PRISMA đạt.
+- **Rà độc lập.** `prisma_19_20_source_check` phát hiện một đoạn lặp trong mục 19 và đề xuất làm rõ câu về độ chính xác. Đã sửa và kiểm lại. Lượt cuối trả **PASS yêu cầu và PASS phạm vi** trên diff IEEE và S3 SHA-256 `e535f72fbac5b5b062c8314cb0458d9be28dd07536772753304ae9de215ef838`. Chỉ ghi nhật ký sau lượt rà.
+
+## HK261-PRISMA-689 — Align checklist items 8, 9, 10 and 13 with archived evidence
+
+- **Phạm vi.** Tiếp tục bản nháp chưa commit. Academic Research Suite và Scientific Writing chỉ áp dụng cho bốn dòng checklist và các đoạn S4 tương ứng. Bản trước lượt sửa có diff IEEE và S3 SHA-256 `e535f72fbac5b5b062c8314cb0458d9be28dd07536772753304ae9de215ef838`. Giữ nguyên PDF, LaTeX, S2, S3 và sổ kết quả RQ5 trong lượt này.
+- **Căn cứ.** Mục 8 dẫn §II-C và bảng quy trình S4, vẫn cần đúng hai phiên bản phiếu trước đối chiếu và mốc lưu. Mục 9 giữ xác nhận 244 dòng đã kiểm đối với PDF gốc, gồm 97 dòng RQ5 trong phiếu cũ. Sổ hiện hành giữ 96 mã cũ, treo R0090-Q05 và thêm R0157-Q01, R0157-Q02, thành 98 kết quả. Phạm vi trường hai người cùng trích xuất và cách xử lý khác biệt vẫn chờ tài liệu. Mục 10 và 13 dẫn quy tắc RQ5 và S4 về chọn kết quả, thông tin thiếu, đơn vị, độ bất định và so sánh mô tả. Giữ cả bốn mục ở Partial.
+- **Kiểm tra.** ZIP giữ 133 thành viên và đạt 132 SHA-256. Hai bản Markdown khớp nguồn, PDF khớp từng byte với bản trước lượt sửa, S2 giữ 48/88/0 và bảy kiểm thử PRISMA đạt.
+- **Rà độc lập.** `prisma_19_20_source_check` trả **PASS yêu cầu và PASS phạm vi** trên diff IEEE và S3 SHA-256 `935a34db4e38c3f0dc5455914b6471fd485d4f0700d770fafa7b04002c54eff6`, gồm đối chiếu tập mã RQ5 và nội dung từng thành viên ZIP.
+
+## HK261-PRISMA-689 — Identify the R2 screening recheck and the paired extraction workbooks
+
+- **Phạm vi.** Academic Research Suite và Scientific Writing áp dụng cho checklist mục 8–9 và các đoạn S4 liên quan. Chỉ đồng bộ hai bản Markdown và manifest trong ZIP. Giữ nguyên PDF, LaTeX, phiếu gốc, số liệu phân tích và S2 48/88/0.
+- **Mục 8.** Ô A2 và ghi chú quy trình nhận diện bản 30/11 lưu lúc 19:31:27 (UTC+7) là lượt Codex tái rà 136 hồ sơ sau khi đã xem phiếu R2 cũ. Phiếu R2 do tác giả chỉ định mang nhãn sau đối chiếu. Thống kê 110/136 và κ 0,613 mô tả hai phiếu lưu trữ. Mục 8 vẫn Partial do chưa xác minh cặp phiên bản trước đối chiếu, mốc lưu và mốc hai người lần đầu thấy quyết định của nhau.
+- **Mục 9.** Hai phiếu trích xuất có mã SHA-256 đúng với bảng đối chiếu. Ghép 1.152 khóa trên đúng 48 mã S2, gồm 384 phân loại, 288 RQ5 và 480 D01–D10. R2 có 357 mục D01–D10 chưa đánh giá. Hồ sơ ghép ghi R2 đã xem tài liệu và kết quả trước khi điền và chưa nêu cụ thể nội dung. Mục 9 vẫn Partial vì chưa xác minh phiên bản nộp, phạm vi trích xuất độc lập và quy trình xử lý toàn bộ chênh lệch.
+- **Kiểm tra và rà độc lập.** `prisma_19_20_source_check` trả **PASS yêu cầu và PASS phạm vi** trên diff IEEE và S3 SHA-256 `7677de6a2ce8c5e9a3c224d2d4ba724544e78f04e2d66336d14ca107edc948c0`. ZIP giữ 133 thành viên và 132 SHA-256 hợp lệ. PDF, S2 và sổ đếm giữ nguyên từng byte trong lượt này. Bảy kiểm thử PRISMA đạt. Rà độc lập lưu ý tách phạm vi các trường đã ghép khỏi phạm vi trích xuất độc lập chưa xác minh trong §II-D và rà lại cách quy kết trong Author Contributions ở lượt sửa PDF được cho phép.
+
+## HK261-PRISMA-689 — Reconcile the expanded checklist and prepare R2 full-text re-review
+
+- **Phạm vi.** Academic Research Suite, Scientific Writing, Humanizer và PDF cho bản IEEE Anh, checklist, S4 và ZIP. Spreadsheets dùng cho phiếu tái rà 136 toàn văn ngoài repo và ngoài gói nộp. Mốc trước lượt sửa là HEAD `774d54c` với diff IEEE và S3 `7677de6a2ce8c5e9a3c224d2d4ba724544e78f04e2d66336d14ca107edc948c0`. Giữ bản Việt, S2, sổ 98 kết quả, phiếu gốc, khai báo AI và câu chờ xác nhận duyệt bản cuối.
+- **Mục 2 và 13.** Abstract tr. 1 thêm lần dò ngược ngày 30/11 và giới hạn chứng từ của cặp phiếu. §II-D–E, tr. 3–4 và S4 ghi tiêu chí chuẩn bị dữ liệu, cách trình bày, lý do tổng hợp mô tả và phạm vi phân tích độ nhạy. Cả hai mục là Reported. Đã đối chiếu 27 mục chính và 12 mục Abstract.
+- **Mục 8 và 9.** Hai mục là Partial. Phiếu Excel tái rà R2 có đúng 136 mã và tên PDF, đã kiểm SHA-256 từng PDF khớp S2. Ô quyết định và minh chứng để trống, có chỗ ghi ngày tái rà và phần đã tiếp cận. Phiếu mới ghi nhận lượt thực tế hiện tại. Với mục 9, bản R2 đang dùng là bản rà soát có dữ liệu. Hai bản mang tên phiếu độc lập R2 được tìm thấy là mẫu trống ở cả ba bảng chính. Bảng ghép cho thấy phạm vi trường đã so, phần R2 đã tiếp cận và quy trình xử lý toàn bộ chênh lệch vẫn chưa xác minh đầy đủ.
+- **Mục 10, 19 và 20.** Mục 10 là Partial tại 10b vì thiếu dấu vết về cách diễn giải một số biến không phải kết cục. R1 xác nhận đã kiểm cả bảy khối kết quả bổ sung ở sáu bài với PDF gốc. Mục 19 vẫn Partial vì kết quả và độ chính xác theo từng kết cục chưa đầy đủ. S4 thêm đường dẫn xác định các nghiên cứu đóng góp theo RQ. Mục 20 vẫn Partial tại 20a vì không có đánh giá nguy cơ sai lệch chính thức. Không đưa các khối bổ sung vào sổ 98 kết quả.
+- **Kiểm tra.** PDF 18 trang, 57 đích trích dẫn khớp số, 125 đích đặt tên và 566 liên kết. Bản dựng lại từ ZIP khớp chữ, ảnh trang và đích PDF trên 18/18 trang. ZIP có 133 thành viên và 132 SHA-256 hợp lệ. S2 giữ nguyên từng byte và 48/88/0, bảy kiểm thử PRISMA đạt. `expanded_prisma_independent` xác nhận **PASS yêu cầu báo cáo và PASS phạm vi** trên diff IEEE và S3 SHA-256 `117a13fbf405f42dc1213e2e842ae8a41e5e7e9d3a82b435648b4339e45a5b52`.
+- **Trạng thái.** Cổng nộp còn mở do thiếu chứng từ nguồn đầy đủ và xác nhận duyệt bản cuối. Giữ bản sửa trên worktree tác vụ để tiếp tục khi nhận hồ sơ bổ sung.
+
+## HK261-PRISMA-689 — Confirm the first reported R1/R2 comparison
+
+- **Xác nhận 03/12/2026.** R1 xác nhận tệp R2 ngày 30/11 đã nhận là tệp của anh Dũng dùng cùng phiếu R1 gốc cho lần đối chiếu đầu tiên báo cáo trong bài. Theo R1, hai phiếu được lưu trước khi hai người xem quyết định của nhau. Tên ngoài “sau đối chiếu” mô tả sai vai trò theo xác nhận này.
+- **Đổi tên.** Dùng `HK261_R2_doi_chieu_lan_dau_2026-11-30.xlsx`. Giữ nguyên từng byte, gồm nhãn cũ bên trong Excel. SHA-256 `3290d271ce42957f82d4a95d7bf957eff90c375dd9cb7c5de4cf60882bf5e712`. Hồ sơ nguồn giữ tên cũ để truy vết. Bản R2 ngày 28/11 và các lượt tái rà được lưu theo vai trò riêng.
+- **Báo cáo.** Mục 8 chuyển sang Reported. Đồng bộ Abstract, §III-A và §VI-D, mục 2 và 8, S4, các đường dẫn nguồn và ZIP. So lại hai phiếu cho 110/136 trùng, 26 khác và κ = 1403/2287 (0,613). Giữ S2 48/88/0, mục 9 trở đi, 98 kết quả và bản Việt.
+- **Kiểm tra.** Academic Research Suite, Scientific Writing và Humanizer được áp dụng trong phạm vi trên. PDF vẫn 18 trang và 57 đích trích dẫn. Dựng từ ZIP khớp 18/18 trang. ZIP đạt 132/132 SHA-256 và bảy kiểm thử PRISMA đạt. `expanded_prisma_independent` trả **PASS yêu cầu và PASS phạm vi** cho manifest SHA-256 `85a6e06f8b04f1a3f2ae3c9aa9c4da398f5ac1e3b36931335e6de6f89c2c17ff`. Bản nháp tiếp tục ở worktree tác vụ.
+
+## HK261-PRISMA-689 — Correct the record of R2’s extraction inputs
+
+- **Xác nhận của R1 ngày 03/12/2026.** Anh Dũng chỉ xem PDF gốc trước khi điền phiếu trích xuất. Anh không xem phiếu R1 hay dữ liệu khác và tự đưa ra nhận định. R1 xác nhận ghi chú trái với thông tin này trong workbook đối chiếu là sai. Giữ nguyên bản gốc để truy vết.
+- **Phạm vi.** §II-D trang 3, checklist mục 9 và hai đoạn S4 ghi xác nhận mới. Mục 9 giữ Partial vì phiên bản và mốc nộp gốc, phạm vi trích xuất trùng theo trường và cách xử lý toàn bộ chênh lệch còn cần xác minh. Giữ các số 1.152 khóa, 48 bài, 357 mục đánh giá chưa thực hiện trong phiếu R2 và S2 48/88/0.
+- **Kiểm tra.** Scientific Writing và Humanizer áp dụng cho câu đính chính. PDF vẫn 18 trang, 57 đích trích dẫn, chỉ đổi trang 3. Bản dựng từ ZIP khớp cả 18 trang. 132 SHA-256 và bảy kiểm thử PRISMA đạt. `expanded_prisma_independent` trả **PASS yêu cầu và PASS phạm vi** trên diff IEEE SHA-256 `66aab73ceefd58a8263cf1a20e7b6b070a358d946c4fbb226b86d0ddc5ab5055`.
+
+## HK261-PRISMA-689 — Record R1/R2 agreement on extraction differences
+
+- **Xác nhận của R1 ngày 03/12/2026.** R1 xác nhận đã cùng R2 đối chiếu hai phiếu trích xuất và thống nhất kết quả tại những chỗ khác nhau. R1 cho biết đã gửi biên bản. S3 lưu phán định chung D04 cho R0080 và R0121. Bảng ghép `HK261_Doi_chieu_trich_xuat_R1_R2.xlsx` ghi dữ liệu từng người trên 1.152 khóa của 48 báo cáo. Các bảng so sánh chính không có cột kết quả đồng thuận. Phương thức xử lý chênh lệch được ghi theo xác nhận của R1.
+- **Phạm vi.** HEAD `774d54c2f02cfcfe8cfa28b8f3c82da86ad94975` và diff IEEE trước lượt sửa `66aab73ceefd58a8263cf1a20e7b6b070a358d946c4fbb226b86d0ddc5ab5055`. Scientific Writing và Humanizer áp dụng cho §II-D, §VI-D, checklist mục 9 và hai đoạn S4. Đồng bộ PDF và các tệp tương ứng trong ZIP. Mục 9 vẫn Partial do giới hạn về phiên bản và mốc nộp gốc cùng phạm vi trích xuất độc lập theo trường. Giữ xác nhận R2 chỉ xem PDF gốc, mục 8 Reported, phiếu gốc, các kết quả và S2 48/88/0.
+- **Kiểm tra và rà độc lập.** PDF vẫn 18 trang và 57 đích trích dẫn. Trang 3 và 16 đổi theo phạm vi. Bản dựng lại từ ZIP khớp chữ, ảnh trang và liên kết trên 18/18 trang. ZIP có 133 thành viên và 132 SHA-256 hợp lệ. Bảy kiểm thử PRISMA đạt. `expanded_prisma_independent` trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `d9b050bbafa7eb8649425e30626e089f34b8c46b2d1542fa60f470b2382ab7de`.
+
+## HK261-PRISMA-689 — Publish seven supplementary outcome blocks in S4
+
+- **Phạm vi.** Tác giả duyệt trình bày riêng bảy khối đã kiểm với PDF gốc, bên ngoài 98 kết quả tổng hợp. HEAD `774d54c2f02cfcfe8cfa28b8f3c82da86ad94975` và diff IEEE trước lượt sửa `d9b050bbafa7eb8649425e30626e089f34b8c46b2d1542fa60f470b2382ab7de`. Academic Research Suite, Scientific Writing, PDF và Uncertainty and Units áp dụng cho S4 và checklist mục 19. Chỉ đồng bộ hai tệp Markdown và manifest trong ZIP.
+- **Căn cứ.** Sáu PDF trong sổ độ phủ khớp SHA-256. Đã kiểm chữ chọn được và ảnh trang bằng pypdfium2 5.13.0. S4 trình bày 81 dòng bảng thuộc bảy khối ở R0075, R0092, R0118, R0125, R0157 và R0292. Giữ riêng SD, CI và các giá trị ± chưa được nguồn định danh. R0292 dùng 70 pixel theo Bảng 3 và đoạn kết quả, đồng thời ghi sai khác 100 pixel trong mô tả thiết lập. R0125 diễn đạt 45 ms là độ dài xấp xỉ một chu kỳ xử lý khung hình theo nguồn.
+- **Kiểm tra.** Mục 19 vẫn Partial vì phạm vi kết cục và độ chính xác giữa các nghiên cứu chưa đầy đủ. PDF và sổ 98 kết quả từ 36 nghiên cứu giữ nguyên từng byte. Gói có 133 thành viên, đủ 132 checksum, chỉ đổi hai tệp Markdown và manifest. S2 giữ nguyên 48/88/0. Bảy kiểm thử PRISMA đạt.
+- **Rà độc lập.** `prisma_19_20_source_check` phát hiện cách gọi 45 ms ở R0125 quá mạnh. Đã sửa câu và kiểm lại. Lượt cuối trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `791a5d919fd2ce1d4d697265d314bbaa8a2c0b01c609e1e56f41facf6ea42ee0`.
+
+## HK261-PRISMA-689 — Report P08 handling of missing and unclear data for item 10b
+
+- **Phạm vi.** Tiếp tục lần lượt theo yêu cầu của tác giả. Mốc HEAD `774d54c2f02cfcfe8cfa28b8f3c82da86ad94975` và diff IEEE trước lượt sửa `791a5d919fd2ce1d4d697265d314bbaa8a2c0b01c609e1e56f41facf6ea42ee0`. Academic Research Suite, Scientific Writing và Humanizer áp dụng cho dòng mục 10 và đoạn Other data items của S4. Đồng bộ hai thành viên Markdown và SHA256SUMS trong ZIP.
+- **Căn cứ.** PRISMA 2020 expanded checklist tr. 4, mục 10b. P08 trong `restart_2026_11_26/protocol_restart.md` dòng 68–72 và hướng dẫn trích xuất `restart_2026_11_26/extraction/batch_01_extraction_new_brief.md` dòng 7–9 quy định cách ghi trường thiếu sau kiểm toàn văn, trường chưa rà và trường có bằng chứng mơ hồ. S4 liên kết với ví dụ R0090 trong Primary coding boundaries. Quy tắc chọn kết quả ở mục 10a giữ nguyên. Mục 10 chuyển sang Reported.
+- **Kiểm tra và rà độc lập.** `prisma_19_20_source_check` trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `32060aaae88bd1b86b1be733382ba970c0351700f58757354cc76f153c918925`. ZIP có 133 thành viên, đạt 132 SHA-256 và bốn tệp được dẫn có trong gói. PDF, S2 và sổ 98 kết quả giữ nguyên từng byte. 48/88/0 được đối chiếu với sổ đếm và bảy kiểm thử PRISMA đều đạt.
+
+## HK261-PRISMA-689 — Summarize contributing studies for item 20a
+
+- **Phạm vi.** Theo yêu cầu của tác giả, tiếp tục mục 20a trên HEAD `774d54c2f02cfcfe8cfa28b8f3c82da86ad94975`, lấy diff IEEE `32060aaae88bd1b86b1be733382ba970c0351700f58757354cc76f153c918925` làm mốc. Academic Research Suite, Scientific Writing và Humanizer áp dụng cho S4, mục Which reports contribute to each synthesis, và phần 20a trong checklist. Chỉ đồng bộ hai tệp Markdown và manifest trong ZIP.
+- **Căn cứ.** PRISMA 2020 expanded checklist tr. 7–8, mục 20a. Sổ đặc điểm, sổ mã hóa và tập INCLUDE của S2 khớp đúng 48 nghiên cứu có một báo cáo mỗi nghiên cứu cho RQ1–RQ4. Sổ kết quả có 98 dòng giữ lại từ 36 nghiên cứu. Bảy nhóm kết cục trong S4 liệt kê đúng các mã đóng góp. S4 ghi phần còn thiếu đánh giá nguy cơ sai lệch chính thức ở cả năm RQ. Mục 20 giữ Partial. Thẩm định kỹ thuật ở Bảng VII và S3 giữ vai trò đánh giá thiết kế và báo cáo.
+- **Kiểm tra và rà độc lập.** `prisma_19_20_source_check` trả **PASS yêu cầu và PASS phạm vi** cho diff IEEE SHA-256 `2dd8dbb01f5f6e347903ed0b534a354251429936787e48138a2ccd7db84c65b6`. Các phần 20b–d, PDF, S2, sổ mã hóa và 98 kết quả giữ nguyên từng byte. ZIP có 133 thành viên, đạt 132 checksum. Bảy kiểm thử PRISMA đạt và xác nhận 48/88/0.
+
+
+## HK261-PRISMA-20a — Reconcile and report risk of bias for 48 studies
+
+- **Authorization and baseline.** The author confirmed that R1 and R2 agreed with the reconciliation on 03/12/2026 and directed use of the existing HK261 worktree after a full backup. The archive and Git bundle were verified against their SHA-256 manifest. The backup directory is `/Users/joker/Documents/Codex/2026-12-02/c-r-i-i-n-file/outputs/HK261_worktree_backup_2026-12-03.10kqD8jS`.
+- **Evidence.** `HK261_20a_Bien_ban_doi_chieu_48_v1.2_Da_chot.xlsx` and the two v1.2 working copies join on 682 judgment keys across 48 studies. The 30 previous consensus rows, 447 matching ratings and 205 reconciled ratings remain traceable. Four R0121 results are recorded as outside synthesis. R0121-Q01 retains 22.5% versus 32.0% at 200 B. The English RQ5 synthesis retains 94 results from 36 studies (48 matched, 46 descriptive).
+- **Reporting.** PRISMA item 20a is reported in Section V-C (pp. 11 and 14) and S4. Related methods are on p. 3. The checklist retains item 18 as Partial because full item-level written rationales are project-held. Academic Research Suite, Scientific Writing and the project Humanizer were applied to the English revision.
+- **Local checks.** The English PDF has 19 pages and 57 references. Rebuild from the ZIP gave identical extracted text on all 19 pages. ZIP integrity and all 134 payload checksums passed. The seven PRISMA tests passed. S2 eligibility, S2 adjudication and the count ledger retain the archived bytes. Counts are 48/88/0. Source workbooks and the Vietnamese reading copy were retained.
+
+```text
+BASELINE: 774d54c2f02cfcfe8cfa28b8f3c82da86ad94975 plus exact authorized pre-edit worktree snapshot (/Users/joker/Documents/Codex/2026-12-02/c-r-i-i-n-file/outputs/HK261_worktree_backup_2026-12-03.10kqD8jS/worktree.tgz). Author instructions for PRISMA 20a and R0121; linked consistency items 2, 11, 18, 19 and abstract items 5 and 8.
+ALLOWED_EDITS:
+20a-01 | EN abstract.tex | RQ5 counts and risk-of-bias sentence | 94 entries, 48 matched, risk assessment present, certainty status retained | exact counts and scope.
+20a-02 | EN methodology.tex | Extraction and engineering appraisal | R0121 matched-pair restriction and v1.2 reconciliation and units | separate from D01–D10.
+20a-03 | EN architectures.tex | In the sensitivity analysis | recomputed counts after R0121 restriction | 92/92/90, no change to study counts.
+20a-04 | EN evaluation.tex | Condition-specific quantitative comparisons | corrected RQ5 counts, R0121 condition, study/outcome domain summary and S4 pointer | 48 studies, 94 results and no cross-domain score.
+20a-05 | EN discussion.tex | Threats to validity | replace superseded no-assessment clause | missing-results assessment and certainty status retained.
+20a-06 | EN supplementary-material.tex | package contents | disclose S4 risk assessment artifacts | two named CSVs in archive.
+20a-07 | EN editorial_outcome_coverage.tex | Tiles and Total | subtract four from relevant entries | study columns retained.
+20a-08 | EN S4 and PRISMA checklist | current RQ5 and bias statements in relevant items | use filtered analysis set and judgments, retain historical 97/98 and independent-extraction qualifications | all union counts match.
+ALLOWED_SYNC: English main.pdf and existing English counterparts in HK261_IEEE_S1-S4.zip plus two CSVs and checksum manifest, current generation/section locators as needed. Package README links and page count; review history for this task only.
+LOCKED: S2 and 48/88/0; both original reviewer sheets; Vietnamese files and archive members; D01–D10; certainty and missing-results assessments; source outcome ledger, source PDFs and attestations; figure/table contents except Table V entry counts; authorship, disclosures, unrelated prior work and archive members. R0121-Q01 only in numerical synthesis, 22.5/32.0% at 200 B.
+```
+
+- **Independent review.** Reviewer `review_20a_scope` returned PASS for requirement coverage and PASS for scope and retention. The review reconstructed 682 rows from the two working copies and closed reconciliation, confirmed the 94-row exact filter and the two source-workbook hashes, and matched the checklist locators to the PDF. It verified 135 ZIP members, 134 payload checksums, unchanged S2 and Vietnamese members, and preserved external PDF link targets. The candidate remains in the existing worktree, which also contains pre-existing uncommitted edits.
+
+
+## HK261-PRISMA-18 — Attach the rationale for each risk-of-bias judgment
+
+- **Source and coverage.** The closed v1.2 reconciliation supplies the rationale for 205 reconciled judgments. The two v1.2 working copies preserve 30 earlier consensus rationales. For the 447 matching ratings, the original R1/R2 forms supply their two separate rationales and recorded limitations. The review reconciled all 682 keys and kept each judgment, locator and synthesis membership unchanged. The three appended CSV columns preserve the Vietnamese source wording, with whitespace normalized and repeated sign-off text omitted. The workbooks remain in project storage.
+- **Reporting.** Item 18 is Reported. Section V-C, p. 14 summarizes the assessment. S4 and `risk_of_bias_v1_2.csv` provide the per-study and per-result judgments, locators and rationales. The v1.2 method supplies domain and pair-specific ratings without a composite score. Academic Research Suite, Scientific Writing and the project Humanizer guided the S4 and checklist prose.
+- **Checks.** The ZIP retains 135 members and all 134 payload hashes verify. Only the CSV, S4, checklist and checksum manifest changed. The English PDF, RQ5 dataset and S2 bytes match the pre-edit snapshot. R0121-Q01 remains the only retained R0121 result, at 200 B. Both original workbook hashes match their archive. The seven PRISMA tests passed with 48/88/0.
+
+```text
+BASELINE: 774d54c2f02cfcfe8cfa28b8f3c82da86ad94975 plus item 18 pre-edit snapshots in /Users/joker/Documents/Codex/2026-12-02/c-r-i-i-n-file/outputs/HK261_18_snapshot_2026-12-03. User confirmed High and continued the existing HK261 worktree on 03/12/2026.
+ALLOWED_EDITS:
+18-01 | S4 risk_of_bias_v1_2.csv | judgment_id | append the rationale for each existing decision using closed consensus (205 reconciled and 30 prior consensus) or the R1/R2 reasoning for the 447 matching ratings. Add no new rating or data. Preserve qualifiers and distinguish two same-rating reviewer rationales.
+18-02 | supplement_s4.md | Risk of bias by synthesis and index | describe row-level rationale and provenance, source-note language, scope, and project-held originals. Retain v1.2 rules and no composite score.
+18-03 | prisma_2020_checklist.md | item 18 | update status if each assessment has traceable justification. Keep locator and note unit and no overall score per v1.2.
+ALLOWED_SYNC: ZIP existing S4/CSV/checklist, SHA256SUMS, review history only. No English or Vietnamese manuscript/source/PDF edits.
+LOCKED: all 682 ratings, PDF locators, source workbooks and previous records; RQ5 analysis dataset of 94 results, R0121-Q01 only, 200 B 22.5/32.0%; S1–S3, S2 bytes and 48/88/0; every other ZIP member. No push.
+```
+
+- **Independent review.** `review_18_scope` returned PASS for requirement coverage and PASS for scope and retention. The reviewer reconstructed all 682 rationale records from the approved sources, checked the unchanged decisions and original form hashes, and verified the exact ZIP delta, 134 hashes, PDF and S2 preservation.
+
+### HK261-PRISMA-CLOSE-20D-01
+
+BASELINE: 774d54c2f02cfcfe8cfa28b8f3c82da86ad94975 plus the exact post-item-18 worktree snapshots saved before this edit. The author requested the four changes following the 3 December 2026 audit.
+
+ALLOWED_EDITS:
+- A5 | EN abstract.tex | Abstract risk-of-bias sentence | Specify two separate ratings, domain-based assessment at the study or result level, and reconciliation. Keep the evidence limitations.
+- 20d | EN architectures.tex | IV-B sensitivity paragraph | Report each planning-study omission from the current analysis. Preserve the full, joint and all-four comparisons.
+- 23d | Checklist 23d and S4 page map | Point to the existing policy paragraph in VI at its checked physical page.
+- 24c | Checklist 24c and S4 protocol chronology | Record v1.2 and the 200 B restriction, with the 3 December 2026 decision, rationale and effects.
+
+ALLOWED_SYNC: English PDF rebuild, affected checklist and S4 evidence locators, ZIP existing payloads and SHA256SUMS, review record and automation log. Preserve PDF references, figures, tables, disclosures and section structure.
+
+LOCKED: all manuscript passages outside the brief, Vietnamese copy, original reviewer forms, risk-of-bias and outcome data, R0121-Q01 as the sole R0121 result at 200 B, S2 bytes, 48/88/0, all S1–S3 payloads, item 9 and 19 statuses, and all unrelated worktree changes. No push.
+
+- **Requirement coverage and scope: PASS / PASS.** The independent reviewer confirmed Abstract item 5 on physical p. 1, all six S4 sensitivity scenarios and the full comparator in Section IV-B on p. 7, the policy paragraph in Section VI-B on p. 16, and the dated v1.2 and R0121 evidence in the S4 protocol chronology. Item 20 is reported for descriptive synthesis. Item 20c remains unperformed.
+- **Preservation: PASS.** Items 9 and 19 are unchanged and Partial. The analysis and bias CSVs, Vietnamese PDF and S2 bytes match the baseline. The 136 assessed reports divide into 48 include, 88 exclude and zero awaiting. R0121-Q01 is the only retained R0121 numerical result (200 B, 22.5% versus 32.0%).
+- **Build and package: PASS.** The extracted archive rebuilt with identical text, rendering and named destination mapping on 19 pages. All 57 bibliographic destinations and all 126 named destinations remain. All 134 ZIP hashes and seven PRISMA tests passed. Only the five authorized payloads and SHA256SUMS changed. ZIP SHA-256 `62b54377fadcecc910ce7a1e48b7bdd59b1c6152c676286e5872de12c8bde5cb`.
+- **Skills and workflow.** Academic Research Suite, Scientific Writing and the project Humanizer guided the reporting update. The existing IEEE build and checksum manifest were reused. The changes are recorded on the existing worktree with the preceding uncommitted revisions.
+
+### HK261-PRISMA-LOCAL-REVIEW — Consolidated local review checkpoint
+
+- Reviewed all 27 main items and 12 abstract items for the exact 19-page English PDF and S1–S4 package. Items 9 and 19 remain Partial. Items 14, 15, 21 and 22 remain Not performed. Items 13e/20c disclose that the causes of heterogeneity were not investigated. Item 18 and the descriptive reporting in item 20 remain documented.
+- Independent reviewer `hk261_final_commit_review`: PASS for requirement coverage and PASS for scope. Verified all checklist links in the ZIP, 134/134 payload hashes, 19 matching PDF renders, 126 named destinations including 57 citations, and all seven PRISMA tests. The two project-only screening workbooks remain outside the ZIP as documented. The R2 first-comparison workbook rename preserves SHA-256 `3290d271ce42957f82d4a95d7bf957eff90c375dd9cb7c5de4cf60882bf5e712`.
+- S2 and the PRISMA count ledger match the baseline byte for byte. The flow records 48 included, 88 excluded and zero awaiting classification. R0121-Q01 is the only retained numerical result for R0121, at 200 B. This checkpoint is for local review and author approval.
+- Commit preparation synchronized the two CSV line endings to Git’s LF format in the worktree and ZIP. CSV fields and rows compare equal. Only those two ZIP members and their checksum manifest changed from the independently checked ZIP. The PDF and S2 match byte for byte. Commit package SHA-256 `b9507dfcc9fc64c210da1901ce4050eb9cb142d8494cc53843ba5ff088e5f5d6`.

@@ -4,7 +4,7 @@ Khi lập gói này, hồ sơ ghi nhận 10/136 quyết định toàn văn đư�
 
 ## Phiếu R2 sàng lọc toàn văn ngày 30/11/2026
 
-- [Bản R2 sau đối chiếu](R2/submitted/HK261_R2_sau_doi_chieu_2026-11-30.xlsx) lưu nguyên bản Excel tác giả xác nhận là bản chuẩn, gồm 136 quyết định và vị trí PDF đã điền.
+- [Phiếu R2 dùng cho lần đối chiếu đầu tiên báo cáo trong bài](R2/submitted/HK261_R2_doi_chieu_lan_dau_2026-11-30.xlsx) lưu nguyên bản Excel tác giả xác nhận là bản chuẩn, gồm 136 quyết định và vị trí PDF đã điền.
 - [Xác nhận và nguồn gốc phiếu](R2/submitted/R2_fulltext_review_provenance_2026-11-30.md) ghi lời tác giả về lượt đọc PDF của cả hai người, liên kết đến bản R2 gốc và ghi khác biệt với tệp cùng tên đã nhận trước đó.
 
 - [Đối chiếu R2 chuẩn–S2 theo 15 PDF gốc](submitted_pair_comparison/R2_vs_S2_pdf_audit_2026-11-30.md) ghi 6 khác biệt về quyết định, 9 khác biệt về mã lý do chính và ghi quyết định tác giả chốt theo R1 cho cả 15 hồ sơ.

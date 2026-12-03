@@ -9,7 +9,7 @@ R2 sau. Nguồn của xác nhận này là lời tác giả trong chat HK261.
 
 ## Phiếu đã nhận và ghi chú về phiên bản
 
-- [Phiếu R2 sau đối chiếu ngày 30/11/2026](HK261_R2_sau_doi_chieu_2026-11-30.xlsx), lưu nguyên tệp tác giả xác nhận là bản chuẩn. SHA-256
+- [Phiếu R2 dùng cho lần đối chiếu đầu tiên báo cáo trong bài](HK261_R2_doi_chieu_lan_dau_2026-11-30.xlsx), lưu nguyên tệp tác giả xác nhận là bản chuẩn. SHA-256
   `3290d271ce42957f82d4a95d7bf957eff90c375dd9cb7c5de4cf60882bf5e712`.
 - [Phiếu R2 gốc](HK261_phieu_sang_loc_doc_lap_R2_136_filled.xlsx), bản nhận ngày
   28/11/2026, lưu riêng cùng [bảng đối chiếu hai phiếu gốc](../../submitted_pair_comparison/README.md).
@@ -26,10 +26,11 @@ Các chỗ nhắc S2 trong phiếu cũ nằm tại năm ô này. Bản chuẩn g
 136 nhãn và mã lý do chính, kể cả quyết định Loại E3 tại HKF-016,
 HKF-081 và HKF-005.
 
-Tiêu đề phụ của bản chuẩn ghi “Sau đối chiếu”. Nếu báo cáo đồng thuận
-độc lập, cần xác định hai bộ quyết định được khóa trước đối chiếu và
-xác minh hai người có thấy quyết định của nhau hoặc gợi ý AI trước lúc
-khóa phiếu hay không.
+Cập nhật ngày 03/12/2026. R1 xác nhận đây là tệp anh Dũng đã lưu trước khi
+hai người xem quyết định của nhau và là tệp đã dùng để tính κ với phiếu
+R1 gốc. Đã sửa tên ngoài từ `HK261_R2_sau_doi_chieu_2026-11-30.xlsx` để phản ánh vai trò
+của tệp. Tiêu đề phụ “Sau đối chiếu” trong Excel và toàn bộ nội dung tệp
+được lưu nguyên theo bản nhận.
 
 Phiếu dùng liên kết tương đối `PDFs/HKF-xxx.pdf`. Xem hướng dẫn ở
 [README của gói](../../README.md) để tạo thư mục PDF cùng cấp khi cần mở
