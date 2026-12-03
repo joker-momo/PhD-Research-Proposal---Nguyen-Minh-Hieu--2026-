@@ -7,8 +7,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from io import BytesIO
+from contextlib import redirect_stdout
+from io import BytesIO, StringIO
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
 
@@ -136,6 +138,53 @@ We checked the report~\cite{R0121}. Cohen's $\kappa$ is 0.613.
         )
         result = self.run_lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_locked_disclosure_detects_changes_duplicates_and_retired_names(self):
+        from manuscript_style_checks import disclosure_findings
+
+        ieee = SCRIPT.parent.parent / "manuscript" / "ieee_journal"
+        for language in ("en", "vi"):
+            with self.subTest(language=language):
+                path = ieee / "sections" / language / "acknowledgment.tex"
+                text = path.read_text(encoding="utf-8")
+                self.assertEqual(list(disclosure_findings(text, language=language)), [])
+                edited = text.replace("ChatGPT", "another tool")
+                self.assertEqual(
+                    [code for code, _, _ in disclosure_findings(edited, language=language)],
+                    ["AI_DISCLOSURE"],
+                )
+                for candidate in ("", text + "\n" + text):
+                    result = list(disclosure_findings(candidate, language=language))
+                    self.assertEqual([code for code, _, _ in result], ["AI_DISCLOSURE"])
+
+        result = list(disclosure_findings(text + "\nGemini and Codex.", language=None))
+        self.assertEqual(
+            [code for code, _, _ in result], ["AI_TOOL_NAME", "AI_TOOL_NAME", "AI_DISCLOSURE"],
+        )
+
+    def test_main_entry_rejects_duplicate_or_other_language_disclosure(self):
+        import lint_manuscript
+
+        ieee = SCRIPT.parent.parent / "manuscript" / "ieee_journal"
+        for language in ("en", "vi"):
+            rel = f"sections/{language}/acknowledgment.tex"
+            self.write(rel, (ieee / rel).read_text(encoding="utf-8"))
+
+        original = self.entry.read_text()
+        en_input = "\\input{sections/en/acknowledgment}\n"
+        vi_input = "\\input{sections/vi/acknowledgment}\n"
+        for extra in ("", en_input, vi_input):
+            with self.subTest(extra=extra):
+                self.entry.write_text(original + en_input + extra)
+                output = StringIO()
+                entry = self.entry.resolve()
+                with patch.object(lint_manuscript, "DEFAULT_ENTRY", entry), redirect_stdout(output):
+                    result = lint_manuscript.lint(
+                        entry, 250, False, prisma_root=None,
+                        pdf=None, hcmut=False, evidence_zip=None,
+                    )
+                self.assertEqual(result, bool(extra), output.getvalue())
+                self.assertEqual("FAIL AI_DISCLOSURE" in output.getvalue(), bool(extra))
 
     def test_public_evidence_scans_text_and_workbook_without_changing_originals(self):
         _, _, checklist = self.write_prisma_evidence()

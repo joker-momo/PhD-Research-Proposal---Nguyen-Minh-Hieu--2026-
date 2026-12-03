@@ -2,6 +2,7 @@
 
 import re
 from collections.abc import Iterator
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree
@@ -68,6 +69,12 @@ ZIP_EVIDENCE = ("prisma_2020_checklist.md", "supplement_s4.md", "README.md")
 ACKNOWLEDGMENTS = {
     ("ieee_journal", "sections", language, "acknowledgment.tex") for language in ("en", "vi")
 }
+# Change these only with the author's approval of the new wording.
+DISCLOSURE_SHA256 = {
+    "en": "b471f66586a36f946a26d61b5d8c6776fc6ddb21122e608b3c3b47ed1967893d",
+    "vi": "02d064e587f516e23ba552437b72abaa946c8fd4e7c5327bcca23d18fd4eb295",
+}
+RETIRED_TOOL_NAME = re.compile(r"\b(?:Gemini|Codex)\b", re.I)
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -99,6 +106,24 @@ def editorial_findings(
         hit = AI_ROLE_VALUE.fullmatch(text.strip())
         if hit:
             yield "AI_WORKFLOW", hit
+
+
+def disclosure_findings(text: str, *, language: str | None) -> Iterator[tuple[str, int, str]]:
+    """Check the fixed disclosure and reject retired tool names in public text."""
+    for hit in RETIRED_TOOL_NAME.finditer(text):
+        yield "AI_TOOL_NAME", hit.start(), repr(hit[0])
+
+    paragraphs = list(DISCLOSURE.finditer(text))
+    if language is None:
+        for paragraph in paragraphs:
+            yield "AI_DISCLOSURE", paragraph.start(), "disclosure outside its acknowledgment"
+    elif len(paragraphs) != 1:
+        yield "AI_DISCLOSURE", 0, f"expected one locked disclosure, found {len(paragraphs)}"
+    else:
+        paragraph = paragraphs[0]
+        digest = sha256(" ".join(paragraph[0].split()).encode("utf-8")).hexdigest()
+        if digest != DISCLOSURE_SHA256[language]:
+            yield "AI_DISCLOSURE", paragraph.start(), "locked disclosure text changed"
 
 
 def mask_disclosure(text: str, prose: str) -> str:

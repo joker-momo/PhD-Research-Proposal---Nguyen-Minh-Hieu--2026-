@@ -14,7 +14,7 @@ from manuscript_hcmut_checks import (
     check_hcmut_bibliography, check_hcmut_structure,
 )
 from manuscript_style_checks import (
-    ACKNOWLEDGMENTS, ARCHIVE_NAME, blank, editorial_findings, evidence_documents,
+    ACKNOWLEDGMENTS, ARCHIVE_NAME, blank, disclosure_findings, editorial_findings, evidence_documents,
 )
 
 HK261_ROOT = Path(__file__).resolve().parent.parent
@@ -120,11 +120,28 @@ def lint(
         print(f"{level} {code} {path}:{line}: {detail}")
         errors += not note
 
+    lock_disclosure = entry.parent == DEFAULT_ENTRY.parent
+    if lock_disclosure:
+        language = "vi" if entry.name == "main_vi.tex" else "en"
+        required = entry.parent / "sections" / language / "acknowledgment.tex"
+        references = [
+            path
+            for path, text in sources.items()
+            for target in TEX_INPUT.findall(text)
+            if dependency(path, entry.parent, target, ".tex") == required
+        ]
+        if references != [entry]:
+            report("AI_DISCLOSURE", entry, sources[entry], 0, "expected one direct acknowledgment input")
+
     for path, text in sources.items():
         prose = CITATION.sub(blank, text)
         acknowledgment = path in {
             entry.parent.joinpath(*parts[1:]) for parts in ACKNOWLEDGMENTS
         }
+        if lock_disclosure:
+            language = required.parent.name if path == required else None
+            for code, offset, detail in disclosure_findings(text, language=language):
+                report(code, path, text, offset, detail)
         for code, hit in editorial_findings(prose, format=".tex", acknowledgment=acknowledgment):
             report(code, path, text, hit.start(), repr(hit[0]))
         for code, (pattern, flags) in PATTERNS.items():
@@ -193,9 +210,20 @@ def lint(
             report("HCMUT_MANUAL", entry, "", 0, MANUAL_SUBMISSION, note=True)
 
     evidence_directory = prisma_root / IEEE_DIRECTORY if prisma_root is not None else None
+    archive_disclosures = []
     for path, text, suffix, acknowledgment in evidence_documents(evidence_directory, evidence_zip):
+        from_archive = path.startswith(f"{evidence_zip}!")
+        if lock_disclosure and (from_archive or path.startswith(f"{evidence_directory}/")):
+            language = Path(path).parent.name if acknowledgment else None
+            if from_archive and language is not None:
+                archive_disclosures.append(language)
+            for code, offset, detail in disclosure_findings(text, language=language):
+                report(code, path, text, offset, detail)
         for code, hit in editorial_findings(text, format=suffix, acknowledgment=acknowledgment):
             report(code, path, text, hit.start(), repr(hit[0]))
+
+    if lock_disclosure and evidence_zip is not None and sorted(archive_disclosures) != ["en", "vi"]:
+        report("AI_DISCLOSURE", evidence_zip, "", 0, "expected one English and one Vietnamese acknowledgment")
 
     def record_checks(group: str, result: tuple[list[str], str]) -> None:
         nonlocal errors

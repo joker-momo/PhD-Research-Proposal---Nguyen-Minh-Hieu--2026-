@@ -1659,3 +1659,18 @@ LOCKED: Six main checkout files; original forms, locators and authentic human an
 - **PDF và ZIP — PASS.** Mỗi PDF 19 trang và 126 đích tên, có 572 liên kết Anh và 570 liên kết Việt. Hai bản dựng từ ZIP trùng nội dung từng trang và đích liên kết. Phần khai báo AI bắt đầu ở trang 17 cả hai bản, với phần cuối đoạn tiếng Việt sang trang 18. ZIP giữ 135 thành viên. 12 thành viên đổi trong phạm vi, gồm SHA256SUMS. Cả 134 checksum hợp lệ.
 - **Lint và mốc khóa — PASS.** Draft 0 lỗi. Chế độ nộp còn cờ duyệt bản cuối theo bản nền. 16 ca lint và 7 ca PRISMA đạt. 9/19 vẫn Partial, R0121 chỉ dùng cặp 200 B, S2 giữ nguyên 48/88/0. Sáu tệp trên main khớp SHA-256 trước và sau.
 - **SHA-256 sản phẩm.** main.pdf `6137a28cb37ae8a6c7712e812ae2f6732b9c60650d6d46527cd61212640d9e6b`; main_vi.pdf `2ba34eaedafbe41064f9bebc1c3411dd10989aa3dfa7b07bdcb0c904554d6b8a`; HK261_IEEE_S1-S4.zip `e84e66c852b5367abbc8f18a26b84969d2adc156aa67a544900513394f41582f`.
+
+## HK261-AI-DISCLOSURE-LOCK
+
+BASELINE: b622ad8d61fe497f9e368b818fa5e60da744b5b4. User authorized a separate clean checkout, unbranded reporting for two tools, locked disclosure and bilingual PDF rebuild. PRISMA 8 and 9 retain process attribution, limits and statuses.
+
+ALLOWED_EDITS:
+- EN | sections/en/acknowledgment.tex | Use of Generative AI | shorten and remove the two requested product names, keep actual activities, human decisions, uncertainty and the S4 locator | one locked paragraph.
+- VI | sections/vi/acknowledgment.tex | Sử dụng AI tạo sinh | faithfully translate the locked English paragraph | one locked paragraph.
+- Lint and targeted tests | enforce the current paragraphs and prevent the two product names from returning in public text | positive and negative tests.
+
+ALLOWED_SYNC: Rebuild main.pdf and main_vi.pdf, and replace only their copies and the two acknowledgment sources in the ZIP. Recompute the ZIP manifest.
+
+LOCKED: Preserve the acknowledgment thanks, all other manuscript content, checklist, S1–S4 evidence payloads, original project logs, author approval pending, S2 at 48/88/0, PRISMA 9 and 19 Partial and R0121 at 200 B.
+
+Independent B3 verdict: PASS. A read-only reviewer inspected the English PDF at page 17 and Vietnamese PDF at pages 17–18. The original thanks, reviewer authority, and source-check limits remain. Both PDFs contain 19 pages and 126 named destinations. The submission contains zero occurrences of the two retired tool names. The ZIP keeps all 135 members and validates all 134 hashes. The four replaced payloads match their checkout copies. S2 is byte-identical with 48/88/0. The lock rejects an alternate-language or duplicate acknowledgment. The combined 33-test run, registry validation and diff checks pass. The baseline Vietnamese lint diagnostics and pending author approval remain as documented in the task decision.
