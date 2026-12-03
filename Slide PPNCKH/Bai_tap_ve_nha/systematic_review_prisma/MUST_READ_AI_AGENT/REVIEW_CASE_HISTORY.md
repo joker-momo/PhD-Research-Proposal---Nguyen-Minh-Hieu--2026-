@@ -1758,3 +1758,12 @@ Hai bản dựng từ ZIP khớp văn bản, điểm đến liên kết và ản
 Nền Git `3c3be0feef34ad8639feedd0ed7f56bfffe64ffa`. Theo yêu cầu tác giả, sửa duy nhất số trang ở [S4 dòng 68](../manuscript/ieee_journal/supplement_s4.md#figures-tables-and-equations): Công thức (3) ở trang 16. Đây là sửa vị trí dẫn, không đổi nội dung báo cáo PRISMA.
 
 **B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `c73738e4fa856c4caaf9da7346229b00f671a14dc3712f6e63360a3a6491b180`. Hai PDF giữ nguyên 19 trang và liên kết từ trang 17 đến đúng trang 16. ZIP chỉ đổi S4 và SHA256SUMS, kiểm CRC và 134/134 mã băm đạt. Lint 0 lỗi và S2 giữ 48/88/0.
+
+## HK261-CONCLUSION-CADENCE — Nhịp câu của Kết luận
+
+Nền Git `9bc837d05d601a4f4b24334ff1a65581c528cf07`. Tác giả xác nhận thực hiện trong worktree riêng. Đối chiếu §VII với PRISMA 23. Academic Research Suite, Scientific Writing và Humanizer dùng cho rà và chỉnh câu.
+
+- Bản Anh và bản Việt, `sec:conclusion`: gộp hai câu về 17 nghiên cứu và tiêu chí ngoài trời. Giữ riêng kết quả về ba nghiên cứu ngắt kết nối. Đưa điều kiện tải và ngân sách lên đầu câu cuối. Giữ định nghĩa và liên kết Công thức (3).
+- Phạm vi đồng bộ gồm hai PDF, hai nguồn Kết luận và bảng mã băm trong ZIP. Giữ Abstract, các nội dung khác, lời khai AI, checklist, S2 48/88/0 và R0121 ở cặp 200 B.
+
+**B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `71647b6161df9209c60498c99ad4a5b69fe4ca72f208953bcd01797b06365bf8`. Hai PDF giữ 19 trang, chỉ thay trang 17. Liên kết dẫn đến Công thức (3) ở trang 16. Bản dựng từ ZIP khớp văn bản, ảnh render và đích liên kết. ZIP đạt 134/134 mã băm và CRC, lint 0 lỗi với S2 48/88/0 và 37/37 kiểm thử đạt. Lint chế độ nộp chỉ báo chờ duyệt của các tác giả. Năm tệp cục bộ trên main khớp mã băm trước tác vụ.
