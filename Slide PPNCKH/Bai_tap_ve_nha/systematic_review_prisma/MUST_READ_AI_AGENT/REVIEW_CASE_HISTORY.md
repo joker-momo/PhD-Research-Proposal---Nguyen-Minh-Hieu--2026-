@@ -1752,3 +1752,9 @@ Nền Git `3b22b94e46711ae15b61d716be99e5ca6981a07b`. Sau khi được báo rằ
 **B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `85e7f9830e0772c52ec11191b33fe7cd1407a8ec39a72a2da923a85d24112778`. Đối chiếu 48 nghiên cứu, 17 báo cáo phân chia tuần tự gồm 11 mô phỏng, 4 dấu vết, 2 thử trên bàn và 0 đa UAV ngoài trời. Ba nghiên cứu lấy ngắt kết nối có kiểm soát làm bằng chứng chính. B3 và B5 lần lượt có 63 và 85 kết quả ở các mức đã nêu trên tổng số 94. Kiểm ảnh render trang 17–19 của hai bản. Hai liên kết mới đi từ Kết luận trang 17 đến Công thức (3) trang 16. S4 đã ghi nhầm trang 14 cho công thức này từ bản nền. Mục đó nằm ngoài phạm vi sửa Kết luận.
 
 Hai bản dựng từ ZIP khớp văn bản, điểm đến liên kết và ảnh render của 19 trang. ZIP đạt 134/134 mã băm. Hard-Gate bản Anh 0 lỗi và 37/37 kiểm thử đạt. Lint chế độ nộp chỉ báo chờ duyệt bản cuối. Sáu tệp cục bộ trên main khớp mã băm gốc.
+
+### HK261-S4-EQ3 — Số trang Công thức (3)
+
+Nền Git `3c3be0feef34ad8639feedd0ed7f56bfffe64ffa`. Theo yêu cầu tác giả, sửa duy nhất số trang ở [S4 dòng 68](../manuscript/ieee_journal/supplement_s4.md#figures-tables-and-equations): Công thức (3) ở trang 16. Đây là sửa vị trí dẫn, không đổi nội dung báo cáo PRISMA.
+
+**B3 độc lập** PASS độ phủ và phạm vi trên SHA-256 diff bản thảo `c73738e4fa856c4caaf9da7346229b00f671a14dc3712f6e63360a3a6491b180`. Hai PDF giữ nguyên 19 trang và liên kết từ trang 17 đến đúng trang 16. ZIP chỉ đổi S4 và SHA256SUMS, kiểm CRC và 134/134 mã băm đạt. Lint 0 lỗi và S2 giữ 48/88/0.
